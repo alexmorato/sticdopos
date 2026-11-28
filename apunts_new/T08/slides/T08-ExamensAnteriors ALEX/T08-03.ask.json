@@ -1,0 +1,66 @@
+{
+	"name": "T08-03. Vies d'accés a l'autonomia",
+	"description": "Àmbit territorial, iniciativa, vies ordinària, especial, històrica i per llei orgànica",
+	"language": "ca",
+	"answer_language": "ca",
+	"settings": {
+		"default_answer_time_seconds": 8,
+		"secs_with_tick": 4,
+		"time_between_questions_seconds": 1,
+		"aleatorio": true,
+		"intro_phrase": "Comencem les preguntes.",
+		"question_prefix": "Pregunta."
+	},
+	"questions": [
+		{
+			"que": "Quines tres fases cal distingir abans de respondre sobre les vies d'accés a l'autonomia?",
+			"ans": "Qui pot constituir-se, qui exerceix la iniciativa i com s'elabora l'Estatut.",
+			"secs": 10
+		},
+		{
+			"que": "Quina funció compleix l'article cent quaranta-tres punt u de la Constitució?",
+			"ans": "Determina l'àmbit territorial que pot constituir-se en comunitat autònoma.",
+			"secs": 8
+		},
+		{
+			"que": "Qui té la iniciativa general del procés autonòmic segons l'article cent quaranta-tres punt dos?",
+			"ans": "Totes les diputacions interessades o l'òrgan interinsular i dues terceres parts dels municipis amb majoria del cens.",
+			"secs": 12
+		},
+		{
+			"que": "En quin termini s'han de complir els requisits de la iniciativa ordinària?",
+			"ans": "En sis mesos des del primer acord adoptat.",
+			"secs": 6
+		},
+		{
+			"que": "Quina majoria municipal exigeix la via especial de l'article cent cinquanta-u punt u?",
+			"ans": "Les tres quartes parts dels municipis, representants almenys de la majoria del cens electoral.",
+			"secs": 10
+		},
+		{
+			"que": "Quina comunitat va accedir per la via de l'article cent cinquanta-u punt u?",
+			"ans": "Andalusia.",
+			"secs": 6
+		},
+		{
+			"que": "Quina disposició va servir per a l'accés de Catalunya, País Basc i Galícia?",
+			"ans": "La disposició transitòria segona de la Constitució.",
+			"secs": 8
+		},
+		{
+			"que": "Quin article regula el procediment estatutari general de la via ordinària?",
+			"ans": "L'article cent quaranta-sis.",
+			"secs": 6
+		},
+		{
+			"que": "Quin tipus de norma utilitzen les Corts Generals en els supòsits de l'article cent quaranta-quatre?",
+			"ans": "Una llei orgànica, per motius d'interès nacional.",
+			"secs": 8
+		},
+		{
+			"que": "En el procediment especial, el projecte d'Estatut pot evitar el referèndum si hi ha acord amb la Comissió Constitucional?",
+			"ans": "No. El referèndum es preveu tant si hi ha acord com si no n'hi ha, encara que canviï l'ordre de tramitació.",
+			"secs": 12
+		}
+	]
+}

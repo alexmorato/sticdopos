@@ -858,7 +858,21 @@
           imgElement.src = resourceUrl;
           imgElement.alt = `Diapositiva ${index + 1}`;
           imgElement.loading = 'lazy';
-          
+
+          const openImageButton = document.createElement('a');
+          openImageButton.className = 'html-open-btn';
+          const imageReaderParams = new URLSearchParams({
+            root,
+            tema,
+            fitxer: `${dir}/${fileName}`
+          });
+          openImageButton.href = `leerinfografia.html?${imageReaderParams.toString()}`;
+          openImageButton.target = '_blank';
+          openImageButton.rel = 'noopener noreferrer';
+          openImageButton.textContent = '↗ Obrir';
+          openImageButton.setAttribute('aria-label', `Obrir ${fileName} amb el visor d'infografies en una pestanya nova`);
+
+          slideDiv.appendChild(openImageButton);
           slideDiv.appendChild(imgElement);
         }
         

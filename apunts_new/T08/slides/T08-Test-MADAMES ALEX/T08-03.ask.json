@@ -1,0 +1,26 @@
+{
+	"name": "T08 MADAMES 03. Mapa de territoris i casos",
+	"description": "Relació de territoris amb les vies i disposicions constitucionals",
+	"language": "ca",
+	"answer_language": "ca",
+	"settings": {
+		"default_answer_time_seconds": 8,
+		"secs_with_tick": 4,
+		"time_between_questions_seconds": 1,
+		"aleatorio": true,
+		"intro_phrase": "Comencem les preguntes.",
+		"question_prefix": "Pregunta."
+	},
+	"questions": [
+		{"que": "Quina comunitat és l'exemple principal de la via de l'article cent cinquanta-u punt u?", "ans": "Andalusia.", "secs": 6},
+		{"que": "Quins tres territoris corresponen a la disposició transitòria segona?", "ans": "Catalunya, País Basc i Galícia.", "secs": 8},
+		{"que": "Quina disposició constitucional s'associa a Navarra?", "ans": "La disposició addicional primera.", "secs": 6},
+		{"que": "Quina condició de Catalunya explica la disposició transitòria segona?", "ans": "Haver plebiscitat projectes d'Estatut i disposar de règim provisional d'autonomia.", "secs": 10},
+		{"que": "Quina llei orgànica va consolidar el règim foral de Navarra?", "ans": "La Llei Orgànica tretze de mil nou-cents vuitanta-dos.", "secs": 8},
+		{"que": "A quina via constitucional s'associa Madrid?", "ans": "A l'article cent quaranta-quatre lletra a.", "secs": 6},
+		{"que": "Per quina norma s'associa la incorporació de Segòvia a Castella i Lleó?", "ans": "Per l'article cent quaranta-quatre lletra c i l'actuació per interès nacional.", "secs": 10},
+		{"que": "Quines ciutats tenen Estatuts d'autonomia singulars?", "ans": "Ceuta i Melilla.", "secs": 6},
+		{"que": "Quantes comunitats autònomes i quantes ciutats autònomes conformen el mapa autonòmic?", "ans": "Disset comunitats autònomes i dues ciutats autònomes.", "secs": 8},
+		{"que": "La federació de comunitats autònomes està admesa per la Constitució?", "ans": "No. L'article cent quaranta-cinc la prohibeix.", "secs": 8}
+	]
+}

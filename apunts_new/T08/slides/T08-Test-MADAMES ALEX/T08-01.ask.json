@@ -1,0 +1,26 @@
+{
+	"name": "T08 MADAMES 01. Mapa general",
+	"description": "Pes dels blocs, prioritats, recurrències numèriques i patrons de pregunta del banc MADAMES",
+	"language": "ca",
+	"answer_language": "ca",
+	"settings": {
+		"default_answer_time_seconds": 8,
+		"secs_with_tick": 4,
+		"time_between_questions_seconds": 1,
+		"aleatorio": true,
+		"intro_phrase": "Comencem les preguntes.",
+		"question_prefix": "Pregunta."
+	},
+	"questions": [
+		{"que": "Quantes preguntes conté el banc MADAMES del tema vuit?", "ans": "Cent vint-i-tres preguntes.", "secs": 6},
+		{"que": "Quin bloc concentra més preguntes del banc?", "ans": "El procés de configuració de l'Estat autonòmic, amb setanta-sis preguntes.", "secs": 8},
+		{"que": "Quin percentatge aproximat representa el bloc del procés autonòmic?", "ans": "El seixanta-un coma vuit per cent.", "secs": 6},
+		{"que": "Quina família concreta agrupa quaranta-cinc preguntes?", "ans": "Les vies, la iniciativa i el procediment d'accés a l'autonomia.", "secs": 8},
+		{"que": "Quin és l'ordre de repàs recomanat per rendibilitzar l'estudi?", "ans": "Vies, òrgans, competències, principis, cooperació i Estatuts.", "secs": 10},
+		{"que": "Quin termini correspon a la iniciativa ordinària del procés autonòmic?", "ans": "Sis mesos.", "secs": 6},
+		{"que": "Quin termini correspon a l'ampliació competencial de la via comuna?", "ans": "Cinc anys i reforma de l'Estatut.", "secs": 8},
+		{"que": "Quin termini té la Comissió Constitucional per examinar el projecte de la via especial?", "ans": "Dos mesos.", "secs": 6},
+		{"que": "Quina regla convé aplicar davant una pregunta formulada en negatiu?", "ans": "Identificar primer quina seria l'afirmació correcta i després seleccionar l'opció que trenca aquesta regla.", "secs": 10},
+		{"que": "Quina idea permet estudiar el banc sense memoritzar cent vint-i-tres enunciats?", "ans": "Agrupar variants que repeteixen els mateixos articles, titulars, xifres o exclusions.", "secs": 10}
+	]
+}
