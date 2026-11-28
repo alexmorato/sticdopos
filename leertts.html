@@ -119,7 +119,7 @@
     }
 
     .para {
-      font-size: clamp(1.15rem, 1vw + 1rem, 1.55rem);
+      font-size: calc(clamp(1.15rem, 1vw + 1rem, 1.55rem) * var(--text-scale, 1));
       line-height: 1.9;
       margin-bottom: 1.3em;
       color: #c6cee7;
@@ -506,6 +506,29 @@
       background: #3a7faa;
     }
 
+    .menu-font-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-font-size {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #e7ecff;
+      background: #27304a;
+      transition: background 0.2s;
+      text-align: center;
+    }
+
+    .btn-font-size:hover {
+      background: #3a4a6a;
+    }
+
     @media (max-width: 600px) {
       .ctrl-btn {
         min-width: 52px;
@@ -625,6 +648,10 @@
   <div class="menu-panel" id="menuPanel">
     <button class="menu-close-btn" id="menuCloseBtn" type="button">☰ Tancar</button>
     <button class="btn-fullscreen" id="fullscreenBtn" type="button">⛶ Pantalla completa</button>
+    <div class="menu-font-row">
+      <button class="btn-font-size" id="fontDecreaseBtn" type="button" title="Reduir mida del text" aria-label="Reduir mida del text">A-</button>
+      <button class="btn-font-size" id="fontIncreaseBtn" type="button" title="Augmentar mida del text" aria-label="Augmentar mida del text">A+</button>
+    </div>
     <button class="btn-menu-item" id="copyTextBtn" type="button">📋 Copiar text</button>
     <button class="btn-menu-item" id="pasteTextBtn" type="button">✏️ Enganxar text nou</button>
     <button class="btn-menu-tornar" id="menuTornarBtn" type="button">⬅️ Tornar</button>
@@ -638,7 +665,8 @@
       lang: LS_KEYS.TTS_LANG,
       voice: LS_KEYS.TTS_VOICE,
       docRef: LS_KEYS.TTS_DOC_REF,
-      progress: LS_KEYS.TTS_PROGRESS
+      progress: LS_KEYS.TTS_PROGRESS,
+      fontScale: LS_KEYS.TTS_FONT_SCALE
     };
 
     // ---------- DOM refs ----------
@@ -674,6 +702,8 @@
     const menuPanel = document.getElementById('menuPanel');
     const menuCloseBtn = document.getElementById('menuCloseBtn');
     const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const fontDecreaseBtn = document.getElementById('fontDecreaseBtn');
+    const fontIncreaseBtn = document.getElementById('fontIncreaseBtn');
     const copyTextBtn = document.getElementById('copyTextBtn');
     const pasteTextBtn = document.getElementById('pasteTextBtn');
     const menuTornarBtn = document.getElementById('menuTornarBtn');
@@ -957,6 +987,28 @@
 
       rateValue.textContent = Number(rateSlider.value).toFixed(2);
       pitchValue.textContent = Number(pitchSlider.value).toFixed(1);
+    }
+
+    // ---------- Text size ----------
+    const FONT_SCALE_MIN = 0.7;
+    const FONT_SCALE_MAX = 2;
+    const FONT_SCALE_STEP = 0.1;
+
+    function applyFontScale(scale) {
+      const clamped = Math.min(FONT_SCALE_MAX, Math.max(FONT_SCALE_MIN, scale));
+      readerContent.style.setProperty('--text-scale', clamped.toFixed(2));
+      saveSetting(STORAGE.fontScale, clamped.toFixed(2));
+      return clamped;
+    }
+
+    function loadSavedFontScale() {
+      const saved = parseFloat(localStorage.getItem(STORAGE.fontScale));
+      applyFontScale(Number.isFinite(saved) ? saved : 1);
+    }
+
+    function changeFontScale(delta) {
+      const current = parseFloat(readerContent.style.getPropertyValue('--text-scale')) || 1;
+      applyFontScale(current + delta);
     }
 
     // ---------- Reading engine ----------
@@ -1312,6 +1364,9 @@
         }
       });
 
+      fontDecreaseBtn.addEventListener('click', () => changeFontScale(-FONT_SCALE_STEP));
+      fontIncreaseBtn.addEventListener('click', () => changeFontScale(FONT_SCALE_STEP));
+
       copyTextBtn.addEventListener('click', async () => {
         const text = loadedText.trim();
         if (!text) {
@@ -1403,6 +1458,7 @@
       initControls();
       initKeyboardShortcuts();
       loadSavedSliderSettings();
+      loadSavedFontScale();
 
       if ('speechSynthesis' in window) {
         loadVoices();

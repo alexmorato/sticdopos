@@ -44,6 +44,7 @@ const LS_KEYS = {
   TTS_DOC_REF: 'sTICdOpos_tts_docRef',
   TTS_PROGRESS: 'sTICdOpos_tts_progress',
   TTS_COLLAPSED_CARDS: 'sTICdOpos_tts_collapsedCards',
+  TTS_FONT_SCALE: 'sTICdOpos_tts_fontScale',
   CONVERTER_TEMA_UI: 'sTICdOpos_converterTemaUI',
   CONVERTER_DIFFICULTY_UI: 'sTICdOpos_converterDifficultyUI',
   INFOGRAFIA_PADDING: 'sTICdOpos_infografiaPadding',
