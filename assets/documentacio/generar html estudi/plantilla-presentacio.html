@@ -153,8 +153,6 @@ ul.list li:last-child{margin-bottom:0}
 
 /* ── Portada i separador ──────────────────────────── */
 #deck>section.cover{padding:128px;justify-content:center;background:var(--ink)}
-.senyera{position:absolute;left:1677px;top:0;width:243px;height:1080px;
-  background:repeating-linear-gradient(90deg,#D9A62E 0,#D9A62E 27px,#A8241C 27px,#A8241C 54px)}
 .cover .eyebrow{color:var(--gold)}
 .cover-title{font-size:112px;font-weight:600;line-height:1.04;color:var(--paper);width:1380px;margin-bottom:36px}
 .cover-sub{font-family:var(--serif);font-size:40px;line-height:1.25;color:var(--gold);width:1300px;margin-bottom:64px}
@@ -238,7 +236,6 @@ body.notes-on #notes{display:block}
 <!-- Exemple: extracte del Tema 10, una diapositiva per component. Esborra-les quan enganxis les teves. -->
 
 <section class="cover" data-peu="T10 · Estatut d’autonomia de Catalunya">
-<div class="senyera"></div>
 <p class="eyebrow">Temari comú · Subgrup A1 · Ajuntament de Barcelona</p>
 <h1 class="cover-title">L’Estatut d’autonomia de Catalunya de 2006</h1>
 <p class="cover-sub">Tema 10 · Estructura, contingut essencial i principis fonamentals</p>
@@ -557,7 +554,7 @@ body.notes-on #notes{display:block}
       var noFoot=s.classList.contains('cover')||s.classList.contains('divider');
       var limit=noFoot?1030:960, bottom=0;
       [].slice.call(s.children).forEach(function(c){
-        if(c.matches('aside,.footer,.senyera,.reveal-hint')) return;
+        if(c.matches('aside,.footer,.reveal-hint')) return;
         if(getComputedStyle(c).position==='absolute') return;
         bottom=Math.max(bottom,c.offsetTop+c.offsetHeight);
       });
