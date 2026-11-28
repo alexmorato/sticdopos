@@ -240,12 +240,17 @@
       return shortMatch?.[1] || parsed.searchParams.get("v") || parsed.pathname.split("/").filter(Boolean).pop();
     }
 
-    const uniqueYouTubeVideos = Array.from(
-      new Map(youtubeVideos.map(url => [getYouTubeId(url), url])).values()
-    );
-
     function isShort(url) {
       return new URL(url).pathname.includes("/shorts/");
+    }
+
+    function isYouTubeUrl(url) {
+      try {
+        const hostname = new URL(url).hostname.replace(/^www\./, "");
+        return hostname === "youtube.com" || hostname === "youtu.be";
+      } catch {
+        return false;
+      }
     }
 
     function cleanTitle(title, index) {
@@ -273,7 +278,9 @@
       return response.json();
     }
 
-    async function createVideoCard(url, index) {
+    async function createVideoCard(item, index) {
+      const url = typeof item === "string" ? item : item.url;
+      const fallbackTitle = typeof item === "object" ? item.name : "";
       const id = getYouTubeId(url);
       const shortVideo = isShort(url);
       const card = document.createElement("article");
@@ -320,12 +327,40 @@
         const iframe = card.querySelector("iframe");
         if (iframe) iframe.title = title;
       } catch (error) {
-        card.querySelector("h2").textContent = `Vídeo de repàs ${index + 1}`;
+        card.querySelector("h2").textContent = cleanTitle(fallbackTitle, index);
         console.warn(error);
       }
     }
 
-    uniqueYouTubeVideos.forEach(createVideoCard);
+    async function loadVideoList() {
+      let manifestVideos = [];
+      try {
+        const manifestUrl = new URL("../manifest_url.json", window.location.href);
+        const response = await fetch(manifestUrl, { cache: "no-store" });
+        if (response.ok) {
+          const entries = await response.json();
+          manifestVideos = Array.isArray(entries)
+            ? entries.filter(item => item?.type === "youtube" && isYouTubeUrl(item.url))
+            : [];
+        } else {
+          console.warn(`No s'ha pogut carregar manifest_url.json (${response.status}).`);
+        }
+      } catch (error) {
+        console.warn("No s'ha pogut carregar manifest_url.json.", error);
+      }
+
+      const combined = [
+        ...youtubeVideos.map(url => ({ url })),
+        ...manifestVideos
+      ];
+      const uniqueVideos = Array.from(
+        new Map(combined.filter(item => isYouTubeUrl(item.url)).map(item => [getYouTubeId(item.url), item])).values()
+      );
+
+      uniqueVideos.forEach(createVideoCard);
+    }
+
+    loadVideoList();
   </script>
 </body>
 </html>
