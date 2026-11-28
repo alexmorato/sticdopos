@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>T08 · Vídeos</title>
+  <title>Vídeos de repàs</title>
   <style>
     :root {
       --navy: #12355b;
@@ -62,8 +62,9 @@
 
     .videos {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 22px;
+      align-items: start;
     }
 
     .video-card {
@@ -78,9 +79,26 @@
       position: relative;
       display: block;
       aspect-ratio: 9 / 16;
-      max-height: 620px;
+      height: 330px;
       background: #101828;
       overflow: hidden;
+    }
+
+    .video-card.normal {
+      grid-column: span 2;
+    }
+
+    .video-card.normal .preview {
+      aspect-ratio: 16 / 9;
+      height: auto;
+    }
+
+    .video-card.normal iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      border: 0;
+      background: #101828;
     }
 
     .preview img {
@@ -189,7 +207,9 @@
     @media (max-width: 720px) {
       body { padding: 18px; }
       .videos { grid-template-columns: 1fr; }
-      .preview { max-height: 680px; }
+      .video-card.normal { grid-column: auto; }
+      .preview { height: 390px; }
+      .video-card.normal .preview { height: auto; }
     }
   </style>
 </head>
@@ -198,51 +218,114 @@
     <header>
       <p class="eyebrow">T08 · Recursos audiovisuals</p>
       <h1>Vídeos de repàs</h1>
-      <p class="subtitle">
-        Dos vídeos breus per repassar les competències de la Generalitat i els
-        elements fonamentals que cal memoritzar.
-      </p>
     </header>
 
-    <section class="videos" aria-label="Vídeos de YouTube Shorts">
-      <article class="video-card">
-        <a class="preview" href="https://www.youtube.com/shorts/2NxFkhbx_0c"
-          target="_blank" rel="noopener noreferrer"
-          aria-label="Reproduir Competències de la Generalitat">
-          <img src="https://i.ytimg.com/vi/2NxFkhbx_0c/hqdefault.jpg"
-            alt="Miniatura del vídeo Competències de la Generalitat">
-          <span class="duration">SHORT</span>
-          <span class="play" aria-hidden="true"></span>
-        </a>
-        <div class="content">
-          <p class="number">Vídeo 1</p>
-          <h2>Competències de la Generalitat</h2>
-          <a class="open" href="https://www.youtube.com/shorts/2NxFkhbx_0c"
-            target="_blank" rel="noopener noreferrer">
-            ▶ Reproduir a YouTube
-          </a>
-        </div>
-      </article>
-
-      <article class="video-card">
-        <a class="preview" href="https://www.youtube.com/shorts/P7kGmUXeucg"
-          target="_blank" rel="noopener noreferrer"
-          aria-label="Reproduir Truc cinta: elements fonamentals a contenir">
-          <img src="https://i.ytimg.com/vi/P7kGmUXeucg/hqdefault.jpg"
-            alt="Miniatura del vídeo sobre elements fonamentals a contenir">
-          <span class="duration">SHORT</span>
-          <span class="play" aria-hidden="true"></span>
-        </a>
-        <div class="content">
-          <p class="number">Vídeo 2</p>
-          <h2>Truc: cinta dels elements fonamentals a contenir</h2>
-          <a class="open" href="https://www.youtube.com/shorts/P7kGmUXeucg"
-            target="_blank" rel="noopener noreferrer">
-            ▶ Reproduir a YouTube
-          </a>
-        </div>
-      </article>
-    </section>
+    <section class="videos" id="videos" aria-label="Vídeos de YouTube Shorts"></section>
   </main>
+
+  <script>
+    const youtubeVideos = [
+      "https://www.youtube.com/shorts/2NxFkhbx_0c",
+      "https://www.youtube.com/shorts/P7kGmUXeucg",
+      "https://www.youtube.com/shorts/ge-4XK1CJko",
+      "https://www.youtube.com/shorts/r1aE178HEdY",
+      "https://www.youtube.com/watch?v=qv-aZv-ewUs"
+    ];
+
+    const container = document.getElementById("videos");
+
+    function getYouTubeId(url) {
+      const parsed = new URL(url);
+      const shortMatch = parsed.pathname.match(/\/shorts\/([^/?]+)/);
+      return shortMatch?.[1] || parsed.searchParams.get("v") || parsed.pathname.split("/").filter(Boolean).pop();
+    }
+
+    const uniqueYouTubeVideos = Array.from(
+      new Map(youtubeVideos.map(url => [getYouTubeId(url), url])).values()
+    );
+
+    function isShort(url) {
+      return new URL(url).pathname.includes("/shorts/");
+    }
+
+    function cleanTitle(title, index) {
+      return String(title || "")
+        .replace(/\s*#\S+/g, "")
+        .replace(/\s*\|\s*YouTube$/i, "")
+        .replace(/\s+/g, " ")
+        .trim() || `Vídeo de repàs ${index + 1}`;
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\"": "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    async function getVideoMetadata(url) {
+      const endpoint = `https://www.youtube.com/oembed?url=${encodeURIComponent(url)}&format=json`;
+      const response = await fetch(endpoint);
+      if (!response.ok) throw new Error(`No s'han pogut carregar les dades del vídeo (${response.status})`);
+      return response.json();
+    }
+
+    async function createVideoCard(url, index) {
+      const id = getYouTubeId(url);
+      const shortVideo = isShort(url);
+      const card = document.createElement("article");
+      card.className = `video-card${shortVideo ? " short" : " normal"}`;
+      if (shortVideo) {
+        card.innerHTML = `
+          <a class="preview" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"
+            aria-label="Reproduir Short ${index + 1}">
+            <img src="https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg"
+              alt="Miniatura del Short ${index + 1}">
+            <span class="duration">SHORT</span>
+            <span class="play" aria-hidden="true"></span>
+          </a>
+          <div class="content">
+            <p class="number">Short ${index + 1}</p>
+            <h2>Carregant títol...</h2>
+          </div>
+        `;
+      } else {
+        card.innerHTML = `
+          <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0"
+            title="Vídeo ${index + 1}" loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <div class="content">
+            <p class="number">Vídeo ${index + 1}</p>
+            <h2>Carregant títol...</h2>
+            <a class="open" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
+              ↗ Obrir a YouTube
+            </a>
+          </div>
+        `;
+      }
+      container.appendChild(card);
+
+      try {
+        const metadata = await getVideoMetadata(url);
+        const title = cleanTitle(metadata.title, index);
+        card.querySelector("h2").textContent = title;
+        const preview = card.querySelector(".preview");
+        const image = card.querySelector("img");
+        if (preview) preview.setAttribute("aria-label", `Reproduir ${title}`);
+        if (image) image.alt = `Miniatura del vídeo ${title}`;
+        const iframe = card.querySelector("iframe");
+        if (iframe) iframe.title = title;
+      } catch (error) {
+        card.querySelector("h2").textContent = `Vídeo de repàs ${index + 1}`;
+        console.warn(error);
+      }
+    }
+
+    uniqueYouTubeVideos.forEach(createVideoCard);
+  </script>
 </body>
 </html>
