@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentació</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<!--
+  PLANTILLA DE PRESENTACIONS · Temari comú A1 · Ajuntament de Barcelona
+  ─────────────────────────────────────────────────────────────────────
+  Com s'usa:
+   1. Copia aquest fitxer i canvia-li el nom (p. ex. tema-08.html).
+   2. Esborra les diapositives d'exemple que hi ha entre les marques
+      ▼ ENGANXA AQUÍ ▼ i ▲ FINS AQUÍ ▲, i enganxa-hi les que t'hagi fet Copilot.
+   3. Desa i obre el fitxer amb Edge o Chrome.
+
+  Tecles:  → / espai / AvPàg  següent  ·  ← / RePàg  anterior  ·  Inici / Fi
+           N  notes del ponent  ·  R  mostra la resposta (diapositives de pregunta)
+           F  pantalla completa  ·  ?  ajuda  ·  Ctrl+P  desa en PDF (una diapositiva per pàgina)
+
+  No cal tocar res del CSS ni del JavaScript.
+-->
+<style>
+:root{
+  --ink:#1B2233; --ink2:#252E44; --paper:#F7F4EE; --paper2:#EDE6D8; --card:#FFFDF8;
+  --red:#A8241C; --gold:#D9A62E; --body:#4A4F5C; --bodyd:#C9CEDA; --muted:#6B665C; --rule:#D6CCBA; --ruled:#333D55;
+  --serif:'EB Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Public Sans','Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0E121B;overflow:hidden}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+
+/* ── Escenari 1920×1080 ───────────────────────────── */
+#deck{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#deck>section{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;
+  padding:128px 128px 160px;background:var(--paper);display:flex;flex-direction:column;
+  visibility:hidden;opacity:0;transition:opacity .35s ease}
+#deck>section.active{visibility:visible;opacity:1}
+#deck>section>*{flex-shrink:0}
+#deck>section.alt{background:var(--paper2)}
+#deck>section.dark{background:var(--ink)}
+#deck>section.center{justify-content:center}
+aside{display:none}
+section p{margin:0}
+h1,h2,h3{font-family:var(--serif);margin:0}
+
+/* ── Tipografia ───────────────────────────────────── */
+.eyebrow{font-size:24px;line-height:1.3;font-weight:600;letter-spacing:2px;color:var(--red);margin-bottom:12px}
+h2{font-size:64px;font-weight:600;line-height:1.08;color:var(--ink);margin-bottom:40px;max-width:1600px}
+h3{font-size:40px;font-weight:600;line-height:1.12;color:var(--ink);margin-bottom:10px}
+.lead{font-size:28px;line-height:1.4;color:var(--body)}
+.txt{font-size:24px;line-height:1.4;color:var(--body)}
+.art{font-size:24px;line-height:1.3;font-weight:700;letter-spacing:1px;color:var(--red);margin-bottom:6px}
+.k{font-size:28px;line-height:1.3;font-weight:700;color:var(--ink);margin-bottom:4px}
+.hl{color:var(--red);font-weight:700}
+b,strong{font-weight:700;color:var(--ink)}
+.mt{margin-top:28px}
+ul.list{margin:0;padding-left:30px;font-size:24px;line-height:1.4;color:var(--body)}
+ul.list li{margin-bottom:10px}
+ul.list li:last-child{margin-bottom:0}
+
+.dark .eyebrow,.dark .art,.card.ink .art,.callout .art{color:var(--gold)}
+.dark h2,.dark h3,.dark .k,.dark b,.card.ink h3,.card.ink .k,.card.ink b,.callout h3,.callout .k,.callout b{color:var(--paper)}
+.dark .txt,.dark .lead,.dark ul.list,.card.ink .txt,.card.ink ul.list,.callout .txt,.callout ul.list{color:var(--bodyd)}
+.dark .hl,.callout .hl,.card.ink .hl{color:var(--gold)}
+
+/* ── Contenidors ──────────────────────────────────── */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.split{display:grid;grid-template-columns:1.6fr 1fr;gap:64px;align-items:start}
+.split.inv{grid-template-columns:1fr 1.6fr}
+.stack{display:flex;flex-direction:column;gap:20px}
+
+/* ── Targetes i caixes ────────────────────────────── */
+.card{background:var(--card);border-top:6px solid var(--red);padding:28px 32px}
+.card.gold{border-top-color:var(--gold)}
+.card.ink{background:var(--ink);border-top-color:var(--gold)}
+.dark .card{background:var(--ink2);border-top-color:var(--gold)}
+.note{background:var(--card);border-left:6px solid var(--gold);padding:18px 26px}
+.dark .note{background:var(--ink2)}
+.callout{background:var(--ink);padding:40px 44px}
+.dark .callout{background:var(--ink2);border-left:6px solid var(--gold)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tile{background:var(--card);border-left:6px solid var(--gold);padding:18px 24px}
+.dark .tile{background:var(--ink2)}
+
+/* ── Cronologia ───────────────────────────────────── */
+.timeline{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:24px;margin-bottom:40px}
+.step{border-top:6px solid var(--red);padding-top:20px}
+.step.last{border-top-color:var(--gold)}
+.date{font-family:var(--serif);font-size:40px;font-weight:600;line-height:1.1;color:var(--red);margin-bottom:10px}
+.step.last .date{color:var(--ink)}
+.dark .step.last .date{color:var(--gold)}
+
+/* ── Procediment amb fletxes ──────────────────────── */
+.flow{display:flex;align-items:stretch;margin-bottom:40px}
+.flow .box{flex:1;background:var(--card);border-top:6px solid var(--red);padding:24px 26px;position:relative;margin-right:52px}
+.flow .box:last-child{margin-right:0;border-top-color:var(--gold)}
+.flow .box:not(:last-child)::after{content:"";position:absolute;right:-38px;top:50%;margin-top:-16px;width:0;height:0;
+  border-top:16px solid transparent;border-bottom:16px solid transparent;border-left:22px solid var(--red)}
+.dark .flow .box{background:var(--ink2)}
+.dark .flow .box:not(:last-child)::after{border-left-color:var(--gold)}
+
+/* ── Taula ────────────────────────────────────────── */
+.tbl{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:24px;line-height:1.4;color:var(--body);margin-top:-6px}
+.tbl th,.tbl td{padding:12px 18px;text-align:left;vertical-align:top}
+.tbl th{color:var(--ink);background:var(--paper2);font-weight:700}
+.alt .tbl th{background:var(--paper)}
+.tbl td{background:var(--card)}
+.tbl td:first-child{color:var(--ink);font-weight:600}
+.tbl td.ok{color:var(--red);font-weight:700}
+.dark .tbl th{background:var(--ink2);color:var(--paper)}
+.dark .tbl td{background:#222A3D;color:var(--bodyd)}
+.dark .tbl td:first-child{color:var(--paper)}
+.dark .tbl td.ok{color:var(--gold)}
+
+/* ── Xifres grans ─────────────────────────────────── */
+.stats{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:48px}
+.stats.col{grid-auto-flow:row;gap:28px}
+.stat{border-bottom:2px solid var(--rule);padding-bottom:20px}
+.num{font-family:var(--serif);font-size:112px;font-weight:600;line-height:1;color:var(--red);margin-bottom:6px}
+.dark .stat{border-color:var(--ruled)}
+.dark .num{color:var(--gold)}
+
+/* ── Llistes numerades i índexs ───────────────────── */
+.items{display:flex;flex-direction:column}
+.items.two{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+.item{display:flex;gap:28px;align-items:baseline;border-bottom:2px solid var(--rule);padding:14px 0}
+.item .n{font-family:var(--serif);font-size:44px;font-weight:600;line-height:1;color:var(--red);min-width:72px;flex-shrink:0}
+.dark .item{border-color:var(--ruled)}
+.dark .item .n{color:var(--gold)}
+.fila{display:flex;justify-content:space-between;align-items:baseline;gap:24px;border-bottom:2px solid var(--rule);padding:14px 0}
+.fila p{font-size:24px;line-height:1.35;color:var(--ink)}
+.fila p.a{font-weight:700;color:var(--red);white-space:nowrap}
+.dark .fila{border-color:var(--ruled)}
+.dark .fila p{color:var(--paper)}
+.dark .fila p.a{color:var(--gold)}
+
+/* ── Píndoles ─────────────────────────────────────── */
+.pills{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0 20px}
+.pill{font-size:28px;font-weight:700;color:var(--ink);background:var(--gold);padding:10px 24px;border-radius:40px}
+
+/* ── Cita literal ─────────────────────────────────── */
+.quote{font-family:var(--serif);font-size:48px;line-height:1.28;color:var(--ink);border-left:8px solid var(--red);padding:4px 0 4px 44px;max-width:1500px}
+.quote .hl{color:var(--red)}
+.src{font-size:24px;font-weight:700;letter-spacing:1px;color:var(--red);margin-top:24px;padding-left:52px}
+.dark .quote{color:var(--paper);border-color:var(--gold)}
+.dark .quote .hl,.dark .src{color:var(--gold)}
+
+/* ── Portada i separador ──────────────────────────── */
+#deck>section.cover{padding:128px;justify-content:center;background:var(--ink)}
+.senyera{position:absolute;left:1677px;top:0;width:243px;height:1080px;
+  background:repeating-linear-gradient(90deg,#D9A62E 0,#D9A62E 27px,#A8241C 27px,#A8241C 54px)}
+.cover .eyebrow{color:var(--gold)}
+.cover-title{font-size:112px;font-weight:600;line-height:1.04;color:var(--paper);width:1380px;margin-bottom:36px}
+.cover-sub{font-family:var(--serif);font-size:40px;line-height:1.25;color:var(--gold);width:1300px;margin-bottom:64px}
+.cover-meta{font-size:24px;line-height:1.4;color:var(--bodyd)}
+#deck>section.divider{background:var(--ink);justify-content:center;padding-right:480px}
+.divider .big{font-family:var(--serif);font-size:220px;font-weight:600;line-height:.9;color:var(--gold);margin-bottom:24px}
+.divider h2{font-size:80px;color:var(--paper);margin-bottom:24px}
+.divider .lead{color:var(--bodyd)}
+.divider::after{content:"";position:absolute;right:0;top:0;width:24px;height:100%;background:var(--red)}
+
+/* ── Pregunta d'examen ────────────────────────────── */
+.q{font-family:var(--serif);font-size:48px;font-weight:600;line-height:1.15;color:var(--ink);margin-bottom:40px;max-width:1560px}
+ol.opts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:20px;counter-reset:opt}
+ol.opts li{counter-increment:opt;background:var(--card);border-left:6px solid var(--rule);padding:22px 28px 22px 80px;
+  font-size:26px;line-height:1.35;color:var(--body);position:relative;transition:opacity .3s,background .3s,color .3s}
+ol.opts li::before{content:counter(opt,lower-alpha) ")";position:absolute;left:28px;top:18px;font-family:var(--serif);font-size:34px;font-weight:600;color:var(--red)}
+.why{margin-top:32px;visibility:hidden}
+.revealed ol.opts li{opacity:.4}
+.revealed ol.opts li.ok{opacity:1;background:var(--red);border-left-color:var(--gold);color:#fff}
+.revealed ol.opts li.ok::before{color:var(--gold)}
+.revealed .why{visibility:visible}
+.reveal-hint{position:absolute;right:128px;bottom:64px;font-size:20px;color:var(--muted);letter-spacing:1px}
+.revealed .reveal-hint{display:none}
+
+/* ── Peu de pàgina (el posa el JavaScript) ────────── */
+.footer{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.foot{font-size:24px;color:var(--muted)}
+.dark .foot{color:#9AA3B5}
+.quiz .footer .pg{display:none}
+
+/* ── Animació d'entrada ───────────────────────────── */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+section.active .anim{animation:rise .45s ease-out both;animation-delay:calc(var(--i,0) * 80ms)}
+@media (prefers-reduced-motion:reduce){section.active .anim{animation:none}#deck>section{transition:none}}
+
+/* ── Avís de desbordament (només pantalla) ────────── */
+.ov-flag{position:absolute;left:0;top:0;right:0;background:#C62828;color:#fff;font:700 22px/1.3 var(--sans);padding:10px 128px;z-index:5}
+section.overflow{outline:6px solid #C62828;outline-offset:-6px}
+
+/* ── Interfície ───────────────────────────────────── */
+#bar{position:fixed;left:0;bottom:0;height:4px;background:var(--gold);width:0;transition:width .3s;z-index:20}
+#hud{position:fixed;right:16px;bottom:16px;display:flex;gap:6px;align-items:center;z-index:30;
+  background:rgba(14,18,27,.86);border-radius:10px;padding:6px 8px;font:600 14px/1 var(--sans);color:#E8EAF0;
+  opacity:0;transition:opacity .3s}
+#hud.show,#hud:hover{opacity:1}
+#hud button{all:unset;cursor:pointer;padding:7px 10px;border-radius:6px;color:#E8EAF0}
+#hud button:hover{background:rgba(255,255,255,.12)}
+#hud button[hidden]{display:none}
+#hud .count{padding:0 8px;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+#hud .warn{background:#C62828;color:#fff}
+#notes{position:fixed;left:0;right:0;bottom:0;height:34vh;background:#141926;color:#E8EAF0;border-top:3px solid var(--gold);
+  padding:18px 28px 56px;font:18px/1.55 var(--sans);overflow:auto;display:none;z-index:25}
+#notes h4{margin:0 0 8px;font:700 13px/1 var(--sans);letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+body.notes-on #notes{display:block}
+#help{position:fixed;inset:0;background:rgba(14,18,27,.9);display:none;align-items:center;justify-content:center;z-index:40}
+#help.show{display:flex}
+#help div{background:var(--paper);color:var(--ink);padding:36px 44px;border-radius:12px;font:18px/1.9 var(--sans);max-width:560px}
+#help h4{font:600 30px/1.2 var(--serif);margin:0 0 12px}
+#help kbd{display:inline-block;min-width:30px;text-align:center;background:var(--card);border:1px solid var(--rule);border-radius:5px;padding:0 8px;font:700 15px/1.6 var(--sans);margin-right:6px}
+
+/* ── Impressió / PDF: una diapositiva per pàgina ──── */
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{background:#fff;overflow:visible;height:auto}
+  #deck{position:static;transform:none!important;width:1920px;height:auto}
+  #deck>section{position:relative;visibility:visible!important;opacity:1!important;break-after:page;page-break-after:always;outline:none!important}
+  #deck>section:last-child{break-after:auto;page-break-after:auto}
+  #bar,#hud,#notes,#help,.ov-flag,.reveal-hint{display:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transition:none!important}
+  .quiz ol.opts li{opacity:.4}
+  .quiz ol.opts li.ok{opacity:1;background:var(--red);border-left-color:var(--gold);color:#fff}
+  .quiz ol.opts li.ok::before{color:var(--gold)}
+  .quiz .why{visibility:visible}
+}
+</style>
+</head>
+<body>
+<main id="deck">
+<!-- ▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼  ENGANXA AQUÍ LES DIAPOSITIVES  ▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼ -->
+
+<!-- Exemple: extracte del Tema 10, una diapositiva per component. Esborra-les quan enganxis les teves. -->
+
+<section class="cover" data-peu="T10 · Estatut d’autonomia de Catalunya">
+<div class="senyera"></div>
+<p class="eyebrow">Temari comú · Subgrup A1 · Ajuntament de Barcelona</p>
+<h1 class="cover-title">L’Estatut d’autonomia de Catalunya de 2006</h1>
+<p class="cover-sub">Tema 10 · Estructura, contingut essencial i principis fonamentals</p>
+<p class="cover-meta">Llei orgànica 6/2006, de 19 de juliol · Exemple de la plantilla: una diapositiva per component</p>
+<aside>Portada. El peu de totes les diapositives surt de l’atribut data-peu d’aquesta secció. Les notes del ponent van dins de l’etiqueta aside: prem N per veure-les.</aside>
+</section>
+
+<section id="fitxa">
+<p class="eyebrow">Context</p>
+<h2>Una triple aprovació: Parlament, Corts i referèndum</h2>
+<div class="timeline">
+<div class="step"><p class="date">30.09.2005</p><p class="txt">El Parlament de Catalunya aprova la proposta de reforma de l’Estatut.</p></div>
+<div class="step"><p class="date">2006</p><p class="txt">Les Corts Generals la tramiten i l’aproven com a llei orgànica.</p></div>
+<div class="step"><p class="date">18.06.2006</p><p class="txt">Referèndum: la ratifiquen els electors de Catalunya.</p></div>
+<div class="step"><p class="date">19.07.2006</p><p class="txt">Sanció: Llei orgànica 6/2006, de 19 de juliol.</p></div>
+<div class="step"><p class="date">20.07.2006</p><p class="txt">Publicació al BOE núm. 172 i al DOGC núm. 4680.</p></div>
+<div class="step last"><p class="date">09.08.2006</p><p class="txt"><b>Entrada en vigor.</b> Deroga l’Estatut de 1979 (LO 4/1979).</p></div>
+</div>
+<div class="grid2">
+<div class="note"><p class="k">Per què una «reforma»?</p><p class="txt">Formalment reforma l’Estatut de 1979, però en substitueix tot el text: la disposició derogatòria deroga la LO 4/1979.</p></div>
+<div class="note"><p class="k">Per què el 9 d’agost?</p><p class="txt">L’Estatut no fixa data d’entrada en vigor: s’aplica la regla general de 20 dies des de la publicació al BOE (art. 2.1 del Codi civil).</p></div>
+</div>
+<aside>Component: cronologia (timeline) + dues notes en graella de dues columnes. Data d’examen: entrada en vigor el 9 d’agost de 2006 (A2 2023). No la confongueu amb la sanció (19 de juliol) ni amb la publicació (20 de juliol).</aside>
+</section>
+
+<section id="estructura">
+<p class="eyebrow">Estructura</p>
+<h2>Preàmbul, títol preliminar i set títols</h2>
+<div class="split">
+<table class="tbl">
+<tr><th style="width:22%">Part</th><th style="width:58%">Contingut</th><th style="width:20%">Articles</th></tr>
+<tr><td>Preliminar</td><td>Disposicions generals</td><td>1–14</td></tr>
+<tr><td>Títol I</td><td>Drets, deures i principis rectors</td><td>15–54</td></tr>
+<tr><td>Títol II</td><td>Les institucions</td><td>55–94</td></tr>
+<tr><td>Títol III</td><td>El poder judicial a Catalunya</td><td>95–109</td></tr>
+<tr><td>Títol IV</td><td>Les competències</td><td>110–173</td></tr>
+<tr><td>Títol V</td><td>Relacions institucionals</td><td>174–200</td></tr>
+<tr><td>Títol VI</td><td>El finançament</td><td>201–221</td></tr>
+<tr><td>Títol VII</td><td>La reforma de l’Estatut</td><td>222–223</td></tr>
+</table>
+<div class="stats col">
+<div class="stat"><p class="num">223</p><p class="txt">articles</p></div>
+<div class="stat"><p class="num">7 + 1</p><p class="txt">set títols més el títol preliminar</p></div>
+<div class="stat"><p class="num">22</p><p class="txt">disposicions: 15 addicionals, 2 transitòries, 1 derogatòria i 4 finals</p></div>
+</div>
+</div>
+<aside>Component: taula + xifres grans en columna (split). Truc per recordar l’ordre dels títols: Drets, Institucions, Justícia, Competències, Relacions, Diners i Reforma. Pregunta real (A1 2021): el poder judicial és al títol III.</aside>
+</section>
+
+<section class="divider">
+<p class="big">01</p>
+<h2>Títol preliminar i principis fonamentals</h2>
+<p class="lead">Arts. 1–14: qui és Catalunya, com s’organitza la Generalitat i quines regles regeixen la relació amb l’Estat.</p>
+<aside>Component: separador de bloc. Serveix per obrir cada part del tema.</aside>
+</section>
+
+<section id="art1">
+<p class="eyebrow">Títol preliminar · art. 1</p>
+<h2>La definició de Catalunya, al peu de la lletra</h2>
+<p class="quote">«Catalunya, com a <span class="hl">nacionalitat</span>, exerceix el seu autogovern constituïda en comunitat autònoma d’acord amb la Constitució i amb aquest Estatut, que és la seva <span class="hl">norma institucional bàsica</span>.»</p>
+<p class="src">Art. 1 · Llei orgànica 6/2006</p>
+<aside>Component: cita literal. Útil quan l’examen juga amb una sola paraula del text. Aquí, «nacionalitat» (no «nació»: el preàmbul en parla, però sense eficàcia jurídica interpretativa segons la STC 31/2010) i «norma institucional bàsica».</aside>
+</section>
+
+<section id="preliminar">
+<p class="eyebrow">Títol preliminar · arts. 1–14</p>
+<h2>Qui és Catalunya i com s’organitza</h2>
+<div class="grid3">
+<div class="card"><p class="art">art. 1</p><h3>Catalunya</h3><p class="txt">Com a nacionalitat, exerceix el seu autogovern constituïda en comunitat autònoma.</p></div>
+<div class="card"><p class="art">art. 2</p><h3>La Generalitat</h3><p class="txt">Parlament, Presidència, Govern i les institucions del cap. V del títol II.</p></div>
+<div class="card"><p class="art">art. 7</p><h3>Condició política</h3><p class="txt">Espanyols amb veïnatge administratiu a Catalunya.</p></div>
+<div class="card gold"><p class="art">art. 8</p><h3>Símbols</h3><p class="txt">Bandera de quatre barres vermelles en fons groc, festa de l’11 de setembre i himne Els Segadors.</p></div>
+<div class="card gold"><p class="art">arts. 9–11</p><h3>Territori i Aran</h3><p class="txt">Capital: Barcelona. L’Aran té un règim jurídic especial i el Conselh Generau.</p></div>
+<div class="card gold"><p class="art">arts. 12–14</p><h3>Projecció</h3><p class="txt">Vincles històrics i lingüístics, comunitats catalanes a l’exterior i eficàcia territorial de les normes.</p></div>
+</div>
+<aside>Component: sis targetes en tres columnes (les gold, per a la segona fila). L’art. 2 és el que més surt a examen: Parlament, Presidència, Govern i les altres institucions del capítol V del títol II.</aside>
+</section>
+
+<section id="llengua" class="alt">
+<p class="eyebrow">Principis fonamentals · art. 6</p>
+<h2>La llengua pròpia i les llengües oficials</h2>
+<div class="split">
+<div class="items">
+<div class="item"><p class="n">6.1</p><p class="txt">El <b>català</b> és la llengua pròpia: llengua d’ús normal de les administracions i dels mitjans públics, i la normalment emprada com a vehicular a l’ensenyament.</p></div>
+<div class="item"><p class="n">6.2</p><p class="txt">Català i castellà són <b>oficials</b>: dret a utilitzar-les i deure de conèixer-les.</p></div>
+<div class="item"><p class="n">6.3</p><p class="txt">Impuls de l’oficialitat del català a la Unió Europea.</p></div>
+<div class="item"><p class="n">6.5</p><p class="txt">L’<b>occità</b>, anomenat aranès a l’Aran, és la llengua pròpia d’aquest territori i és oficial a Catalunya.</p></div>
+</div>
+<div class="callout">
+<p class="art">STC 31/2010 · art. 6.1</p>
+<h3>«…d’ús normal <span class="hl">i preferent</span>…»</h3>
+<p class="txt">L’incís «i preferent» és inconstitucional i nul. Avui el català és la llengua d’ús <b>normal</b> de les administracions.</p>
+</div>
+</div>
+<aside>Component: llista numerada (items) + requadre fosc (callout), sobre fons alternatiu (alt). Pregunta real (A1 2021): l’opció «normal i preferent» és el text original, però la STC 31/2010 va anul·lar «i preferent».</aside>
+</section>
+
+<section id="principis">
+<p class="eyebrow">Principis fonamentals · art. 3.1</p>
+<h2>Quatre principis regeixen la relació amb l’Estat</h2>
+<div class="split">
+<div>
+<div class="pills"><p class="pill">Lleialtat institucional mútua</p></div>
+<div class="tiles">
+<div class="tile"><p class="k">La Generalitat és Estat</p><p class="txt">En forma part: no és una instància aliena a l’Estat.</p></div>
+<div class="tile"><p class="k">Autonomia</p><p class="txt">Autogovern dins el marc de la Constitució i l’Estatut.</p></div>
+<div class="tile"><p class="k">Bilateralitat</p><p class="txt">Relació directa Generalitat–Estat (Comissió Bilateral, art. 183).</p></div>
+<div class="tile"><p class="k">Multilateralitat</p><p class="txt">Participació en els mecanismes comuns amb l’Estat i les CA.</p></div>
+</div>
+</div>
+<div class="stack">
+<div class="fila"><p>Espai de referència (3.2)</p><p class="a">Estat i UE</p></div>
+<div class="fila"><p>Origen dels poders (2.4)</p><p class="a">Poble de Catalunya</p></div>
+<div class="fila"><p>Drets històrics (5)</p><p class="a">Interpretat pel TC</p></div>
+<div class="note mt"><p class="txt">La STC 31/2010 avala «la Generalitat és Estat» perquè l’Estat inclou les comunitats autònomes.</p></div>
+</div>
+</div>
+<aside>Component: píndola + quatre rajoles (tiles) a l’esquerra; files concepte–dada (fila) i una nota a la dreta. Els quatre principis de l’art. 3.1 s’han de saber de memòria.</aside>
+</section>
+
+<section id="reforma-flux">
+<p class="eyebrow">Títol VII · art. 222</p>
+<h2>Reformar els títols I i II: quatre passos</h2>
+<div class="flow">
+<div class="box"><p class="art">1 · Iniciativa</p><p class="txt">Parlament (1/5 dels diputats) i Govern. També el 20% dels plens municipals o 300.000 electors.</p></div>
+<div class="box"><p class="art">2 · Parlament</p><p class="txt">Aprovació per majoria de <b>2/3</b>.</p></div>
+<div class="box"><p class="art">3 · Corts Generals</p><p class="txt">Tramesa i consulta. Ratificació per <b>llei orgànica</b>.</p></div>
+<div class="box"><p class="art">4 · Referèndum</p><p class="txt">Un cop ratificada, la Generalitat la sotmet a referèndum.</p></div>
+</div>
+<div class="grid2">
+<div class="note"><p class="k">Si les Corts es declaren afectades</p><p class="txt">En 30 dies, es passa al procediment de l’art. 223.</p></div>
+<div class="note"><p class="k">Si no prospera</p><p class="txt">No es pot tornar a debatre fins passat 1 any.</p></div>
+</div>
+<aside>Component: procediment amb fletxes (flow) + dues notes. Pregunta real (A1 2021): els distractors canvien la majoria (tres quartes parts) o la llei (ordinària).</aside>
+</section>
+
+<section id="reforma">
+<p class="eyebrow">Títol VII · arts. 222–223</p>
+<h2>Dos procediments de reforma, cara a cara</h2>
+<table class="tbl">
+<tr><th style="width:18%"></th><th style="width:41%">Art. 222 · Títols I i II</th><th style="width:41%">Art. 223 · Resta de títols</th></tr>
+<tr><td>Iniciativa</td><td>Parlament (1/5 dels diputats) i Govern; 20% dels plens municipals o 300.000 electors.</td><td>Parlament, Govern i Corts Generals.</td></tr>
+<tr><td>Parlament</td><td>Majoria de 2/3</td><td>Majoria de 2/3</td></tr>
+<tr><td>Corts Generals</td><td>Tramesa i consulta; ratificació per llei orgànica.</td><td>Aprovació com a llei orgànica.</td></tr>
+<tr><td>Referèndum</td><td>Sí</td><td>Sí: convocatòria en un màxim de 6 mesos.</td></tr>
+<tr><td>Si no prospera</td><td>1 any sense tornar-hi</td><td>1 any sense tornar-hi</td></tr>
+</table>
+<aside>Component: taula comparativa. La primera columna fa d’etiqueta de fila automàticament.</aside>
+</section>
+
+<section id="preg-a2-2023-22" class="quiz alt">
+<p class="eyebrow">Pregunta d’examen · A2 2023 · núm. 22</p>
+<p class="q">D’acord amb l’article 55 de l’Estatut d’autonomia de Catalunya, el representant suprem del poble de Catalunya és:</p>
+<ol class="opts">
+<li>El president de la Generalitat de Catalunya.</li>
+<li class="ok">El Parlament de Catalunya.</li>
+<li>La Generalitat de Catalunya.</li>
+<li>El president del Tribunal Superior de Justícia de Catalunya.</li>
+</ol>
+<div class="note why"><p class="txt"><b>Art. 55.1:</b> el Parlament representa el poble de Catalunya. El President té la més alta representació de la Generalitat i la representació ordinària de l’Estat (art. 67).</p></div>
+<aside>Component: pregunta d’examen. Prem R o → per mostrar la resposta; el segon → passa a la diapositiva següent. Al PDF la resposta surt marcada.</aside>
+</section>
+
+<section id="trampes" class="alt">
+<p class="eyebrow">Preparació d’examen</p>
+<h2>Trampes que ja han sortit</h2>
+<table class="tbl">
+<tr><th style="width:30%">Si et pregunten…</th><th style="width:30%">Resposta correcta</th><th style="width:40%">El parany</th></tr>
+<tr><td>Qui integra la Generalitat? (art. 2.2)</td><td class="ok">Parlament, Presidència, Govern i les institucions del cap. V del títol II</td><td>El Defensor del Poble no en forma part (és estatal); el Síndic de Greuges, sí.</td></tr>
+<tr><td>Qui representa el poble de Catalunya? (art. 55)</td><td class="ok">El Parlament</td><td>El President té la més alta representació de la Generalitat.</td></tr>
+<tr><td>Quan va entrar en vigor l’Estatut?</td><td class="ok">El 9 d’agost de 2006</td><td>No és la sanció (19.07.2006), ni la publicació (20.07.2006), ni l’11 de setembre.</td></tr>
+<tr><td>Com és el català a l’Administració? (art. 6.1)</td><td class="ok">Llengua d’ús normal</td><td>«Normal i preferent» era el text original: «i preferent» és nul.</td></tr>
+</table>
+<aside>Component: taula de trampes (Si et pregunten… · Resposta correcta · El parany). La resposta va amb class="ok".</aside>
+</section>
+
+<section id="tancament" class="dark">
+<p class="eyebrow">Per endur-se’n</p>
+<h2>Cinc idees clau del Tema 10</h2>
+<div class="items">
+<div class="item"><p class="n">1</p><p class="lead">Triple aprovació (Parlament, Corts, referèndum); en vigor des del <b>9 d’agost de 2006</b>.</p></div>
+<div class="item"><p class="n">2</p><p class="lead">La Generalitat: Parlament, Presidència, Govern i institucions del cap. V del títol II (art. 2.2).</p></div>
+<div class="item"><p class="n">3</p><p class="lead">El català és llengua d’ús <b>normal</b>: «i preferent» va caure amb la STC 31/2010.</p></div>
+<div class="item"><p class="n">4</p><p class="lead">Relació amb l’Estat: lleialtat, Generalitat és Estat, autonomia, bilateralitat i multilateralitat (art. 3.1).</p></div>
+<div class="item"><p class="n">5</p><p class="lead">Reforma: sempre <b>2/3</b> del Parlament i referèndum, pels dos procediments.</p></div>
+</div>
+<aside>Component: tancament sobre fons fosc amb llista numerada. Una idea per línia.</aside>
+</section>
+
+<!-- ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲  FINS AQUÍ  ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲ -->
+</main>
+
+<div id="bar"></div>
+<div id="hud">
+  <button id="b-prev" title="Anterior (←)">◀</button>
+  <span class="count" id="count">1 / 1</span>
+  <button id="b-next" title="Següent (→)">▶</button>
+  <button id="b-notes" title="Notes del ponent (N)">Notes</button>
+  <button id="b-full" title="Pantalla completa (F)">⛶</button>
+  <button id="b-help" title="Ajuda (?)">?</button>
+  <button id="b-warn" class="warn" title="Diapositives que desborden" hidden></button>
+</div>
+<div id="notes"><h4>Notes del ponent</h4><div id="notes-body"></div></div>
+<div id="help"><div>
+  <h4>Com es fa servir</h4>
+  <kbd>→</kbd><kbd>espai</kbd> següent · <kbd>←</kbd> anterior<br>
+  <kbd>Inici</kbd><kbd>Fi</kbd> primera i última<br>
+  <kbd>N</kbd> notes del ponent<br>
+  <kbd>R</kbd> mostra la resposta de la pregunta<br>
+  <kbd>F</kbd> pantalla completa<br>
+  <kbd>Ctrl</kbd><kbd>P</kbd> desa en PDF (horitzontal, sense marges)<br>
+  <kbd>Esc</kbd> tanca aquesta finestra
+</div></div>
+
+<script>
+(function(){
+  var deck=document.getElementById('deck');
+  var slides=[].slice.call(deck.querySelectorAll(':scope > section'));
+  var cur=0, hudTimer=null;
+  var $=function(id){return document.getElementById(id)};
+  if(!slides.length){deck.innerHTML='<section class="active center"><h2>No hi ha cap diapositiva</h2><p class="lead">Enganxa les seccions entre les marques del fitxer.</p></section>';return;}
+
+  /* Títol del document i peu de pàgina */
+  var first=slides[0];
+  var h1=first.querySelector('h1,h2');
+  if(h1) document.title=h1.textContent.trim();
+  var peu=first.getAttribute('data-peu')||(h1?h1.textContent.trim():'');
+  slides.forEach(function(s,i){
+    if(!s.id) s.id='d'+(i+1);
+    if(s.classList.contains('cover')||s.classList.contains('divider')) return;
+    var f=s.querySelector(':scope > .footer');
+    if(!f){
+      f=document.createElement('div');f.className='footer';
+      f.innerHTML='<p class="foot"></p><p class="foot pg"></p>';
+      var a=s.querySelector(':scope > aside');
+      a?s.insertBefore(f,a):s.appendChild(f);
+      f.querySelector('.foot').textContent=s.getAttribute('data-peu')||peu;
+    }
+    var pg=f.querySelector('.pg'); if(pg) pg.textContent=i+1;
+    if(s.classList.contains('quiz')&&!s.querySelector('.reveal-hint')){
+      var h=document.createElement('p');h.className='reveal-hint';h.textContent='R · mostra la resposta';s.appendChild(h);
+    }
+  });
+
+  /* Animació escalonada dels elements de cada bloc */
+  var groups='.grid2,.grid3,.grid4,.timeline,.flow,.stats,.tiles,.items,.stack,.pills,ol.opts';
+  slides.forEach(function(s){
+    s.querySelectorAll(groups).forEach(function(g){
+      [].slice.call(g.children).forEach(function(c,i){c.classList.add('anim');c.style.setProperty('--i',i);});
+    });
+  });
+
+  /* Escala */
+  function fit(){
+    var notesH=document.body.classList.contains('notes-on')?$('notes').offsetHeight:0;
+    var w=window.innerWidth,h=window.innerHeight-notesH;
+    var s=Math.min(w/1920,h/1080);
+    deck.style.transform='translate('+((w-1920*s)/2)+'px,'+((h-1080*s)/2)+'px) scale('+s+')';
+  }
+
+  /* Navegació */
+  function show(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    slides[cur].classList.remove('active');
+    cur=i; slides[cur].classList.add('active');
+    $('count').textContent=(cur+1)+' / '+slides.length;
+    $('bar').style.width=((cur+1)/slides.length*100)+'%';
+    var a=slides[cur].querySelector(':scope > aside');
+    $('notes-body').innerHTML=a?a.innerHTML:'<em>Aquesta diapositiva no té notes.</em>';
+    if(history.replaceState) history.replaceState(null,'','#'+(cur+1));
+  }
+  function next(){
+    var s=slides[cur];
+    if(s.classList.contains('quiz')&&!s.classList.contains('revealed')){s.classList.add('revealed');return;}
+    show(cur+1);
+  }
+  function prev(){show(cur-1);}
+  function reveal(){var s=slides[cur];if(s.classList.contains('quiz'))s.classList.toggle('revealed');}
+  function notes(){document.body.classList.toggle('notes-on');fit();}
+  function full(){
+    if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}
+    else{document.exitFullscreen&&document.exitFullscreen();}
+  }
+  function help(v){$('help').classList.toggle('show',v);}
+
+  document.addEventListener('keydown',function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey) return;
+    var k=e.key;
+    if($('help').classList.contains('show')){ if(k==='Escape'||k==='?') help(false); return; }
+    if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();next();}
+    else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();prev();}
+    else if(k==='Home'){show(0);} else if(k==='End'){show(slides.length-1);}
+    else if(k==='n'||k==='N'){notes();}
+    else if(k==='r'||k==='R'){reveal();}
+    else if(k==='f'||k==='F'){full();}
+    else if(k==='?'){help(true);}
+  });
+  $('b-prev').onclick=prev; $('b-next').onclick=next; $('b-notes').onclick=notes;
+  $('b-full').onclick=full; $('b-help').onclick=function(){help(true)};
+  $('help').onclick=function(e){if(e.target.id==='help')help(false)};
+  slides.forEach(function(s){ if(s.classList.contains('quiz')) s.querySelector('ol.opts')&&s.querySelector('ol.opts').addEventListener('click',reveal); });
+
+  var tx=null;
+  document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+  document.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50){dx<0?next():prev();}tx=null;});
+  document.addEventListener('mousemove',function(){$('hud').classList.add('show');clearTimeout(hudTimer);hudTimer=setTimeout(function(){$('hud').classList.remove('show')},2500);});
+  window.addEventListener('resize',fit);
+  document.addEventListener('fullscreenchange',fit);
+
+  /* Avís de desbordament: marca les diapositives on el contingut no hi cap */
+  function checkOverflow(){
+    var bad=[];
+    slides.forEach(function(s,i){
+      var old=s.querySelector(':scope > .ov-flag'); if(old) old.remove();
+      s.classList.remove('overflow');
+      var noFoot=s.classList.contains('cover')||s.classList.contains('divider');
+      var limit=noFoot?1030:960, bottom=0;
+      [].slice.call(s.children).forEach(function(c){
+        if(c.matches('aside,.footer,.senyera,.reveal-hint')) return;
+        if(getComputedStyle(c).position==='absolute') return;
+        bottom=Math.max(bottom,c.offsetTop+c.offsetHeight);
+      });
+      var extraV=Math.round(bottom-limit), extraH=s.scrollWidth-1920;
+      if(extraV>0||extraH>2){
+        bad.push(i+1); s.classList.add('overflow');
+        var f=document.createElement('div'); f.className='ov-flag';
+        f.textContent='⚠ Aquesta diapositiva no hi cap'+(extraV>0?' (sobren uns '+extraV+' px d’alçada)':'')+(extraH>2?' (massa ampla)':'')+'. Escurça el text o divideix-la en dues.';
+        s.insertBefore(f,s.firstChild);
+      }
+    });
+    var w=$('b-warn');
+    if(bad.length){w.hidden=false;w.textContent='⚠ No hi caben: '+bad.join(', ');w.onclick=function(){show(bad[0]-1)};$('hud').classList.add('show');}
+    else{w.hidden=true;}
+  }
+
+  var start=parseInt((location.hash||'').replace('#',''),10);
+  cur=0; slides[0].classList.add('active');
+  show(isNaN(start)?0:start-1);
+  fit();
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){setTimeout(checkOverflow,50)});
+  window.addEventListener('load',function(){setTimeout(checkOverflow,100)});
+})();
+</script>
+</body>
+</html>
