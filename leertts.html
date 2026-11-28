@@ -10,7 +10,7 @@
   <!-- End Google Tag Manager -->
 
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
   <title>Lector TTS - sTIC d'Opos</title>
   <link rel="icon" type="image/png" sizes="16x16" href="images/icons/favicon-16x16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="images/icons/favicon-32x32.png">
@@ -29,102 +29,324 @@
       box-sizing: border-box;
     }
 
+    html, body {
+      height: 100%;
+    }
+
     body {
       font-family: system-ui, sans-serif;
       background: #0b1020;
       color: #e7ecff;
-      min-height: 100vh;
-      padding: 20px;
+      overflow: hidden;
     }
 
-    .page {
-      max-width: 980px;
-      margin: 0 auto;
-      padding-top: 36px;
-    }
-
-    .card {
-      background: #141a2a;
-      border: 2px solid #27304a;
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-
-    .card-header {
+    .app {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
     }
 
-    .card-body {
-      margin-top: 10px;
-    }
-
-    .card-body.collapsed {
-      display: none;
-    }
-
-    .collapse-btn {
-      border: 1px solid #3a4a6a;
-      background: #27304a;
-      color: #e7ecff;
-      border-radius: 8px;
-      padding: 6px 10px;
-      min-width: 40px;
-      cursor: pointer;
-      font-weight: 700;
-      line-height: 1;
-      transition: background 0.2s;
-    }
-
-    .collapse-btn:hover {
-      background: #3a4a6a;
-    }
-
-    .title {
-      font-size: 1.5rem;
-      color: #6ae0a7;
-      margin-bottom: 8px;
-      font-weight: 700;
-    }
-
-    .subtitle {
-      color: #a0a8c0;
-      font-size: 0.95rem;
-    }
-
-    .status {
-      margin-top: 10px;
-      display: inline-block;
-      background: #27304a;
-      color: #e7ecff;
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.9rem;
-    }
-
-    .controls-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .control-row {
-      display: grid;
-      grid-template-columns: 120px 1fr 70px;
-      gap: 12px;
+    /* ---------- Top bar ---------- */
+    .top-bar {
+      flex: 0 0 auto;
+      display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      background: #141a2a;
+      border-bottom: 2px solid #27304a;
+      z-index: 50;
     }
 
-    .control-row label {
+    .top-bar-title {
+      font-weight: 700;
+      color: #6ae0a7;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .top-bar-actions {
+      display: flex;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 10px;
+      background: #27304a;
+      color: #e7ecff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:hover {
+      background: #3a4a6a;
+      transform: translateY(-1px);
+    }
+
+    /* ---------- Reading area ---------- */
+    .reader-main {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: clamp(14px, 3vw, 36px) clamp(16px, 6vw, 110px);
+      scroll-behavior: smooth;
+    }
+
+    .reader-content {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .para {
+      font-size: clamp(1.15rem, 1vw + 1rem, 1.55rem);
+      line-height: 1.9;
+      margin-bottom: 1.3em;
+      color: #c6cee7;
+    }
+
+    .seg {
+      cursor: pointer;
+      border-radius: 6px;
+      padding: 2px 3px;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .seg:hover {
+      background: #1c2440;
+    }
+
+    .seg.active {
+      background: #2aebad;
+      color: #04170f;
+      font-weight: 700;
+      box-shadow: 0 2px 10px rgba(42, 235, 173, 0.45);
+    }
+
+    .empty-state,
+    .error-state {
+      text-align: center;
+      color: #a0a8c0;
+      padding: 40px 12px;
+      font-size: 1.1rem;
+    }
+
+    .error-state {
+      color: #ff8b8b;
+    }
+
+    /* ---------- Control bar ---------- */
+    .control-bar {
+      flex: 0 0 auto;
+      background: #141a2a;
+      border-top: 2px solid #27304a;
+      padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+      z-index: 50;
+    }
+
+    .control-status {
+      text-align: center;
+      color: #a0a8c0;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      min-height: 1.1em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .control-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(6px, 2vw, 16px);
+    }
+
+    .ctrl-btn {
+      border: none;
+      border-radius: 14px;
+      background: #27304a;
+      color: #e7ecff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 1.4rem;
+      padding: 10px 14px;
+      min-width: 64px;
+      min-height: 64px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .ctrl-btn span {
+      font-size: 0.7rem;
       font-weight: 600;
       color: #c6cee7;
     }
 
-    .control-row input[type="range"],
-    .control-row select {
+    .ctrl-btn:hover {
+      background: #3a4a6a;
+      transform: translateY(-2px);
+    }
+
+    .ctrl-btn:active {
+      transform: translateY(0);
+    }
+
+    .ctrl-main {
+      background: #2aebad;
+      color: #032217;
+      min-width: 92px;
+      min-height: 80px;
+      font-size: 1.9rem;
+      box-shadow: 0 4px 16px rgba(42, 235, 173, 0.35);
+    }
+
+    .ctrl-main span {
+      color: #032217;
+    }
+
+    .ctrl-main:hover {
+      background: #21c08d;
+    }
+
+    /* ---------- Hidden-controls (focus) mode ---------- */
+    .app.controls-hidden .top-bar,
+    .app.controls-hidden .control-buttons {
+      display: none;
+    }
+
+    .app.controls-hidden .control-bar {
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .app.controls-hidden .control-status {
+      margin-bottom: 0;
+    }
+
+    .show-controls-btn {
+      display: none;
+      position: fixed;
+      right: 14px;
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: #27304a;
+      color: #e7ecff;
+      font-size: 1.3rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+      z-index: 60;
+    }
+
+    .show-controls-btn:hover {
+      background: #3a4a6a;
+    }
+
+    .app.controls-hidden .show-controls-btn {
+      display: flex;
+    }
+
+    /* ---------- Modals (settings / paste text) ---------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 18, 0.65);
+      display: none;
+      z-index: 200;
+    }
+
+    .modal-backdrop.visible {
+      display: block;
+    }
+
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(92vw, 440px);
+      max-height: 85vh;
+      overflow-y: auto;
+      background: #141a2a;
+      border: 2px solid #27304a;
+      border-radius: 14px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+      display: none;
+      z-index: 201;
+    }
+
+    .modal.visible {
+      display: block;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid #27304a;
+    }
+
+    .modal-header h2 {
+      font-size: 1.1rem;
+      color: #6ae0a7;
+    }
+
+    .modal-close {
+      border: none;
+      background: #27304a;
+      color: #e7ecff;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .modal-close:hover {
+      background: #3a4a6a;
+    }
+
+    .modal-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .setting-row {
+      display: grid;
+      grid-template-columns: 90px 1fr 55px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .setting-row label {
+      font-weight: 600;
+      color: #c6cee7;
+      font-size: 0.9rem;
+    }
+
+    .setting-row select,
+    .setting-row input[type="range"] {
       width: 100%;
       background: #0b1020;
       color: #e7ecff;
@@ -133,39 +355,65 @@
       padding: 8px 10px;
     }
 
-    .control-value {
+    .setting-value {
       text-align: right;
       color: #a0a8c0;
       font-weight: 600;
+      font-size: 0.85rem;
     }
 
-    .btn-row {
+    .btn-test-voice {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: #2a5f8a;
+      color: #e7ecff;
+      transition: background 0.2s;
+    }
+
+    .btn-test-voice:hover {
+      background: #3a7faa;
+    }
+
+    #pasteTextarea {
+      width: 100%;
+      min-height: 220px;
+      resize: vertical;
+      background: #0b1020;
+      color: #e7ecff;
+      border: 1px solid #27304a;
+      border-radius: 8px;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .modal-actions {
       display: flex;
-      flex-wrap: wrap;
       gap: 10px;
-      margin-top: 12px;
     }
 
-    .btn {
+    .btn-primary,
+    .btn-neutral {
+      flex: 1;
       border: none;
       border-radius: 8px;
       padding: 10px 14px;
       cursor: pointer;
       font-weight: 700;
-      transition: all 0.2s;
       color: #e7ecff;
+      transition: background 0.2s;
     }
 
-    .btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn-play {
+    .btn-primary {
       background: #2aebad;
       color: #032217;
     }
 
-    .btn-play:hover {
+    .btn-primary:hover {
       background: #21c08d;
     }
 
@@ -177,137 +425,17 @@
       background: #3a4a6a;
     }
 
-    .btn-warn {
-      background: #8a2a2a;
-    }
-
-    .btn-warn:hover {
-      background: #aa3a3a;
-    }
-
-    .text-block {
-      white-space: pre-wrap;
-      line-height: 1.55;
-      font-size: 1rem;
-      color: #e7ecff;
-      background: #0b1020;
-      border: 1px solid #27304a;
-      border-radius: 10px;
-      padding: 16px;
-      max-height: 62vh;
-      overflow: auto;
-    }
-
-    .text-toolbar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .btn-text-action {
-      border: none;
-      border-radius: 7px;
-      padding: 7px 14px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.88rem;
-      transition: all 0.2s;
-      color: #e7ecff;
+    .btn-primary:disabled {
       background: #27304a;
+      color: #7a8299;
+      cursor: not-allowed;
     }
 
-    .btn-text-action:hover {
-      background: #3a4a6a;
-      transform: translateY(-1px);
-    }
-
-    .text-block[contenteditable="true"] {
-      border-color: #4a5a8a;
-      caret-color: #6ae0a7;
-      outline: none;
-      background: #0f1628;
-    }
-
-    .para-item {
-      padding: 4px 8px;
-      border-radius: 6px;
-      border: 2px solid transparent;
-      margin-bottom: 6px;
-      white-space: pre-wrap;
-      transition: background 0.25s, border-color 0.25s;
-    }
-
-    .para-item.reading {
-      background: #162b20;
-      border-color: #2aebad;
-    }
-
-    .empty-state,
-    .error-state {
-      text-align: center;
-      color: #a0a8c0;
-      padding: 30px 12px;
-    }
-
-    .error-state {
-      color: #ff8b8b;
-    }
-
-    .info-label {
-      position: fixed;
-      top: 20px;
-      left: 20px;
-      z-index: 999;
-      background: #27304a;
-      color: #e7ecff;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-      opacity: 0.9;
-      max-width: 60vw;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .menu-btn {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      width: 50px;
-      height: 50px;
-      background: #2aebad;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      z-index: 1000;
-      transition: all 0.3s;
-      box-shadow: 0 4px 12px rgba(42, 235, 173, 0.3);
-    }
-
-    .menu-btn:hover {
-      background: #21c08d;
-      transform: scale(1.05);
-    }
-
-    .menu-btn span {
-      width: 28px;
-      height: 3px;
-      background: #032217;
-      border-radius: 2px;
-    }
-
+    /* ---------- Side menu panel ---------- */
     .menu-panel {
       position: fixed;
-      top: 20px;
-      right: 20px;
+      top: 64px;
+      right: 12px;
       background: #141a2a;
       border: 2px solid #27304a;
       border-radius: 12px;
@@ -315,9 +443,9 @@
       display: none;
       flex-direction: column;
       gap: 10px;
-      z-index: 1001;
+      z-index: 201;
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
-      min-width: 190px;
+      min-width: 210px;
     }
 
     .menu-panel.visible {
@@ -326,87 +454,78 @@
 
     .menu-close-btn,
     .btn-fullscreen,
+    .btn-menu-item,
     .btn-menu-tornar {
       width: 100%;
       padding: 12px;
       border: none;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 600;
       color: #e7ecff;
       transition: all 0.2s;
+      text-align: left;
     }
 
     .menu-close-btn {
       background: #2aebad;
       color: #032217;
       font-weight: 700;
+      text-align: center;
     }
 
     .menu-close-btn:hover {
       background: #21c08d;
     }
 
-    .btn-fullscreen {
-      background: #2a5f8a;
-    }
-
-    .btn-fullscreen:hover {
-      background: #3a7faa;
-    }
-
-    .btn-menu-tornar {
+    .btn-fullscreen,
+    .btn-menu-item {
       background: #27304a;
     }
 
-    .btn-menu-tornar:hover {
+    .btn-fullscreen:hover,
+    .btn-menu-item:hover {
       background: #3a4a6a;
     }
 
-    @media (max-width: 768px) {
-      body {
-        padding: 12px;
+    .btn-menu-tornar {
+      background: #2a5f8a;
+    }
+
+    .btn-menu-tornar:hover {
+      background: #3a7faa;
+    }
+
+    @media (max-width: 600px) {
+      .ctrl-btn {
+        min-width: 52px;
+        min-height: 56px;
+        font-size: 1.2rem;
+        padding: 8px 8px;
       }
 
-      .page {
-        padding-top: 24px;
+      .ctrl-main {
+        min-width: 76px;
+        min-height: 70px;
+        font-size: 1.6rem;
       }
 
-      .control-row {
+      .ctrl-btn span {
+        font-size: 0.62rem;
+      }
+
+      .setting-row {
         grid-template-columns: 1fr;
       }
 
-      .control-value {
+      .setting-value {
         text-align: left;
       }
 
-      .menu-btn {
-        width: 45px;
-        height: 45px;
-        top: 15px;
-        right: 15px;
-      }
-
-      .menu-btn span {
-        width: 24px;
-      }
-
       .menu-panel {
-        top: 15px;
-        right: 15px;
-        min-width: 150px;
-      }
-
-      .info-label {
-        top: 15px;
-        left: 15px;
-        max-width: calc(100vw - 80px);
-        font-size: 0.86rem;
-      }
-
-      .btn {
-        flex: 1 1 auto;
+        right: 8px;
+        min-width: 180px;
       }
     }
   </style>
@@ -417,93 +536,90 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
-  <button class="menu-btn" id="menuBtn" aria-label="Menu">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
-
-  <div class="menu-panel" id="menuPanel">
-    <button class="menu-close-btn" id="menuCloseBtn">☰ Tancar</button>
-    <button class="btn-fullscreen" id="fullscreenBtn">⛶ Pantalla completa</button>
-    <button class="btn-menu-tornar" id="menuTornarBtn">⬅️ Tornar</button>
-    <button class="btn-menu-tornar" id="menuIndexBtn">👨‍💻 Menu</button>
-  </div>
-
-  <div id="infoLabel" class="info-label">fitxer tts</div>
-
-  <div class="page">
-    <section class="card card-collapsible" id="readerInfoCard">
-      <div class="card-header">
-        <div class="title">Lector de text TTS</div>
-        <button class="collapse-btn" id="readerInfoToggleBtn" type="button" aria-expanded="true" aria-controls="readerInfoCardBody">-</button>
+  <div class="app" id="appRoot">
+    <header class="top-bar">
+      <div class="top-bar-title" id="docTitle">Lector TTS</div>
+      <div class="top-bar-actions">
+        <button class="icon-btn" id="settingsBtn" type="button" title="Configuracio de veu" aria-label="Configuracio de veu">⚙</button>
+        <button class="icon-btn" id="menuBtn" type="button" title="Menu" aria-label="Menu">☰</button>
       </div>
-      <div class="card-body" id="readerInfoCardBody">
-        <div class="subtitle" id="subtitle">Preparant fitxer...</div>
-        <div class="status" id="statusMsg">Esperant</div>
-      </div>
-    </section>
+    </header>
 
-    <section class="card card-collapsible" id="readerControlsCard">
-      <div class="card-header">
-        <div class="title">Controls TTS</div>
-        <button class="collapse-btn" id="readerControlsToggleBtn" type="button" aria-expanded="true" aria-controls="readerControlsCardBody">-</button>
-      </div>
-      <div class="card-body" id="readerControlsCardBody">
-        <div class="controls-grid">
-          <div class="control-row">
-            <label for="languageSelect">Idioma</label>
-            <select id="languageSelect"></select>
-            <span class="control-value" id="languageValue">-</span>
-          </div>
-
-          <div class="control-row">
-            <label for="voiceSelect">Veu</label>
-            <select id="voiceSelect"></select>
-            <span class="control-value" id="voiceValue">-</span>
-          </div>
-
-          <div class="control-row">
-            <label for="rateSlider">Velocitat</label>
-            <input type="range" id="rateSlider" min="0.5" max="2" step="0.05" value="1">
-            <span class="control-value" id="rateValue">1.00</span>
-          </div>
-
-          <div class="control-row">
-            <label for="pitchSlider">To</label>
-            <input type="range" id="pitchSlider" min="0" max="2" step="0.1" value="1">
-            <span class="control-value" id="pitchValue">1.0</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="card card-collapsible" id="readerActionsCard">
-      <div class="card-header">
-        <div class="title">Accions lectura</div>
-        <button class="collapse-btn" id="readerActionsToggleBtn" type="button" aria-expanded="true" aria-controls="readerActionsCardBody">-</button>
-      </div>
-      <div class="card-body" id="readerActionsCardBody">
-        <div class="btn-row">
-          <button class="btn btn-play" id="playAllBtn">▶ Reproduir tot</button>
-          <button class="btn btn-neutral" id="playSelectionBtn">▶ Reproduir seleccio</button>
-          <button class="btn btn-neutral" id="pauseBtn">⏸ Pausa</button>
-          <button class="btn btn-neutral" id="prevBtn">⏮ Anterior</button>
-          <button class="btn btn-neutral" id="nextBtn">⏭ Seguent</button>
-          <button class="btn btn-warn" id="stopBtn">⏹ Aturar</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="text-toolbar">
-        <button class="btn-text-action" id="copyTextBtn">📋 Copiar text</button>
-        <button class="btn-text-action" id="clearTextBtn">🗑️ Esborrar</button>
-      </div>
-      <div class="text-block" id="ttsTextContainer">
+    <main class="reader-main" id="readerMain">
+      <div class="reader-content">
         <div class="empty-state">Carregant contingut...</div>
       </div>
-    </section>
+    </main>
+
+    <footer class="control-bar">
+      <div class="control-status" id="statusLine">Esperant...</div>
+      <div class="control-buttons">
+        <button class="ctrl-btn" id="restartBtn" type="button" title="Reiniciar">⟲<span>Reiniciar</span></button>
+        <button class="ctrl-btn" id="prevBtn" type="button" title="Enrere">⏮<span>Enrere</span></button>
+        <button class="ctrl-btn ctrl-main" id="toggleBtn" type="button" title="Reproduir">▶<span>Reproduir</span></button>
+        <button class="ctrl-btn" id="nextBtn" type="button" title="Endavant">⏭<span>Endavant</span></button>
+        <button class="ctrl-btn" id="hideControlsBtn" type="button" title="Amagar controls">▾<span>Amagar</span></button>
+      </div>
+    </footer>
+
+    <button class="show-controls-btn" id="showControlsBtn" type="button" title="Mostrar controls" aria-label="Mostrar controls">▴</button>
+  </div>
+
+  <!-- Settings modal -->
+  <div class="modal-backdrop" id="settingsBackdrop"></div>
+  <div class="modal settings-modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-header">
+      <h2 id="settingsTitle">Configuracio de veu</h2>
+      <button class="modal-close" id="settingsCloseBtn" type="button" aria-label="Tancar">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="setting-row">
+        <label for="languageSelect">Idioma</label>
+        <select id="languageSelect"></select>
+        <span class="setting-value" id="languageValue">-</span>
+      </div>
+      <div class="setting-row">
+        <label for="voiceSelect">Veu</label>
+        <select id="voiceSelect"></select>
+        <span class="setting-value" id="voiceValue">-</span>
+      </div>
+      <div class="setting-row">
+        <label for="rateSlider">Velocitat</label>
+        <input type="range" id="rateSlider" min="0.5" max="2" step="0.05" value="1">
+        <span class="setting-value" id="rateValue">1.00</span>
+      </div>
+      <div class="setting-row">
+        <label for="pitchSlider">To</label>
+        <input type="range" id="pitchSlider" min="0" max="2" step="0.1" value="1">
+        <span class="setting-value" id="pitchValue">1.0</span>
+      </div>
+      <button class="btn-test-voice" id="testVoiceBtn" type="button">🔊 Provar veu (catala / castella)</button>
+    </div>
+  </div>
+
+  <!-- Paste text modal -->
+  <div class="modal-backdrop" id="pasteBackdrop"></div>
+  <div class="modal paste-modal" id="pasteModal" role="dialog" aria-modal="true" aria-labelledby="pasteTitle">
+    <div class="modal-header">
+      <h2 id="pasteTitle">Enganxar text nou</h2>
+      <button class="modal-close" id="pasteCloseBtn" type="button" aria-label="Tancar">✕</button>
+    </div>
+    <div class="modal-body">
+      <textarea id="pasteTextarea" placeholder="Enganxa o escriu aqui el text a llegir..."></textarea>
+      <div class="modal-actions">
+        <button class="btn-neutral" id="pasteFromClipboardBtn" type="button">📋 Enganxa</button>
+        <button class="btn-primary" id="pasteApplyBtn" type="button" disabled>Carregar text</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-panel" id="menuPanel">
+    <button class="menu-close-btn" id="menuCloseBtn" type="button">☰ Tancar</button>
+    <button class="btn-fullscreen" id="fullscreenBtn" type="button">⛶ Pantalla completa</button>
+    <button class="btn-menu-item" id="copyTextBtn" type="button">📋 Copiar text</button>
+    <button class="btn-menu-item" id="pasteTextBtn" type="button">✏️ Enganxar text nou</button>
+    <button class="btn-menu-tornar" id="menuTornarBtn" type="button">⬅️ Tornar</button>
+    <button class="btn-menu-tornar" id="menuIndexBtn" type="button">👨‍💻 Menu</button>
   </div>
 
   <script>
@@ -513,46 +629,53 @@
       lang: LS_KEYS.TTS_LANG,
       voice: LS_KEYS.TTS_VOICE,
       docRef: LS_KEYS.TTS_DOC_REF,
-      progress: LS_KEYS.TTS_PROGRESS,
-      collapsedCards: LS_KEYS.TTS_COLLAPSED_CARDS
+      progress: LS_KEYS.TTS_PROGRESS
     };
 
-    const statusMsg = document.getElementById('statusMsg');
-    const subtitle = document.getElementById('subtitle');
-    const ttsTextContainer = document.getElementById('ttsTextContainer');
+    // ---------- DOM refs ----------
+    const docTitle = document.getElementById('docTitle');
+    const statusLine = document.getElementById('statusLine');
+    const readerMain = document.getElementById('readerMain');
+    const readerContent = readerMain.querySelector('.reader-content');
+
+    const settingsBtn = document.getElementById('settingsBtn');
+    const settingsBackdrop = document.getElementById('settingsBackdrop');
+    const settingsModal = document.getElementById('settingsModal');
+    const settingsCloseBtn = document.getElementById('settingsCloseBtn');
 
     const languageSelect = document.getElementById('languageSelect');
     const voiceSelect = document.getElementById('voiceSelect');
     const languageValue = document.getElementById('languageValue');
     const voiceValue = document.getElementById('voiceValue');
-
     const rateSlider = document.getElementById('rateSlider');
     const pitchSlider = document.getElementById('pitchSlider');
     const rateValue = document.getElementById('rateValue');
     const pitchValue = document.getElementById('pitchValue');
+    const testVoiceBtn = document.getElementById('testVoiceBtn');
 
-    const playAllBtn = document.getElementById('playAllBtn');
-    const playSelectionBtn = document.getElementById('playSelectionBtn');
-    const pauseBtn = document.getElementById('pauseBtn');
+    const appRoot = document.getElementById('appRoot');
+    const restartBtn = document.getElementById('restartBtn');
     const prevBtn = document.getElementById('prevBtn');
+    const toggleBtn = document.getElementById('toggleBtn');
     const nextBtn = document.getElementById('nextBtn');
-    const stopBtn = document.getElementById('stopBtn');
-    const copyTextBtn = document.getElementById('copyTextBtn');
-    const clearTextBtn = document.getElementById('clearTextBtn');
+    const hideControlsBtn = document.getElementById('hideControlsBtn');
+    const showControlsBtn = document.getElementById('showControlsBtn');
 
     const menuBtn = document.getElementById('menuBtn');
     const menuPanel = document.getElementById('menuPanel');
     const menuCloseBtn = document.getElementById('menuCloseBtn');
     const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const copyTextBtn = document.getElementById('copyTextBtn');
+    const pasteTextBtn = document.getElementById('pasteTextBtn');
     const menuTornarBtn = document.getElementById('menuTornarBtn');
     const menuIndexBtn = document.getElementById('menuIndexBtn');
-    const infoLabel = document.getElementById('infoLabel');
-    const readerInfoToggleBtn = document.getElementById('readerInfoToggleBtn');
-    const readerControlsToggleBtn = document.getElementById('readerControlsToggleBtn');
-    const readerActionsToggleBtn = document.getElementById('readerActionsToggleBtn');
-    const readerInfoCardBody = document.getElementById('readerInfoCardBody');
-    const readerControlsCardBody = document.getElementById('readerControlsCardBody');
-    const readerActionsCardBody = document.getElementById('readerActionsCardBody');
+
+    const pasteBackdrop = document.getElementById('pasteBackdrop');
+    const pasteModal = document.getElementById('pasteModal');
+    const pasteCloseBtn = document.getElementById('pasteCloseBtn');
+    const pasteTextarea = document.getElementById('pasteTextarea');
+    const pasteApplyBtn = document.getElementById('pasteApplyBtn');
+    const pasteFromClipboardBtn = document.getElementById('pasteFromClipboardBtn');
 
     const urlParams = new URLSearchParams(window.location.search);
     const root = urlParams.get('root') || 'apunts_new';
@@ -561,106 +684,28 @@
 
     let loadedText = '';
     let voices = [];
-    let isSequentialReading = false;
+    let segments = []; // { text, chunks, el }
+    let currentSegIndex = 0;
+    let currentChunkIndex = 0;
+    let playSessionActive = false;
     let wakeLockSentinel = null;
     let currentDocRef = '';
-    let pendingResumeProgress = null;
 
-    function updatePauseButtonLabel() {
-      if (!pauseBtn) return;
-      const synthesis = window.speechSynthesis;
-      const isPaused = synthesis && synthesis.paused;
-      pauseBtn.textContent = isPaused ? '▶ Continuar' : '⏸ Pausa';
+    // ---------- Generic helpers ----------
+    function saveSetting(key, value) {
+      localStorage.setItem(key, String(value));
     }
 
-    function getReadableParagraphElements() {
-      return Array.from(ttsTextContainer.querySelectorAll('.para-item'));
+    function setStatus(text, isError) {
+      statusLine.textContent = text;
+      statusLine.style.color = isError ? '#ff8b8b' : '#a0a8c0';
     }
 
-    function jumpToParagraph(offset) {
-      const paragraphEls = getReadableParagraphElements();
-      if (!paragraphEls.length) {
-        setStatus('No hi ha paragrafes per navegar', true);
-        return;
-      }
-
-      const saved = loadReadingProgressForCurrentDoc();
-      const currentParagraph = saved && Number.isFinite(saved.paragraphIndex) ? saved.paragraphIndex : 0;
-      const targetParagraph = Math.min(paragraphEls.length - 1, Math.max(0, currentParagraph + offset));
-
-      saveReadingProgress(targetParagraph, 0);
-      stopSpeaking();
-      updatePauseButtonLabel();
-      speakByParagraphs(paragraphEls, { paragraphIndex: targetParagraph, chunkIndex: 0 });
-      pendingResumeProgress = null;
-    }
-
-    function buildDocRef() {
-      return 'root=' + root + '&tema=' + tema + '&fitxer=' + fitxer;
-    }
-
-    function saveCurrentDocumentRef(docRef) {
-      if (!docRef) return;
-      saveSetting(STORAGE.docRef, docRef);
-    }
-
-    function saveReadingProgress(paragraphIndex, chunkIndex) {
-      if (!currentDocRef) return;
-      const safeParagraph = Number.isFinite(paragraphIndex) ? Math.max(0, Math.floor(paragraphIndex)) : 0;
-      const safeChunk = Number.isFinite(chunkIndex) ? Math.max(0, Math.floor(chunkIndex)) : 0;
-      const payload = {
-        docRef: currentDocRef,
-        paragraphIndex: safeParagraph,
-        chunkIndex: safeChunk,
-        updatedAt: Date.now()
-      };
-      saveSetting(STORAGE.progress, JSON.stringify(payload));
-    }
-
-    function loadReadingProgressForCurrentDoc() {
-      if (!currentDocRef) return null;
-      try {
-        const raw = localStorage.getItem(STORAGE.progress);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        if (!parsed || parsed.docRef !== currentDocRef) return null;
-
-        const paragraphIndex = Number(parsed.paragraphIndex);
-        const chunkIndex = Number(parsed.chunkIndex);
-        if (!Number.isFinite(paragraphIndex) || paragraphIndex < 0) return null;
-
-        return {
-          paragraphIndex: Math.floor(paragraphIndex),
-          chunkIndex: Number.isFinite(chunkIndex) && chunkIndex >= 0 ? Math.floor(chunkIndex) : 0
-        };
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function clearReadingProgressForCurrentDoc() {
-      if (!currentDocRef) return;
-      const progress = loadReadingProgressForCurrentDoc();
-      if (progress) {
-        localStorage.removeItem(STORAGE.progress);
-      }
-    }
-
-    function loadCollapsedCardsState() {
-      try {
-        const raw = localStorage.getItem(STORAGE.collapsedCards);
-        if (!raw) return {};
-        const parsed = JSON.parse(raw);
-        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
-        return parsed;
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function saveCollapsedCardsState(state) {
-      if (!state || typeof state !== 'object') return;
-      saveSetting(STORAGE.collapsedCards, JSON.stringify(state));
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
     }
 
     async function requestWakeLock() {
@@ -688,22 +733,41 @@
       }
     }
 
-    function setStatus(text, isError) {
-      statusMsg.textContent = text;
-      statusMsg.style.background = isError ? '#8a2a2a' : '#27304a';
+    function buildDocRef() {
+      return 'root=' + root + '&tema=' + tema + '&fitxer=' + fitxer;
     }
 
-    function stopSpeaking() {
-      isSequentialReading = false;
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
+    function saveProgress() {
+      if (!currentDocRef) return;
+      const payload = {
+        docRef: currentDocRef,
+        segIndex: Math.max(0, Math.floor(currentSegIndex) || 0),
+        chunkIndex: Math.max(0, Math.floor(currentChunkIndex) || 0),
+        updatedAt: Date.now()
+      };
+      saveSetting(STORAGE.progress, JSON.stringify(payload));
+    }
+
+    function loadProgress() {
+      if (!currentDocRef) return null;
+      try {
+        const raw = localStorage.getItem(STORAGE.progress);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || parsed.docRef !== currentDocRef) return null;
+        const segIndex = Number(parsed.segIndex);
+        const chunkIndex = Number(parsed.chunkIndex);
+        if (!Number.isFinite(segIndex) || segIndex < 0) return null;
+        return {
+          segIndex: Math.floor(segIndex),
+          chunkIndex: Number.isFinite(chunkIndex) && chunkIndex >= 0 ? Math.floor(chunkIndex) : 0
+        };
+      } catch (e) {
+        return null;
       }
-      releaseWakeLock();
-      ttsTextContainer.querySelectorAll('.para-item.reading').forEach(el => el.classList.remove('reading'));
-      setStatus('Aturat', false);
-      updatePauseButtonLabel();
     }
 
+    // ---------- Text splitting ----------
     function splitTextForTTS(text, maxLen) {
       const normalized = text.replace(/\s+/g, ' ').trim();
       if (!normalized) return [];
@@ -739,82 +803,70 @@
       return chunks;
     }
 
+    function splitIntoSentences(paragraph) {
+      const trimmed = paragraph.replace(/\s+/g, ' ').trim();
+      if (!trimmed) return [];
+      const parts = trimmed.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
+      return parts.length ? parts : [trimmed];
+    }
+
+    // ---------- Rendering ----------
+    function renderText(text) {
+      const paragraphs = text.split(/\n+/).map(p => p.trim()).filter(Boolean);
+      segments = [];
+      readerContent.innerHTML = '';
+
+      if (!paragraphs.length) {
+        readerContent.innerHTML = '<div class="empty-state">El fitxer esta buit.</div>';
+        return;
+      }
+
+      paragraphs.forEach(paragraph => {
+        const pEl = document.createElement('p');
+        pEl.className = 'para';
+
+        splitIntoSentences(paragraph).forEach(sentence => {
+          const segIndex = segments.length;
+          const span = document.createElement('span');
+          span.className = 'seg';
+          span.dataset.segIndex = String(segIndex);
+          span.textContent = sentence + ' ';
+          span.addEventListener('click', () => {
+            currentSegIndex = segIndex;
+            currentChunkIndex = 0;
+            speakFromCurrent();
+          });
+          pEl.appendChild(span);
+          segments.push({ text: sentence, chunks: splitTextForTTS(sentence, 220), el: span });
+        });
+
+        readerContent.appendChild(pEl);
+      });
+    }
+
+    function updateActiveSegment(index) {
+      segments.forEach(s => s.el.classList.remove('active'));
+      const seg = segments[index];
+      if (seg) {
+        seg.el.classList.add('active');
+        seg.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      currentSegIndex = index;
+      updateStatusCounter();
+      saveProgress();
+    }
+
+    function updateStatusCounter() {
+      if (!segments.length) return;
+      const position = `Frase ${currentSegIndex + 1} / ${segments.length}`;
+      setStatus(playSessionActive ? `${position} · Reproduint...` : position, false);
+    }
+
+    // ---------- Voices ----------
     function getSelectedVoice() {
       const selectedName = voiceSelect.value;
       if (!selectedName) return null;
       return voices.find(v => v.name === selectedName) || null;
-    }
-
-    function speakSequentially(text) {
-      if (!('speechSynthesis' in window)) {
-        setStatus('Web Speech API no disponible al navegador', true);
-        return;
-      }
-
-      const chunks = splitTextForTTS(text, 220);
-      if (!chunks.length) {
-        setStatus('No hi ha text per reproduir', true);
-        return;
-      }
-
-      stopSpeaking();
-      isSequentialReading = true;
-      requestWakeLock();
-      setStatus('Reproduint...', false);
-      updatePauseButtonLabel();
-
-      let idx = 0;
-      const voice = getSelectedVoice();
-      const rate = parseFloat(rateSlider.value);
-      const pitch = parseFloat(pitchSlider.value);
-      const selectedLang = languageSelect.value || 'ca-ES';
-
-      const playNext = () => {
-        if (!isSequentialReading) return;
-        if (idx >= chunks.length) {
-          idx = 0;
-          setStatus('Reiniciant lectura...', false);
-          setTimeout(playNext, 180);
-          return;
-        }
-
-        const utterance = new SpeechSynthesisUtterance(chunks[idx]);
-        utterance.rate = rate;
-        utterance.pitch = pitch;
-        utterance.lang = selectedLang;
-        if (voice) utterance.voice = voice;
-
-        utterance.onend = () => {
-          idx += 1;
-          setTimeout(playNext, 120);
-        };
-
-        utterance.onerror = (event) => {
-          console.error('Error TTS:', event);
-          isSequentialReading = false;
-          releaseWakeLock();
-          setStatus('Error en reproduccio TTS', true);
-          updatePauseButtonLabel();
-        };
-
-        window.speechSynthesis.speak(utterance);
-      };
-
-      playNext();
-    }
-
-    function saveSetting(key, value) {
-      localStorage.setItem(key, String(value));
-    }
-
-    function loadSavedSettings() {
-      const savedRate = localStorage.getItem(STORAGE.rate);
-      const savedPitch = localStorage.getItem(STORAGE.pitch);
-      if (savedRate) rateSlider.value = savedRate;
-      if (savedPitch) pitchSlider.value = savedPitch;
-
-      rateValue.textContent = Number(rateSlider.value).toFixed(2);
-      pitchValue.textContent = Number(pitchSlider.value).toFixed(1);
     }
 
     function updateLanguageList() {
@@ -886,171 +938,194 @@
       window.speechSynthesis.onvoiceschanged = assign;
     }
 
-    function getSelectedTextFromContainer() {
-      const selection = window.getSelection();
-      if (!selection || selection.rangeCount === 0) return '';
-      const selected = selection.toString().trim();
-      if (!selected) return '';
+    function loadSavedSliderSettings() {
+      const savedRate = localStorage.getItem(STORAGE.rate);
+      const savedPitch = localStorage.getItem(STORAGE.pitch);
+      if (savedRate) rateSlider.value = savedRate;
+      if (savedPitch) pitchSlider.value = savedPitch;
 
-      const range = selection.getRangeAt(0);
-      const containerNode = ttsTextContainer;
-      if (!containerNode.contains(range.commonAncestorContainer)) return '';
-      return selected;
+      rateValue.textContent = Number(rateSlider.value).toFixed(2);
+      pitchValue.textContent = Number(pitchSlider.value).toFixed(1);
     }
 
-    function escapeHtml(text) {
-      return text
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-    }
-
-    function getCurrentText() {
-      if (ttsTextContainer.contentEditable === 'true') {
-        return (ttsTextContainer.innerText || ttsTextContainer.textContent || '').trim();
+    // ---------- Reading engine ----------
+    function updateToggleButton() {
+      if (playSessionActive) {
+        toggleBtn.innerHTML = '⏸<span>Pausa</span>';
+        toggleBtn.title = 'Pausa (atura la lectura)';
+      } else {
+        toggleBtn.innerHTML = '▶<span>Reproduir</span>';
+        toggleBtn.title = 'Reproduir';
       }
-      const paras = ttsTextContainer.querySelectorAll('.para-item');
-      if (paras.length) {
-        return Array.from(paras).map(p => p.textContent).join('\n\n');
-      }
-      return loadedText;
     }
 
-    function renderParagraphs(text) {
-      const paras = text.split(/\n+/).map(p => p.trim()).filter(p => p);
-      if (!paras.length) {
-        ttsTextContainer.innerHTML = '<div class="empty-state">El fitxer TTS esta buit.</div>';
+    function speakSegment(segIndex, chunkIndex) {
+      // Guards against a race where a pending setTimeout (scheduled from a previous
+      // utterance's onend/onerror) fires after the user already pressed Stop.
+      if (!playSessionActive) return;
+
+      if (segIndex >= segments.length) {
+        playSessionActive = false;
+        releaseWakeLock();
+        segments.forEach(s => s.el.classList.remove('active'));
+        currentSegIndex = 0;
+        currentChunkIndex = 0;
+        saveProgress();
+        setStatus('Lectura completada', false);
+        updateToggleButton();
         return;
       }
-      ttsTextContainer.contentEditable = 'false';
-      ttsTextContainer.innerHTML = paras
-        .map((p, i) => `<div class="para-item" data-para-index="${i}">${escapeHtml(p)}</div>`)
-        .join('');
+
+      const seg = segments[segIndex];
+      const chunks = seg.chunks.length ? seg.chunks : [seg.text];
+
+      if (chunkIndex >= chunks.length) {
+        speakSegment(segIndex + 1, 0);
+        return;
+      }
+
+      currentChunkIndex = chunkIndex;
+
+      const voice = getSelectedVoice();
+      const utterance = new SpeechSynthesisUtterance(chunks[chunkIndex]);
+      utterance.rate = parseFloat(rateSlider.value);
+      utterance.pitch = parseFloat(pitchSlider.value);
+      utterance.lang = languageSelect.value || 'ca-ES';
+      if (voice) utterance.voice = voice;
+
+      utterance.onend = () => {
+        if (!playSessionActive) return;
+        setTimeout(() => speakSegment(segIndex, chunkIndex + 1), 60);
+      };
+
+      utterance.onerror = (event) => {
+        console.error('Error TTS:', event);
+        if (!playSessionActive) return;
+        setStatus('Error de veu, continuant...', true);
+        setTimeout(() => speakSegment(segIndex + 1, 0), 250);
+      };
+
+      // Speak first so speechSynthesis.speaking is already true when we refresh the UI state.
+      window.speechSynthesis.speak(utterance);
+      updateActiveSegment(segIndex);
+      saveProgress();
+      updateToggleButton();
     }
 
-    function speakByParagraphs(paragraphEls, startProgress) {
+    function speakFromCurrent() {
+      if (!('speechSynthesis' in window)) {
+        setStatus('Web Speech API no disponible al navegador', true);
+        return;
+      }
+      if (!segments.length) {
+        setStatus('No hi ha text per reproduir', true);
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      playSessionActive = true;
+      requestWakeLock();
+      updateToggleButton();
+      speakSegment(currentSegIndex, currentChunkIndex);
+    }
+
+    function onTogglePlay() {
       if (!('speechSynthesis' in window)) {
         setStatus('Web Speech API no disponible', true);
         return;
       }
-      if (!paragraphEls || !paragraphEls.length) {
-        setStatus('No hi ha paragrafes per reproduir', true);
+
+      // The real pause()/resume() from the Web Speech API is unreliable across
+      // browsers (it often silently keeps advancing). Pressing Pausa while
+      // reading behaves like Aturar: a full, predictable stop that keeps your
+      // place so pressing Reproduir again continues from here.
+      if (playSessionActive) {
+        stopReading();
         return;
       }
 
-      const initialParagraph = startProgress && Number.isFinite(startProgress.paragraphIndex)
-        ? Math.max(0, Math.min(paragraphEls.length - 1, Math.floor(startProgress.paragraphIndex)))
-        : 0;
-
-      stopSpeaking();
-      isSequentialReading = true;
-      requestWakeLock();
-      setStatus('Reproduint...', false);
-      updatePauseButtonLabel();
-
-      const voice = getSelectedVoice();
-      const rate = parseFloat(rateSlider.value);
-      const pitch = parseFloat(pitchSlider.value);
-      const selectedLang = languageSelect.value || 'ca-ES';
-      const MAX_RETRIES = 2;
-      let idx = initialParagraph;
-      let retries = 0;
-      let resumeChunkIndex = startProgress && Number.isFinite(startProgress.chunkIndex) && startProgress.chunkIndex > 0
-        ? Math.floor(startProgress.chunkIndex)
-        : 0;
-
-      paragraphEls.forEach(el => el.classList.remove('reading'));
-      saveReadingProgress(idx, resumeChunkIndex);
-
-      const playNextParagraph = () => {
-        if (!isSequentialReading) {
-          paragraphEls.forEach(el => el.classList.remove('reading'));
-          releaseWakeLock();
-          updatePauseButtonLabel();
-          return;
-        }
-        if (idx >= paragraphEls.length) {
-          idx = 0;
-          saveReadingProgress(0, 0);
-          paragraphEls.forEach(el => el.classList.remove('reading'));
-          setStatus('Reiniciant lectura...', false);
-          setTimeout(playNextParagraph, 180);
-          return;
-        }
-
-        const el = paragraphEls[idx];
-        const fullText = (el.textContent || '').trim();
-
-        paragraphEls.forEach(e => e.classList.remove('reading'));
-        el.classList.add('reading');
-        el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-        if (!fullText) {
-          idx += 1;
-          retries = 0;
-          resumeChunkIndex = 0;
-          saveReadingProgress(idx, resumeChunkIndex);
-          setTimeout(playNextParagraph, 50);
-          return;
-        }
-
-        const chunks = splitTextForTTS(fullText, 220);
-        let chunkIdx = Math.min(resumeChunkIndex, Math.max(0, chunks.length - 1));
-        resumeChunkIndex = 0;
-        saveReadingProgress(idx, chunkIdx);
-
-        const playNextChunk = () => {
-          if (!isSequentialReading) return;
-          if (chunkIdx >= chunks.length) {
-            retries = 0;
-            idx += 1;
-            saveReadingProgress(idx, 0);
-            setTimeout(playNextParagraph, 120);
-            return;
-          }
-
-          saveReadingProgress(idx, chunkIdx);
-
-          const utterance = new SpeechSynthesisUtterance(chunks[chunkIdx]);
-          utterance.rate = rate;
-          utterance.pitch = pitch;
-          utterance.lang = selectedLang;
-          if (voice) utterance.voice = voice;
-
-          utterance.onend = () => {
-            chunkIdx += 1;
-            setTimeout(playNextChunk, 80);
-          };
-
-          utterance.onerror = (event) => {
-            console.error('Error TTS al paràgraf', idx, event);
-            if (retries < MAX_RETRIES) {
-              retries += 1;
-              setStatus(`Error al paràgraf ${idx + 1}, reintentant (${retries}/${MAX_RETRIES})...`, true);
-              setTimeout(playNextChunk, 400);
-            } else {
-              retries = 0;
-              idx += 1;
-              saveReadingProgress(idx, 0);
-              setStatus(`Error al paràgraf ${idx}, passant al següent`, true);
-              setTimeout(playNextParagraph, 300);
-            }
-            updatePauseButtonLabel();
-          };
-
-          window.speechSynthesis.speak(utterance);
-        };
-
-        playNextChunk();
-      };
-
-      playNextParagraph();
+      speakFromCurrent();
     }
 
+    function goToSegment(index) {
+      if (!segments.length) return;
+      const clamped = Math.max(0, Math.min(segments.length - 1, index));
+      window.speechSynthesis.cancel();
+      currentChunkIndex = 0;
+
+      if (playSessionActive) {
+        speakSegment(clamped, 0);
+      } else {
+        updateActiveSegment(clamped);
+      }
+    }
+
+    function restartReading() {
+      if (!segments.length) return;
+      currentSegIndex = 0;
+      currentChunkIndex = 0;
+      window.speechSynthesis.cancel();
+      speakFromCurrent();
+    }
+
+    function stopReading() {
+      playSessionActive = false;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      releaseWakeLock();
+      segments.forEach(s => s.el.classList.remove('active'));
+      setStatus('Aturat', false);
+      updateToggleButton();
+    }
+
+    function testVoice() {
+      if (!('speechSynthesis' in window)) {
+        setStatus('Web Speech API no disponible', true);
+        return;
+      }
+
+      stopReading();
+
+      const rate = parseFloat(rateSlider.value);
+      const pitch = parseFloat(pitchSlider.value);
+      const voice = getSelectedVoice();
+      const phrases = [
+        { text: 'Aquesta es una prova de veu en catala: comprovem la velocitat, el to i la pronunciacio.', lang: 'ca-ES' },
+        { text: 'Esta es una prueba de voz en castellano: comprobamos la velocidad, el tono y la pronunciacion.', lang: 'es-ES' }
+      ];
+
+      let i = 0;
+      const speakNext = () => {
+        if (i >= phrases.length) {
+          setStatus('Prova de veu finalitzada', false);
+          return;
+        }
+        const utterance = new SpeechSynthesisUtterance(phrases[i].text);
+        utterance.rate = rate;
+        utterance.pitch = pitch;
+        utterance.lang = phrases[i].lang;
+        if (voice) utterance.voice = voice;
+        utterance.onend = () => {
+          i += 1;
+          setTimeout(speakNext, 250);
+        };
+        utterance.onerror = () => {
+          i += 1;
+          setTimeout(speakNext, 250);
+        };
+        window.speechSynthesis.speak(utterance);
+      };
+
+      setStatus('Reproduint prova de veu...', false);
+      speakNext();
+    }
+
+    // ---------- Text loading ----------
     async function cargarTexto() {
       if (!fitxer) {
-        subtitle.textContent = 'Falta fitxer TTS a la URL';
-        ttsTextContainer.innerHTML = '<div class="error-state">No s\'ha especificat cap fitxer TTS.</div>';
+        docTitle.textContent = 'Falta fitxer TTS a la URL';
+        readerContent.innerHTML = '<div class="error-state">No s\'ha especificat cap fitxer TTS.</div>';
         setStatus('Parametres invalids', true);
         return;
       }
@@ -1062,10 +1137,9 @@
 
       const textPath = tema ? adjustedRoot + '/' + tema + '/' + fitxer : adjustedRoot + '/' + fitxer;
       const fileNameNoExt = fitxer.replace(/\.[^/.]+$/, '') || 'tts';
-      infoLabel.textContent = fileNameNoExt;
-      subtitle.textContent = textPath;
+      docTitle.textContent = fileNameNoExt;
+      docTitle.title = textPath;
       currentDocRef = buildDocRef();
-      saveCurrentDocumentRef(currentDocRef);
 
       try {
         const res = await fetch(textPath + '?v=' + Date.now());
@@ -1075,23 +1149,118 @@
         loadedText = rawText.replace(/^\uFEFF/, '').trim();
 
         if (!loadedText) {
-          ttsTextContainer.innerHTML = '<div class="empty-state">El fitxer TTS esta buit.</div>';
+          readerContent.innerHTML = '<div class="empty-state">El fitxer TTS esta buit.</div>';
           setStatus('Fitxer buit', true);
           return;
         }
 
-        renderParagraphs(loadedText);
-        pendingResumeProgress = loadReadingProgressForCurrentDoc();
-        if (pendingResumeProgress) {
-          setStatus('Text carregat. Hi ha progress guardat al document.', false);
-        } else {
-          setStatus('Text carregat', false);
-        }
+        renderText(loadedText);
+        applyResumeProgress();
       } catch (error) {
         console.error(error);
-        ttsTextContainer.innerHTML = '<div class="error-state">Error carregant el fitxer TTS.<br>' + escapeHtml(textPath) + '</div>';
+        readerContent.innerHTML = '<div class="error-state">Error carregant el fitxer TTS.<br>' + escapeHtml(textPath) + '</div>';
         setStatus('Error de carrega', true);
       }
+    }
+
+    function applyResumeProgress() {
+      const saved = loadProgress();
+      if (saved && saved.segIndex < segments.length) {
+        currentSegIndex = saved.segIndex;
+        currentChunkIndex = saved.chunkIndex;
+        updateActiveSegment(currentSegIndex);
+        setStatus(`Text carregat. Progres guardat a la frase ${currentSegIndex + 1}.`, false);
+      } else {
+        currentSegIndex = 0;
+        currentChunkIndex = 0;
+        setStatus('Text carregat', false);
+      }
+      updateToggleButton();
+    }
+
+    // ---------- Modals ----------
+    function openModal(backdrop, modal) {
+      backdrop.classList.add('visible');
+      modal.classList.add('visible');
+    }
+
+    function closeModal(backdrop, modal) {
+      backdrop.classList.remove('visible');
+      modal.classList.remove('visible');
+    }
+
+    function initSettingsModal() {
+      settingsBtn.addEventListener('click', () => openModal(settingsBackdrop, settingsModal));
+      settingsCloseBtn.addEventListener('click', () => closeModal(settingsBackdrop, settingsModal));
+      settingsBackdrop.addEventListener('click', () => closeModal(settingsBackdrop, settingsModal));
+
+      rateSlider.addEventListener('input', () => {
+        const value = Number(rateSlider.value).toFixed(2);
+        rateValue.textContent = value;
+        saveSetting(STORAGE.rate, value);
+      });
+
+      pitchSlider.addEventListener('input', () => {
+        const value = Number(pitchSlider.value).toFixed(1);
+        pitchValue.textContent = value;
+        saveSetting(STORAGE.pitch, value);
+      });
+
+      languageSelect.addEventListener('change', () => {
+        languageValue.textContent = languageSelect.value || '-';
+        saveSetting(STORAGE.lang, languageSelect.value || '');
+        updateVoiceList();
+      });
+
+      voiceSelect.addEventListener('change', () => {
+        voiceValue.textContent = voiceSelect.value || '-';
+        saveSetting(STORAGE.voice, voiceSelect.value || '');
+      });
+
+      testVoiceBtn.addEventListener('click', testVoice);
+    }
+
+    function updatePasteApplyState() {
+      pasteApplyBtn.disabled = !pasteTextarea.value.trim();
+    }
+
+    function initPasteModal() {
+      pasteTextBtn.addEventListener('click', () => {
+        menuPanel.classList.remove('visible');
+        pasteTextarea.value = '';
+        updatePasteApplyState();
+        openModal(pasteBackdrop, pasteModal);
+        pasteTextarea.focus();
+      });
+
+      pasteCloseBtn.addEventListener('click', () => closeModal(pasteBackdrop, pasteModal));
+      pasteBackdrop.addEventListener('click', () => closeModal(pasteBackdrop, pasteModal));
+      pasteTextarea.addEventListener('input', updatePasteApplyState);
+
+      pasteFromClipboardBtn.addEventListener('click', async () => {
+        try {
+          const clipboardText = await navigator.clipboard.readText();
+          pasteTextarea.value = clipboardText;
+          updatePasteApplyState();
+          pasteTextarea.focus();
+        } catch (e) {
+          setStatus('No s\'ha pogut llegir el porta-retalls', true);
+        }
+      });
+
+      pasteApplyBtn.addEventListener('click', () => {
+        const newText = pasteTextarea.value.trim();
+        if (!newText) return;
+        stopReading();
+        loadedText = newText;
+        renderText(loadedText);
+        currentSegIndex = 0;
+        currentChunkIndex = 0;
+        localStorage.removeItem(STORAGE.progress);
+        setStatus('Text carregat manualment', false);
+        updateToggleButton();
+        closeModal(pasteBackdrop, pasteModal);
+      });
     }
 
     function initMenu() {
@@ -1131,140 +1300,9 @@
         }
       });
 
-      menuTornarBtn.addEventListener('click', () => {
-        if (window.history.length > 1) {
-          window.history.back();
-        } else {
-          window.location.href = 'leerrecursos.html';
-        }
-      });
-
-      menuIndexBtn.addEventListener('click', () => {
-        window.location.href = 'index.html';
-      });
-    }
-
-    function initCollapsibleCards() {
-      const collapsedState = loadCollapsedCardsState();
-
-      const bindCollapsible = (buttonEl, bodyEl) => {
-        if (!buttonEl || !bodyEl) return;
-
-        const stateKey = bodyEl.id || buttonEl.id;
-
-        const setCollapsed = (collapsed) => {
-          bodyEl.classList.toggle('collapsed', collapsed);
-          buttonEl.textContent = collapsed ? '+' : '-';
-          buttonEl.setAttribute('aria-expanded', String(!collapsed));
-
-          if (stateKey) {
-            collapsedState[stateKey] = collapsed;
-            saveCollapsedCardsState(collapsedState);
-          }
-        };
-
-        const shouldStartCollapsed = Boolean(collapsedState[stateKey]);
-        setCollapsed(shouldStartCollapsed);
-
-        buttonEl.addEventListener('click', () => {
-          const willCollapse = !bodyEl.classList.contains('collapsed');
-          setCollapsed(willCollapse);
-        });
-      };
-
-      bindCollapsible(readerInfoToggleBtn, readerInfoCardBody);
-      bindCollapsible(readerControlsToggleBtn, readerControlsCardBody);
-      bindCollapsible(readerActionsToggleBtn, readerActionsCardBody);
-    }
-
-    function initControls() {
-      rateSlider.addEventListener('input', () => {
-        const value = Number(rateSlider.value).toFixed(2);
-        rateValue.textContent = value;
-        saveSetting(STORAGE.rate, value);
-      });
-
-      pitchSlider.addEventListener('input', () => {
-        const value = Number(pitchSlider.value).toFixed(1);
-        pitchValue.textContent = value;
-        saveSetting(STORAGE.pitch, value);
-      });
-
-      languageSelect.addEventListener('change', () => {
-        languageValue.textContent = languageSelect.value || '-';
-        saveSetting(STORAGE.lang, languageSelect.value || '');
-        updateVoiceList();
-      });
-
-      voiceSelect.addEventListener('change', () => {
-        voiceValue.textContent = voiceSelect.value || '-';
-        saveSetting(STORAGE.voice, voiceSelect.value || '');
-      });
-
-      playAllBtn.addEventListener('click', () => {
-        const text = getCurrentText();
-        if (!text.trim()) {
-          setStatus('No hi ha text per reproduir', true);
-          return;
-        }
-        if (ttsTextContainer.contentEditable === 'true') {
-          loadedText = text;
-          renderParagraphs(loadedText);
-        }
-        const paragraphEls = Array.from(ttsTextContainer.querySelectorAll('.para-item'));
-        if (paragraphEls.length) {
-          speakByParagraphs(paragraphEls, pendingResumeProgress);
-          pendingResumeProgress = null;
-        } else {
-          speakSequentially(text);
-        }
-      });
-
-      playSelectionBtn.addEventListener('click', () => {
-        const selected = getSelectedTextFromContainer();
-        if (!selected) {
-          setStatus('Selecciona text dins del bloc per reproduir-lo', true);
-          return;
-        }
-        speakSequentially(selected);
-      });
-
-      pauseBtn.addEventListener('click', () => {
-        if (!('speechSynthesis' in window)) {
-          setStatus('Web Speech API no disponible', true);
-          return;
-        }
-
-        const synthesis = window.speechSynthesis;
-        if (synthesis.paused) {
-          synthesis.resume();
-          setStatus('Reproduint...', false);
-          requestWakeLock();
-        } else if (synthesis.speaking) {
-          synthesis.pause();
-          setStatus('En pausa', false);
-          releaseWakeLock();
-        } else {
-          setStatus('No hi ha reproduccio activa', true);
-        }
-        updatePauseButtonLabel();
-      });
-
-      prevBtn.addEventListener('click', () => {
-        jumpToParagraph(-1);
-      });
-
-      nextBtn.addEventListener('click', () => {
-        jumpToParagraph(1);
-      });
-
-      stopBtn.addEventListener('click', () => {
-        stopSpeaking();
-      });
-
       copyTextBtn.addEventListener('click', async () => {
-        const text = getCurrentText();
-        if (!text.trim()) {
+        const text = loadedText.trim();
+        if (!text) {
           setStatus('No hi ha text per copiar', true);
           return;
         }
@@ -1285,16 +1323,60 @@
         } catch (e) {
           setStatus('Error en copiar', true);
         }
+        menuPanel.classList.remove('visible');
       });
 
-      clearTextBtn.addEventListener('click', () => {
-        stopSpeaking();
-        loadedText = '';
-        ttsTextContainer.innerHTML = '';
-        ttsTextContainer.contentEditable = 'true';
-        ttsTextContainer.focus();
-        setStatus('Pots enganxar o escriure text nou', false);
-        updatePauseButtonLabel();
+      menuTornarBtn.addEventListener('click', () => {
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = 'leerrecursos.html';
+        }
+      });
+
+      menuIndexBtn.addEventListener('click', () => {
+        window.location.href = 'index.html';
+      });
+    }
+
+    function initControls() {
+      toggleBtn.addEventListener('click', onTogglePlay);
+      prevBtn.addEventListener('click', () => goToSegment(currentSegIndex - 1));
+      nextBtn.addEventListener('click', () => goToSegment(currentSegIndex + 1));
+      restartBtn.addEventListener('click', restartReading);
+      hideControlsBtn.addEventListener('click', () => setControlsHidden(true));
+      showControlsBtn.addEventListener('click', () => setControlsHidden(false));
+    }
+
+    function setControlsHidden(hidden) {
+      appRoot.classList.toggle('controls-hidden', hidden);
+    }
+
+    function initKeyboardShortcuts() {
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || e.target.isContentEditable) return;
+
+        switch (e.code) {
+          case 'Space':
+            e.preventDefault();
+            onTogglePlay();
+            break;
+          case 'ArrowRight':
+            goToSegment(currentSegIndex + 1);
+            break;
+          case 'ArrowLeft':
+            goToSegment(currentSegIndex - 1);
+            break;
+          case 'Home':
+            restartReading();
+            break;
+          case 'Escape':
+            stopReading();
+            break;
+          default:
+            break;
+        }
       });
     }
 
@@ -1304,24 +1386,28 @@
       login.checkUserAuth(userGuid, userPass, login.ROLES.VIP);
 
       initMenu();
-      initCollapsibleCards();
-      loadSavedSettings();
+      initSettingsModal();
+      initPasteModal();
+      initControls();
+      initKeyboardShortcuts();
+      loadSavedSliderSettings();
+
       if ('speechSynthesis' in window) {
         loadVoices();
       } else {
         setStatus('Web Speech API no disponible', true);
       }
-      initControls();
-      updatePauseButtonLabel();
+
+      updateToggleButton();
       cargarTexto();
     }, { once: true });
 
     window.addEventListener('beforeunload', () => {
-      stopSpeaking();
+      stopReading();
     });
 
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && isSequentialReading) {
+      if (!document.hidden && playSessionActive) {
         requestWakeLock();
       }
     });

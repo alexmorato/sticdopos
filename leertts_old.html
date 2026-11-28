@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-TZKHF359');</script>
+  <!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lector TTS - sTIC d'Opos</title>
+  <link rel="icon" type="image/png" sizes="16x16" href="images/icons/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/icons/favicon-32x32.png">
+  <link rel="icon" href="images/icons/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icons/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="images/icons/android-chrome-512x512.png">
+
+  <script src="assets/js/login.js"></script>
+  <script src="assets/js/localstorage-utils.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0b1020;
+      color: #e7ecff;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      padding-top: 36px;
+    }
+
+    .card {
+      background: #141a2a;
+      border: 2px solid #27304a;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-body {
+      margin-top: 10px;
+    }
+
+    .card-body.collapsed {
+      display: none;
+    }
+
+    .collapse-btn {
+      border: 1px solid #3a4a6a;
+      background: #27304a;
+      color: #e7ecff;
+      border-radius: 8px;
+      padding: 6px 10px;
+      min-width: 40px;
+      cursor: pointer;
+      font-weight: 700;
+      line-height: 1;
+      transition: background 0.2s;
+    }
+
+    .collapse-btn:hover {
+      background: #3a4a6a;
+    }
+
+    .title {
+      font-size: 1.5rem;
+      color: #6ae0a7;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      color: #a0a8c0;
+      font-size: 0.95rem;
+    }
+
+    .status {
+      margin-top: 10px;
+      display: inline-block;
+      background: #27304a;
+      color: #e7ecff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .control-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 70px;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .control-row label {
+      font-weight: 600;
+      color: #c6cee7;
+    }
+
+    .control-row input[type="range"],
+    .control-row select {
+      width: 100%;
+      background: #0b1020;
+      color: #e7ecff;
+      border: 1px solid #27304a;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .control-value {
+      text-align: right;
+      color: #a0a8c0;
+      font-weight: 600;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.2s;
+      color: #e7ecff;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-play {
+      background: #2aebad;
+      color: #032217;
+    }
+
+    .btn-play:hover {
+      background: #21c08d;
+    }
+
+    .btn-neutral {
+      background: #27304a;
+    }
+
+    .btn-neutral:hover {
+      background: #3a4a6a;
+    }
+
+    .btn-warn {
+      background: #8a2a2a;
+    }
+
+    .btn-warn:hover {
+      background: #aa3a3a;
+    }
+
+    .text-block {
+      white-space: pre-wrap;
+      line-height: 1.55;
+      font-size: 1rem;
+      color: #e7ecff;
+      background: #0b1020;
+      border: 1px solid #27304a;
+      border-radius: 10px;
+      padding: 16px;
+      max-height: 62vh;
+      overflow: auto;
+    }
+
+    .text-toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .btn-text-action {
+      border: none;
+      border-radius: 7px;
+      padding: 7px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.2s;
+      color: #e7ecff;
+      background: #27304a;
+    }
+
+    .btn-text-action:hover {
+      background: #3a4a6a;
+      transform: translateY(-1px);
+    }
+
+    .text-block[contenteditable="true"] {
+      border-color: #4a5a8a;
+      caret-color: #6ae0a7;
+      outline: none;
+      background: #0f1628;
+    }
+
+    .para-item {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 2px solid transparent;
+      margin-bottom: 6px;
+      white-space: pre-wrap;
+      transition: background 0.25s, border-color 0.25s;
+    }
+
+    .para-item.reading {
+      background: #162b20;
+      border-color: #2aebad;
+    }
+
+    .empty-state,
+    .error-state {
+      text-align: center;
+      color: #a0a8c0;
+      padding: 30px 12px;
+    }
+
+    .error-state {
+      color: #ff8b8b;
+    }
+
+    .info-label {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 999;
+      background: #27304a;
+      color: #e7ecff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      opacity: 0.9;
+      max-width: 60vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .menu-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      background: #2aebad;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      z-index: 1000;
+      transition: all 0.3s;
+      box-shadow: 0 4px 12px rgba(42, 235, 173, 0.3);
+    }
+
+    .menu-btn:hover {
+      background: #21c08d;
+      transform: scale(1.05);
+    }
+
+    .menu-btn span {
+      width: 28px;
+      height: 3px;
+      background: #032217;
+      border-radius: 2px;
+    }
+
+    .menu-panel {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #141a2a;
+      border: 2px solid #27304a;
+      border-radius: 12px;
+      padding: 15px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 1001;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+      min-width: 190px;
+    }
+
+    .menu-panel.visible {
+      display: flex;
+    }
+
+    .menu-close-btn,
+    .btn-fullscreen,
+    .btn-menu-tornar {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #e7ecff;
+      transition: all 0.2s;
+    }
+
+    .menu-close-btn {
+      background: #2aebad;
+      color: #032217;
+      font-weight: 700;
+    }
+
+    .menu-close-btn:hover {
+      background: #21c08d;
+    }
+
+    .btn-fullscreen {
+      background: #2a5f8a;
+    }
+
+    .btn-fullscreen:hover {
+      background: #3a7faa;
+    }
+
+    .btn-menu-tornar {
+      background: #27304a;
+    }
+
+    .btn-menu-tornar:hover {
+      background: #3a4a6a;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 12px;
+      }
+
+      .page {
+        padding-top: 24px;
+      }
+
+      .control-row {
+        grid-template-columns: 1fr;
+      }
+
+      .control-value {
+        text-align: left;
+      }
+
+      .menu-btn {
+        width: 45px;
+        height: 45px;
+        top: 15px;
+        right: 15px;
+      }
+
+      .menu-btn span {
+        width: 24px;
+      }
+
+      .menu-panel {
+        top: 15px;
+        right: 15px;
+        min-width: 150px;
+      }
+
+      .info-label {
+        top: 15px;
+        left: 15px;
+        max-width: calc(100vw - 80px);
+        font-size: 0.86rem;
+      }
+
+      .btn {
+        flex: 1 1 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TZKHF359"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <button class="menu-btn" id="menuBtn" aria-label="Menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <div class="menu-panel" id="menuPanel">
+    <button class="menu-close-btn" id="menuCloseBtn">☰ Tancar</button>
+    <button class="btn-fullscreen" id="fullscreenBtn">⛶ Pantalla completa</button>
+    <button class="btn-menu-tornar" id="menuTornarBtn">⬅️ Tornar</button>
+    <button class="btn-menu-tornar" id="menuIndexBtn">👨‍💻 Menu</button>
+  </div>
+
+  <div id="infoLabel" class="info-label">fitxer tts</div>
+
+  <div class="page">
+    <section class="card card-collapsible" id="readerInfoCard">
+      <div class="card-header">
+        <div class="title">Lector de text TTS</div>
+        <button class="collapse-btn" id="readerInfoToggleBtn" type="button" aria-expanded="true" aria-controls="readerInfoCardBody">-</button>
+      </div>
+      <div class="card-body" id="readerInfoCardBody">
+        <div class="subtitle" id="subtitle">Preparant fitxer...</div>
+        <div class="status" id="statusMsg">Esperant</div>
+      </div>
+    </section>
+
+    <section class="card card-collapsible" id="readerControlsCard">
+      <div class="card-header">
+        <div class="title">Controls TTS</div>
+        <button class="collapse-btn" id="readerControlsToggleBtn" type="button" aria-expanded="true" aria-controls="readerControlsCardBody">-</button>
+      </div>
+      <div class="card-body" id="readerControlsCardBody">
+        <div class="controls-grid">
+          <div class="control-row">
+            <label for="languageSelect">Idioma</label>
+            <select id="languageSelect"></select>
+            <span class="control-value" id="languageValue">-</span>
+          </div>
+
+          <div class="control-row">
+            <label for="voiceSelect">Veu</label>
+            <select id="voiceSelect"></select>
+            <span class="control-value" id="voiceValue">-</span>
+          </div>
+
+          <div class="control-row">
+            <label for="rateSlider">Velocitat</label>
+            <input type="range" id="rateSlider" min="0.5" max="2" step="0.05" value="1">
+            <span class="control-value" id="rateValue">1.00</span>
+          </div>
+
+          <div class="control-row">
+            <label for="pitchSlider">To</label>
+            <input type="range" id="pitchSlider" min="0" max="2" step="0.1" value="1">
+            <span class="control-value" id="pitchValue">1.0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card card-collapsible" id="readerActionsCard">
+      <div class="card-header">
+        <div class="title">Accions lectura</div>
+        <button class="collapse-btn" id="readerActionsToggleBtn" type="button" aria-expanded="true" aria-controls="readerActionsCardBody">-</button>
+      </div>
+      <div class="card-body" id="readerActionsCardBody">
+        <div class="btn-row">
+          <button class="btn btn-play" id="playAllBtn">▶ Reproduir tot</button>
+          <button class="btn btn-neutral" id="playSelectionBtn">▶ Reproduir seleccio</button>
+          <button class="btn btn-neutral" id="pauseBtn">⏸ Pausa</button>
+          <button class="btn btn-neutral" id="prevBtn">⏮ Anterior</button>
+          <button class="btn btn-neutral" id="nextBtn">⏭ Seguent</button>
+          <button class="btn btn-warn" id="stopBtn">⏹ Aturar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="text-toolbar">
+        <button class="btn-text-action" id="copyTextBtn">📋 Copiar text</button>
+        <button class="btn-text-action" id="clearTextBtn">🗑️ Esborrar</button>
+      </div>
+      <div class="text-block" id="ttsTextContainer">
+        <div class="empty-state">Carregant contingut...</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE = {
+      rate: LS_KEYS.TTS_RATE,
+      pitch: LS_KEYS.TTS_PITCH,
+      lang: LS_KEYS.TTS_LANG,
+      voice: LS_KEYS.TTS_VOICE,
+      docRef: LS_KEYS.TTS_DOC_REF,
+      progress: LS_KEYS.TTS_PROGRESS,
+      collapsedCards: LS_KEYS.TTS_COLLAPSED_CARDS
+    };
+
+    const statusMsg = document.getElementById('statusMsg');
+    const subtitle = document.getElementById('subtitle');
+    const ttsTextContainer = document.getElementById('ttsTextContainer');
+
+    const languageSelect = document.getElementById('languageSelect');
+    const voiceSelect = document.getElementById('voiceSelect');
+    const languageValue = document.getElementById('languageValue');
+    const voiceValue = document.getElementById('voiceValue');
+
+    const rateSlider = document.getElementById('rateSlider');
+    const pitchSlider = document.getElementById('pitchSlider');
+    const rateValue = document.getElementById('rateValue');
+    const pitchValue = document.getElementById('pitchValue');
+
+    const playAllBtn = document.getElementById('playAllBtn');
+    const playSelectionBtn = document.getElementById('playSelectionBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const copyTextBtn = document.getElementById('copyTextBtn');
+    const clearTextBtn = document.getElementById('clearTextBtn');
+
+    const menuBtn = document.getElementById('menuBtn');
+    const menuPanel = document.getElementById('menuPanel');
+    const menuCloseBtn = document.getElementById('menuCloseBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const menuTornarBtn = document.getElementById('menuTornarBtn');
+    const menuIndexBtn = document.getElementById('menuIndexBtn');
+    const infoLabel = document.getElementById('infoLabel');
+    const readerInfoToggleBtn = document.getElementById('readerInfoToggleBtn');
+    const readerControlsToggleBtn = document.getElementById('readerControlsToggleBtn');
+    const readerActionsToggleBtn = document.getElementById('readerActionsToggleBtn');
+    const readerInfoCardBody = document.getElementById('readerInfoCardBody');
+    const readerControlsCardBody = document.getElementById('readerControlsCardBody');
+    const readerActionsCardBody = document.getElementById('readerActionsCardBody');
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const root = urlParams.get('root') || 'apunts_new';
+    const tema = urlParams.get('tema') || '';
+    const fitxer = urlParams.get('fitxer') || '';
+
+    let loadedText = '';
+    let voices = [];
+    let isSequentialReading = false;
+    let wakeLockSentinel = null;
+    let currentDocRef = '';
+    let pendingResumeProgress = null;
+
+    function updatePauseButtonLabel() {
+      if (!pauseBtn) return;
+      const synthesis = window.speechSynthesis;
+      const isPaused = synthesis && synthesis.paused;
+      pauseBtn.textContent = isPaused ? '▶ Continuar' : '⏸ Pausa';
+    }
+
+    function getReadableParagraphElements() {
+      return Array.from(ttsTextContainer.querySelectorAll('.para-item'));
+    }
+
+    function jumpToParagraph(offset) {
+      const paragraphEls = getReadableParagraphElements();
+      if (!paragraphEls.length) {
+        setStatus('No hi ha paragrafes per navegar', true);
+        return;
+      }
+
+      const saved = loadReadingProgressForCurrentDoc();
+      const currentParagraph = saved && Number.isFinite(saved.paragraphIndex) ? saved.paragraphIndex : 0;
+      const targetParagraph = Math.min(paragraphEls.length - 1, Math.max(0, currentParagraph + offset));
+
+      saveReadingProgress(targetParagraph, 0);
+      stopSpeaking();
+      updatePauseButtonLabel();
+      speakByParagraphs(paragraphEls, { paragraphIndex: targetParagraph, chunkIndex: 0 });
+      pendingResumeProgress = null;
+    }
+
+    function buildDocRef() {
+      return 'root=' + root + '&tema=' + tema + '&fitxer=' + fitxer;
+    }
+
+    function saveCurrentDocumentRef(docRef) {
+      if (!docRef) return;
+      saveSetting(STORAGE.docRef, docRef);
+    }
+
+    function saveReadingProgress(paragraphIndex, chunkIndex) {
+      if (!currentDocRef) return;
+      const safeParagraph = Number.isFinite(paragraphIndex) ? Math.max(0, Math.floor(paragraphIndex)) : 0;
+      const safeChunk = Number.isFinite(chunkIndex) ? Math.max(0, Math.floor(chunkIndex)) : 0;
+      const payload = {
+        docRef: currentDocRef,
+        paragraphIndex: safeParagraph,
+        chunkIndex: safeChunk,
+        updatedAt: Date.now()
+      };
+      saveSetting(STORAGE.progress, JSON.stringify(payload));
+    }
+
+    function loadReadingProgressForCurrentDoc() {
+      if (!currentDocRef) return null;
+      try {
+        const raw = localStorage.getItem(STORAGE.progress);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || parsed.docRef !== currentDocRef) return null;
+
+        const paragraphIndex = Number(parsed.paragraphIndex);
+        const chunkIndex = Number(parsed.chunkIndex);
+        if (!Number.isFinite(paragraphIndex) || paragraphIndex < 0) return null;
+
+        return {
+          paragraphIndex: Math.floor(paragraphIndex),
+          chunkIndex: Number.isFinite(chunkIndex) && chunkIndex >= 0 ? Math.floor(chunkIndex) : 0
+        };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function clearReadingProgressForCurrentDoc() {
+      if (!currentDocRef) return;
+      const progress = loadReadingProgressForCurrentDoc();
+      if (progress) {
+        localStorage.removeItem(STORAGE.progress);
+      }
+    }
+
+    function loadCollapsedCardsState() {
+      try {
+        const raw = localStorage.getItem(STORAGE.collapsedCards);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+        return parsed;
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveCollapsedCardsState(state) {
+      if (!state || typeof state !== 'object') return;
+      saveSetting(STORAGE.collapsedCards, JSON.stringify(state));
+    }
+
+    async function requestWakeLock() {
+      if (!("wakeLock" in navigator)) return;
+      try {
+        if (!wakeLockSentinel) {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+          wakeLockSentinel.addEventListener('release', () => {
+            wakeLockSentinel = null;
+          });
+        }
+      } catch (err) {
+        console.warn('Wake Lock no disponible:', err);
+      }
+    }
+
+    async function releaseWakeLock() {
+      if (!wakeLockSentinel) return;
+      try {
+        await wakeLockSentinel.release();
+      } catch (err) {
+        console.warn('No s\'ha pogut alliberar Wake Lock:', err);
+      } finally {
+        wakeLockSentinel = null;
+      }
+    }
+
+    function setStatus(text, isError) {
+      statusMsg.textContent = text;
+      statusMsg.style.background = isError ? '#8a2a2a' : '#27304a';
+    }
+
+    function stopSpeaking() {
+      isSequentialReading = false;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      releaseWakeLock();
+      ttsTextContainer.querySelectorAll('.para-item.reading').forEach(el => el.classList.remove('reading'));
+      setStatus('Aturat', false);
+      updatePauseButtonLabel();
+    }
+
+    function splitTextForTTS(text, maxLen) {
+      const normalized = text.replace(/\s+/g, ' ').trim();
+      if (!normalized) return [];
+
+      const sentences = normalized.split(/(?<=[.!?])\s+/);
+      const chunks = [];
+      let buffer = '';
+
+      for (const sentence of sentences) {
+        if ((buffer + ' ' + sentence).trim().length <= maxLen) {
+          buffer = (buffer + ' ' + sentence).trim();
+          continue;
+        }
+
+        if (buffer) {
+          chunks.push(buffer);
+          buffer = '';
+        }
+
+        if (sentence.length <= maxLen) {
+          buffer = sentence;
+          continue;
+        }
+
+        let start = 0;
+        while (start < sentence.length) {
+          chunks.push(sentence.slice(start, start + maxLen));
+          start += maxLen;
+        }
+      }
+
+      if (buffer) chunks.push(buffer);
+      return chunks;
+    }
+
+    function getSelectedVoice() {
+      const selectedName = voiceSelect.value;
+      if (!selectedName) return null;
+      return voices.find(v => v.name === selectedName) || null;
+    }
+
+    function speakSequentially(text) {
+      if (!('speechSynthesis' in window)) {
+        setStatus('Web Speech API no disponible al navegador', true);
+        return;
+      }
+
+      const chunks = splitTextForTTS(text, 220);
+      if (!chunks.length) {
+        setStatus('No hi ha text per reproduir', true);
+        return;
+      }
+
+      stopSpeaking();
+      isSequentialReading = true;
+      requestWakeLock();
+      setStatus('Reproduint...', false);
+      updatePauseButtonLabel();
+
+      let idx = 0;
+      const voice = getSelectedVoice();
+      const rate = parseFloat(rateSlider.value);
+      const pitch = parseFloat(pitchSlider.value);
+      const selectedLang = languageSelect.value || 'ca-ES';
+
+      const playNext = () => {
+        if (!isSequentialReading) return;
+        if (idx >= chunks.length) {
+          idx = 0;
+          setStatus('Reiniciant lectura...', false);
+          setTimeout(playNext, 180);
+          return;
+        }
+
+        const utterance = new SpeechSynthesisUtterance(chunks[idx]);
+        utterance.rate = rate;
+        utterance.pitch = pitch;
+        utterance.lang = selectedLang;
+        if (voice) utterance.voice = voice;
+
+        utterance.onend = () => {
+          idx += 1;
+          setTimeout(playNext, 120);
+        };
+
+        utterance.onerror = (event) => {
+          console.error('Error TTS:', event);
+          isSequentialReading = false;
+          releaseWakeLock();
+          setStatus('Error en reproduccio TTS', true);
+          updatePauseButtonLabel();
+        };
+
+        window.speechSynthesis.speak(utterance);
+      };
+
+      playNext();
+    }
+
+    function saveSetting(key, value) {
+      localStorage.setItem(key, String(value));
+    }
+
+    function loadSavedSettings() {
+      const savedRate = localStorage.getItem(STORAGE.rate);
+      const savedPitch = localStorage.getItem(STORAGE.pitch);
+      if (savedRate) rateSlider.value = savedRate;
+      if (savedPitch) pitchSlider.value = savedPitch;
+
+      rateValue.textContent = Number(rateSlider.value).toFixed(2);
+      pitchValue.textContent = Number(pitchSlider.value).toFixed(1);
+    }
+
+    function updateLanguageList() {
+      const langs = Array.from(new Set(voices.map(v => v.lang))).sort((a, b) => a.localeCompare(b));
+      languageSelect.innerHTML = '';
+
+      if (!langs.length) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'Sense idiomes detectats';
+        languageSelect.appendChild(opt);
+        languageValue.textContent = '-';
+        return;
+      }
+
+      langs.forEach(lang => {
+        const opt = document.createElement('option');
+        opt.value = lang;
+        opt.textContent = lang;
+        languageSelect.appendChild(opt);
+      });
+
+      const preferred = localStorage.getItem(STORAGE.lang);
+      const hasPreferred = preferred && langs.includes(preferred);
+      const fallback = langs.find(l => l.startsWith('ca')) || langs.find(l => l.startsWith('es')) || langs[0];
+
+      languageSelect.value = hasPreferred ? preferred : fallback;
+      languageValue.textContent = languageSelect.value || '-';
+      saveSetting(STORAGE.lang, languageSelect.value || '');
+    }
+
+    function updateVoiceList() {
+      const selectedLang = languageSelect.value;
+      const filtered = voices.filter(v => !selectedLang || v.lang === selectedLang);
+      voiceSelect.innerHTML = '';
+
+      if (!filtered.length) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'Sense veus disponibles';
+        voiceSelect.appendChild(opt);
+        voiceValue.textContent = '-';
+        return;
+      }
+
+      filtered.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v.name;
+        opt.textContent = v.name + ' (' + v.lang + ')';
+        voiceSelect.appendChild(opt);
+      });
+
+      const preferred = localStorage.getItem(STORAGE.voice);
+      const hasPreferred = preferred && filtered.some(v => v.name === preferred);
+      const defaultVoice = filtered.find(v => v.default) || filtered[0];
+      voiceSelect.value = hasPreferred ? preferred : defaultVoice.name;
+      voiceValue.textContent = voiceSelect.value || '-';
+      saveSetting(STORAGE.voice, voiceSelect.value || '');
+    }
+
+    function loadVoices() {
+      const assign = () => {
+        voices = window.speechSynthesis.getVoices();
+        updateLanguageList();
+        updateVoiceList();
+      };
+
+      assign();
+      window.speechSynthesis.onvoiceschanged = assign;
+    }
+
+    function getSelectedTextFromContainer() {
+      const selection = window.getSelection();
+      if (!selection || selection.rangeCount === 0) return '';
+      const selected = selection.toString().trim();
+      if (!selected) return '';
+
+      const range = selection.getRangeAt(0);
+      const containerNode = ttsTextContainer;
+      if (!containerNode.contains(range.commonAncestorContainer)) return '';
+      return selected;
+    }
+
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function getCurrentText() {
+      if (ttsTextContainer.contentEditable === 'true') {
+        return (ttsTextContainer.innerText || ttsTextContainer.textContent || '').trim();
+      }
+      const paras = ttsTextContainer.querySelectorAll('.para-item');
+      if (paras.length) {
+        return Array.from(paras).map(p => p.textContent).join('\n\n');
+      }
+      return loadedText;
+    }
+
+    function renderParagraphs(text) {
+      const paras = text.split(/\n+/).map(p => p.trim()).filter(p => p);
+      if (!paras.length) {
+        ttsTextContainer.innerHTML = '<div class="empty-state">El fitxer TTS esta buit.</div>';
+        return;
+      }
+      ttsTextContainer.contentEditable = 'false';
+      ttsTextContainer.innerHTML = paras
+        .map((p, i) => `<div class="para-item" data-para-index="${i}">${escapeHtml(p)}</div>`)
+        .join('');
+    }
+
+    function speakByParagraphs(paragraphEls, startProgress) {
+      if (!('speechSynthesis' in window)) {
+        setStatus('Web Speech API no disponible', true);
+        return;
+      }
+      if (!paragraphEls || !paragraphEls.length) {
+        setStatus('No hi ha paragrafes per reproduir', true);
+        return;
+      }
+
+      const initialParagraph = startProgress && Number.isFinite(startProgress.paragraphIndex)
+        ? Math.max(0, Math.min(paragraphEls.length - 1, Math.floor(startProgress.paragraphIndex)))
+        : 0;
+
+      stopSpeaking();
+      isSequentialReading = true;
+      requestWakeLock();
+      setStatus('Reproduint...', false);
+      updatePauseButtonLabel();
+
+      const voice = getSelectedVoice();
+      const rate = parseFloat(rateSlider.value);
+      const pitch = parseFloat(pitchSlider.value);
+      const selectedLang = languageSelect.value || 'ca-ES';
+      const MAX_RETRIES = 2;
+      let idx = initialParagraph;
+      let retries = 0;
+      let resumeChunkIndex = startProgress && Number.isFinite(startProgress.chunkIndex) && startProgress.chunkIndex > 0
+        ? Math.floor(startProgress.chunkIndex)
+        : 0;
+
+      paragraphEls.forEach(el => el.classList.remove('reading'));
+      saveReadingProgress(idx, resumeChunkIndex);
+
+      const playNextParagraph = () => {
+        if (!isSequentialReading) {
+          paragraphEls.forEach(el => el.classList.remove('reading'));
+          releaseWakeLock();
+          updatePauseButtonLabel();
+          return;
+        }
+        if (idx >= paragraphEls.length) {
+          idx = 0;
+          saveReadingProgress(0, 0);
+          paragraphEls.forEach(el => el.classList.remove('reading'));
+          setStatus('Reiniciant lectura...', false);
+          setTimeout(playNextParagraph, 180);
+          return;
+        }
+
+        const el = paragraphEls[idx];
+        const fullText = (el.textContent || '').trim();
+
+        paragraphEls.forEach(e => e.classList.remove('reading'));
+        el.classList.add('reading');
+        el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        if (!fullText) {
+          idx += 1;
+          retries = 0;
+          resumeChunkIndex = 0;
+          saveReadingProgress(idx, resumeChunkIndex);
+          setTimeout(playNextParagraph, 50);
+          return;
+        }
+
+        const chunks = splitTextForTTS(fullText, 220);
+        let chunkIdx = Math.min(resumeChunkIndex, Math.max(0, chunks.length - 1));
+        resumeChunkIndex = 0;
+        saveReadingProgress(idx, chunkIdx);
+
+        const playNextChunk = () => {
+          if (!isSequentialReading) return;
+          if (chunkIdx >= chunks.length) {
+            retries = 0;
+            idx += 1;
+            saveReadingProgress(idx, 0);
+            setTimeout(playNextParagraph, 120);
+            return;
+          }
+
+          saveReadingProgress(idx, chunkIdx);
+
+          const utterance = new SpeechSynthesisUtterance(chunks[chunkIdx]);
+          utterance.rate = rate;
+          utterance.pitch = pitch;
+          utterance.lang = selectedLang;
+          if (voice) utterance.voice = voice;
+
+          utterance.onend = () => {
+            chunkIdx += 1;
+            setTimeout(playNextChunk, 80);
+          };
+
+          utterance.onerror = (event) => {
+            console.error('Error TTS al paràgraf', idx, event);
+            if (retries < MAX_RETRIES) {
+              retries += 1;
+              setStatus(`Error al paràgraf ${idx + 1}, reintentant (${retries}/${MAX_RETRIES})...`, true);
+              setTimeout(playNextChunk, 400);
+            } else {
+              retries = 0;
+              idx += 1;
+              saveReadingProgress(idx, 0);
+              setStatus(`Error al paràgraf ${idx}, passant al següent`, true);
+              setTimeout(playNextParagraph, 300);
+            }
+            updatePauseButtonLabel();
+          };
+
+          window.speechSynthesis.speak(utterance);
+        };
+
+        playNextChunk();
+      };
+
+      playNextParagraph();
+    }
+
+    async function cargarTexto() {
+      if (!fitxer) {
+        subtitle.textContent = 'Falta fitxer TTS a la URL';
+        ttsTextContainer.innerHTML = '<div class="error-state">No s\'ha especificat cap fitxer TTS.</div>';
+        setStatus('Parametres invalids', true);
+        return;
+      }
+
+      let adjustedRoot = root;
+      if (location.pathname.includes('/opos/') && root.startsWith('opos/')) {
+        adjustedRoot = root.substring(5);
+      }
+
+      const textPath = tema ? adjustedRoot + '/' + tema + '/' + fitxer : adjustedRoot + '/' + fitxer;
+      const fileNameNoExt = fitxer.replace(/\.[^/.]+$/, '') || 'tts';
+      infoLabel.textContent = fileNameNoExt;
+      subtitle.textContent = textPath;
+      currentDocRef = buildDocRef();
+      saveCurrentDocumentRef(currentDocRef);
+
+      try {
+        const res = await fetch(textPath + '?v=' + Date.now());
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+
+        const rawText = await res.text();
+        loadedText = rawText.replace(/^\uFEFF/, '').trim();
+
+        if (!loadedText) {
+          ttsTextContainer.innerHTML = '<div class="empty-state">El fitxer TTS esta buit.</div>';
+          setStatus('Fitxer buit', true);
+          return;
+        }
+
+        renderParagraphs(loadedText);
+        pendingResumeProgress = loadReadingProgressForCurrentDoc();
+        if (pendingResumeProgress) {
+          setStatus('Text carregat. Hi ha progress guardat al document.', false);
+        } else {
+          setStatus('Text carregat', false);
+        }
+      } catch (error) {
+        console.error(error);
+        ttsTextContainer.innerHTML = '<div class="error-state">Error carregant el fitxer TTS.<br>' + escapeHtml(textPath) + '</div>';
+        setStatus('Error de carrega', true);
+      }
+    }
+
+    function initMenu() {
+      menuBtn.addEventListener('click', () => {
+        menuPanel.classList.toggle('visible');
+      });
+
+      menuCloseBtn.addEventListener('click', () => {
+        menuPanel.classList.remove('visible');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!menuPanel.contains(e.target) && !menuBtn.contains(e.target)) {
+          menuPanel.classList.remove('visible');
+        }
+      });
+
+      fullscreenBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().then(() => {
+            fullscreenBtn.textContent = '⛶ Sortir pantalla completa';
+            menuPanel.classList.remove('visible');
+          }).catch(err => {
+            console.error('Error al activar fullscreen:', err);
+          });
+        } else {
+          document.exitFullscreen().then(() => {
+            fullscreenBtn.textContent = '⛶ Pantalla completa';
+            menuPanel.classList.remove('visible');
+          });
+        }
+      });
+
+      document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement) {
+          fullscreenBtn.textContent = '⛶ Pantalla completa';
+        }
+      });
+
+      menuTornarBtn.addEventListener('click', () => {
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = 'leerrecursos.html';
+        }
+      });
+
+      menuIndexBtn.addEventListener('click', () => {
+        window.location.href = 'index.html';
+      });
+    }
+
+    function initCollapsibleCards() {
+      const collapsedState = loadCollapsedCardsState();
+
+      const bindCollapsible = (buttonEl, bodyEl) => {
+        if (!buttonEl || !bodyEl) return;
+
+        const stateKey = bodyEl.id || buttonEl.id;
+
+        const setCollapsed = (collapsed) => {
+          bodyEl.classList.toggle('collapsed', collapsed);
+          buttonEl.textContent = collapsed ? '+' : '-';
+          buttonEl.setAttribute('aria-expanded', String(!collapsed));
+
+          if (stateKey) {
+            collapsedState[stateKey] = collapsed;
+            saveCollapsedCardsState(collapsedState);
+          }
+        };
+
+        const shouldStartCollapsed = Boolean(collapsedState[stateKey]);
+        setCollapsed(shouldStartCollapsed);
+
+        buttonEl.addEventListener('click', () => {
+          const willCollapse = !bodyEl.classList.contains('collapsed');
+          setCollapsed(willCollapse);
+        });
+      };
+
+      bindCollapsible(readerInfoToggleBtn, readerInfoCardBody);
+      bindCollapsible(readerControlsToggleBtn, readerControlsCardBody);
+      bindCollapsible(readerActionsToggleBtn, readerActionsCardBody);
+    }
+
+    function initControls() {
+      rateSlider.addEventListener('input', () => {
+        const value = Number(rateSlider.value).toFixed(2);
+        rateValue.textContent = value;
+        saveSetting(STORAGE.rate, value);
+      });
+
+      pitchSlider.addEventListener('input', () => {
+        const value = Number(pitchSlider.value).toFixed(1);
+        pitchValue.textContent = value;
+        saveSetting(STORAGE.pitch, value);
+      });
+
+      languageSelect.addEventListener('change', () => {
+        languageValue.textContent = languageSelect.value || '-';
+        saveSetting(STORAGE.lang, languageSelect.value || '');
+        updateVoiceList();
+      });
+
+      voiceSelect.addEventListener('change', () => {
+        voiceValue.textContent = voiceSelect.value || '-';
+        saveSetting(STORAGE.voice, voiceSelect.value || '');
+      });
+
+      playAllBtn.addEventListener('click', () => {
+        const text = getCurrentText();
+        if (!text.trim()) {
+          setStatus('No hi ha text per reproduir', true);
+          return;
+        }
+        if (ttsTextContainer.contentEditable === 'true') {
+          loadedText = text;
+          renderParagraphs(loadedText);
+        }
+        const paragraphEls = Array.from(ttsTextContainer.querySelectorAll('.para-item'));
+        if (paragraphEls.length) {
+          speakByParagraphs(paragraphEls, pendingResumeProgress);
+          pendingResumeProgress = null;
+        } else {
+          speakSequentially(text);
+        }
+      });
+
+      playSelectionBtn.addEventListener('click', () => {
+        const selected = getSelectedTextFromContainer();
+        if (!selected) {
+          setStatus('Selecciona text dins del bloc per reproduir-lo', true);
+          return;
+        }
+        speakSequentially(selected);
+      });
+
+      pauseBtn.addEventListener('click', () => {
+        if (!('speechSynthesis' in window)) {
+          setStatus('Web Speech API no disponible', true);
+          return;
+        }
+
+        const synthesis = window.speechSynthesis;
+        if (synthesis.paused) {
+          synthesis.resume();
+          setStatus('Reproduint...', false);
+          requestWakeLock();
+        } else if (synthesis.speaking) {
+          synthesis.pause();
+          setStatus('En pausa', false);
+          releaseWakeLock();
+        } else {
+          setStatus('No hi ha reproduccio activa', true);
+        }
+        updatePauseButtonLabel();
+      });
+
+      prevBtn.addEventListener('click', () => {
+        jumpToParagraph(-1);
+      });
+
+      nextBtn.addEventListener('click', () => {
+        jumpToParagraph(1);
+      });
+
+      stopBtn.addEventListener('click', () => {
+        stopSpeaking();
+      });
+
+      copyTextBtn.addEventListener('click', async () => {
+        const text = getCurrentText();
+        if (!text.trim()) {
+          setStatus('No hi ha text per copiar', true);
+          return;
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          setStatus('Text copiat!', false);
+        } catch (e) {
+          setStatus('Error en copiar', true);
+        }
+      });
+
+      clearTextBtn.addEventListener('click', () => {
+        stopSpeaking();
+        loadedText = '';
+        ttsTextContainer.innerHTML = '';
+        ttsTextContainer.contentEditable = 'true';
+        ttsTextContainer.focus();
+        setStatus('Pots enganxar o escriure text nou', false);
+        updatePauseButtonLabel();
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const userGuid = localStorage.getItem(LS_KEYS.USER_NAME);
+      const userPass = localStorage.getItem(LS_KEYS.USER_PASS);
+      login.checkUserAuth(userGuid, userPass, login.ROLES.VIP);
+
+      initMenu();
+      initCollapsibleCards();
+      loadSavedSettings();
+      if ('speechSynthesis' in window) {
+        loadVoices();
+      } else {
+        setStatus('Web Speech API no disponible', true);
+      }
+      initControls();
+      updatePauseButtonLabel();
+      cargarTexto();
+    }, { once: true });
+
+    window.addEventListener('beforeunload', () => {
+      stopSpeaking();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && isSequentialReading) {
+        requestWakeLock();
+      }
+    });
+  </script>
+</body>
+</html>
