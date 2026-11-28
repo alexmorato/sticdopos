@@ -1,0 +1,26 @@
+{
+	"name": "T10-MADAMES-07. President i Govern",
+	"description": "Repàs oral d'investidura, cessament, promulgació i quòrum del Govern.",
+	"language": "ca",
+	"answer_language": "ca",
+	"settings": {
+		"default_answer_time_seconds": 8,
+		"secs_with_tick": 4,
+		"time_between_questions_seconds": 1,
+		"aleatorio": true,
+		"intro_phrase": "Comencem les preguntes.",
+		"question_prefix": "Pregunta."
+	},
+	"questions": [
+		{"que": "Qui elegeix el President de la Generalitat?", "ans": "El Parlament de Catalunya, d'entre els seus membres.", "secs": 8},
+		{"que": "Des de quan es compten els dos mesos màxims d'investidura?", "ans": "Des de la primera votació d'investidura.", "secs": 8},
+		{"que": "L'aprovació d'una qüestió de confiança causa el cessament del President?", "ans": "No. L'aprovació manté la confiança; la denegació pot causar el cessament.", "secs": 8},
+		{"que": "La legislatura acaba si triomfa una qüestió de confiança?", "ans": "No.", "secs": 5},
+		{"que": "Pot causar cessament una moció de censura aprovada?", "ans": "Sí.", "secs": 5},
+		{"que": "Qui promulga les lleis de Catalunya?", "ans": "El President de la Generalitat, en nom del Rei.", "secs": 8},
+		{"que": "Qui ordena publicar les lleis catalanes?", "ans": "El President de la Generalitat.", "secs": 5},
+		{"que": "Quin és el quòrum del Govern?", "ans": "La presència del President o de qui el substitueixi i almenys la meitat dels consellers.", "secs": 10},
+		{"que": "Cal la presència de tots els consellers per constituir el Govern?", "ans": "No. N'hi ha prou amb almenys la meitat, juntament amb el President o el seu substitut.", "secs": 8},
+		{"que": "En què es diferencien el President del Parlament i el President de la Generalitat?", "ans": "El primer presideix i convoca els òrgans de la cambra; el segon dirigeix el Govern i promulga les lleis.", "secs": 12}
+	]
+}

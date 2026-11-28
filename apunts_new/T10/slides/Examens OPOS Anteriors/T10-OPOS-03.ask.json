@@ -1,0 +1,66 @@
+{
+	"name": "T10-OPOS-03. Generalitat i institucions",
+	"description": "Composició, funcions, representació i poder judicial segons l'Estatut.",
+	"language": "ca",
+	"answer_language": "ca",
+	"settings": {
+		"default_answer_time_seconds": 8,
+		"secs_with_tick": 4,
+		"time_between_questions_seconds": 1,
+		"aleatorio": true,
+		"intro_phrase": "Comencem les preguntes.",
+		"question_prefix": "Pregunta."
+	},
+	"questions": [
+		{
+			"que": "Quines institucions integra la Generalitat segons l'article dos?",
+			"ans": "El Parlament, la Presidència de la Generalitat, el Govern i les altres institucions establertes al capítol cinquè del Títol segon.",
+			"secs": 12
+		},
+		{
+			"que": "Quina institució representa supremament el poble de Catalunya segons l'article cinquanta-cinc?",
+			"ans": "El Parlament.",
+			"secs": 6
+		},
+		{
+			"que": "Quina potestat jurídica exerceix el Parlament en el marc estatutari?",
+			"ans": "La potestat legislativa.",
+			"secs": 6
+		},
+		{
+			"que": "Qui ostenta la més alta representació de la Generalitat?",
+			"ans": "La Presidència de la Generalitat.",
+			"secs": 8
+		},
+		{
+			"que": "Quina diferència funcional hi ha entre el Govern i el Parlament?",
+			"ans": "El Govern exerceix la funció executiva i la potestat reglamentària; el Parlament representa el poble i exerceix la potestat legislativa.",
+			"secs": 10
+		},
+		{
+			"que": "On es troben les altres institucions de la Generalitat a què remet l'article dos?",
+			"ans": "Al capítol cinquè del Títol segon de l'Estatut.",
+			"secs": 8
+		},
+		{
+			"que": "Quina institució de control dels drets és estatutària catalana: el Síndic de Greuges o el Defensor del Poble?",
+			"ans": "El Síndic de Greuges; el Defensor del Poble és una institució estatal.",
+			"secs": 8
+		},
+		{
+			"que": "En quin títol de l'Estatut es regula el poder judicial?",
+			"ans": "En el Títol tercer.",
+			"secs": 6
+		},
+		{
+			"que": "Pot dir-se que Catalunya té un poder judicial propi separat de l'Estat?",
+			"ans": "No. El Títol tercer organitza competències i institucions en l'àmbit del poder judicial, però no crea un poder judicial propi de Catalunya.",
+			"secs": 10
+		},
+		{
+			"que": "En quina institució s'organitza políticament l'autogovern de Catalunya?",
+			"ans": "En la Generalitat.",
+			"secs": 6
+		}
+	]
+}

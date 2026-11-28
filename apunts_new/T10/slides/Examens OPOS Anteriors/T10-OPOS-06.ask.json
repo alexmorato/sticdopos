@@ -1,0 +1,66 @@
+{
+	"name": "T10-OPOS-06. Estructura, vigència i reforma",
+	"description": "Entrada en vigor, títols estatutaris i procediment reforçat de reforma.",
+	"language": "ca",
+	"answer_language": "ca",
+	"settings": {
+		"default_answer_time_seconds": 8,
+		"secs_with_tick": 4,
+		"time_between_questions_seconds": 1,
+		"aleatorio": true,
+		"intro_phrase": "Comencem les preguntes.",
+		"question_prefix": "Pregunta."
+	},
+	"questions": [
+		{
+			"que": "En quina data va entrar en vigor l'Estatut d'Autonomia de Catalunya vigent?",
+			"ans": "El nou d'agost de dos mil sis.",
+			"secs": 6
+		},
+		{
+			"que": "Quina matèria correspon al Títol primer de l'Estatut?",
+			"ans": "Els drets, els deures i els principis rectors.",
+			"secs": 8
+		},
+		{
+			"que": "Quina matèria principal correspon al Títol segon de l'Estatut?",
+			"ans": "Les institucions de la Generalitat.",
+			"secs": 8
+		},
+		{
+			"que": "Quin títol de l'Estatut regula el poder judicial?",
+			"ans": "El Títol tercer.",
+			"secs": 6
+		},
+		{
+			"que": "Quina majoria del Parlament exigeix l'article dos-cents vint-i-dos per aprovar una reforma que afecti els títols primer i segon?",
+			"ans": "Una majoria de dues terceres parts del Parlament.",
+			"secs": 8
+		},
+		{
+			"que": "Quina intervenció estatal forma part del procediment de reforma dels títols primer i segon?",
+			"ans": "La tramitació i consulta corresponents davant les Corts Generals i la ratificació posterior mitjançant una llei orgànica.",
+			"secs": 12
+		},
+		{
+			"que": "Quina classe de llei estatal ratifica la reforma reforçada de l'Estatut?",
+			"ans": "Una llei orgànica, no una llei ordinària.",
+			"secs": 8
+		},
+		{
+			"que": "Quin resultat cal en el referèndum sobre una reforma dels títols primer o segon?",
+			"ans": "Una ratificació positiva per part dels electors de Catalunya.",
+			"secs": 8
+		},
+		{
+			"que": "Quin article disciplina la reforma que afecta els títols primer o segon, i quin article disciplina els altres supòsits?",
+			"ans": "L'article dos-cents vint-i-dos per als títols primer i segon, i l'article dos-cents vint-i-tres per als altres supòsits.",
+			"secs": 10
+		},
+		{
+			"que": "Quina seqüència resumeix el procediment reforçat de reforma estatutària?",
+			"ans": "Dues terceres parts del Parlament, intervenció de les Corts, ratificació per llei orgànica i referèndum positiu a Catalunya.",
+			"secs": 12
+		}
+	]
+}

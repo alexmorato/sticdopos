@@ -1,0 +1,26 @@
+{
+	"name": "T10-MADAMES-04. Drets, principis i garanties",
+	"description": "Preguntes sobre capítols del Títol primer, Carta, garanties, principis rectors i drets lingüístics.",
+	"language": "ca",
+	"answer_language": "ca",
+	"settings": {
+		"default_answer_time_seconds": 8,
+		"secs_with_tick": 4,
+		"time_between_questions_seconds": 1,
+		"aleatorio": true,
+		"intro_phrase": "Comencem les preguntes.",
+		"question_prefix": "Pregunta."
+	},
+	"questions": [
+		{"que": "Quins drets conté principalment el capítol primer del Títol primer?", "ans": "Els drets i deures de l'àmbit civil i social.", "secs": 8},
+		{"que": "Quins drets conté principalment el capítol segon?", "ans": "Els drets polítics i els drets de les persones davant l'Administració.", "secs": 8},
+		{"que": "Quina categoria de drets conté el capítol tercer?", "ans": "Els drets i deures lingüístics.", "secs": 5},
+		{"que": "Qui aprova la Carta de drets i deures i amb quina norma?", "ans": "El Parlament de Catalunya, per llei.", "secs": 8},
+		{"que": "Davant quin òrgan es poden impugnar actes que vulnerin determinats drets estatutaris?", "ans": "Davant el Tribunal Superior de Justícia de Catalunya, en els termes de les lleis.", "secs": 10},
+		{"que": "Quins drets es relacionen amb aquesta via de protecció estatutària?", "ans": "Els drets dels capítols primer a tercer del Títol primer i els de la Carta.", "secs": 10},
+		{"que": "En què es diferencien els principis rectors d'un dret subjectiu?", "ans": "Els principis rectors orienten les polítiques públiques; no es converteixen automàticament en drets subjectius.", "secs": 12},
+		{"que": "A quin capítol pertanyen drets com educació, habitatge i consumidors?", "ans": "Al capítol primer del Títol primer.", "secs": 8},
+		{"que": "Els drets relatius a dades personals pertanyen al capítol primer o al segon?", "ans": "Al capítol segon.", "secs": 5},
+		{"que": "Quina Administració estatal queda vinculada pels articles trenta-dos i trenta-tres a Catalunya?", "ans": "L'Administració General de l'Estat a Catalunya.", "secs": 8}
+	]
+}
