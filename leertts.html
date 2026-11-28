@@ -96,6 +96,15 @@
       transform: translateY(-1px);
     }
 
+    .icon-btn-accent {
+      background: #2aebad;
+      color: #032217;
+    }
+
+    .icon-btn-accent:hover {
+      background: #21c08d;
+    }
+
     /* ---------- Reading area ---------- */
     .reader-main {
       flex: 1 1 auto;
@@ -541,7 +550,7 @@
       <div class="top-bar-title" id="docTitle">Lector TTS</div>
       <div class="top-bar-actions">
         <button class="icon-btn" id="settingsBtn" type="button" title="Configuracio de veu" aria-label="Configuracio de veu">⚙</button>
-        <button class="icon-btn" id="menuBtn" type="button" title="Menu" aria-label="Menu">☰</button>
+        <button class="icon-btn icon-btn-accent" id="menuBtn" type="button" title="Menu" aria-label="Menu">☰</button>
       </div>
     </header>
 
@@ -863,6 +872,17 @@
     }
 
     // ---------- Voices ----------
+    const LANGUAGE_OPTIONS = [
+      { code: 'ca', label: 'Catala', fallbackLocale: 'ca-ES' },
+      { code: 'es', label: 'Castella', fallbackLocale: 'es-ES' },
+      { code: 'en', label: 'Angles', fallbackLocale: 'en-US' }
+    ];
+
+    function getLanguageFallbackLocale(code) {
+      const found = LANGUAGE_OPTIONS.find(l => l.code === code);
+      return found ? found.fallbackLocale : LANGUAGE_OPTIONS[0].fallbackLocale;
+    }
+
     function getSelectedVoice() {
       const selectedName = voiceSelect.value;
       if (!selectedName) return null;
@@ -870,37 +890,28 @@
     }
 
     function updateLanguageList() {
-      const langs = Array.from(new Set(voices.map(v => v.lang))).sort((a, b) => a.localeCompare(b));
       languageSelect.innerHTML = '';
 
-      if (!langs.length) {
+      LANGUAGE_OPTIONS.forEach(({ code, label }) => {
         const opt = document.createElement('option');
-        opt.value = '';
-        opt.textContent = 'Sense idiomes detectats';
-        languageSelect.appendChild(opt);
-        languageValue.textContent = '-';
-        return;
-      }
-
-      langs.forEach(lang => {
-        const opt = document.createElement('option');
-        opt.value = lang;
-        opt.textContent = lang;
+        opt.value = code;
+        opt.textContent = label;
         languageSelect.appendChild(opt);
       });
 
       const preferred = localStorage.getItem(STORAGE.lang);
-      const hasPreferred = preferred && langs.includes(preferred);
-      const fallback = langs.find(l => l.startsWith('ca')) || langs.find(l => l.startsWith('es')) || langs[0];
+      const hasPreferred = preferred && LANGUAGE_OPTIONS.some(l => l.code === preferred);
 
-      languageSelect.value = hasPreferred ? preferred : fallback;
-      languageValue.textContent = languageSelect.value || '-';
+      languageSelect.value = hasPreferred ? preferred : LANGUAGE_OPTIONS[0].code;
+      languageValue.textContent = languageSelect.options[languageSelect.selectedIndex]
+        ? languageSelect.options[languageSelect.selectedIndex].textContent
+        : '-';
       saveSetting(STORAGE.lang, languageSelect.value || '');
     }
 
     function updateVoiceList() {
-      const selectedLang = languageSelect.value;
-      const filtered = voices.filter(v => !selectedLang || v.lang === selectedLang);
+      const selectedLang = (languageSelect.value || '').toLowerCase();
+      const filtered = voices.filter(v => !selectedLang || v.lang.toLowerCase().startsWith(selectedLang));
       voiceSelect.innerHTML = '';
 
       if (!filtered.length) {
@@ -990,7 +1001,7 @@
       const utterance = new SpeechSynthesisUtterance(chunks[chunkIndex]);
       utterance.rate = parseFloat(rateSlider.value);
       utterance.pitch = parseFloat(pitchSlider.value);
-      utterance.lang = languageSelect.value || 'ca-ES';
+      utterance.lang = voice ? voice.lang : getLanguageFallbackLocale(languageSelect.value);
       if (voice) utterance.voice = voice;
 
       utterance.onend = () => {
@@ -1207,7 +1218,8 @@
       });
 
       languageSelect.addEventListener('change', () => {
-        languageValue.textContent = languageSelect.value || '-';
+        const selectedOption = languageSelect.options[languageSelect.selectedIndex];
+        languageValue.textContent = selectedOption ? selectedOption.textContent : '-';
         saveSetting(STORAGE.lang, languageSelect.value || '');
         updateVoiceList();
       });
