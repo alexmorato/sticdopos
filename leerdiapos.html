@@ -828,6 +828,19 @@
           slideDiv.appendChild(openHtmlButton);
           slideDiv.appendChild(iframeElement);
         } else if (extension === 'md') {
+          const openMdButton = document.createElement('a');
+          openMdButton.className = 'html-open-btn';
+          const markdownReaderParams = new URLSearchParams({
+            root,
+            tema,
+            fitxer: `${dir}/${fileName}`
+          });
+          openMdButton.href = `leermd.html?${markdownReaderParams.toString()}`;
+          openMdButton.target = '_blank';
+          openMdButton.rel = 'noopener noreferrer';
+          openMdButton.textContent = '↗ Obrir';
+          openMdButton.setAttribute('aria-label', `Obrir ${fileName} amb el lector Markdown en una pestanya nova`);
+          slideDiv.appendChild(openMdButton);
           renderMarkdownSlide(slideDiv, resourceUrl);
         } else if (extension === 'tts') {
           const openTtsButton = document.createElement('a');

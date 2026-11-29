@@ -1,0 +1,91 @@
+{
+  "name": "T10-03. Institucions i Poder Judicial",
+  "description": "15 preguntes essencials del Títol II i Títol III de l'Estatut de Catalunya de 2006.",
+  "language": "ca",
+  "answer_language": "ca",
+  "settings": {
+    "default_answer_time_seconds": 8,
+    "secs_with_tick": 4,
+    "time_between_questions_seconds": 1,
+    "aleatorio": true,
+    "intro_phrase": "Comencem les preguntes.",
+    "question_prefix": "Pregunta."
+  },
+  "questions": [
+    {
+      "que": "Quina institució representa el poble de Catalunya i exerceix la potestat legislativa?",
+      "ans": "El Parlament de Catalunya.",
+      "secs": 6
+    },
+    {
+      "que": "Quines tres funcions bàsiques té el Parlament de Catalunya?",
+      "ans": "Legislar, aprovar els pressupostos i controlar l'acció del Govern.",
+      "secs": 10
+    },
+    {
+      "que": "Segons l'Estatut, quants diputats ha de tenir el Parlament de Catalunya?",
+      "ans": "Entre cent i cent cinquanta diputats.",
+      "secs": 8
+    },
+    {
+      "que": "Qui elegeix el president o presidenta de la Generalitat?",
+      "ans": "El Parlament de Catalunya.",
+      "secs": 6
+    },
+    {
+      "que": "Qui nomena formalment el president o presidenta de la Generalitat?",
+      "ans": "El rei.",
+      "secs": 6
+    },
+    {
+      "que": "Quines són les dues funcions representatives principals del president de la Generalitat?",
+      "ans": "La més alta representació de la Generalitat i la representació ordinària de l'Estat a Catalunya.",
+      "secs": 12
+    },
+    {
+      "que": "Quina majoria es necessita en primera votació per a la investidura del president de la Generalitat?",
+      "ans": "La majoria absoluta.",
+      "secs": 8
+    },
+    {
+      "que": "Quines són les principals funcions del Govern de la Generalitat?",
+      "ans": "Dirigir l'acció política, exercir la funció executiva i la potestat reglamentària.",
+      "secs": 10
+    },
+    {
+      "que": "Davant de quina institució és políticament responsable el Govern?",
+      "ans": "Davant del Parlament de Catalunya.",
+      "secs": 8
+    },
+    {
+      "que": "Quina majoria requereix una moció de censura?",
+      "ans": "La majoria absoluta del Parlament.",
+      "secs": 8
+    },
+    {
+      "que": "Quina funció té el Consell de Garanties Estatutàries?",
+      "ans": "Vetllar per l'adequació a la Constitució i a l'Estatut mitjançant dictàmens.",
+      "secs": 10
+    },
+    {
+      "que": "Quina funció té el Síndic de Greuges?",
+      "ans": "Protegir els drets i les llibertats dels ciutadans i supervisar les administracions públiques.",
+      "secs": 10
+    },
+    {
+      "que": "Quina funció té la Sindicatura de Comptes?",
+      "ans": "Fiscalitzar externament els comptes i la gestió econòmica del sector públic de Catalunya.",
+      "secs": 10
+    },
+    {
+      "que": "Quin òrgan culmina l'organització judicial a Catalunya?",
+      "ans": "El Tribunal Superior de Justícia de Catalunya.",
+      "secs": 8
+    },
+    {
+      "que": "El TSJC forma part de la Generalitat o del Poder Judicial espanyol?",
+      "ans": "Forma part del Poder Judicial espanyol.",
+      "secs": 8
+    }
+  ]
+}

@@ -1370,8 +1370,11 @@
       const fileName = fitxer.replace(/\.[^/.]+$/, '');
       infoLabel.textContent = fileName;
 
-      // Construir ruta: root/tema/fitxer
-      let markdownUrl = tema ? `/${root}/${tema}/${fitxer}` : `/${root}/${fitxer}`;
+      // Construir ruta: root/tema/fitxer. El fitxer pot incloure subcarpetes.
+      const relativeFitxer = fitxer.replace(/^\/+/, '');
+      let markdownUrl = tema
+        ? `/${root}/${tema}/${relativeFitxer}`
+        : `/${root}/${relativeFitxer}`;
 
       try {
         const resp = await fetch(markdownUrl);
