@@ -1,0 +1,1242 @@
+[
+  {
+    "guid": "1388699e-de77-45cf-8ca2-5b7135bdb7df",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons el BOE, en quina data va entrar en vigor l'Estatut d'autonomia de Catalunya aprovat per la Llei orgànica 6/2006?",
+    "answerOptions": [
+      {
+        "text": "El 19 de juliol de 2006.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El 19 de juliol de 2006 és la data de la llei orgànica (la sanció), no la de l'entrada en vigor."
+      },
+      {
+        "text": "El 20 de juliol de 2006.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El 20 de juliol de 2006 es va publicar al BOE núm. 172; l'entrada en vigor és posterior."
+      },
+      {
+        "text": "El 9 d'agost de 2006.",
+        "isCorrect": true,
+        "rationale": "Correcta. El BOE hi consigna l'entrada en vigor el 09/08/2006. L'Estatut no fixa una data pròpia: s'aplica el termini general de vint dies des de la publicació (BOE núm. 172, de 20 de juliol de 2006)."
+      },
+      {
+        "text": "El 18 de juny de 2006.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El 18 de juny de 2006 es va celebrar el referèndum de ratificació."
+      }
+    ],
+    "hint": "Publicació al BOE + vint dies."
+  },
+  {
+    "guid": "ca5d845e-2bdf-4323-9281-251a6d64fd50",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin títol de l'Estatut d'autonomia de Catalunya regula el finançament de la Generalitat?",
+    "answerOptions": [
+      {
+        "text": "El títol VI.",
+        "isCorrect": true,
+        "rationale": "Correcta. El títol VI (arts. 201–221) regula el finançament de la Generalitat: les finances de la Generalitat, el pressupost i les finances dels governs locals."
+      },
+      {
+        "text": "El títol IV.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El títol IV (arts. 110–173) regula les competències."
+      },
+      {
+        "text": "El títol V.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El títol V (arts. 174–200) regula les relacions institucionals de la Generalitat."
+      },
+      {
+        "text": "El títol VII.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El títol VII (arts. 222–223) regula la reforma de l'Estatut."
+      }
+    ],
+    "hint": "Ordre dels títols: drets, institucions, poder judicial, competències, relacions, finançament i reforma."
+  },
+  {
+    "guid": "cb5c5561-10b0-4fed-b492-cf3d00964a23",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quantes disposicions addicionals té l'Estatut d'autonomia de Catalunya?",
+    "answerOptions": [
+      {
+        "text": "Vint-i-dues.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Vint-i-dues és el total de disposicions de la part final: 15 addicionals, 2 transitòries, 1 derogatòria i 4 finals."
+      },
+      {
+        "text": "Quatre.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Quatre és el nombre de disposicions finals."
+      },
+      {
+        "text": "Dues.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Dues és el nombre de disposicions transitòries."
+      },
+      {
+        "text": "Quinze.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'Estatut té quinze disposicions addicionals, de la primera (designació de senadors) a la quinzena (transparència)."
+      }
+    ],
+    "hint": "No confonguis les addicionals amb el total de la part final."
+  },
+  {
+    "guid": "e84b26d7-fb3a-45fe-9569-0cc16f507e90",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 1 de l'Estatut, Catalunya exerceix el seu autogovern constituïda en comunitat autònoma:",
+    "answerOptions": [
+      {
+        "text": "Com a nació, tal com proclama amb plena eficàcia jurídica el preàmbul.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 1 parla de nacionalitat. A més, la STC 31/2010 va declarar que les referències del preàmbul a «Catalunya com a nació» no tenen eficàcia jurídica interpretativa."
+      },
+      {
+        "text": "Com a nacionalitat, i l'Estatut és la seva norma institucional bàsica.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 1 diu que Catalunya, com a nacionalitat, exerceix el seu autogovern constituïda en comunitat autònoma d'acord amb la Constitució i amb l'Estatut, que és la seva norma institucional bàsica."
+      },
+      {
+        "text": "Com a regió amb drets històrics de caràcter foral, reconeguts per la Constitució.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 1 no parla de regió, sinó de nacionalitat, en coherència amb l'art. 2 CE. Els drets històrics de l'art. 5 són un fonament de l'autogovern, no la seva definició."
+      },
+      {
+        "text": "Com a poble sobirà, d'acord amb el dret a decidir que reconeix l'Estatut.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 1 no parla de poble sobirà: l'autogovern s'exerceix d'acord amb la Constitució i l'Estatut."
+      }
+    ],
+    "hint": "La mateixa paraula que l'art. 2 de la Constitució."
+  },
+  {
+    "guid": "c615d863-ec42-48f5-b7eb-ca2cb41acdff",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 2.3 de l'Estatut, també integren el sistema institucional de la Generalitat:",
+    "answerOptions": [
+      {
+        "text": "Les diputacions provincials i les delegacions territorials del Govern de l'Estat a Catalunya.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 2.3 no hi inclou les diputacions ni l'Administració de l'Estat. A més, l'art. 91.3 preveu que els consells de vegueria substitueixen les diputacions."
+      },
+      {
+        "text": "Els municipis, les vegueries, les comarques i els altres ens locals que determinin les lleis.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 2.3 diu que els municipis, les vegueries, les comarques i els altres ens locals que les lleis determinin també integren el sistema institucional de la Generalitat, sens perjudici de la seva autonomia."
+      },
+      {
+        "text": "Els òrgans de l'Administració de justícia amb seu a Catalunya, començant pel TSJC.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'Administració de justícia no forma part del sistema institucional de la Generalitat: el poder judicial és únic (art. 122 CE) i l'Estatut el regula al títol III."
+      },
+      {
+        "text": "Les universitats públiques i les corporacions de dret públic de Catalunya.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 2.3 només esmenta els ens locals."
+      }
+    ],
+    "hint": "Pensa en el govern local."
+  },
+  {
+    "guid": "fe5ef939-a36f-47f6-82f9-8e04d2bcdc6e",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina d'aquestes institucions forma part de les «altres institucions de la Generalitat» que regula el capítol V del títol II de l'Estatut?",
+    "answerOptions": [
+      {
+        "text": "El Tribunal Superior de Justícia de Catalunya.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El TSJC és un òrgan del poder judicial, que l'Estatut regula al títol III (art. 95); no és una institució de la Generalitat."
+      },
+      {
+        "text": "El Consell de Governs Locals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Consell de Governs Locals (art. 85) es regula al capítol VI del títol II, dedicat al govern local."
+      },
+      {
+        "text": "El Defensor del Poble, alt comissionat de les Corts.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Defensor del Poble és una institució estatal (art. 54 CE); la institució equivalent de la Generalitat és el Síndic de Greuges."
+      },
+      {
+        "text": "El Consell de l'Audiovisual de Catalunya.",
+        "isCorrect": true,
+        "rationale": "Correcta. El capítol V del títol II (arts. 76–82) regula el Consell de Garanties Estatutàries, el Síndic de Greuges, la Sindicatura de Comptes i el Consell de l'Audiovisual de Catalunya (art. 82), que és l'autoritat reguladora independent de la comunicació audiovisual pública i privada."
+      }
+    ],
+    "hint": "Arts. 76–82: quatre institucions."
+  },
+  {
+    "guid": "79c987ae-eb16-4436-9625-92b732afe648",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin d'aquests principis NO figura a l'art. 3.1 de l'Estatut entre els que regeixen les relacions de la Generalitat amb l'Estat?",
+    "answerOptions": [
+      {
+        "text": "El principi de subsidiarietat.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 3.1 fonamenta les relacions en la lleialtat institucional mútua i les regeix pel principi general segons el qual la Generalitat és Estat i pels principis d'autonomia, de bilateralitat i de multilateralitat. La subsidiarietat apareix a l'art. 188, en relació amb la Unió Europea."
+      },
+      {
+        "text": "El principi de bilateralitat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La bilateralitat és un dels principis de l'art. 3.1; es concreta, per exemple, en la Comissió Bilateral Generalitat-Estat (art. 183)."
+      },
+      {
+        "text": "El principi de multilateralitat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La multilateralitat és un dels principis de l'art. 3.1."
+      },
+      {
+        "text": "El principi d'autonomia.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'autonomia és un dels principis de l'art. 3.1."
+      }
+    ],
+    "hint": "Lleialtat institucional mútua + «la Generalitat és Estat» + tres principis més."
+  },
+  {
+    "guid": "4d94e1d1-049f-472a-9809-9143e1713969",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 7.2 de l'Estatut, gaudeixen com a catalans dels drets polítics que defineix l'Estatut:",
+    "answerOptions": [
+      {
+        "text": "Els estrangers que han tingut residència legal i continuada a Catalunya durant almenys cinc anys, en els termes que fixi la llei.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La condició política de catalans es vincula a la ciutadania espanyola i al veïnatge administratiu (art. 7), no a la residència dels estrangers."
+      },
+      {
+        "text": "Tots els nascuts a Catalunya, encara que tinguin el veïnatge administratiu en una altra comunitat autònoma.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El criteri de l'art. 7 no és el lloc de naixement, sinó el veïnatge administratiu."
+      },
+      {
+        "text": "Els espanyols residents a l'estranger amb el darrer veïnatge administratiu a Catalunya, i els descendents que ho demanin.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 7.2 hi inclou els espanyols residents a l'estranger que han tingut a Catalunya el darrer veïnatge administratiu, i els seus descendents que mantenen aquesta ciutadania, si així ho sol·liciten, en la forma que determini la llei. La regla general (art. 7.1) és el veïnatge administratiu a Catalunya."
+      },
+      {
+        "text": "Els ciutadans de la Unió Europea que tinguin un establiment o una empresa registrada a Catalunya.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Tenir una empresa a Catalunya no dona la condició política de catalans: el criteri és el veïnatge administratiu dels ciutadans espanyols."
+      }
+    ],
+    "hint": "El criteri és el veïnatge administratiu, també quan es viu fora."
+  },
+  {
+    "guid": "ee0a382b-8e17-4a3c-a58b-98f55a5f660b",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 8 de l'Estatut, la festa de Catalunya és:",
+    "answerOptions": [
+      {
+        "text": "El dia 23 d'abril, Sant Jordi.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Sant Jordi és una diada tradicional, però l'art. 8.3 fixa com a festa de Catalunya l'Onze de Setembre."
+      },
+      {
+        "text": "El dia 24 de juny, Sant Joan.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 8.3 fixa com a festa de Catalunya l'Onze de Setembre."
+      },
+      {
+        "text": "El dia 9 d'agost, aniversari de l'Estatut.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El 9 d'agost de 2006 és la data d'entrada en vigor de l'Estatut, no la festa de Catalunya."
+      },
+      {
+        "text": "El dia Onze de Setembre.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 8.3 estableix que la festa de Catalunya és el dia Onze de Setembre. L'art. 8 també fixa la bandera (quatre barres vermelles en fons groc) i l'himne (Els Segadors)."
+      }
+    ],
+    "hint": "És la Diada."
+  },
+  {
+    "guid": "85a8197b-bf1a-4d81-911e-539255e858bd",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 11 de l'Estatut, el poble aranès exerceix l'autogovern mitjançant:",
+    "answerOptions": [
+      {
+        "text": "El consell comarcal de la Val d'Aran, com qualsevol altra comarca de Catalunya.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'Estatut reconeix l'Aran com a entitat territorial singular amb institucions pròpies (arts. 11 i 94), no com una comarca qualsevol."
+      },
+      {
+        "text": "L'Estatut, el Conselh Generau d'Aran i les altres institucions pròpies.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 11.1 diu que el poble aranès exerceix l'autogovern mitjançant l'Estatut, el Conselh Generau d'Aran i les altres institucions pròpies. L'art. 11.2 reconeix l'Aran com una realitat occitana dotada d'identitat cultural, històrica, geogràfica i lingüística."
+      },
+      {
+        "text": "La vegueria a la qual pertanyi, que en substitueix les institucions pròpies.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 11 no fa dependre l'autogovern aranès de cap vegueria: n'atribueix l'exercici al Conselh Generau d'Aran i a les altres institucions pròpies."
+      },
+      {
+        "text": "Una delegació territorial del Govern de la Generalitat amb competències delegades.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'autogovern de l'Aran s'exerceix a través d'institucions pròpies, no d'una delegació del Govern."
+      }
+    ],
+    "hint": "Té una institució pròpia amb nom en occità."
+  },
+  {
+    "guid": "5706af2d-c7a5-42cf-ab1e-87af08270c92",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 6.5 de l'Estatut, la llengua occitana, denominada aranès a l'Aran:",
+    "answerOptions": [
+      {
+        "text": "És oficial només a l'Aran, on és cooficial amb el català i el castellà.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'oficialitat de l'aranès no es limita a l'Aran: l'art. 6.5 el declara oficial a Catalunya."
+      },
+      {
+        "text": "És llengua pròpia de l'Aran, però no té caràcter oficial enlloc de Catalunya.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 6.5 li reconeix expressament caràcter oficial a Catalunya."
+      },
+      {
+        "text": "És la llengua pròpia d'aquest territori i és oficial a Catalunya.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 6.5 diu que l'occità, denominat aranès a l'Aran, és la llengua pròpia d'aquest territori i és oficial a Catalunya, d'acord amb l'Estatut i les lleis de normalització lingüística."
+      },
+      {
+        "text": "És oficial a Catalunya, però la llengua pròpia de l'Aran és el català.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 6.5 diu que l'aranès és la llengua pròpia de l'Aran."
+      }
+    ],
+    "hint": "Llengua pròpia d'un territori, oficial a tot el país."
+  },
+  {
+    "guid": "53e278a2-4a20-472c-a619-8c5aa1422ede",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina expressió de l'art. 6.1 de l'Estatut, sobre l'ús del català, va declarar inconstitucional i nul·la la STC 31/2010?",
+    "answerOptions": [
+      {
+        "text": "L'expressió «i preferent», referida a les administracions i als mitjans públics.",
+        "isCorrect": true,
+        "rationale": "Correcta. El punt 2 de la decisió de la STC 31/2010 declara inconstitucional i nul·la l'expressió «y preferente» de l'art. 6.1. El català continua sent la llengua d'ús normal de les administracions públiques i dels mitjans de comunicació públics de Catalunya."
+      },
+      {
+        "text": "La consideració del català com a llengua pròpia de Catalunya.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La condició de llengua pròpia (art. 6.1) no es va anul·lar."
+      },
+      {
+        "text": "La referència al català com a llengua vehicular i d'aprenentatge en l'ensenyament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La sentència no va anul·lar la referència a la llengua vehicular i d'aprenentatge: l'única expressió nul·la de l'art. 6.1 és «i preferent»."
+      },
+      {
+        "text": "La declaració del català i el castellà com a llengües oficials de Catalunya.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'oficialitat del català i el castellà és a l'art. 6.2, que la sentència va interpretar, però no va anul·lar."
+      }
+    ],
+    "hint": "Una sola paraula, amb la seva conjunció."
+  },
+  {
+    "guid": "786b5656-5e65-40cd-916d-5bbb4041c66b",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Com es pronuncia la STC 31/2010 sobre l'art. 6.2 de l'Estatut (dret a utilitzar les llengües oficials i deure de conèixer-les)?",
+    "answerOptions": [
+      {
+        "text": "El declara constitucional sempre que s'interpreti en els termes del seu fonament jurídic 14 b).",
+        "isCorrect": true,
+        "rationale": "Correcta. El punt 3 de la decisió declara que l'apartat 2 de l'art. 6 no és inconstitucional sempre que s'interpreti en els termes del FJ 14 b)."
+      },
+      {
+        "text": "El declara inconstitucional i nul només en la part que estableix el deure de conèixer el català.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 6.2 no es va anul·lar ni totalment ni en part: es va interpretar (FJ 14 b)."
+      },
+      {
+        "text": "No s'hi pronuncia, perquè no figurava entre els preceptes impugnats en el recurs.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La sentència s'hi pronuncia expressament: el punt 3 de la decisió en fixa la interpretació."
+      },
+      {
+        "text": "El declara inconstitucional i nul en la seva totalitat, juntament amb l'art. 6.1.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. De l'art. 6 només es va anul·lar l'expressió «i preferent» de l'apartat 1; l'apartat 2 es va interpretar."
+      }
+    ],
+    "hint": "Distingeix entre els preceptes anul·lats i els interpretats."
+  },
+  {
+    "guid": "ff633649-f33b-4660-8105-62bc27d682ad",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin d'aquests drets de l'art. 29 de l'Estatut correspon a totes les persones, i no només als ciutadans de Catalunya?",
+    "answerOptions": [
+      {
+        "text": "Promoure i presentar iniciatives legislatives al Parlament de Catalunya.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La iniciativa legislativa popular és un dret dels ciutadans de Catalunya (art. 29)."
+      },
+      {
+        "text": "Promoure la convocatòria de consultes populars per la Generalitat i els ajuntaments.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Promoure consultes populars és un dret dels ciutadans de Catalunya (art. 29)."
+      },
+      {
+        "text": "Adreçar peticions i plantejar queixes a les institucions i a l'Administració de la Generalitat.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 29 reconeix a totes les persones el dret d'adreçar peticions i plantejar queixes a les institucions i l'Administració de la Generalitat i als ens locals, en les matèries de les seves competències respectives. La resta de drets de participació de l'art. 29 són dels ciutadans de Catalunya."
+      },
+      {
+        "text": "Elegir els seus representants als òrgans polítics representatius i presentar-s'hi com a candidats.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El sufragi actiu i passiu és un dret dels ciutadans de Catalunya (art. 29)."
+      }
+    ],
+    "hint": "Un dret que no depèn de la condició política de català."
+  },
+  {
+    "guid": "1a1cf3b6-7122-4d8c-b75c-375bfe3660e0",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 38.2 de l'Estatut, els actes que vulnerin els drets reconeguts pels capítols I, II i III del títol I i per la Carta dels drets i deures dels ciutadans de Catalunya són objecte de recurs davant:",
+    "answerOptions": [
+      {
+        "text": "El Consell de Garanties Estatutàries.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Consell de Garanties Estatutàries (art. 38.1) dictamina sobre disposicions, però no resol recursos contra actes."
+      },
+      {
+        "text": "El Tribunal Superior de Justícia de Catalunya.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 38.2 preveu el recurs davant el TSJC, d'acord amb els procediments que estableixin les lleis. L'art. 38.1 encarrega al Consell de Garanties Estatutàries la tutela davant les disposicions que despleguin o afectin aquests drets."
+      },
+      {
+        "text": "El Síndic de Greuges de Catalunya.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Síndic de Greuges protegeix els drets i supervisa l'Administració (art. 78), però no és un òrgan jurisdiccional davant el qual es pugui recórrer."
+      },
+      {
+        "text": "El Tribunal Constitucional, mitjançant recurs d'empara.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'empara constitucional protegeix els drets fonamentals de la Constitució (art. 53.2 CE); per als drets estatutaris, l'art. 38.2 preveu el TSJC."
+      }
+    ],
+    "hint": "Un òrgan jurisdiccional amb seu a Catalunya."
+  },
+  {
+    "guid": "538ec6c2-e950-4309-a165-53fbf26aef2d",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 56.1 de l'Estatut, el Parlament de Catalunya es compon de:",
+    "answerOptions": [
+      {
+        "text": "Un mínim de 100 i un màxim de 135 diputats, elegits per a cinc anys.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El màxim és de 150 diputats i el mandat és de quatre anys."
+      },
+      {
+        "text": "Exactament 135 diputats, elegits per a quatre anys per sufragi universal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 56.1 no fixa una xifra exacta, sinó una forquilla de 100 a 150; 135 és el nombre de diputats que té actualment el Parlament."
+      },
+      {
+        "text": "Un mínim de 120 i un màxim de 150 diputats, elegits per a quatre anys.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El mínim és de 100 diputats, no de 120."
+      },
+      {
+        "text": "Un mínim de 100 i un màxim de 150 diputats, elegits per a quatre anys.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 56.1 fixa un mínim de 100 i un màxim de 150 diputats, elegits per quatre anys per sufragi universal, lliure, igual, directe i secret."
+      }
+    ],
+    "hint": "Una forquilla, no una xifra fixa."
+  },
+  {
+    "guid": "6e7ae2a4-3c12-4ab9-8c95-a59fab1a972d",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina majoria exigeix l'art. 56.2 de l'Estatut per aprovar la llei electoral de Catalunya?",
+    "answerOptions": [
+      {
+        "text": "Majoria absoluta del Ple, en una votació final sobre el conjunt del text.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La majoria absoluta és la regla general de les lleis de desenvolupament bàsic (art. 62.2), però per a la llei electoral l'art. 56.2 n'exigeix dues terceres parts."
+      },
+      {
+        "text": "Dues terceres parts dels diputats, en una votació final sobre el conjunt del text.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 56.2 exigeix dues terceres parts dels diputats en una votació final sobre el conjunt del text. La llei electoral és una llei de desenvolupament bàsic de l'Estatut (art. 62.2), però l'art. 56.2 n'eleva la majoria."
+      },
+      {
+        "text": "Tres cinquenes parts dels diputats, en una votació final sobre el conjunt del text.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'Estatut no preveu la majoria de tres cinquenes parts per a la llei electoral."
+      },
+      {
+        "text": "Majoria simple, perquè no és una llei de desenvolupament bàsic de l'Estatut.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La llei electoral sí que és una llei de desenvolupament bàsic (art. 62.2), i l'art. 56.2 hi exigeix dues terceres parts."
+      }
+    ],
+    "hint": "És la mateixa majoria que exigeix la reforma de l'Estatut al Parlament."
+  },
+  {
+    "guid": "760786d4-f9bc-4e66-aac3-405f277f02e3",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 62.2 de l'Estatut, l'aprovació, la modificació i la derogació de les lleis de desenvolupament bàsic de l'Estatut requereixen, llevat que l'Estatut n'estableixi una altra:",
+    "answerOptions": [
+      {
+        "text": "La majoria absoluta del Ple en una votació final sobre el conjunt del text.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 62.2 exigeix la majoria absoluta del Ple en una votació final sobre el conjunt del text, llevat que l'Estatut n'estableixi una altra, com les dues terceres parts de la llei electoral (art. 56.2)."
+      },
+      {
+        "text": "La majoria de dues terceres parts del Ple en una votació sobre el conjunt.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Dues terceres parts és la majoria excepcional de la llei electoral (art. 56.2), no la regla general de l'art. 62.2."
+      },
+      {
+        "text": "La majoria simple del Ple i la majoria absoluta en la comissió legislativa.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 62.2 exigeix la majoria absoluta del Ple; no preveu cap votació en comissió per a aquestes lleis."
+      },
+      {
+        "text": "La majoria de tres cinquenes parts en una votació final sobre el conjunt del text.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'Estatut no exigeix la majoria de tres cinquenes parts per a aquestes lleis."
+      }
+    ],
+    "hint": "És l'equivalent català a la majoria de les lleis orgàniques."
+  },
+  {
+    "guid": "79118321-7d7a-4b13-947c-65c2f956be9a",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 64 de l'Estatut, els decrets llei del Govern queden derogats si el Parlament no els valida expressament en el termini improrrogable de:",
+    "answerOptions": [
+      {
+        "text": "Quinze dies des de la seva promulgació.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El termini de l'art. 64.2 és de trenta dies."
+      },
+      {
+        "text": "Seixanta dies des de la seva promulgació.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El termini de l'art. 64.2 és de trenta dies."
+      },
+      {
+        "text": "Tres mesos des de la seva publicació al DOGC.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El termini de l'art. 64.2 és de trenta dies i es compta des de la promulgació."
+      },
+      {
+        "text": "Trenta dies des de la seva promulgació.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 64.2 disposa que els decrets llei queden derogats si en el termini improrrogable de trenta dies subsegüents a la promulgació no són validats expressament pel Parlament, després d'un debat i una votació de totalitat."
+      }
+    ],
+    "hint": "El mateix termini que preveu la Constitució per als decrets llei estatals (art. 86.2 CE)."
+  },
+  {
+    "guid": "2c24b45c-8ae4-41c2-a84e-6085b70b5b22",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 67.1 de l'Estatut, el president o presidenta de la Generalitat, a més de tenir la més alta representació de la Generalitat i dirigir l'acció del Govern:",
+    "answerOptions": [
+      {
+        "text": "Representa el poble de Catalunya i exerceix la potestat legislativa.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Representar el poble de Catalunya i exercir la potestat legislativa corresponen al Parlament (art. 55)."
+      },
+      {
+        "text": "Exerceix la funció executiva i la potestat reglamentària com a òrgan col·legiat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La funció executiva i la potestat reglamentària corresponen al Govern, que és un òrgan col·legiat (art. 68)."
+      },
+      {
+        "text": "Té la representació ordinària de l'Estat a Catalunya.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 67.1 atribueix al president o presidenta la més alta representació de la Generalitat, la direcció de l'acció del Govern i la representació ordinària de l'Estat a Catalunya. L'elegeix el Parlament d'entre els seus membres (art. 67.2)."
+      },
+      {
+        "text": "Nomena el president del Tribunal Superior de Justícia de Catalunya.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El president de la Generalitat no nomena el president del TSJC: el poder judicial és únic i el seu govern correspon al Consell General del Poder Judicial."
+      }
+    ],
+    "hint": "Té una doble representació."
+  },
+  {
+    "guid": "61d36bd3-333b-4c82-88b1-e7be9a24fc65",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin va ser l'efecte de la STC 31/2010 sobre l'art. 76.4 de l'Estatut, relatiu al Consell de Garanties Estatutàries?",
+    "answerOptions": [
+      {
+        "text": "El va declarar constitucional, de manera que els seus dictàmens vinculen el Parlament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 76.4 es va declarar nul precisament perquè feia vinculants alguns dictàmens."
+      },
+      {
+        "text": "El va interpretar en el sentit que el Consell pot anul·lar lleis del Parlament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Consell emet dictàmens; només el Tribunal Constitucional pot declarar inconstitucional una llei."
+      },
+      {
+        "text": "El va declarar nul, de manera que els seus dictàmens no tenen caràcter vinculant.",
+        "isCorrect": true,
+        "rationale": "Correcta. El punt 2 de la decisió declara inconstitucional i nul l'apartat 4 de l'art. 76, que atribuïa caràcter vinculant a determinats dictàmens del Consell. El Consell continua sent la institució que vetlla per l'adequació de les disposicions de la Generalitat a l'Estatut i a la Constitució (art. 76.1)."
+      },
+      {
+        "text": "Va suprimir el Consell i en va traspassar les funcions al Síndic de Greuges.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La sentència no va suprimir el Consell: només en va anul·lar l'apartat 4 de l'art. 76."
+      }
+    ],
+    "hint": "Es va anul·lar un apartat sencer."
+  },
+  {
+    "guid": "3d13367c-38a3-432a-be8d-4300ccc707b0",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina expressió de l'art. 78.1 de l'Estatut, sobre la supervisió de l'Administració de la Generalitat pel Síndic de Greuges, va anul·lar la STC 31/2010?",
+    "answerOptions": [
+      {
+        "text": "«Amb caràcter preferent».",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 78.1 no conté aquesta expressió; la sentència va anul·lar «i preferent» a l'art. 6.1, sobre la llengua."
+      },
+      {
+        "text": "«Amb plena independència».",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La sentència no va anul·lar cap referència a la independència del Síndic."
+      },
+      {
+        "text": "«Amb caràcter vinculant».",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El caràcter vinculant que es va anul·lar és el dels dictàmens del Consell de Garanties Estatutàries (art. 76.4)."
+      },
+      {
+        "text": "«Amb caràcter exclusiu».",
+        "isCorrect": true,
+        "rationale": "Correcta. El punt 2 de la decisió declara nul l'incís «con carácter exclusivo» de l'art. 78.1. El Síndic supervisa l'activitat de l'Administració de la Generalitat, però no en exclusiva: el Defensor del Poble també hi pot actuar."
+      }
+    ],
+    "hint": "Té a veure amb el Defensor del Poble."
+  },
+  {
+    "guid": "99dc0dab-9354-4e2c-ae02-b58171a3b434",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 80 de l'Estatut, la Sindicatura de Comptes:",
+    "answerOptions": [
+      {
+        "text": "És l'òrgan fiscalitzador extern dels comptes del sector públic de Catalunya i depèn orgànicament del Parlament.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 80.1 la defineix com l'òrgan fiscalitzador extern dels comptes, de la gestió econòmica i del control d'eficiència de la Generalitat, dels ens locals i de la resta del sector públic de Catalunya, i l'art. 80.2 diu que depèn orgànicament del Parlament."
+      },
+      {
+        "text": "És l'òrgan de control intern de la Generalitat i depèn orgànicament del Departament d'Economia.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És un òrgan de control extern, no intern, i depèn orgànicament del Parlament (art. 80)."
+      },
+      {
+        "text": "És una secció territorial del Tribunal de Comptes que n'exerceix per delegació la jurisdicció comptable a Catalunya.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És una institució de la Generalitat (capítol V del títol II), no una secció del Tribunal de Comptes estatal."
+      },
+      {
+        "text": "És l'òrgan fiscalitzador extern dels comptes del sector públic català i depèn orgànicament del Govern.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Depèn orgànicament del Parlament, no del Govern (art. 80.2)."
+      }
+    ],
+    "hint": "Control extern, i dependència de qui aprova els pressupostos."
+  },
+  {
+    "guid": "8bd2c22c-25a8-4796-8cb3-42b6f1c9a114",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 83 de l'Estatut, l'àmbit supramunicipal el constitueixen, en tot cas:",
+    "answerOptions": [
+      {
+        "text": "Les vegueries, que substitueixen les antigues comarques.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les vegueries formen part de l'organització territorial bàsica (art. 83.1) i substitueixen les diputacions, no les comarques (art. 91.3)."
+      },
+      {
+        "text": "Les comarques, que ha de regular una llei del Parlament.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 83.2 diu que l'àmbit supramunicipal el constitueixen, en tot cas, les comarques, que ha de regular una llei del Parlament. L'organització territorial bàsica són els municipis i les vegueries (art. 83.1)."
+      },
+      {
+        "text": "Les diputacions provincials, regulades per la legislació estatal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 83 no esmenta les diputacions; l'art. 91.3 diu que els consells de vegueria les substitueixen."
+      },
+      {
+        "text": "Les àrees metropolitanes, que ha de crear el Govern per decret.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 83.2 no es refereix a les àrees metropolitanes, sinó a les comarques."
+      }
+    ],
+    "hint": "Art. 83.1: municipis i vegueries. Art. 83.2: l'àmbit supramunicipal."
+  },
+  {
+    "guid": "574e4f89-07ab-4779-aacb-da3faccb209f",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 91.3 de l'Estatut, els consells de vegueria substitueixen:",
+    "answerOptions": [
+      {
+        "text": "Els consells comarcals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les comarques es mantenen com a àmbit supramunicipal (art. 83.2)."
+      },
+      {
+        "text": "Els delegats territorials del Govern.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 91.3 no es refereix a l'administració territorial del Govern, sinó a les diputacions."
+      },
+      {
+        "text": "Les mancomunitats de municipis.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 91.3 no esmenta les mancomunitats, sinó les diputacions."
+      },
+      {
+        "text": "Les diputacions.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 91.3 diu que els consells de vegueria substitueixen les diputacions. La STC 31/2010 va declarar constitucionals els apartats 3 i 4 de l'art. 91 sempre que s'interpretin en els termes del FJ 41."
+      }
+    ],
+    "hint": "Pensa en l'ens local intermedi de la legislació estatal."
+  },
+  {
+    "guid": "369ec952-669a-4515-b300-3001fcfcba2f",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 89 de l'Estatut, el municipi de Barcelona:",
+    "answerOptions": [
+      {
+        "text": "Té un règim especial establert per una llei orgànica de les Corts Generals, a proposta del Govern de l'Estat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El règim especial l'estableix una llei del Parlament de Catalunya, no una llei orgànica (art. 89)."
+      },
+      {
+        "text": "Té un règim especial establert per llei del Parlament, i l'Ajuntament en pot proposar la modificació.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 89 diu que el municipi de Barcelona disposa d'un règim especial establert per llei del Parlament, i que l'Ajuntament té iniciativa per proposar-ne la modificació i, d'acord amb les lleis i el Reglament del Parlament, hi ha de participar. Aquest règim és la Carta Municipal (tema 11)."
+      },
+      {
+        "text": "Té un règim especial aprovat per reglament orgànic municipal, sense intervenció del Parlament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El règim especial té rang de llei del Parlament (art. 89); el reglament orgànic és una norma municipal d'autoorganització."
+      },
+      {
+        "text": "Està sotmès al règim comú de la legislació de règim local, com qualsevol altre municipi.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 89 reconeix a Barcelona un règim especial."
+      }
+    ],
+    "hint": "Enllaça amb la Carta Municipal (tema 11)."
+  },
+  {
+    "guid": "118b0043-ac90-42a9-aedf-25776fd286ff",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 96 de l'Estatut, el fiscal o la fiscal superior de Catalunya:",
+    "answerOptions": [
+      {
+        "text": "És nomenat pel Govern de la Generalitat i depèn del Departament de Justícia.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Ministeri Fiscal és un òrgan estatal únic (art. 124 CE); el fiscal superior no depèn del Govern de la Generalitat."
+      },
+      {
+        "text": "Presideix el Consell de Justícia de Catalunya i en dirigeix el funcionament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El fiscal superior no presideix el Consell de Justícia; a més, la STC 31/2010 va anul·lar el nucli de la regulació d'aquest Consell (art. 97 i següents)."
+      },
+      {
+        "text": "És el fiscal en cap del TSJC i representa el Ministeri Fiscal a Catalunya.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 96.1 diu que el fiscal o la fiscal superior de Catalunya és el fiscal en cap del Tribunal Superior de Justícia de Catalunya i representa el Ministeri Fiscal a Catalunya."
+      },
+      {
+        "text": "És el fiscal en cap de l'Audiència Nacional per als assumptes de Catalunya.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 96.1 el vincula al Tribunal Superior de Justícia de Catalunya, no a l'Audiència Nacional."
+      }
+    ],
+    "hint": "El vincula a l'òrgan en què culmina l'organització judicial a Catalunya."
+  },
+  {
+    "guid": "fd3cd300-45ce-4b90-9f2a-8c28ba190340",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin d'aquests articles de l'Estatut va declarar la STC 31/2010 inconstitucional i nul en la seva totalitat?",
+    "answerOptions": [
+      {
+        "text": "L'art. 97, sobre el Consell de Justícia de Catalunya.",
+        "isCorrect": true,
+        "rationale": "Correcta. El punt 2 de la decisió declara nul l'art. 97 sencer. Del Consell de Justícia també es van anul·lar les lletres a) a e) de l'apartat 2 i l'apartat 3 de l'art. 98, l'apartat 1 de l'art. 100 i diversos incisos dels arts. 95, 99 i 101."
+      },
+      {
+        "text": "L'art. 95, sobre el Tribunal Superior de Justícia de Catalunya.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. De l'art. 95 només es van anul·lar els incisos dels apartats 5 i 6 sobre la participació del Consell de Justícia, i l'apartat 2 es va interpretar."
+      },
+      {
+        "text": "L'art. 76, sobre el Consell de Garanties Estatutàries.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. De l'art. 76 només es va anul·lar l'apartat 4."
+      },
+      {
+        "text": "L'art. 6, sobre la llengua pròpia i les llengües oficials.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. De l'art. 6 només es va anul·lar l'expressió «i preferent» de l'apartat 1."
+      }
+    ],
+    "hint": "Totalitat, no incisos ni apartats."
+  },
+  {
+    "guid": "51b739ef-4d26-4363-beab-ddcc318cba10",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 110 de l'Estatut, en matèria de competències exclusives de la Generalitat, el dret català:",
+    "answerOptions": [
+      {
+        "text": "És el dret aplicable en el seu territori amb preferència sobre qualsevol altre.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 110.2 diu que el dret català, en matèria de les competències exclusives de la Generalitat, és el dret aplicable en el seu territori amb preferència sobre qualsevol altre. L'art. 110.1 hi atribueix a la Generalitat, de manera íntegra, la potestat legislativa, la potestat reglamentària i la funció executiva. La STC 31/2010 va interpretar l'art. 110 (FJ 59)."
+      },
+      {
+        "text": "És supletori del dret estatal, que s'hi aplica amb preferència en qualsevol cas.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La supletorietat del dret estatal és una regla de l'art. 149.3 CE; en competències exclusives, l'art. 110.2 dona preferència al dret català."
+      },
+      {
+        "text": "S'aplica en el marc de les bases que fixi l'Estat en normes amb rang de llei.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Actuar en el marc de les bases estatals és propi de les competències compartides (art. 111)."
+      },
+      {
+        "text": "Només s'aplica si no hi ha una norma europea o estatal que reguli la matèria.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 110.2 no fa dependre l'aplicació del dret català de l'absència d'altres normes."
+      }
+    ],
+    "hint": "Exclusiva vol dir íntegra i preferent."
+  },
+  {
+    "guid": "0b1d3e57-9fa4-4740-9141-8845f28cbed4",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 112 de l'Estatut, en l'àmbit de les competències executives correspon a la Generalitat:",
+    "answerOptions": [
+      {
+        "text": "La potestat legislativa, la potestat reglamentària i la funció executiva, en el marc de les bases que fixi l'Estat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta és la definició de les competències compartides (art. 111)."
+      },
+      {
+        "text": "Només la funció executiva, sense cap potestat reglamentària, ni tan sols d'organització.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 112 inclou la potestat reglamentària d'execució i la potestat d'organització."
+      },
+      {
+        "text": "La potestat reglamentària d'execució de la normativa estatal i la funció executiva, inclosa l'organització.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 112 atribueix a la Generalitat la potestat reglamentària, que comprèn l'aprovació de disposicions per a l'execució de la normativa de l'Estat, i la funció executiva, que en tot cas inclou la potestat d'organització de la seva pròpia administració. La STC 31/2010 el va interpretar (FJ 61)."
+      },
+      {
+        "text": "La potestat legislativa de desplegament de les bases estatals, sense funció executiva pròpia.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les competències executives no inclouen potestat legislativa (art. 112)."
+      }
+    ],
+    "hint": "Executar normes d'una altra administració."
+  },
+  {
+    "guid": "b81e95e3-1fff-4787-b903-12389d174a46",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Sobre l'art. 111 de l'Estatut (competències compartides), la STC 31/2010 va declarar nul l'incís que definia les bases estatals:",
+    "answerOptions": [
+      {
+        "text": "«En el marc de les bases que fixi l'Estat», perquè excloïa del tot la competència estatal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La referència al marc de les bases estatals es manté; el que es va anul·lar és la definició d'aquestes bases."
+      },
+      {
+        "text": "«Mitjançant llei orgànica aprovada per les Corts Generals», amb les seves excepcions.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 111 no conté aquesta expressió."
+      },
+      {
+        "text": "«Amb caràcter exclusiu i excloent», perquè impedia del tot el desplegament autonòmic de les bases.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'incís «amb caràcter exclusiu» es va anul·lar a l'art. 78.1, sobre el Síndic de Greuges, no a l'art. 111."
+      },
+      {
+        "text": "«Com a principis o mínim comú normatiu en normes amb rang de llei», amb les seves excepcions.",
+        "isCorrect": true,
+        "rationale": "Correcta. El punt 2 de la decisió anul·la l'incís «como principios o mínimo común normativo en normas con rango de ley, excepto en los supuestos que se determinen de acuerdo con la Constitución y el presente Estatuto» de l'art. 111. Les competències compartides continuen exercint-se en el marc de les bases que fixi l'Estat."
+      }
+    ],
+    "hint": "El que es va anul·lar és la definició estatutària de les bases."
+  },
+  {
+    "guid": "36589a50-b888-4eaa-a31c-dbd7de059b58",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 183 de l'Estatut, la Comissió Bilateral Generalitat-Estat:",
+    "answerOptions": [
+      {
+        "text": "Està presidida sempre pel ministre competent en política territorial, i es reuneix almenys un cop l'any.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La presidència és alternativa entre les dues parts, i el ple es reuneix almenys dues vegades l'any (art. 183)."
+      },
+      {
+        "text": "Està integrada per un nombre igual de representants de les dues parts, i la presidència s'alterna cada any.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 183 diu que la Comissió està integrada per un nombre igual de representants de l'Estat i de la Generalitat, que la presidència s'exerceix de manera alternativa entre les dues parts en torns d'un any i que es reuneix en sessió plenària almenys dues vegades l'any. La STC 31/2010 en va interpretar l'apartat 1 (FJ 115)."
+      },
+      {
+        "text": "Està integrada pels presidents de totes les comunitats autònomes, sota la presidència del president del Govern.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És un òrgan bilateral entre la Generalitat i l'Estat, no multilateral."
+      },
+      {
+        "text": "Està integrada per una majoria de representants de l'Estat, i es reuneix almenys dues vegades l'any.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La composició és paritària: un nombre igual de representants de cada part (art. 183)."
+      }
+    ],
+    "hint": "Bilateral vol dir paritària."
+  },
+  {
+    "guid": "9a531d1a-05f5-45d4-8b24-a21040d5e8fb",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 186.3 de l'Estatut, la posició expressada per la Generalitat és determinant per formar la posició estatal davant la Unió Europea quan:",
+    "answerOptions": [
+      {
+        "text": "Afecta qualsevol competència de la Generalitat, sigui exclusiva, compartida o executiva, sense cap altra condició.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 186.3 només s'aplica a les competències exclusives, i a més exigeix conseqüències financeres o administratives d'especial rellevància."
+      },
+      {
+        "text": "Afecta les seves competències exclusives i en poden derivar conseqüències financeres o administratives especialment rellevants.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 186.3 exigeix dues condicions: que afecti les competències exclusives de la Generalitat i que de la proposta o la iniciativa europees se'n puguin derivar conseqüències financeres o administratives d'una especial rellevància per a Catalunya."
+      },
+      {
+        "text": "L'aprova el Parlament de Catalunya per majoria de dues terceres parts, encara que no afecti les competències de la Generalitat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 186.3 no vincula el caràcter determinant a cap majoria parlamentària, sinó a l'afectació de competències exclusives."
+      },
+      {
+        "text": "Afecta les seves competències compartides i la Comissió Bilateral Generalitat-Estat hi ha donat el vistiplau.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 186.3 es refereix a les competències exclusives i no exigeix cap acord de la Comissió Bilateral."
+      }
+    ],
+    "hint": "Dues condicions acumulatives."
+  },
+  {
+    "guid": "d41d52ec-13f5-4427-a7a3-a2e710231d4b",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin d'aquests principis NO figura a l'art. 201 de l'Estatut entre els que regeixen el finançament de la Generalitat?",
+    "answerOptions": [
+      {
+        "text": "Progressivitat.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 201 esmenta els principis d'autonomia financera, coordinació, solidaritat i transparència en les relacions fiscals i financeres, i també els de suficiència de recursos, responsabilitat fiscal, equitat i lleialtat institucional. La progressivitat no hi figura."
+      },
+      {
+        "text": "Lleialtat institucional.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La lleialtat institucional figura a l'art. 201."
+      },
+      {
+        "text": "Transparència.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La transparència figura a l'art. 201."
+      },
+      {
+        "text": "Responsabilitat fiscal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La responsabilitat fiscal figura a l'art. 201."
+      }
+    ],
+    "hint": "Recorda les dues llistes de l'art. 201."
+  },
+  {
+    "guid": "f9986d2f-e808-4cb9-89a3-daa73f4a8830",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 204 de l'Estatut, a l'Agència Tributària de Catalunya li correspon la gestió, la recaptació, la liquidació i la inspecció:",
+    "answerOptions": [
+      {
+        "text": "De tots els tributs estatals que es recapten a Catalunya, inclosos els no cedits a la Generalitat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 204.1 només inclou els tributs estatals cedits totalment, i per delegació de l'Estat."
+      },
+      {
+        "text": "Només dels tributs propis dels governs locals de Catalunya, per delegació dels ajuntaments.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 204.1 es refereix als tributs propis de la Generalitat i als estatals cedits totalment."
+      },
+      {
+        "text": "De tots els tributs propis de la Generalitat i, per delegació de l'Estat, dels estatals cedits totalment.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 204.1 atribueix a l'Agència Tributària de Catalunya la gestió, la recaptació, la liquidació i la inspecció de tots els tributs propis de la Generalitat i, per delegació de l'Estat, dels tributs estatals cedits totalment a la Generalitat."
+      },
+      {
+        "text": "De tots els tributs propis de la Generalitat, però sense cap competència sobre els tributs cedits per l'Estat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 204.1 també hi inclou, per delegació de l'Estat, els tributs estatals cedits totalment."
+      }
+    ],
+    "hint": "Propis + cedits totalment."
+  },
+  {
+    "guid": "5eb693ae-6ed0-483c-a0dd-76fda72e1fae",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin incís de l'art. 206.3 de l'Estatut, sobre els mecanismes d'anivellament i solidaritat, va anul·lar la STC 31/2010?",
+    "answerOptions": [
+      {
+        "text": "El que garantia que l'anivellament no alterés la posició de Catalunya en renda per càpita.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta garantia és a l'art. 206.5, que la sentència no va anul·lar: el va declarar constitucional amb la interpretació del FJ 134."
+      },
+      {
+        "text": "El que atribuïa a l'Agència Tributària de Catalunya la gestió dels mecanismes d'anivellament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 206.3 no atribueix aquesta funció a l'Agència Tributària, i la sentència no va anul·lar res relatiu a l'Agència."
+      },
+      {
+        "text": "El que fixava en el 50 % la participació de Catalunya en el rendiment de l'IRPF.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El percentatge de l'IRPF cedit és a la disposició addicional 7a, que no es va anul·lar."
+      },
+      {
+        "text": "El que condicionava l'anivellament a un esforç fiscal també similar de les altres comunitats.",
+        "isCorrect": true,
+        "rationale": "Correcta. El punt 2 de la decisió declara nul l'incís «siempre y cuando lleven a cabo un esfuerzo fiscal también similar» de l'art. 206.3."
+      }
+    ],
+    "hint": "La solidaritat condicionada a les altres comunitats."
+  },
+  {
+    "guid": "a1119d2f-dca6-4cb6-820b-e1de61391974",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons la disposició addicional 7a de l'Estatut, la relació de tributs cedits a la Generalitat es pot modificar:",
+    "answerOptions": [
+      {
+        "text": "Només pel procediment de reforma de l'art. 223, perquè forma part del títol VI de l'Estatut.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La DA 7a és a la part final, no al títol VI, i té un procediment propi de modificació que no es considera reforma de l'Estatut."
+      },
+      {
+        "text": "Per acord de la Comissió Mixta d'Afers Econòmics i Fiscals, que entra en vigor directament sense cap tramitació.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Comissió Mixta (art. 210) fixa l'abast i les condicions de la cessió, però l'acord es tramita com a projecte de llei."
+      },
+      {
+        "text": "Per decret llei del Govern de l'Estat, amb la convalidació posterior del Parlament de Catalunya.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La DA 7a preveu un acord entre els dos governs tramitat com a projecte de llei, no un decret llei."
+      },
+      {
+        "text": "Per acord dels dos governs, tramitat com a projecte de llei, i no es considera modificació de l'Estatut.",
+        "isCorrect": true,
+        "rationale": "Correcta. La DA 7a diu que el seu contingut es pot modificar per acord del Govern de l'Estat amb el de la Generalitat, que el primer tramita com a projecte de llei, i que aquesta modificació no es considera modificació de l'Estatut. Així s'ha fet amb la Llei 16/2010 i la Llei 34/2022."
+      }
+    ],
+    "hint": "Una via especial que no compta com a reforma."
+  },
+  {
+    "guid": "ff59b149-9278-43af-8c46-e111071bef2a",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 222 de l'Estatut, la iniciativa de reforma dels títols I i II correspon:",
+    "answerOptions": [
+      {
+        "text": "Al Parlament, a proposta de dos grups parlamentaris, al Govern i a les Corts Generals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La iniciativa del Parlament requereix la proposta d'una cinquena part dels diputats, i les Corts Generals no tenen iniciativa en el procediment de l'art. 222."
+      },
+      {
+        "text": "Al Govern de la Generalitat i a les Corts Generals, a proposta del Govern de l'Estat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les Corts Generals tenen iniciativa en el procediment de l'art. 223, no en el del 222."
+      },
+      {
+        "text": "Al Parlament, a proposta d'una cinquena part dels diputats, i al Govern de la Generalitat.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 222.1.a atribueix la iniciativa al Parlament, a proposta d'una cinquena part dels diputats, i al Govern. Els ajuntaments (un mínim del 20 % dels plens municipals, que representin un mínim del 20 % de la població) i 300.000 signatures acreditades de ciutadans poden proposar al Parlament que l'exerceixi."
+      },
+      {
+        "text": "Al Parlament, a proposta d'una desena part dels diputats, i a 50.000 electors de Catalunya.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Cal una cinquena part dels diputats, i els ciutadans poden proposar al Parlament que exerceixi la iniciativa amb 300.000 signatures, no 50.000."
+      }
+    ],
+    "hint": "Les Corts Generals només hi tenen iniciativa a l'altre procediment."
+  },
+  {
+    "guid": "6033cb35-d48f-4e15-aea0-9e29b98fefdf",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "En el procediment de reforma de l'art. 222, què passa si les Corts Generals es declaren afectades per la reforma dins dels trenta dies següents a la recepció de la consulta?",
+    "answerOptions": [
+      {
+        "text": "La reforma s'entén rebutjada i no es pot tornar a presentar fins passat un any.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Declarar-se afectades no implica rebutjar la reforma, sinó canviar de procediment (art. 222.1.c)."
+      },
+      {
+        "text": "La reforma ha de seguir el procediment de l'art. 223.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 222.1.c disposa que, si en el termini de trenta dies a partir de la recepció de la consulta les Corts Generals es declaren afectades per la reforma, aquesta ha de seguir el procediment de l'art. 223."
+      },
+      {
+        "text": "El Parlament l'ha de tornar a aprovar per majoria absoluta abans del referèndum.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 222.1.c no preveu una nova votació del Parlament per majoria absoluta, sinó el pas al procediment de l'art. 223."
+      },
+      {
+        "text": "La reforma se sotmet directament a referèndum sense ratificació per llei orgànica.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La ratificació de les Corts mitjançant llei orgànica és un requisit del procediment (art. 222.1.b)."
+      }
+    ],
+    "hint": "Es canvia de via."
+  },
+  {
+    "guid": "922a5f97-878c-4c69-815f-8ccd3e62f834",
+    "subjectId": "T10",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "En el procediment de reforma de l'art. 223, l'aprovació de la reforma per les Corts Generals mitjançant llei orgànica inclou l'autorització perquè la Generalitat convoqui el referèndum en el termini màxim de:",
+    "answerOptions": [
+      {
+        "text": "Sis mesos.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 223 disposa que l'aprovació de la reforma per les Corts Generals mitjançant llei orgànica inclou l'autorització de l'Estat perquè la Generalitat convoqui el referèndum en el termini màxim de sis mesos."
+      },
+      {
+        "text": "Tres mesos.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El termini de l'art. 223 és de sis mesos."
+      },
+      {
+        "text": "Un any.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Un any és el temps que ha de passar perquè una proposta de reforma no aprovada es pugui tornar a sotmetre a debat i votació del Parlament."
+      },
+      {
+        "text": "Trenta dies.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Trenta dies és el termini de consulta a les Corts Generals de l'art. 222.1.c."
+      }
+    ],
+    "hint": "Mig any."
+  }
+]

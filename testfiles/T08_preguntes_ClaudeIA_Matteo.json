@@ -1,0 +1,1242 @@
+[
+  {
+    "guid": "8281a6bf-48cb-44a9-875a-34f25b11b76f",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 137 de la Constitució, l'Estat s'organitza territorialment en:",
+    "answerOptions": [
+      {
+        "text": "Municipis, comarques, províncies i les comunitats autònomes que es constitueixin.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les comarques no figuren a l'art. 137 CE, que només esmenta municipis, províncies i comunitats autònomes."
+      },
+      {
+        "text": "Municipis, províncies i les disset comunitats autònomes que enumera la mateixa Constitució.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Constitució no enumera les comunitats: l'art. 137 parla de les «que es constitueixin», d'acord amb el principi dispositiu."
+      },
+      {
+        "text": "Municipis, províncies i les comunitats autònomes que es constitueixin.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 137 CE: l'Estat s'organitza territorialment en municipis, en províncies i en les comunitats autònomes que es constitueixin, i totes aquestes entitats gaudeixen d'autonomia per a la gestió dels seus interessos respectius."
+      },
+      {
+        "text": "Municipis, províncies, nacionalitats i regions, totes amb sobirania per gestionar els seus interessos.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 137 CE parla d'autonomia, no de sobirania; i l'art. 2 reconeix el dret a l'autonomia de nacionalitats i regions, que no són ens de l'organització territorial."
+      }
+    ],
+    "hint": "La Constitució no fixa el mapa autonòmic."
+  },
+  {
+    "guid": "e7397785-cee1-4619-9248-a2a4a834d580",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 138.2 de la Constitució, les diferències entre els Estatuts de les diverses comunitats autònomes:",
+    "answerOptions": [
+      {
+        "text": "No poden implicar, en cap cas, privilegis econòmics o socials.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 138.2 CE prohibeix que les diferències entre Estatuts impliquin, en cap cas, privilegis econòmics o socials; l'art. 139.1 hi afegeix que tots els espanyols tenen els mateixos drets i obligacions a qualsevol part del territori de l'Estat."
+      },
+      {
+        "text": "Només poden implicar privilegis econòmics si les autoritzen les Corts per majoria absoluta.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 138.2 CE no admet cap excepció: la prohibició és «en cap cas»."
+      },
+      {
+        "text": "Poden implicar privilegis socials, però no econòmics, quan ho justifiqui el fet insular.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El fet insular es té en compte per a l'equilibri econòmic del principi de solidaritat (art. 138.1 CE), no per justificar privilegis."
+      },
+      {
+        "text": "S'han d'aprovar per una llei d'harmonització abans que els Estatuts entrin en vigor.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les lleis d'harmonització (art. 150.3 CE) harmonitzen disposicions normatives de les comunitats; no aproven diferències estatutàries."
+      }
+    ],
+    "hint": "Principi d'igualtat entre territoris: la Constitució no hi admet excepcions."
+  },
+  {
+    "guid": "b3880de0-e9be-4f88-81e6-187fdb522231",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Pel que fa a la federació de comunitats autònomes, l'art. 145 de la Constitució estableix que:",
+    "answerOptions": [
+      {
+        "text": "S'admet si l'autoritzen les Corts Generals, per majoria de cada cambra, a iniciativa del Senat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La federació no s'admet en cap cas (art. 145.1 CE); l'autorització de les Corts, que s'inicia al Senat (art. 74.2), és per als acords de cooperació de l'art. 145.2."
+      },
+      {
+        "text": "S'admet entre comunitats limítrofs si ho preveuen els seus Estatuts i es comunica a les Corts.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La previsió estatutària i la comunicació a les Corts són el règim dels convenis per a la gestió de serveis propis (art. 145.2 CE), no de cap federació."
+      },
+      {
+        "text": "No s'admet en cap cas, però les comunitats poden subscriure convenis i acords de cooperació.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 145.1 CE: en cap cas s'admet la federació de comunitats autònomes. L'art. 145.2 sí que permet convenis entre comunitats per a la gestió i la prestació de serveis propis, en els termes que prevegin els Estatuts i amb comunicació a les Corts, i altres acords de cooperació amb autorització de les Corts Generals."
+      },
+      {
+        "text": "S'admet només entre comunitats que van accedir a l'autonomia per la via de l'art. 151.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La prohibició de l'art. 145.1 CE és absoluta i no distingeix segons la via d'accés."
+      }
+    ],
+    "hint": "Distingeix federació, convenis i acords de cooperació."
+  },
+  {
+    "guid": "3e6f54d4-581d-4689-b84e-f90a8b80eb31",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "A qui correspon la iniciativa del procés autonòmic per la via de l'art. 143.2 de la Constitució?",
+    "answerOptions": [
+      {
+        "text": "A les Diputacions interessades i a tres quartes parts dels municipis de cada província, amb ratificació en referèndum pels electors.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les tres quartes parts dels municipis i el referèndum són la iniciativa reforçada de l'art. 151.1 CE."
+      },
+      {
+        "text": "A les Diputacions interessades i a dues terceres parts dels municipis que sumin, almenys, la majoria del cens de cada província.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 143.2 CE atribueix la iniciativa a totes les Diputacions interessades (o a l'òrgan interinsular corresponent) i a les dues terceres parts dels municipis la població dels quals representi, almenys, la majoria del cens electoral de cada província o illa."
+      },
+      {
+        "text": "Als diputats i senadors elegits a les províncies afectades, reunits en assemblea per majoria absoluta dels seus membres.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'assemblea de parlamentaris elabora el projecte d'Estatut a la via de l'art. 151.2 CE; no té la iniciativa de l'art. 143.2."
+      },
+      {
+        "text": "A la majoria absoluta dels municipis de cada província, sempre que representin dues terceres parts del cens electoral provincial.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 143.2 CE inverteix les proporcions: dues terceres parts dels municipis que sumin la majoria del cens, i a més les Diputacions."
+      }
+    ],
+    "hint": "Dos requisits acumulats: un de provincial i un de municipal."
+  },
+  {
+    "guid": "57de014c-4bb3-4ec8-830c-f05de86c68cd",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Dins de quin termini s'han de complir els requisits de la iniciativa autonòmica de l'art. 143.2 de la Constitució?",
+    "answerOptions": [
+      {
+        "text": "Dos mesos des de la convocatòria que el Govern adreci a les corporacions locals interessades.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Dos mesos és el termini de la Comissió Constitucional del Congrés a la via de l'art. 151.2 CE."
+      },
+      {
+        "text": "Cinc anys des de la publicació de la Constitució al Butlletí Oficial de l'Estat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Cinc anys és el termini per reiterar una iniciativa fallida (art. 143.3 CE) o per ampliar competències (art. 148.2)."
+      },
+      {
+        "text": "Un any des de l'acord de la Diputació provincial que hagi promogut la iniciativa.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El termini és de sis mesos i es compta des del primer acord de qualsevol corporació local interessada."
+      },
+      {
+        "text": "Sis mesos des del primer acord adoptat per alguna de les corporacions locals interessades.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 143.2 CE: els requisits s'han de complir en el termini de sis mesos des del primer acord adoptat al respecte per alguna de les corporacions locals interessades."
+      }
+    ],
+    "hint": "El termini comença amb el primer acord local."
+  },
+  {
+    "guid": "6c64107f-089d-4567-844f-c6f938443e4f",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 143.3 de la Constitució, si la iniciativa del procés autonòmic no prospera:",
+    "answerOptions": [
+      {
+        "text": "Es pot reiterar en qualsevol moment si ho acorda la majoria absoluta de les Diputacions.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 143.3 CE imposa una espera de cinc anys, sigui quina sigui la majoria que ho acordi."
+      },
+      {
+        "text": "Es pot reiterar passats tres anys, amb un nou referèndum a les províncies afectades.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El termini és de cinc anys, i la via de l'art. 143 no exigeix cap referèndum."
+      },
+      {
+        "text": "Només es pot tornar a plantejar un cop transcorreguts cinc anys.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 143.3 CE: la iniciativa, en cas de no prosperar, només es pot reiterar passats cinc anys."
+      },
+      {
+        "text": "Es pot reiterar al cap de sis mesos, un cop celebrades noves eleccions locals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Sis mesos és el termini per reunir els requisits de la iniciativa (art. 143.2 CE), no per reiterar-la."
+      }
+    ],
+    "hint": "És el mateix nombre d'anys que el de l'art. 148.2."
+  },
+  {
+    "guid": "d595bf23-4c60-4ed1-a07e-39d14138cad2",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quins requisits exigeix l'art. 151.1 de la Constitució per accedir a l'autonomia sense esperar el termini de cinc anys de l'art. 148.2?",
+    "answerOptions": [
+      {
+        "text": "Iniciativa de les Diputacions i de 3/4 dels municipis de cada província, ratificada en referèndum per la majoria absoluta dels electors.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 151.1 CE exigeix la iniciativa de les Diputacions (o òrgans interinsulars) i de tres quartes parts dels municipis de cada província afectada que representin almenys la majoria del cens, ratificada en referèndum pel vot afirmatiu de la majoria absoluta dels electors de cada província."
+      },
+      {
+        "text": "Iniciativa de les Diputacions i de 2/3 dels municipis de cada província, ratificada en referèndum per la majoria dels vots vàlidament emesos.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els 2/3 són de l'art. 143.2 CE, i el referèndum d'iniciativa exigeix la majoria absoluta dels electors, no dels vots emesos."
+      },
+      {
+        "text": "Iniciativa de la majoria absoluta dels diputats i senadors elegits a cada província i autorització de les Corts per llei orgànica.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'autorització per llei orgànica és la via de l'art. 144 CE; els parlamentaris intervenen en l'elaboració de l'Estatut (art. 151.2)."
+      },
+      {
+        "text": "Iniciativa de 3/4 dels municipis de cada província i acord del Congrés per majoria absoluta, sense necessitat de cap referèndum.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 151.1 CE exigeix també la iniciativa de les Diputacions i la ratificació en referèndum."
+      }
+    ],
+    "hint": "És la via d'Andalusia: majories reforçades i referèndum."
+  },
+  {
+    "guid": "2cdd3fbe-6abb-4e13-a437-3a7db494d2a8",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "En el procediment de l'art. 151.2 de la Constitució, el projecte d'Estatut aprovat per l'assemblea de parlamentaris:",
+    "answerOptions": [
+      {
+        "text": "Es remet a la Comissió General de les Comunitats Autònomes del Senat, que l'ha d'aprovar dins d'un termini de sis mesos.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 151.2.2n CE atribueix l'examen a la Comissió Constitucional del Congrés, en dos mesos."
+      },
+      {
+        "text": "Es tramita directament com a projecte de llei orgànica davant el Ple del Congrés, sense cap intervenció de l'assemblea proponent.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La tramitació com a projecte de llei davant les Corts només es produeix si no s'arriba a l'acord amb la Comissió Constitucional (art. 151.2.5è CE)."
+      },
+      {
+        "text": "Se sotmet immediatament a referèndum a les províncies afectades i, si s'aprova, el Rei el sanciona i el promulga com a llei.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El referèndum arriba després de l'acord amb la Comissió Constitucional (art. 151.2.3r CE), i abans de la sanció cal la ratificació dels plens de les dues cambres (art. 151.2.4t)."
+      },
+      {
+        "text": "Es remet a la Comissió Constitucional del Congrés, que en dos mesos en fixa el text definitiu de comú acord amb l'assemblea.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 151.2.2n CE: el projecte es remet a la Comissió Constitucional del Congrés, que dins del termini de dos mesos l'examina amb el concurs i l'assistència d'una delegació de l'assemblea proponent per determinar-ne de comú acord la formulació definitiva."
+      }
+    ],
+    "hint": "L'Estatut de la via del 151 és un text pactat."
+  },
+  {
+    "guid": "2a8ae166-1dc3-4c7f-a571-8ddca84e090a",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 146 de la Constitució, el projecte d'Estatut de les comunitats que accedeixen per la via de l'art. 143 l'elabora:",
+    "answerOptions": [
+      {
+        "text": "Una assemblea formada pels membres de les Diputacions afectades i pels diputats i senadors elegits a les províncies.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 146 CE: el projecte d'Estatut l'elabora una assemblea composta pels membres de la Diputació o òrgan interinsular de les províncies afectades i pels diputats i senadors elegits en aquestes, i s'eleva a les Corts Generals perquè el tramitin com a llei (orgànica, art. 81.1)."
+      },
+      {
+        "text": "Una assemblea formada només pels diputats i senadors elegits a les províncies afectades, convocada pel Govern de l'Estat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta és l'assemblea de parlamentaris de la via de l'art. 151.2 CE; la de l'art. 146 inclou també els membres de les Diputacions."
+      },
+      {
+        "text": "La Comissió Constitucional del Congrés, de comú acord amb una delegació dels ajuntaments que van promoure la iniciativa.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Comissió Constitucional intervé a la via de l'art. 151.2 CE, i ho fa amb una delegació de l'assemblea de parlamentaris."
+      },
+      {
+        "text": "El Govern de l'Estat, que l'ha de remetre a les Corts després de sotmetre'l a referèndum a les províncies afectades.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. A la via de l'art. 143 CE no hi ha cap referèndum, i el projecte no l'elabora el Govern."
+      }
+    ],
+    "hint": "A la via ordinària hi participen també els diputats provincials."
+  },
+  {
+    "guid": "f98f7a0d-da23-4ea1-a9c5-9a2deebb3167",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quin requisit van haver de complir Catalunya, el País Basc i Galícia per accedir a l'autonomia per la disposició transitòria segona de la Constitució?",
+    "answerOptions": [
+      {
+        "text": "Reunir la iniciativa de tres quartes parts dels municipis i ratificar-la en referèndum per la majoria absoluta dels electors de cada província afectada.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquests són els requisits de l'art. 151.1 CE, que la DT 2a precisament els va estalviar."
+      },
+      {
+        "text": "Obtenir l'autorització de les Corts Generals per llei orgànica, per motius d'interès nacional, tal com preveu l'art. 144.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 144 CE és la via de Madrid o de Segòvia, no la de les comunitats de la DT 2a."
+      },
+      {
+        "text": "Esperar cinc anys des de l'entrada en vigor de la Constitució i reformar el seu règim preautonòmic per llei orgànica.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La DT 2a CE els permetia procedir immediatament, sense esperar els cinc anys de l'art. 148.2."
+      },
+      {
+        "text": "Haver plebiscitat en el passat un projecte d'Estatut i tenir règim provisional d'autonomia, amb acord per majoria absoluta de l'òrgan preautonòmic.",
+        "isCorrect": true,
+        "rationale": "Correcta. La DT 2a CE permetia als territoris que en el passat havien plebiscitat afirmativament projectes d'Estatut i que tenien règim provisional d'autonomia procedir immediatament, si ho acordaven per majoria absoluta els seus òrgans preautonòmics col·legiats superiors; el projecte d'Estatut s'elaborava pel procediment de l'art. 151.2."
+      }
+    ],
+    "hint": "El pes de la història: els plebiscits dels anys trenta."
+  },
+  {
+    "guid": "c437b057-f91b-40e5-b3a9-b4bb068fe849",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quina d'aquestes facultats NO atribueix l'art. 144 de la Constitució a les Corts Generals, per llei orgànica i per motius d'interès nacional?",
+    "answerOptions": [
+      {
+        "text": "Autoritzar una comunitat uniprovincial que no reuneixi les condicions de l'art. 143.1.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És el supòsit de l'art. 144.a CE (Madrid, LO 6/1982)."
+      },
+      {
+        "text": "Dispensar una comunitat del termini de cinc anys per ampliar les seves competències.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 144 CE preveu tres supòsits (lletres a, b i c), i cap no permet dispensar del termini de l'art. 148.2: l'ampliació de competències requereix que passin cinc anys i la reforma de l'Estatut. Fora de l'Estatut, l'Estat pot atribuir o transferir facultats per les lleis de l'art. 150.1 i 150.2."
+      },
+      {
+        "text": "Autoritzar o acordar un Estatut per a territoris no integrats en l'organització provincial.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És el supòsit de l'art. 144.b CE."
+      },
+      {
+        "text": "Substituir la iniciativa de les corporacions locals a què es refereix l'art. 143.2.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És el supòsit de l'art. 144.c CE, aplicat a Segòvia (LO 5/1983)."
+      }
+    ],
+    "hint": "Tres supòsits tancats: uniprovincials, territoris fora de l'organització provincial i substitució de la iniciativa."
+  },
+  {
+    "guid": "03623ae4-1dd1-4616-8ccf-bbbf2922071d",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons la disposició transitòria cinquena de la Constitució, Ceuta i Melilla es podien constituir en comunitats autònomes:",
+    "answerOptions": [
+      {
+        "text": "Si ho ratificava en referèndum la majoria absoluta dels electors de cada ciutat, pel procediment de l'art. 151.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La DT 5a CE no preveu cap referèndum ni remet a l'art. 151."
+      },
+      {
+        "text": "Si ho acordaven els seus ajuntaments per majoria absoluta i ho autoritzaven les Corts per llei orgànica, en els termes de l'art. 144.",
+        "isCorrect": true,
+        "rationale": "Correcta. La DT 5a CE: Ceuta i Melilla es podien constituir en comunitats autònomes si ho decidien els seus ajuntaments, per acord de la majoria absoluta dels seus membres, i ho autoritzaven les Corts Generals per llei orgànica, en els termes de l'art. 144. Els seus Estatuts són les LO 1/1995 (Ceuta) i 2/1995 (Melilla)."
+      },
+      {
+        "text": "Si ho acordaven els ajuntaments per majoria de dos terços i ho autoritzava el Govern de l'Estat per reial decret.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La DT 5a CE exigeix la majoria absoluta dels ajuntaments i l'autorització de les Corts per llei orgànica."
+      },
+      {
+        "text": "Integrant-se en la comunitat autònoma d'Andalusia, amb un règim especial que havia d'aprovar el Parlament andalús per majoria absoluta.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La DT 5a CE els permet constituir-se en comunitats pròpies; no preveu cap integració a Andalusia."
+      }
+    ],
+    "hint": "La porta d'entrada és la de l'art. 144."
+  },
+  {
+    "guid": "57813f85-6165-498c-83a9-0b68cbe20b11",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quin d'aquests continguts NO figura entre els que l'art. 147.2 de la Constitució exigeix als Estatuts d'autonomia?",
+    "answerOptions": [
+      {
+        "text": "La denominació de la comunitat que millor correspongui a la seva identitat històrica.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És el contingut de l'art. 147.2.a CE."
+      },
+      {
+        "text": "La denominació, l'organització i la seu de les institucions autònomes pròpies.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És el contingut de l'art. 147.2.c CE."
+      },
+      {
+        "text": "El règim de finançament i la participació de la comunitat en els tributs estatals.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 147.2 CE exigeix la denominació, la delimitació del territori, les institucions i les competències. El finançament no és contingut obligatori de l'Estatut: l'art. 157.3 CE en remet la regulació a una llei orgànica (la LOFCA)."
+      },
+      {
+        "text": "Les competències assumides i les bases per al traspàs dels serveis corresponents.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És el contingut de l'art. 147.2.d CE."
+      }
+    ],
+    "hint": "Quatre continguts mínims: nom, territori, institucions i competències."
+  },
+  {
+    "guid": "6f83f5be-91b2-4a19-ab8f-6916d61e17ed",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 147.3 de la Constitució, la reforma dels Estatuts d'autonomia:",
+    "answerOptions": [
+      {
+        "text": "Correspon exclusivament al parlament autonòmic, per majoria de dos terços, sense cap intervenció de les Corts Generals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 147.3 CE exigeix en tot cas l'aprovació de les Corts Generals mitjançant llei orgànica."
+      },
+      {
+        "text": "Requereix l'aprovació de les Corts Generals per llei ordinària i el dictamen previ del Consell d'Estat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Cal una llei orgànica (arts. 81.1 i 147.3 CE), i la Constitució no exigeix cap dictamen del Consell d'Estat."
+      },
+      {
+        "text": "Requereix sempre un referèndum entre els electors de la comunitat, sigui quina sigui la via per la qual hagi accedit a l'autonomia.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El referèndum només és obligatori per als Estatuts aprovats per la via de l'art. 151 (art. 152.2 CE)."
+      },
+      {
+        "text": "S'ha d'ajustar al procediment que estableixi el mateix Estatut i requereix sempre l'aprovació de les Corts per llei orgànica.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 147.3 CE: la reforma s'ha d'ajustar al procediment establert en els mateixos Estatuts i requereix, en tot cas, l'aprovació per les Corts Generals mitjançant llei orgànica."
+      }
+    ],
+    "hint": "Dues peces: procediment estatutari i llei orgànica."
+  },
+  {
+    "guid": "68fc60bf-2398-4554-bb51-f400e7b6c558",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Els Estatuts aprovats pel procediment de l'art. 151 de la Constitució, un cop sancionats i promulgats:",
+    "answerOptions": [
+      {
+        "text": "Només es poden modificar per una llei d'harmonització aprovada per majoria absoluta de cada cambra.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les lleis d'harmonització (art. 150.3 CE) no reformen Estatuts."
+      },
+      {
+        "text": "Es poden modificar per llei orgànica de les Corts sense necessitat de consultar els electors de la comunitat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 152.2 CE exigeix referèndum per modificar-los."
+      },
+      {
+        "text": "No es poden modificar fins que hagin passat cinc anys des de la seva entrada en vigor, sigui quin sigui el procediment.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els cinc anys són de l'art. 148.2 CE per ampliar competències; l'art. 152.2 no fixa cap termini."
+      },
+      {
+        "text": "Només es poden modificar pels procediments que hi estiguin establerts i amb referèndum entre els electors inscrits.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 152.2 CE: un cop sancionats i promulgats, aquests Estatuts només es poden modificar mitjançant els procediments que hi estiguin establerts i amb referèndum entre els electors inscrits en els censos corresponents."
+      }
+    ],
+    "hint": "La rigidesa de la via del 151 continua després de l'aprovació."
+  },
+  {
+    "guid": "6aff8737-683b-4eb1-b230-8da69062206b",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 79 de la LOTC, el recurs previ d'inconstitucionalitat contra els projectes d'Estatut d'autonomia i les propostes de reforma:",
+    "answerOptions": [
+      {
+        "text": "S'interposa contra la proposta inicial aprovada pel parlament autonòmic, abans que les Corts Generals la prenguin en consideració.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'objecte del recurs és el text definitiu, un cop aprovat per les Corts Generals (art. 79.2 LOTC)."
+      },
+      {
+        "text": "S'interposa contra el text definitiu aprovat per les Corts, en el termini de tres dies des que es publica al seu Butlletí Oficial.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 79 LOTC (afegit per la LO 12/2015 i al qual remet l'art. 2.1 e bis) admet el recurs previ contra el text definitiu del projecte o de la proposta de reforma un cop aprovat per les Corts Generals; el termini és de tres dies des de la publicació al Butlletí Oficial de les Corts Generals, i la interposició suspèn automàticament els tràmits següents."
+      },
+      {
+        "text": "S'interposa contra la llei orgànica que aprova l'Estatut un cop publicada al BOE, dins del termini general de tres mesos de l'art. 33 de la LOTC.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Això seria el recurs d'inconstitucionalitat ordinari; el recurs previ es dirigeix contra el text aprovat per les Corts, en tres dies."
+      },
+      {
+        "text": "El pot interposar qualsevol ciutadà inscrit en el cens de la comunitat, dins del mes següent a l'aprovació del text pel Congrés.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Hi estan legitimats els mateixos que poden recórrer contra els Estatuts (art. 79.3 LOTC), i el termini és de tres dies."
+      }
+    ],
+    "hint": "És un control previ: abans de la sanció i amb un termini molt breu."
+  },
+  {
+    "guid": "49eb2577-11e9-4991-96a8-81fe148405df",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 152.1 de la Constitució, el president de la comunitat autònoma:",
+    "answerOptions": [
+      {
+        "text": "L'elegeix l'Assemblea d'entre els seus membres, el nomena el Rei i té la representació ordinària de l'Estat a la comunitat.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 152.1 CE: el president és elegit per l'Assemblea d'entre els seus membres i nomenat pel Rei; li correspon la direcció del Consell de Govern, la suprema representació de la comunitat i l'ordinària de l'Estat en aquesta."
+      },
+      {
+        "text": "L'elegeixen directament els electors de la comunitat i el nomena el Rei, a proposta del president del Govern de l'Estat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'elegeix l'Assemblea legislativa d'entre els seus membres (art. 152.1 CE)."
+      },
+      {
+        "text": "L'elegeix l'Assemblea d'entre els seus membres, el nomena el president del Govern i respon políticament davant el Senat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El nomena el Rei, i amb el Consell de Govern és políticament responsable davant l'Assemblea (art. 152.1 CE)."
+      },
+      {
+        "text": "El nomena el Rei a proposta del Delegat del Govern, a qui correspon la representació ordinària de l'Estat a la comunitat autònoma.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Delegat del Govern dirigeix l'Administració de l'Estat al territori (art. 154 CE); la representació ordinària de l'Estat a la comunitat correspon al president (art. 152.1)."
+      }
+    ],
+    "hint": "No confonguis el president de la comunitat amb el Delegat del Govern."
+  },
+  {
+    "guid": "15d3542d-08b6-44e5-9859-3dfbb7831712",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quants senadors designa cada comunitat autònoma, segons l'art. 69.5 de la Constitució?",
+    "answerOptions": [
+      {
+        "text": "Quatre per cada província de la comunitat, igual que els d'elecció directa.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Quatre per província són els senadors d'elecció directa (art. 69.2 CE)."
+      },
+      {
+        "text": "Dos, i un altre més per cada cinc-cents mil habitants del seu territori.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 69.5 CE en fixa un, més un per cada milió d'habitants."
+      },
+      {
+        "text": "Un, i un altre més per cada milió d'habitants del seu territori.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 69.5 CE: les comunitats autònomes designen un senador i un altre més per cada milió d'habitants del seu territori; la designació correspon a l'Assemblea legislativa o, en defecte, a l'òrgan col·legiat superior, d'acord amb els Estatuts."
+      },
+      {
+        "text": "Un per cada milió d'habitants, sense cap mínim garantit per comunitat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 69.5 CE garanteix un senador a cada comunitat, a més dels que corresponguin per població."
+      }
+    ],
+    "hint": "Un de fix i un per milió."
+  },
+  {
+    "guid": "855c9ee6-c3a7-4b15-9b45-1e20a9c85101",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 148.2 de la Constitució, les comunitats autònomes poden ampliar successivament les seves competències dins el marc de l'art. 149:",
+    "answerOptions": [
+      {
+        "text": "Un cop transcorreguts tres anys i mitjançant un acord de les Diputacions de la comunitat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El termini és de cinc anys i el mecanisme és la reforma de l'Estatut."
+      },
+      {
+        "text": "Un cop transcorreguts cinc anys i mitjançant la reforma dels seus Estatuts.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 148.2 CE: transcorreguts cinc anys, i mitjançant la reforma dels seus Estatuts, les comunitats poden ampliar successivament les seves competències dins el marc de l'art. 149."
+      },
+      {
+        "text": "En qualsevol moment, mitjançant una llei del parlament autonòmic aprovada per majoria absoluta.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Una llei autonòmica no pot ampliar competències; cal reformar l'Estatut, que s'aprova per llei orgànica."
+      },
+      {
+        "text": "Un cop transcorreguts cinc anys i mitjançant un decret del Govern de l'Estat, previ dictamen del Consell d'Estat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 148.2 CE exigeix la reforma de l'Estatut; el dictamen del Consell d'Estat apareix en el control de les funcions delegades (art. 153.b)."
+      }
+    ],
+    "hint": "Temps i instrument."
+  },
+  {
+    "guid": "cec56a51-2756-464e-9c33-b37c86fc1635",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons la clàusula residual de l'art. 149.3 de la Constitució:",
+    "answerOptions": [
+      {
+        "text": "Les matèries no atribuïdes expressament a l'Estat corresponen automàticament a les comunitats, encara que no les recullin els Estatuts.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les matèries no atribuïdes a l'Estat poden correspondre a les comunitats «en virtut dels seus Estatuts»; si no les assumeixen, són de l'Estat."
+      },
+      {
+        "text": "En cas de conflicte, prevalen sempre les normes autonòmiques sobre les estatals, fins i tot en les competències exclusives de l'Estat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Prevalen les normes estatals, llevat del que sigui competència exclusiva de les comunitats (art. 149.3 CE)."
+      },
+      {
+        "text": "El dret estatal només és supletori del de les comunitats que van accedir a l'autonomia per la via de l'art. 143.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 149.3 CE diu que el dret estatal és «en tot cas» supletori, sense distingir la via d'accés."
+      },
+      {
+        "text": "Les matèries no assumides pels Estatuts corresponen a l'Estat, el dret del qual és, en tot cas, supletori del de les comunitats.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 149.3 CE: les matèries no atribuïdes expressament a l'Estat poden correspondre a les comunitats en virtut dels Estatuts; les no assumides per aquests corresponen a l'Estat, les normes del qual prevalen en cas de conflicte en tot el que no sigui competència exclusiva de les comunitats; i el dret estatal és, en tot cas, supletori."
+      }
+    ],
+    "hint": "Tres regles: clàusula residual, prevalença i supletorietat."
+  },
+  {
+    "guid": "b54b1c5a-7cfd-4fcc-8142-a736efbbf85f",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quins ports pot assumir una comunitat autònoma segons l'art. 148.1 de la Constitució?",
+    "answerOptions": [
+      {
+        "text": "Els ports d'interès general, quan el seu àmbit d'influència no superi el territori de la comunitat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els ports d'interès general són competència exclusiva de l'Estat (art. 149.1.20a CE)."
+      },
+      {
+        "text": "Tots els ports situats al litoral de la comunitat, amb independència de les activitats que s'hi facin.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 148.1.6a CE exclou els ports que desenvolupin activitats comercials."
+      },
+      {
+        "text": "Els ports de refugi, els ports esportius i, en general, els que no desenvolupin activitats comercials.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 148.1.6a CE permet assumir els ports de refugi, els ports i aeroports esportius i, en general, els que no desenvolupin activitats comercials; els ports i aeroports d'interès general són competència exclusiva de l'Estat (art. 149.1.20a)."
+      },
+      {
+        "text": "Els ports comercials, sempre que una llei marc de les Corts n'hagi delegat la gestió a la comunitat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les lleis marc atribueixen facultats legislatives (art. 150.1 CE); la transferència o delegació de facultats és pròpia de l'art. 150.2."
+      }
+    ],
+    "hint": "El criteri és l'activitat comercial."
+  },
+  {
+    "guid": "101f0ed6-9abc-4b10-bae5-f845260642c1",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Com distribueix la Constitució la competència en matèria de protecció del medi ambient?",
+    "answerOptions": [
+      {
+        "text": "És competència exclusiva de les comunitats autònomes, que en dicten la legislació i n'exerceixen la gestió.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La legislació bàsica és de l'Estat (art. 149.1.23a CE)."
+      },
+      {
+        "text": "És competència exclusiva de l'Estat, que en dicta la legislació i n'exerceix la gestió a tot el territori.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les comunitats poden assumir-ne la gestió (art. 148.1.9a CE) i establir normes addicionals de protecció (art. 149.1.23a)."
+      },
+      {
+        "text": "L'Estat en dicta tota la legislació i les comunitats només en poden assumir l'execució, sense cap mena de facultat normativa.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest és l'esquema de la legislació laboral (art. 149.1.7a CE); en medi ambient les comunitats poden establir normes addicionals de protecció."
+      },
+      {
+        "text": "L'Estat dicta la legislació bàsica i les comunitats en poden assumir la gestió i establir normes addicionals de protecció.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 149.1.23a CE reserva a l'Estat la legislació bàsica sobre protecció del medi ambient, sens perjudici de les facultats de les comunitats d'establir normes addicionals de protecció; i l'art. 148.1.9a els permet assumir la gestió en aquesta matèria."
+      }
+    ],
+    "hint": "Bases estatals amb un plus autonòmic."
+  },
+  {
+    "guid": "23f0a53e-e9a1-4142-8456-52ac308edbda",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Com es reparteix la competència en matèria de legislació laboral, segons l'art. 149.1.7a de la Constitució?",
+    "answerOptions": [
+      {
+        "text": "L'Estat en fixa les bases i les comunitats en dicten el desenvolupament legislatiu i l'execució.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 149.1.7a CE atribueix a l'Estat tota la legislació laboral, no només les bases."
+      },
+      {
+        "text": "Correspon íntegrament a l'Estat, tant la legislació com l'execució, a través de la seva administració perifèrica.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 149.1.7a CE reserva expressament l'execució als òrgans de les comunitats."
+      },
+      {
+        "text": "La legislació correspon a l'Estat, sens perjudici que l'executin els òrgans de les comunitats autònomes.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 149.1.7a CE atribueix a l'Estat la competència exclusiva sobre legislació laboral, sens perjudici de la seva execució pels òrgans de les comunitats autònomes: és l'exemple típic de competència executiva autonòmica."
+      },
+      {
+        "text": "Correspon a les comunitats, que en dicten la legislació dins els principis d'una llei d'harmonització estatal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La legislació laboral és de l'Estat, i les lleis d'harmonització no atribueixen competències (art. 150.3 CE)."
+      }
+    ],
+    "hint": "Competència executiva."
+  },
+  {
+    "guid": "92dc1b6a-a880-45e0-a2e6-b76c573e304f",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Què caracteritza les lleis marc de l'art. 150.1 de la Constitució?",
+    "answerOptions": [
+      {
+        "text": "Fixen els principis necessaris per harmonitzar les disposicions normatives de les comunitats, fins i tot en matèries de competència autonòmica.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta és la llei d'harmonització de l'art. 150.3 CE."
+      },
+      {
+        "text": "Transfereixen o deleguen a les comunitats, per llei orgànica, facultats de matèries de titularitat estatal que admetin la transferència.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta és la llei orgànica de transferència o delegació de l'art. 150.2 CE."
+      },
+      {
+        "text": "Deleguen en el Govern de l'Estat la potestat de dictar normes amb rang de llei sobre competències compartides amb les comunitats.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La delegació legislativa en el Govern és la dels arts. 82 a 85 CE (Tema 5), no la de l'art. 150.1."
+      },
+      {
+        "text": "Atribueixen a les comunitats la facultat de dictar normes legislatives en matèries estatals, dins el marc fixat per una llei estatal.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 150.1 CE: les Corts, en matèries de competència estatal, poden atribuir a totes o a alguna comunitat la facultat de dictar, per a si mateixes, normes legislatives en el marc dels principis, bases i directrius fixats per una llei estatal; cada llei marc estableix la modalitat de control de les Corts, sens perjudici de la competència dels tribunals."
+      }
+    ],
+    "hint": "Llei marc: atribueix potestat legislativa, dins uns límits."
+  },
+  {
+    "guid": "59f84058-4ca6-42b1-be66-86fa1ee966aa",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 150.2 de la Constitució, la llei per la qual l'Estat transfereix o delega facultats de titularitat estatal a les comunitats:",
+    "answerOptions": [
+      {
+        "text": "Ha de ser orgànica i ha de preveure la transferència de mitjans financers i les formes de control que es reservi l'Estat.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 150.2 CE: l'Estat pot transferir o delegar, mitjançant llei orgànica, facultats de matèries de titularitat estatal que per la seva naturalesa ho admetin; la llei ha de preveure la transferència de mitjans financers i les formes de control que es reservi l'Estat. Exemple: la LO 9/1992."
+      },
+      {
+        "text": "Pot ser ordinària i ha de preveure la modalitat de control de les Corts Generals sobre les normes legislatives autonòmiques.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El control de les Corts sobre les normes legislatives autonòmiques és propi de la llei marc (art. 150.1 CE); la llei de l'art. 150.2 ha de ser orgànica."
+      },
+      {
+        "text": "Ha de ser orgànica i pot transferir qualsevol facultat estatal, incloses les de defensa i les de relacions internacionals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Només es poden transferir les facultats que per la seva naturalesa siguin susceptibles de transferència o delegació (art. 150.2 CE)."
+      },
+      {
+        "text": "L'han d'aprovar les dues cambres per majoria absoluta, després d'apreciar-ne la necessitat per raó de l'interès general.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'apreciació de la necessitat per majoria absoluta de cada cambra és pròpia de les lleis d'harmonització (art. 150.3 CE)."
+      }
+    ],
+    "hint": "Orgànica, amb mitjans financers i control."
+  },
+  {
+    "guid": "00c0b01b-5db5-4125-b707-c19e534fac56",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Qui aprecia la necessitat de dictar una llei d'harmonització de l'art. 150.3 de la Constitució?",
+    "answerOptions": [
+      {
+        "text": "El Tribunal Constitucional, a instància del Govern de l'Estat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El TC no intervé en l'apreciació prèvia de la necessitat; correspon a les Corts."
+      },
+      {
+        "text": "Les Corts Generals, per majoria absoluta de cada cambra.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 150.3 CE: l'Estat pot dictar lleis que estableixin els principis necessaris per harmonitzar les disposicions normatives de les comunitats, fins i tot en matèries atribuïdes a la seva competència, quan ho exigeixi l'interès general; correspon a les Corts Generals, per majoria absoluta de cada cambra, apreciar-ne la necessitat."
+      },
+      {
+        "text": "El Govern de l'Estat, previ dictamen del Consell d'Estat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El dictamen del Consell d'Estat apareix en el control de les funcions delegades (art. 153.b CE), no en les lleis d'harmonització."
+      },
+      {
+        "text": "El Senat, per majoria de tres cinquenes parts dels seus membres.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 150.3 CE exigeix la majoria absoluta de cada cambra, no només del Senat."
+      }
+    ],
+    "hint": "Una llei que limita, no que atribueix."
+  },
+  {
+    "guid": "35c7ee33-7fbf-4f6c-95ef-05dea55631eb",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quin d'aquests recursos NO pot formar part de la hisenda de les comunitats autònomes, segons l'art. 157 de la Constitució?",
+    "answerOptions": [
+      {
+        "text": "Tributs propis sobre béns situats fora del territori de la comunitat.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 157.2 CE prohibeix a les comunitats adoptar mesures tributàries sobre béns situats fora del seu territori o que suposin un obstacle per a la lliure circulació de mercaderies o serveis."
+      },
+      {
+        "text": "Impostos cedits per l'Estat, recàrrecs sobre impostos estatals i participacions en els ingressos de l'Estat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És un recurs de l'art. 157.1.a CE."
+      },
+      {
+        "text": "Transferències del Fons de Compensació Interterritorial i altres assignacions dels Pressupostos de l'Estat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És un recurs de l'art. 157.1.c CE."
+      },
+      {
+        "text": "El producte de les operacions de crèdit.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És un recurs de l'art. 157.1.e CE."
+      }
+    ],
+    "hint": "Hi ha un límit territorial a l'art. 157.2."
+  },
+  {
+    "guid": "087aa5e6-9e04-4484-a00b-be3f0f87ce06",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 156.2 de la Constitució, les comunitats autònomes poden actuar, en relació amb els recursos tributaris de l'Estat:",
+    "answerOptions": [
+      {
+        "text": "Com a titulars d'aquests recursos, que poden modificar lliurement per llei del seu parlament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els recursos tributaris de l'Estat no són de titularitat autonòmica; les comunitats només poden col·laborar en la seva gestió."
+      },
+      {
+        "text": "Com a delegades o col·laboradores de l'Estat en la recaptació, la gestió i la liquidació, d'acord amb les lleis i els Estatuts.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 156.2 CE: les comunitats poden actuar com a delegades o col·laboradores de l'Estat per a la recaptació, la gestió i la liquidació dels recursos tributaris d'aquest, d'acord amb les lleis i els Estatuts."
+      },
+      {
+        "text": "Només com a òrgans de control, revisant les liquidacions que practiqui l'Agència Tributària al seu territori.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 156.2 CE no els atribueix funcions de control, sinó de delegació o col·laboració en la gestió."
+      },
+      {
+        "text": "Com a delegades de l'Estat, però només si ho autoritza prèviament una llei d'harmonització aprovada per les Corts Generals per majoria absoluta.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 156.2 CE remet a les lleis i als Estatuts, no a una llei d'harmonització."
+      }
+    ],
+    "hint": "Col·laborar en la gestió no és ser-ne titular."
+  },
+  {
+    "guid": "c266970a-de70-45cd-b714-e901e2061071",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 158.2 de la Constitució, el Fons de Compensació:",
+    "answerOptions": [
+      {
+        "text": "Es destina a inversió, i els seus recursos els distribueixen les Corts Generals entre les comunitats i, si escau, les províncies.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 158.2 CE: per corregir desequilibris econòmics interterritorials i fer efectiu el principi de solidaritat, es constitueix un Fons de Compensació destinat a despeses d'inversió, els recursos del qual distribueixen les Corts Generals entre les comunitats autònomes i, si escau, les províncies."
+      },
+      {
+        "text": "Es destina a la despesa corrent dels serveis públics fonamentals, i el reparteix cada any el Govern de l'Estat per reial decret.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La garantia d'un nivell mínim de serveis públics fonamentals és l'assignació de l'art. 158.1 CE; el Fons és per a inversió i el distribueixen les Corts."
+      },
+      {
+        "text": "Es destina a despeses d'inversió, i el distribueix el Consell de Política Fiscal i Financera entre les comunitats.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els recursos del Fons els distribueixen les Corts Generals (art. 158.2 CE)."
+      },
+      {
+        "text": "Es destina a compensar les comunitats que no han assumit competències, i el distribueix el Senat per majoria absoluta dels seus membres.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Fons serveix per corregir desequilibris interterritorials i fer efectiva la solidaritat; el distribueixen les Corts Generals, amb una decisió que s'inicia al Senat (art. 74.2 CE)."
+      }
+    ],
+    "hint": "Inversió i Corts."
+  },
+  {
+    "guid": "947b65bf-d102-4adf-bd8e-c734cefa6d8c",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quin d'aquests NO és un dels principis de les relacions interadministratives que enumera l'art. 140.1 de la Llei 40/2015?",
+    "answerOptions": [
+      {
+        "text": "Lleialtat institucional.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És el principi de l'art. 140.1.a de la Llei 40/2015."
+      },
+      {
+        "text": "Solidaritat interterritorial.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És el principi de l'art. 140.1.i de la Llei 40/2015."
+      },
+      {
+        "text": "Jerarquia administrativa.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 140.1 de la Llei 40/2015 enumera nou principis: lleialtat institucional; adequació a l'ordre de distribució de competències; col·laboració; cooperació; coordinació; eficiència en la gestió dels recursos públics; responsabilitat; garantia i igualtat en l'exercici dels drets; i solidaritat interterritorial. La jerarquia és un principi d'organització interna de cada administració (art. 103.1 CE), no de les relacions entre administracions."
+      },
+      {
+        "text": "Eficiència en la gestió dels recursos públics.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És el principi de l'art. 140.1.f de la Llei 40/2015."
+      }
+    ],
+    "hint": "Nou principis, cap de subordinació."
+  },
+  {
+    "guid": "f84951fd-5667-4e8a-ad84-2c192c066807",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 141 de la Llei 40/2015, quan una administració sol·licita assistència a una altra:",
+    "answerOptions": [
+      {
+        "text": "L'administració requerida la pot denegar lliurement, perquè la col·laboració és sempre voluntària.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La col·laboració és un deure (art. 141); la voluntarietat caracteritza la cooperació (art. 140.1.d de la Llei 40/2015)."
+      },
+      {
+        "text": "Només es pot denegar per les causes que preveu la llei, i la negativa s'ha de comunicar motivadament.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 141 de la Llei 40/2015 configura la col·laboració com un deure: l'assistència només es pot denegar quan l'ens requerit no hi estigui facultat, no disposi de mitjans suficients, li causi un perjudici greu o la informació sigui confidencial o reservada; i la negativa s'ha de comunicar motivadament a l'administració sol·licitant."
+      },
+      {
+        "text": "Només es pot denegar si ho autoritza la Conferència Sectorial competent per raó de la matèria.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La llei no exigeix cap autorització de la Conferència Sectorial per denegar l'assistència."
+      },
+      {
+        "text": "No es pot denegar en cap cas, ni tan sols quan la informació sol·licitada tingui caràcter confidencial o reservat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El caràcter confidencial o reservat de la informació és una de les causes que permeten denegar-la (art. 141 de la Llei 40/2015)."
+      }
+    ],
+    "hint": "Col·laborar és un deure; cooperar és voluntari."
+  },
+  {
+    "guid": "1556bd9f-1ef6-4975-b107-b5746e58190d",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Qui presideix la Conferència de Presidents i qui en forma part, segons l'art. 146 de la Llei 40/2015?",
+    "answerOptions": [
+      {
+        "text": "La presideix el ministre competent en política territorial, i en formen part els consellers competents de cada comunitat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest esquema s'assembla al d'una conferència sectorial; la Conferència de Presidents la presideix el president del Govern."
+      },
+      {
+        "text": "La presideix el president del Govern, i en formen part els presidents de les comunitats autònomes i de Ceuta i Melilla.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 146.1 de la Llei 40/2015: és un òrgan de cooperació multilateral format pel president del Govern, que la presideix, i pels presidents de les comunitats autònomes i de les ciutats de Ceuta i Melilla. L'assisteix un Comitè preparatori presidit per un ministre, amb un conseller de cada comunitat."
+      },
+      {
+        "text": "La presideix el Rei, i en formen part el president del Govern i els presidents de les disset comunitats autònomes.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Rei no en forma part: la presideix el president del Govern, i també hi són els presidents de Ceuta i Melilla."
+      },
+      {
+        "text": "La presideix per torns un president autonòmic, i en formen part els presidents de les comunitats, sense Ceuta i Melilla.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La presideix el president del Govern, i també en formen part els presidents de Ceuta i Melilla (art. 146.1)."
+      }
+    ],
+    "hint": "És el màxim nivell polític de cooperació."
+  },
+  {
+    "guid": "7f4906cc-3956-4680-9afb-9c5133514fc3",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 151 de la Llei 40/2015, els acords d'una Conferència Sectorial:",
+    "answerOptions": [
+      {
+        "text": "Són simples recomanacions sense efectes vinculants per a cap de les administracions representades.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La recomanació és una altra forma de decisió (art. 151.2.b); els acords són d'obligat compliment."
+      },
+      {
+        "text": "Només són obligatoris si els ratifiquen posteriorment els parlaments de totes les comunitats representades.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Llei 40/2015 no exigeix cap ratificació parlamentària dels acords."
+      },
+      {
+        "text": "Obliguen sempre totes les administracions representades, també quan l'Estat no hi exerceix funcions de coordinació.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Només quan l'Administració General de l'Estat exerceix funcions de coordinació l'acord obliga totes les administracions amb independència del sentit del vot."
+      },
+      {
+        "text": "Són obligatoris, excepte per a qui hi hagi votat en contra mentre no decideixi subscriure'ls posteriorment.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 151.2.a de la Llei 40/2015: els acords són d'obligat compliment i directament exigibles davant la jurisdicció contenciosa administrativa, excepte per a qui hi hagi votat en contra mentre no decideixi subscriure'ls; quan l'Estat exerceix funcions de coordinació, obliguen totes les administracions de la Conferència, amb independència del sentit del vot."
+      }
+    ],
+    "hint": "Fixa't en qui hi ha votat en contra."
+  },
+  {
+    "guid": "278e96b5-ca4b-4bc7-b922-d4e0cfb67d0f",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 153 de la Llei 40/2015, els acords de les Comissions Bilaterals de Cooperació:",
+    "answerOptions": [
+      {
+        "text": "Són obligatoris per a les dues administracions que els subscriuen, quan així s'hi prevegi expressament.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 153.4 de la Llei 40/2015: les decisions de les Comissions Bilaterals revesteixen la forma d'acords, d'obligat compliment, quan així es prevegi expressament, per a les dues administracions que els subscriguin. Aquestes comissions reuneixen un nombre igual de representants de l'Estat i de la comunitat (art. 153.1)."
+      },
+      {
+        "text": "Són sempre obligatoris per a totes les comunitats autònomes, encara que no formin part de la comissió bilateral.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La comissió és bilateral (Estat i una sola comunitat), i els acords només obliguen les dues parts."
+      },
+      {
+        "text": "Són obligatoris només si els ratifica la Conferència de Presidents en la seva sessió següent.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Llei 40/2015 no exigeix cap ratificació de la Conferència de Presidents."
+      },
+      {
+        "text": "No tenen mai efectes obligatoris, perquè la comissió només exerceix funcions consultives.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La comissió exerceix funcions de consulta i d'adopció d'acords (art. 153.2), que obliguen si així s'hi preveu."
+      }
+    ],
+    "hint": "Bilateral: dues parts."
+  },
+  {
+    "guid": "94ab2589-1bc4-478e-9f3c-d5cc618ef7c4",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 153 de la Constitució, a qui correspon controlar les comunitats autònomes en l'exercici de les funcions delegades de l'art. 150.2?",
+    "answerOptions": [
+      {
+        "text": "Al Tribunal Constitucional, a instància de cinquanta diputats o senadors.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El TC controla la constitucionalitat de les disposicions normatives amb força de llei (art. 153.a CE)."
+      },
+      {
+        "text": "Al Govern, previ dictamen del Consell d'Estat.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 153.b CE atribueix al Govern, previ dictamen del Consell d'Estat, el control de l'exercici de les funcions delegades de l'art. 150.2. És l'únic control governamental que preveu l'art. 153."
+      },
+      {
+        "text": "A la jurisdicció contenciosa administrativa.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Controla l'administració autònoma i les seves normes reglamentàries (art. 153.c CE)."
+      },
+      {
+        "text": "Al Tribunal de Comptes.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Controla l'activitat econòmica i pressupostària (art. 153.d CE)."
+      }
+    ],
+    "hint": "L'únic control que fa el Govern, i amb dictamen previ."
+  },
+  {
+    "guid": "205f263c-a5dd-4167-b3e3-705db890ebcb",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 155 de la Constitució, perquè el Govern adopti mesures per obligar una comunitat autònoma a complir les seves obligacions, cal:",
+    "answerOptions": [
+      {
+        "text": "Requerir prèviament el parlament de la comunitat i, si no és atès, l'aprovació del Congrés per majoria absoluta.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El requeriment s'adreça al president de la comunitat, i l'aprovació correspon al Senat."
+      },
+      {
+        "text": "Declarar l'estat d'excepció a la comunitat amb l'autorització prèvia del Congrés dels Diputats.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'estat d'excepció és un mecanisme diferent (art. 116 CE); l'art. 155 no exigeix declarar-lo."
+      },
+      {
+        "text": "Requerir prèviament el president de la comunitat i, si no és atès, l'aprovació del Senat per majoria absoluta.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 155.1 CE: si una comunitat no compleix les obligacions que la Constitució o altres lleis li imposen, o actua de manera que atempti greument contra l'interès general d'Espanya, el Govern, amb requeriment previ al president de la comunitat i, si no és atès, amb l'aprovació per majoria absoluta del Senat, pot adoptar les mesures necessàries. Per executar-les, pot donar instruccions a totes les autoritats de les comunitats (art. 155.2)."
+      },
+      {
+        "text": "Obtenir un dictamen favorable del Consell d'Estat i l'autorització prèvia del Tribunal Constitucional.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 155 CE no exigeix el dictamen del Consell d'Estat ni cap autorització del TC."
+      }
+    ],
+    "hint": "Hi intervé la cambra de representació territorial."
+  },
+  {
+    "guid": "b9bbf49a-83b5-4203-b081-ffeab8271518",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quan el Govern impugna davant el Tribunal Constitucional una disposició d'una comunitat autònoma per la via de l'art. 161.2 de la Constitució:",
+    "answerOptions": [
+      {
+        "text": "La disposició queda suspesa, i el Tribunal ha de ratificar o aixecar la suspensió en un termini no superior a cinc mesos.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 161.2 CE: el Govern pot impugnar les disposicions i resolucions dels òrgans de les comunitats autònomes; la impugnació en produeix la suspensió, però el Tribunal l'ha de ratificar o aixecar en un termini no superior a cinc mesos. El termini per impugnar és de dos mesos (art. 76 LOTC)."
+      },
+      {
+        "text": "La disposició continua vigent fins que el Tribunal dicti sentència, llevat que el Govern en demani la suspensió cautelar.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La impugnació de l'art. 161.2 CE produeix la suspensió automàtica de la disposició."
+      },
+      {
+        "text": "La disposició queda suspesa, i el Tribunal ha de ratificar o aixecar la suspensió en un termini no superior a tres mesos.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El termini màxim és de cinc mesos; tres mesos és el termini ordinari del recurs d'inconstitucionalitat (art. 33 LOTC)."
+      },
+      {
+        "text": "La disposició queda anul·lada automàticament, tret que el Tribunal la confirmi dins dels nou mesos següents.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La impugnació no anul·la, sinó que suspèn; nou mesos és el termini ampliat de l'art. 33.2 LOTC."
+      }
+    ],
+    "hint": "Suspensió automàtica, revisió en mesos comptats."
+  },
+  {
+    "guid": "78a6fe6f-edb3-4508-b72a-502917264c2b",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 33 de la LOTC, el termini per interposar un recurs d'inconstitucionalitat es pot ampliar de tres a nou mesos quan:",
+    "answerOptions": [
+      {
+        "text": "Es reuneix la Comissió Bilateral de Cooperació entre l'Estat i la comunitat per intentar evitar el recurs.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 33.2 LOTC permet al president del Govern i als òrgans col·legiats executius de les comunitats interposar el recurs en nou mesos si, per evitar-lo, es reuneix la Comissió Bilateral de Cooperació, amb els altres requisits que fixa el mateix article. El termini general és de tres mesos des de la publicació (art. 33.1)."
+      },
+      {
+        "text": "El recurs l'interposen cinquanta diputats o cinquanta senadors contra una llei aprovada per una comunitat autònoma.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'ampliació només beneficia el president del Govern i els òrgans col·legiats executius de les comunitats (art. 33.2 LOTC)."
+      },
+      {
+        "text": "La llei impugnada és un Estatut d'autonomia aprovat per la via de l'art. 151 de la Constitució.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'ampliació no depèn del tipus de llei, sinó de la reunió de la Comissió Bilateral per evitar el recurs."
+      },
+      {
+        "text": "El Defensor del Poble ho sol·licita en interès dels drets fonamentals afectats per la llei.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 33.2 LOTC no preveu cap ampliació a instància del Defensor del Poble."
+      }
+    ],
+    "hint": "Negociar abans de litigar."
+  },
+  {
+    "guid": "5c5de9bb-d103-4d1d-a4cc-fdd390591fc7",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "En un conflicte positiu de competència que una comunitat autònoma planteja contra una disposició de l'Estat, segons l'art. 63 de la LOTC:",
+    "answerOptions": [
+      {
+        "text": "La comunitat pot acudir directament al Tribunal Constitucional en el termini de dos mesos, sense haver de fer cap requeriment previ.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Plantejar el conflicte directament, sense requeriment, és una opció del Govern (art. 62 LOTC); per a les comunitats el requeriment és preceptiu (art. 63)."
+      },
+      {
+        "text": "La comunitat ha d'impugnar la disposició i n'obté la suspensió automàtica, que el Tribunal revisa en cinc mesos.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La suspensió automàtica només la pot invocar el Govern (art. 161.2 CE)."
+      },
+      {
+        "text": "La comunitat ha de formular un requeriment d'incompetència previ, dins dels tres mesos següents a la publicació.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El termini és de dos mesos; tres mesos és el termini general del recurs d'inconstitucionalitat (art. 33.1 LOTC)."
+      },
+      {
+        "text": "La comunitat ha de formular un requeriment d'incompetència previ, dins dels dos mesos següents a la publicació o comunicació.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 63 LOTC: l'òrgan executiu superior de la comunitat ha de requerir l'Estat (o l'altra comunitat, donant-ne compte també al Govern) dins dels dos mesos següents a la publicació o comunicació de la disposició, resolució o acte. En canvi, el Govern pot anar directament al TC en dos mesos o fer servir el requeriment previ (art. 62)."
+      }
+    ],
+    "hint": "El Govern pot triar; la comunitat ha de fer el requeriment."
+  },
+  {
+    "guid": "328fcf67-0d09-4010-b9bb-a7f27490eac9",
+    "subjectId": "T08",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 162.1.a de la Constitució, quins òrgans autonòmics estan legitimats per interposar el recurs d'inconstitucionalitat?",
+    "answerOptions": [
+      {
+        "text": "Només els presidents de les comunitats autònomes, amb l'autorització prèvia del seu Consell de Govern.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 162.1.a CE legitima els òrgans col·legiats executius, no els presidents a títol individual, i també les Assemblees."
+      },
+      {
+        "text": "Les Assemblees legislatives, però no els governs, que han d'acudir a la via del conflicte de competència.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els òrgans col·legiats executius de les comunitats també estan legitimats per al recurs d'inconstitucionalitat."
+      },
+      {
+        "text": "Els òrgans col·legiats executius de les comunitats autònomes i, si escau, les seves Assemblees.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 162.1.a CE legitima el president del Govern, el Defensor del Poble, cinquanta diputats, cinquanta senadors, els òrgans col·legiats executius de les comunitats autònomes i, si escau, les Assemblees d'aquestes."
+      },
+      {
+        "text": "Els tribunals superiors de justícia, quan una llei estatal afecti les competències de la seva comunitat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els jutges i tribunals no interposen recursos: plantegen qüestions d'inconstitucionalitat (art. 163 CE)."
+      }
+    ],
+    "hint": "Govern i Parlament autonòmics."
+  }
+]
