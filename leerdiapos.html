@@ -662,6 +662,27 @@
       outline-offset: 2px;
     }
 
+    .tts-online-btn {
+      position: absolute;
+      top: 8px;
+      right: 96px;
+      z-index: 11;
+      padding: 6px 9px;
+      border-radius: 6px;
+      background: #0f766e;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      font: 700 0.82rem/1 system-ui, sans-serif;
+      text-decoration: none;
+    }
+
+    .tts-online-btn:hover,
+    .tts-online-btn:focus-visible {
+      background: #0b5f59;
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+
     @media (max-width: 768px) {
       .menu-btn {
         width: 45px;
@@ -843,6 +864,15 @@
           slideDiv.appendChild(openMdButton);
           renderMarkdownSlide(slideDiv, resourceUrl);
         } else if (extension === 'tts') {
+          const ttsOnlineButton = document.createElement('a');
+          ttsOnlineButton.className = 'tts-online-btn';
+          ttsOnlineButton.href = 'https://www.text-to-speech.online/';
+          ttsOnlineButton.target = '_blank';
+          ttsOnlineButton.rel = 'noopener noreferrer';
+          ttsOnlineButton.textContent = 'TTS Online';
+          ttsOnlineButton.setAttribute('aria-label', 'Obrir Text to Speech Online en una pestanya nova');
+          slideDiv.appendChild(ttsOnlineButton);
+
           const openTtsButton = document.createElement('a');
           openTtsButton.className = 'html-open-btn';
           const readerParams = new URLSearchParams({
@@ -1236,6 +1266,7 @@
             <button type="button" class="tts-play">🔊 Reproduir</button>
             <button type="button" class="tts-pause" disabled>Pausar</button>
             <button type="button" class="tts-stop" disabled>Aturar</button>
+            <button type="button" class="tts-copy">📋 Copiar text</button>
           </div>
           <div class="tts-text" id="${textId}">${escapeHtml(text)}</div>
         `;
@@ -1250,9 +1281,31 @@
       const playButton = content.querySelector('.tts-play');
       const pauseButton = content.querySelector('.tts-pause');
       const stopButton = content.querySelector('.tts-stop');
+      const copyButton = content.querySelector('.tts-copy');
       const chunks = splitSpeechText(text);
       let chunkIndex = 0;
       let active = false;
+
+      copyButton.addEventListener('click', async () => {
+        const originalText = copyButton.textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          copyButton.textContent = '✓ Copiat';
+        } catch {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          textarea.remove();
+          copyButton.textContent = '✓ Copiat';
+        }
+        window.setTimeout(() => {
+          copyButton.textContent = originalText;
+        }, 1500);
+      });
 
       if (!('speechSynthesis' in window) || chunks.length === 0) {
         playButton.disabled = true;
