@@ -141,18 +141,32 @@
       const params = new URLSearchParams(window.location.search);
       const sharedUsername = String(params.get('lasterrors') || '').trim();
       const sharedStamp = String(params.get('stamp') || '').trim();
-      if (!sharedUsername) return;
+      const cloudTest = String(params.get('cloudTest') || '').trim();
+      if (!sharedUsername && !cloudTest) return;
 
       const textarea = document.getElementById('historialTextarea');
       const loading = document.getElementById('sharedErrorsLoading');
       const loadingText = document.getElementById('sharedErrorsLoadingText');
       loading.classList.add('visible');
-      loadingText.textContent = `Carregant errors compartits de ${sharedUsername}...`;
-      textarea.placeholder = `Carregant errors compartits de ${sharedUsername}...`;
+      loadingText.textContent = cloudTest
+        ? 'Carregant test compartit...'
+        : `Carregant errors compartits de ${sharedUsername}...`;
+      textarea.placeholder = cloudTest
+        ? 'Carregant test compartit...'
+        : `Carregant errors compartits de ${sharedUsername}...`;
       textarea.disabled = true;
 
       try {
-        if (sharedUsername === '.' || sharedUsername === '..' || /[\/\\]/.test(sharedUsername)) {
+        let cloudOwner = '';
+        let cloudFilename = '';
+        if (cloudTest) {
+          const match = cloudTest.match(/^([^/\\]+)\/([a-z0-9]+(?:-[a-z0-9]+)*\.json)$/);
+          if (!match || match[1] === '.' || match[1] === '..') {
+            throw new Error('El paràmetre cloudTest no és vàlid.');
+          }
+          cloudOwner = match[1];
+          cloudFilename = match[2];
+        } else if (sharedUsername === '.' || sharedUsername === '..' || /[\/\\]/.test(sharedUsername)) {
           throw new Error('L\'usuari compartit no és vàlid.');
         }
 
@@ -171,7 +185,9 @@
         }, `sharedErrors-${siteId}`);
         const storage = getStorage(app);
         let targetRef;
-        if (sharedStamp) {
+        if (cloudTest) {
+          targetRef = ref(storage, `test/${cloudOwner}/${cloudFilename}`);
+        } else if (sharedStamp) {
           targetRef = ref(storage, `lastErrors/${sharedUsername}/${sharedStamp}.json`);
         } else {
           try {
@@ -193,19 +209,21 @@
         const response = await fetch(downloadUrl);
         if (!response.ok) throw new Error(`No s'ha pogut descarregar el fitxer (${response.status}).`);
 
-        const errors = await response.json();
-        if (!Array.isArray(errors)) throw new Error('El fitxer compartit no conté un array de preguntes.');
-        textarea.value = JSON.stringify(errors, null, 2);
+        const sharedQuestions = await response.json();
+        if (!Array.isArray(sharedQuestions)) throw new Error('El fitxer compartit no conté un array de preguntes.');
+        textarea.value = JSON.stringify(sharedQuestions, null, 2);
         textarea.disabled = false;
         loading.classList.remove('visible');
         textarea.dispatchEvent(new Event('input', { bubbles: true }));
-        toast.showToast(`${errors.length} errors carregats de ${sharedUsername}.`);
+        toast.showToast(cloudTest
+          ? `${sharedQuestions.length} preguntes carregades del test compartit.`
+          : `${sharedQuestions.length} errors carregats de ${sharedUsername}.`);
       } catch (error) {
         textarea.disabled = false;
         loading.classList.remove('visible');
         textarea.placeholder = 'Enganxa aquí el JSON a estudiar...';
         console.error('Error carregant errors compartits:', error);
-        toast.showToast(`No s'han pogut carregar els errors: ${error.message || error}`);
+        toast.showToast(`No s'ha pogut carregar el JSON compartit: ${error.message || error}`);
       }
     }
 

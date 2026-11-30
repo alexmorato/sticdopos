@@ -5,7 +5,8 @@
             "name": "amorato",
             "role": ["administrator", "user", "VIP"],
             "password_hash": "$2a$12$JcCeq/UbvoQerlr2x5Gch.GFwLOTdeWV/L03utiTXl2eQMqnUkwSi",
-            "firebase_limit": 10
+            "firebase_limit": 10,
+            "cloudTestEnabled": true
         },
         {
             "guid": "2",
@@ -47,14 +48,16 @@
             "name": "usertest",
             "role": ["administrator", "user", "VIP"],
             "password_hash": "$2a$12$jsfi46ziKun8.ifBLyALkerTP6MitomR.IOva1f9p6waRmBYfIHka",
-            "firebase_limit": 10
+            "firebase_limit": 10,
+            "cloudTestEnabled": true
         },
         {
             "guid": "8",
             "name": "lara",
             "role": ["user", "VIP"],
             "password_hash": "$2a$12$hq0VyvZs.Wq8RUyRSWeEjOwohil3SaEIERP01SI.BJYa9RZ2pZie.",
-            "firebase_limit": 10
+            "firebase_limit": 10,
+            "cloudTestEnabled": true
         },
         {
             "guid": "9",

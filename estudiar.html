@@ -566,6 +566,20 @@
       color: #e7ecff;
       box-sizing: border-box;
     }
+    .share-test-title {
+      width: 100%;
+      margin: 12px 0 4px;
+      padding: 11px 12px;
+      border: 1px solid #3a4a6a;
+      border-radius: 8px;
+      background: #0f1525;
+      color: #e7ecff;
+      box-sizing: border-box;
+      font: inherit;
+    }
+    .share-test-title::placeholder {
+      color: #8390ae;
+    }
     .share-errors-actions {
       display: flex;
       justify-content: center;
@@ -629,6 +643,9 @@
     <button class="btn-menu-historial" id="menuHistorialBtn">
       📋 Historial
     </button>
+    <button class="btn-fullscreen" id="shareTestMenuBtn" type="button" hidden>
+      🔗 Compartir test
+    </button>
   </div>
 
   <div class="container">
@@ -668,6 +685,24 @@
       <div class="share-errors-actions">
         <button class="nav-btn" id="copyErrorsLinkBtn" type="button" hidden>📋 Copiar enllaç</button>
         <button class="nav-btn secondary" id="closeShareErrorsBtn" type="button">Tancar</button>
+      </div>
+    </div>
+  </div>
+  <div id="shareTestModal" role="dialog" aria-modal="true" aria-labelledby="shareTestTitle"
+    style="display:none;position:fixed;inset:0;z-index:9002;background:rgba(0,0,0,0.78);align-items:center;justify-content:center;padding:20px;">
+    <div class="share-errors-box">
+      <h3 id="shareTestTitle">Compartir test</h3>
+      <label for="shareTestName" style="display:block;color:#c6cee7;">Títol del test</label>
+      <input class="share-test-title" id="shareTestName" type="text" maxlength="120"
+        placeholder="Escriu un títol" autocomplete="off">
+      <div class="share-errors-spinner" id="shareTestSpinner" aria-hidden="true" hidden></div>
+      <p class="share-errors-message" id="shareTestMessage">Escriu un títol abans de pujar el test.</p>
+      <input class="share-errors-url" id="shareTestUrl" type="text" readonly hidden
+        aria-label="Enllaç per compartir el test">
+      <div class="share-errors-actions">
+        <button class="nav-btn" id="uploadShareTestBtn" type="button">⬆️ Pujar i compartir</button>
+        <button class="nav-btn" id="copyTestLinkBtn" type="button" hidden>📋 Copiar enllaç</button>
+        <button class="nav-btn secondary" id="closeShareTestBtn" type="button">Tancar</button>
       </div>
     </div>
   </div>
@@ -2463,6 +2498,29 @@
       return username;
     }
 
+    async function canShareTests(username) {
+      const response = await fetch(`assets/users.json?v=${Date.now()}`, { cache: 'no-store' });
+      if (!response.ok) throw new Error('No s\'ha pogut carregar la configuració d\'usuaris.');
+      const usersData = await response.json();
+      const user = Array.isArray(usersData?.users)
+        ? usersData.users.find(item => item.name === username)
+        : null;
+      return user?.cloudTestEnabled === true;
+    }
+
+    function normalizeShareTestTitle(value) {
+      const normalized = String(value || '')
+        .normalize('NFKD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 120)
+        .replace(/-+$/g, '');
+      if (!normalized) throw new Error('El títol ha de contenir lletres o números.');
+      return normalized;
+    }
+
     async function getFirebaseLimit(username) {
       const usersData = await fetch(`assets/users.json?v=${Date.now()}`, { cache: 'no-store' })
         .then(response => {
@@ -2519,6 +2577,94 @@
 
     function closeShareErrorsModal() {
       document.getElementById('shareErrorsModal').classList.remove('visible');
+    }
+
+    function resetShareTestModal() {
+      const modal = document.getElementById('shareTestModal');
+      const titleInput = document.getElementById('shareTestName');
+      const spinner = document.getElementById('shareTestSpinner');
+      const message = document.getElementById('shareTestMessage');
+      const urlInput = document.getElementById('shareTestUrl');
+      const uploadButton = document.getElementById('uploadShareTestBtn');
+      const copyButton = document.getElementById('copyTestLinkBtn');
+      titleInput.value = '';
+      titleInput.disabled = false;
+      spinner.hidden = true;
+      message.classList.remove('error');
+      message.textContent = 'Escriu un títol abans de pujar el test.';
+      urlInput.value = '';
+      urlInput.hidden = true;
+      uploadButton.disabled = false;
+      uploadButton.hidden = false;
+      copyButton.hidden = true;
+      modal.style.display = 'flex';
+      setTimeout(() => titleInput.focus(), 0);
+    }
+
+    function closeShareTestModal() {
+      document.getElementById('shareTestModal').style.display = 'none';
+    }
+
+    async function copyShareTestUrl() {
+      const input = document.getElementById('shareTestUrl');
+      if (!input.value) return;
+      try {
+        await navigator.clipboard.writeText(input.value);
+      } catch {
+        input.focus();
+        input.select();
+        document.execCommand('copy');
+      }
+      toast.showToast('Enllaç del test copiat al porta-retalls!');
+    }
+
+    async function uploadAndShareTest() {
+      const titleInput = document.getElementById('shareTestName');
+      const spinner = document.getElementById('shareTestSpinner');
+      const message = document.getElementById('shareTestMessage');
+      const urlInput = document.getElementById('shareTestUrl');
+      const uploadButton = document.getElementById('uploadShareTestBtn');
+      const copyButton = document.getElementById('copyTestLinkBtn');
+
+      try {
+        const normalizedTitle = normalizeShareTestTitle(titleInput.value);
+        if (!Array.isArray(preguntes) || !preguntes.length) {
+          throw new Error('No hi ha cap pregunta carregada per compartir.');
+        }
+        const username = getSafeUsername();
+        if (!await canShareTests(username)) {
+          throw new Error('Aquest usuari no té habilitada la compartició de tests.');
+        }
+
+        titleInput.disabled = true;
+        uploadButton.disabled = true;
+        spinner.hidden = false;
+        message.classList.remove('error');
+        message.textContent = 'Pujant el test...';
+        const storage = ensureShareStorage();
+        const blob = new Blob([JSON.stringify(preguntes, null, 2)], { type: 'application/json' });
+        await uploadBytes(
+          ref(storage, `test/${username}/${normalizedTitle}.json`),
+          blob,
+          { contentType: 'application/json' }
+        );
+
+        const shareUrl = new URL('cargarManual.html', window.location.href);
+        shareUrl.searchParams.set('cloudTest', `${username}/${normalizedTitle}.json`);
+        spinner.hidden = true;
+        message.textContent = `Test compartit com a "${titleInput.value.trim()}".`;
+        urlInput.value = shareUrl.href;
+        urlInput.hidden = false;
+        uploadButton.hidden = true;
+        copyButton.hidden = false;
+      } catch (error) {
+        spinner.hidden = true;
+        titleInput.disabled = false;
+        uploadButton.disabled = false;
+        message.classList.add('error');
+        message.textContent = `No s'ha pogut compartir el test: ${error.message || error}`;
+        console.error('Error compartint test:', error);
+      }
     }
 
     async function copyShareErrorsUrl() {
@@ -2580,6 +2726,29 @@
     document.getElementById('closeShareErrorsBtn').addEventListener('click', closeShareErrorsModal);
     document.getElementById('shareErrorsModal').addEventListener('click', event => {
       if (event.target === event.currentTarget) closeShareErrorsModal();
+    });
+    const shareTestMenuBtn = document.getElementById('shareTestMenuBtn');
+    shareTestMenuBtn.hidden = true;
+    (async () => {
+      try {
+        const username = getSafeUsername();
+        shareTestMenuBtn.hidden = !await canShareTests(username);
+      } catch (error) {
+        console.warn('No s\'ha pogut comprovar la compartició de tests:', error);
+      }
+    })();
+    shareTestMenuBtn.addEventListener('click', () => {
+      document.getElementById('menuPanel').classList.remove('visible');
+      resetShareTestModal();
+    });
+    document.getElementById('uploadShareTestBtn').addEventListener('click', uploadAndShareTest);
+    document.getElementById('copyTestLinkBtn').addEventListener('click', copyShareTestUrl);
+    document.getElementById('closeShareTestBtn').addEventListener('click', closeShareTestModal);
+    document.getElementById('shareTestModal').addEventListener('click', event => {
+      if (event.target === event.currentTarget) closeShareTestModal();
+    });
+    document.getElementById('shareTestName').addEventListener('keydown', event => {
+      if (event.key === 'Enter') uploadAndShareTest();
     });
   </script>
 </body>
