@@ -2461,7 +2461,7 @@
   </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
-    import { getStorage, ref, uploadBytes, listAll, deleteObject } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-storage.js";
+    import { getStorage, ref, uploadBytes, listAll, deleteObject, getMetadata } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-storage.js";
 
     let shareStorage = null;
     let shareStorageSiteId = null;
@@ -2521,14 +2521,14 @@
       return normalized;
     }
 
-    async function getFirebaseLimit(username) {
+    async function getCloudLimit(username) {
       const usersData = await fetch(`assets/users.json?v=${Date.now()}`, { cache: 'no-store' })
         .then(response => {
           if (!response.ok) throw new Error('No s\'ha pogut carregar la configuració d\'usuaris.');
           return response.json();
         });
       const user = usersData?.users?.find(item => item.name === username);
-      const configuredLimit = Number(user?.firebase_limit);
+      const configuredLimit = Number(user?.cloudLimit);
       return Number.isInteger(configuredLimit) && configuredLimit > 0 ? configuredLimit : 10;
     }
 
@@ -2542,6 +2542,19 @@
       const ordered = result.items.sort((a, b) => b.name.localeCompare(a.name));
       await Promise.all(ordered.slice(limit).map(item => deleteObject(item)));
       return ordered[0]?.name?.replace(/\.json$/i, '') || '';
+    }
+
+    async function trimCloudFolder(storage, folderPath, limit) {
+      const result = await listAll(ref(storage, folderPath));
+      const itemsWithMetadata = await Promise.all(result.items.map(async item => {
+        const metadata = await getMetadata(item);
+        return {
+          item,
+          updated: new Date(metadata.updated || 0).getTime()
+        };
+      }));
+      itemsWithMetadata.sort((a, b) => b.updated - a.updated);
+      await Promise.all(itemsWithMetadata.slice(limit).map(entry => deleteObject(entry.item)));
     }
 
     function ensureShareStorage() {
@@ -2635,6 +2648,7 @@
         if (!await canShareTests(username)) {
           throw new Error('Aquest usuari no té habilitada la compartició de tests.');
         }
+        const limit = await getCloudLimit(username);
 
         titleInput.disabled = true;
         uploadButton.disabled = true;
@@ -2648,6 +2662,7 @@
           blob,
           { contentType: 'application/json' }
         );
+        await trimCloudFolder(storage, `test/${username}/`, limit);
 
         const shareUrl = new URL('cargarManual.html', window.location.href);
         shareUrl.searchParams.set('cloudTest', `${username}/${normalizedTitle}.json`);
@@ -2697,7 +2712,7 @@
 
         const username = getSafeUsername();
         const storage = ensureShareStorage();
-        const limit = await getFirebaseLimit(username);
+        const limit = await getCloudLimit(username);
         const timestamp = createShareTimestamp();
         const blob = new Blob([JSON.stringify(errors, null, 2)], { type: 'application/json' });
         message.textContent = 'Pujant els errors al núvol...';

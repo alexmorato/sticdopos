@@ -710,6 +710,33 @@
 			return username;
 		}
 
+		async function getCloudLimit(username) {
+			const response = await fetch(`assets/users.json?v=${Date.now()}`, { cache: 'no-store' });
+			if (!response.ok) throw new Error('No s\'ha pogut carregar la configuració d\'usuaris.');
+			const usersData = await response.json();
+			const user = Array.isArray(usersData?.users)
+				? usersData.users.find(item => item.name === username)
+				: null;
+			const configuredLimit = Number(user?.cloudLimit);
+			return Number.isInteger(configuredLimit) && configuredLimit > 0 ? configuredLimit : 10;
+		}
+
+		async function trimAskFolder(storage, username, limit) {
+			const [{ ref, listAll, getMetadata, deleteObject }] = await Promise.all([
+				import('https://www.gstatic.com/firebasejs/9.22.2/firebase-storage.js')
+			]);
+			const result = await listAll(ref(storage, `ask/${username}/`));
+			const itemsWithMetadata = await Promise.all(result.items.map(async item => {
+				const metadata = await getMetadata(item);
+				return {
+					item,
+					updated: new Date(metadata.updated || 0).getTime()
+				};
+			}));
+			itemsWithMetadata.sort((a, b) => b.updated - a.updated);
+			await Promise.all(itemsWithMetadata.slice(limit).map(entry => deleteObject(entry.item)));
+		}
+
 		async function getAskShareStorage() {
 			const siteId = String(localStorage.getItem(LS_KEYS.FIREBASE_SITE_ID) || '').trim();
 			if (!siteId) throw new Error('No hi ha cap Site ID de Firebase configurat.');
@@ -752,6 +779,7 @@
 				if (!gameData) throw new Error('Encara no hi ha cap JSON carregat.');
 				const username = getShareUsername();
 				const normalizedName = normalizeAskName(gameData.name);
+				const limit = await getCloudLimit(username);
 				const [{ ref, uploadBytes }] = await Promise.all([
 					import('https://www.gstatic.com/firebasejs/9.22.2/firebase-storage.js')
 				]);
@@ -762,6 +790,7 @@
 					blob,
 					{ contentType: 'application/json' }
 				);
+				await trimAskFolder(storage, username, limit);
 				const shareUrl = new URL('leer_ask.html', window.location.href);
 				shareUrl.search = '';
 				shareUrl.searchParams.set('cloudFile', `${normalizedName}.json`);

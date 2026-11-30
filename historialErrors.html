@@ -1502,14 +1502,14 @@
       return shareStorage;
     }
 
-    async function getFirebaseLimit(username) {
+    async function getCloudLimit(username) {
       const usersData = await fetch(`assets/users.json?v=${Date.now()}`, { cache: 'no-store' })
         .then(response => {
           if (!response.ok) throw new Error('No s\'ha pogut carregar la configuració d\'usuaris.');
           return response.json();
         });
       const user = usersData?.users?.find(item => item.name === username);
-      const configuredLimit = Number(user?.firebase_limit);
+      const configuredLimit = Number(user?.cloudLimit);
       return Number.isInteger(configuredLimit) && configuredLimit > 0 ? configuredLimit : 10;
     }
 
@@ -1557,7 +1557,7 @@
 
         const username = getSafeUsername();
         const storage = ensureShareStorage();
-        const limit = await getFirebaseLimit(username);
+        const limit = await getCloudLimit(username);
         const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
         const blob = new Blob([JSON.stringify(selected, null, 2)], { type: 'application/json' });
         message.textContent = 'Pujant els errors al núvol...';
