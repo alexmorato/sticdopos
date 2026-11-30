@@ -161,53 +161,118 @@
 		.control-btn.primary:hover { background: #21c08d; }
 		.menu-btn {
 			position: fixed;
-			z-index: 20;
-			top: 14px;
-			right: 16px;
-			width: 48px;
-			height: 48px;
+			z-index: 1000;
+			top: 20px;
+			right: 20px;
+			width: 50px;
+			height: 50px;
 			display: flex;
 			flex-direction: column;
 			align-items: center;
 			justify-content: center;
-			gap: 5px;
+			gap: 6px;
 			border: 0;
-			border-radius: 9px;
-			background: var(--accent-strong);
+			border-radius: 10px;
+			background: #2aebad;
+			box-shadow: 0 4px 12px rgba(42, 235, 173, 0.3);
 			cursor: pointer;
+			transition: all 0.3s;
 		}
-		.menu-btn span { width: 25px; height: 3px; border-radius: 2px; background: #032217; }
+		.menu-btn:hover {
+			background: #21c08d;
+			transform: scale(1.05);
+		}
+		.menu-btn span {
+			width: 28px;
+			height: 3px;
+			border-radius: 2px;
+			background: #032217;
+			transition: all 0.3s;
+		}
 		.menu-panel {
 			position: fixed;
-			z-index: 21;
-			top: 14px;
-			right: 16px;
+			z-index: 1001;
+			top: 20px;
+			right: 20px;
 			width: min(260px, calc(100vw - 32px));
 			display: none;
 			flex-direction: column;
-			gap: 8px;
-			padding: 12px;
-			border: 2px solid var(--border);
-			border-radius: 10px;
-			background: var(--surface);
-			box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+			gap: 10px;
+			padding: 15px;
+			border: 2px solid #27304a;
+			border-radius: 12px;
+			background: #141a2a;
+			box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
 		}
-		.menu-panel.visible { display: flex; }
+		.menu-panel.visible {
+			display: flex;
+			animation: slideIn 0.3s ease-out;
+		}
+		@keyframes slideIn {
+			from {
+				opacity: 0;
+				transform: translateY(-10px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
 		.menu-action {
-			min-height: 42px;
-			padding: 9px 12px;
+			width: 100%;
+			padding: 12px;
 			border: 0;
-			border-radius: 7px;
+			border-radius: 8px;
 			background: #27304a;
-			color: var(--text);
-			text-align: left;
+			color: #e7ecff;
+			text-align: center;
 			cursor: pointer;
-			font-weight: 650;
+			font-size: 1rem;
+			font-weight: 600;
+			transition: all 0.2s;
 		}
-		.menu-action:hover { background: #3a4a6a; }
-		.menu-action.primary { background: var(--accent-strong); color: #032217; }
-		.menu-action.danger { background: #8a2a2a; }
-		.menu-separator { height: 1px; background: var(--border); margin: 2px 0; }
+		.menu-action:hover {
+			background: #3a4a6a;
+			transform: translateY(-1px);
+		}
+		.menu-action.close {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+			background: #2aebad;
+			color: #032217;
+			font-size: 1.1rem;
+			font-weight: bold;
+		}
+		.menu-action.close:hover {
+			background: #21c08d;
+		}
+		.menu-action.fullscreen {
+			background: #2a5f8a;
+		}
+		.menu-action.fullscreen:hover {
+			background: #3a7faa;
+		}
+		.menu-action.primary {
+			background: #2aebad;
+			color: #032217;
+			font-weight: bold;
+		}
+		.menu-action.primary:hover {
+			background: #21c08d;
+		}
+		.menu-action.danger {
+			background: #8a2a2a;
+		}
+		.menu-action.danger:hover {
+			background: #a83b3b;
+		}
+		.menu-separator {
+			height: 1px;
+			background: #27304a;
+			margin: 2px 0;
+		}
 		.error-message {
 			position: fixed;
 			z-index: 10;
@@ -258,6 +323,18 @@
 			.toolbar { gap: 7px; }
 			.control-btn { min-width: 0; flex: 1; padding: 9px 6px; font-size: 0.85rem; }
 			.error-message { bottom: 13%; }
+			.menu-btn {
+				width: 45px;
+				height: 45px;
+				top: 15px;
+				right: 15px;
+			}
+			.menu-btn span { width: 24px; }
+			.menu-panel {
+				top: 15px;
+				right: 15px;
+				min-width: 150px;
+			}
 		}
 		@media (max-height: 520px) and (min-width: 701px) {
 			.app { grid-template-rows: 10% 1fr 12%; padding-top: 1vh; padding-bottom: 1vh; }
@@ -271,10 +348,10 @@
 		<span></span><span></span><span></span>
 	</button>
 	<nav class="menu-panel" id="menuPanel" aria-label="Menú del joc">
-		<button class="menu-action" id="menuCloseBtn" type="button">Tancar menú</button>
-		<button class="menu-action" id="backBtn" type="button">← Enrere</button>
-		<button class="menu-action" id="fullscreenBtn" type="button">⛶ Pantalla completa</button>
-		<button class="menu-action" id="indexBtn" type="button">⌂ Menú principal</button>
+		<button class="menu-action close" id="menuCloseBtn" type="button">☰ Tancar</button>
+		<button class="menu-action" id="backBtn" type="button">⬅️ Tornar</button>
+		<button class="menu-action fullscreen" id="fullscreenBtn" type="button">⛶ Pantalla completa</button>
+		<button class="menu-action" id="indexBtn" type="button">👨&zwj;💻 Menu</button>
 		<button class="menu-action" id="adminBtn" type="button">⚙ Admin</button>
 		<div class="menu-separator"></div>
 		<button class="menu-action primary" id="menuPauseBtn" type="button">⏸ Pausa</button>
