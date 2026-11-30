@@ -510,6 +510,68 @@
       flex-wrap: wrap;
       justify-content: center;
     }
+    #shareErrorsModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9001;
+      background: rgba(0,0,0,0.78);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #shareErrorsModal.visible {
+      display: flex;
+    }
+    .share-errors-box {
+      width: min(620px, 96vw);
+      background: #141a2a;
+      border: 2px solid #27304a;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.7);
+      text-align: center;
+    }
+    .share-errors-box h3 {
+      margin: 0 0 12px;
+      color: #6ae0a7;
+      font-size: 1.35rem;
+    }
+    .share-errors-spinner {
+      width: 42px;
+      height: 42px;
+      margin: 18px auto;
+      border: 4px solid #27304a;
+      border-top-color: #2aebad;
+      border-radius: 50%;
+      animation: share-errors-spin 0.8s linear infinite;
+    }
+    @keyframes share-errors-spin {
+      to { transform: rotate(360deg); }
+    }
+    .share-errors-message {
+      color: #c6cee7;
+      line-height: 1.45;
+    }
+    .share-errors-message.error {
+      color: #ff8b8b;
+    }
+    .share-errors-url {
+      width: 100%;
+      margin: 16px 0 8px;
+      padding: 10px 12px;
+      border: 1px solid #3a4a6a;
+      border-radius: 8px;
+      background: #0f1525;
+      color: #e7ecff;
+      box-sizing: border-box;
+    }
+    .share-errors-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
     @media (max-width: 768px) {
       .menu-btn {
@@ -593,6 +655,19 @@
       <div class="result-preview-actions">
         <button class="nav-btn" id="copyResultBtn">📋 Copiar al porta-retalls</button>
         <button class="nav-btn secondary" onclick="tancarPreviewResultat()">Tancar</button>
+      </div>
+    </div>
+  </div>
+  <div id="shareErrorsModal" role="dialog" aria-modal="true" aria-labelledby="shareErrorsTitle">
+    <div class="share-errors-box">
+      <h3 id="shareErrorsTitle">Compartir errors</h3>
+      <div class="share-errors-spinner" id="shareErrorsSpinner" aria-hidden="true"></div>
+      <p class="share-errors-message" id="shareErrorsMessage">Preparant el fitxer d'errors...</p>
+      <input class="share-errors-url" id="shareErrorsUrl" type="text" readonly hidden
+        aria-label="Enllaç per compartir els errors">
+      <div class="share-errors-actions">
+        <button class="nav-btn" id="copyErrorsLinkBtn" type="button" hidden>📋 Copiar enllaç</button>
+        <button class="nav-btn secondary" id="closeShareErrorsBtn" type="button">Tancar</button>
       </div>
     </div>
   </div>
@@ -1864,6 +1939,13 @@
       stopCronometro();
       showingResults = true;
       const summary = getResultSummary();
+      const currentErrors = preguntes.reduce((count, pregunta, index) => {
+        const answer = answers[index];
+        const answered = Array.isArray(answer)
+          ? answer.length > 0
+          : answer !== null && answer !== undefined;
+        return count + (answered && !isQuestionAnsweredCorrectly(pregunta, answer) ? 1 : 0);
+      }, 0);
       
       const container = document.getElementById('questionContainer');
       container.innerHTML = `
@@ -1875,6 +1957,7 @@
           <div class="results-actions">
             <button class="nav-btn" onclick="reviewAnswers()">Revisar respostes</button>
             <button class="nav-btn terciary" onclick="compartirResultat()">📸 Compartir resultat</button>
+            <button class="nav-btn terciary" onclick="compartirErrors()" ${currentErrors === 0 ? 'disabled title="Aquest estudi no té errors"' : ''}>🔗 Compartir errors</button>
             <button class="nav-btn secondary" onclick="restartTest()">Tornar a començar</button>
           </div>
         </div>
@@ -2340,6 +2423,137 @@
       }
     }
 
+  </script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
+    import { getStorage, ref, uploadBytes } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-storage.js";
+
+    let shareStorage = null;
+    let shareStorageSiteId = null;
+
+    function getShareErrorQuestions() {
+      return preguntes.reduce((errors, pregunta, index) => {
+        const answer = answers[index];
+        const answered = Array.isArray(answer)
+          ? answer.length > 0
+          : answer !== null && answer !== undefined;
+
+        if (!answered || isQuestionAnsweredCorrectly(pregunta, answer)) return errors;
+
+        const questionCopy = JSON.parse(JSON.stringify(pregunta));
+        questionCopy.fecha = new Date().toISOString();
+        questionCopy.count = 1;
+        if (Array.isArray(questionCopy.answerOptions)) {
+          const selectedIndexes = Array.isArray(answer) ? answer : [answer];
+          questionCopy.answerOptions.forEach((option, optionIndex) => {
+            option.selectedByUser = selectedIndexes.includes(optionIndex);
+          });
+        }
+        errors.push(questionCopy);
+        return errors;
+      }, []);
+    }
+
+    function getSafeUsername() {
+      const username = String(localStorage.getItem(LS_KEYS.USER_NAME) || '').trim();
+      if (!username) throw new Error('No hi ha cap usuari definit.');
+      if (username === '.' || username === '..' || /[\/\\]/.test(username)) {
+        throw new Error('El nom d\'usuari no és vàlid per compartir errors.');
+      }
+      return username;
+    }
+
+    function ensureShareStorage() {
+      const siteId = String(localStorage.getItem(LS_KEYS.FIREBASE_SITE_ID) || '').trim();
+      if (!siteId) throw new Error('No hi ha cap Site ID de Firebase configurat.');
+      if (shareStorage && shareStorageSiteId === siteId) return shareStorage;
+
+      const app = initializeApp({
+        apiKey: "AIzaSyBNEaYUKHjSQ_n8nlluwDBSKjcY-a1ieww",
+        authDomain: `${siteId}.firebaseapp.com`,
+        projectId: siteId,
+        storageBucket: `${siteId}.firebasestorage.app`
+      }, `lastErrors-${siteId}`);
+      shareStorage = getStorage(app);
+      shareStorageSiteId = siteId;
+      return shareStorage;
+    }
+
+    function resetShareModal() {
+      const modal = document.getElementById('shareErrorsModal');
+      const spinner = document.getElementById('shareErrorsSpinner');
+      const message = document.getElementById('shareErrorsMessage');
+      const urlInput = document.getElementById('shareErrorsUrl');
+      const copyButton = document.getElementById('copyErrorsLinkBtn');
+      spinner.style.display = 'block';
+      message.classList.remove('error');
+      message.textContent = 'Preparant el fitxer d\'errors...';
+      urlInput.value = '';
+      urlInput.hidden = true;
+      copyButton.hidden = true;
+      modal.classList.add('visible');
+    }
+
+    function closeShareErrorsModal() {
+      document.getElementById('shareErrorsModal').classList.remove('visible');
+    }
+
+    async function copyShareErrorsUrl() {
+      const url = document.getElementById('shareErrorsUrl').value;
+      if (!url) return;
+      try {
+        await navigator.clipboard.writeText(url);
+        toast.showToast('Enllaç copiat al porta-retalls!');
+      } catch (error) {
+        const input = document.getElementById('shareErrorsUrl');
+        input.focus();
+        input.select();
+        document.execCommand('copy');
+        toast.showToast('Enllaç copiat al porta-retalls!');
+      }
+    }
+
+    async function uploadAndShareErrors() {
+      resetShareModal();
+      const spinner = document.getElementById('shareErrorsSpinner');
+      const message = document.getElementById('shareErrorsMessage');
+      const urlInput = document.getElementById('shareErrorsUrl');
+      const copyButton = document.getElementById('copyErrorsLinkBtn');
+
+      try {
+        const errors = getShareErrorQuestions();
+        if (!errors.length) {
+          throw new Error('Aquest estudi no té errors per compartir.');
+        }
+
+        const username = getSafeUsername();
+        const storage = ensureShareStorage();
+        const blob = new Blob([JSON.stringify(errors, null, 2)], { type: 'application/json' });
+        message.textContent = 'Pujant els errors al núvol...';
+        await uploadBytes(ref(storage, `lastErrors/${username}.json`), blob);
+
+        const shareUrl = new URL('cargarManual.html', window.location.href);
+        shareUrl.searchParams.set('lasterrors', username);
+
+        spinner.style.display = 'none';
+        message.textContent = `S'han compartit ${errors.length} errors correctament.`;
+        urlInput.value = shareUrl.href;
+        urlInput.hidden = false;
+        copyButton.hidden = false;
+      } catch (error) {
+        spinner.style.display = 'none';
+        message.classList.add('error');
+        message.textContent = `No s'han pogut compartir els errors: ${error.message || error}`;
+        console.error('Error compartint errors:', error);
+      }
+    }
+
+    window.compartirErrors = uploadAndShareErrors;
+    document.getElementById('copyErrorsLinkBtn').addEventListener('click', copyShareErrorsUrl);
+    document.getElementById('closeShareErrorsBtn').addEventListener('click', closeShareErrorsModal);
+    document.getElementById('shareErrorsModal').addEventListener('click', event => {
+      if (event.target === event.currentTarget) closeShareErrorsModal();
+    });
   </script>
 </body>
 </html>

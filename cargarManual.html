@@ -97,6 +97,33 @@
       cursor: not-allowed;
       opacity: 0.5;
     }
+    .shared-loading {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 12px 14px;
+      border: 1px solid #27304a;
+      border-radius: 8px;
+      background: #0f1525;
+      color: #c6cee7;
+    }
+    .shared-loading.visible {
+      display: flex;
+    }
+    .shared-spinner {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 auto;
+      border: 3px solid #27304a;
+      border-top-color: #2aebad;
+      border-radius: 50%;
+      animation: shared-spin 0.8s linear infinite;
+    }
+    @keyframes shared-spin {
+      to { transform: rotate(360deg); }
+    }
     .footer {
       text-align: center;
       font-size: 13px;
@@ -106,6 +133,68 @@
   </style>
   <script src="assets/js/toast.js"></script>
   <script src="assets/js/localstorage-utils.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
+    import { getStorage, ref, getDownloadURL } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-storage.js";
+
+    async function loadSharedErrors() {
+      const params = new URLSearchParams(window.location.search);
+      const sharedUsername = String(params.get('lasterrors') || '').trim();
+      if (!sharedUsername) return;
+
+      const textarea = document.getElementById('historialTextarea');
+      const loading = document.getElementById('sharedErrorsLoading');
+      const loadingText = document.getElementById('sharedErrorsLoadingText');
+      loading.classList.add('visible');
+      loadingText.textContent = `Carregant errors compartits de ${sharedUsername}...`;
+      textarea.placeholder = `Carregant errors compartits de ${sharedUsername}...`;
+      textarea.disabled = true;
+
+      try {
+        if (sharedUsername === '.' || sharedUsername === '..' || /[\/\\]/.test(sharedUsername)) {
+          throw new Error('L\'usuari compartit no és vàlid.');
+        }
+
+        const siteIdParam = String(params.get('siteid') || '').trim();
+        const siteId = siteIdParam || String(localStorage.getItem(LS_KEYS.FIREBASE_SITE_ID) || '').trim();
+        if (!siteId) {
+          throw new Error('Falta el Site ID de Firebase per descarregar els errors.');
+        }
+        if (siteIdParam) localStorage.setItem(LS_KEYS.FIREBASE_SITE_ID, siteIdParam);
+
+        const app = initializeApp({
+          apiKey: "AIzaSyBNEaYUKHjSQ_n8nlluwDBSKjcY-a1ieww",
+          authDomain: `${siteId}.firebaseapp.com`,
+          projectId: siteId,
+          storageBucket: `${siteId}.firebasestorage.app`
+        }, `sharedErrors-${siteId}`);
+        const storage = getStorage(app);
+        const downloadUrl = await getDownloadURL(ref(storage, `lastErrors/${sharedUsername}.json`));
+        const response = await fetch(downloadUrl);
+        if (!response.ok) throw new Error(`No s'ha pogut descarregar el fitxer (${response.status}).`);
+
+        const errors = await response.json();
+        if (!Array.isArray(errors)) throw new Error('El fitxer compartit no conté un array de preguntes.');
+        textarea.value = JSON.stringify(errors, null, 2);
+        textarea.disabled = false;
+        loading.classList.remove('visible');
+        textarea.dispatchEvent(new Event('input', { bubbles: true }));
+        toast.showToast(`${errors.length} errors carregats de ${sharedUsername}.`);
+      } catch (error) {
+        textarea.disabled = false;
+        loading.classList.remove('visible');
+        textarea.placeholder = 'Enganxa aquí el JSON a estudiar...';
+        console.error('Error carregant errors compartits:', error);
+        toast.showToast(`No s'han pogut carregar els errors: ${error.message || error}`);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', loadSharedErrors, { once: true });
+    } else {
+      loadSharedErrors();
+    }
+  </script>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -115,6 +204,10 @@
 
   <div class="container">
     <h2>Estudiar amb copy-paste ✂️</h2>
+    <div class="shared-loading" id="sharedErrorsLoading" role="status" aria-live="polite">
+      <span class="shared-spinner" aria-hidden="true"></span>
+      <span id="sharedErrorsLoadingText">Carregant...</span>
+    </div>
     <div class="btn-row">
       <button onclick="pegarDelPortapapeles()">📋 Pega</button>
       <button onclick="borrarTextarea()">🗑️ Esborrar</button>
