@@ -235,6 +235,11 @@
 			background: #3a4a6a;
 			transform: translateY(-1px);
 		}
+		.menu-action:disabled {
+			opacity: 0.55;
+			cursor: wait;
+			transform: none;
+		}
 		.menu-action.close {
 			display: flex;
 			align-items: center;
@@ -290,6 +295,11 @@
 			gap: 12px;
 			text-align: left;
 		}
+		.error-message.success {
+			border-color: #2aebad;
+			background: #15352d;
+			color: #d9fff2;
+		}
 		.error-message-text { flex: 1; }
 		.error-close {
 			flex: 0 0 32px;
@@ -304,6 +314,76 @@
 			cursor: pointer;
 		}
 		.error-close:hover { background: rgba(255, 255, 255, 0.12); }
+		.share-ask-modal {
+			display: none;
+			position: fixed;
+			inset: 0;
+			z-index: 2000;
+			align-items: center;
+			justify-content: center;
+			padding: 20px;
+			background: rgba(0, 0, 0, 0.75);
+		}
+		.share-ask-modal.visible { display: flex; }
+		.share-ask-box {
+			width: min(560px, 100%);
+			padding: 22px;
+			border: 2px solid #27304a;
+			border-radius: 12px;
+			background: #141a2a;
+			box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+			text-align: center;
+		}
+		.share-ask-box h2 {
+			margin: 0 0 16px;
+			color: #6ae0a7;
+		}
+		.share-ask-spinner {
+			width: 34px;
+			height: 34px;
+			margin: 14px auto;
+			border: 4px solid #27304a;
+			border-top-color: #2aebad;
+			border-radius: 50%;
+			animation: ask-share-spin 0.8s linear infinite;
+		}
+		@keyframes ask-share-spin {
+			to { transform: rotate(360deg); }
+		}
+		.share-ask-message {
+			margin: 12px 0;
+			color: #c6cee7;
+		}
+		.share-ask-message.error { color: #ff8b8b; }
+		.share-ask-url {
+			width: 100%;
+			padding: 10px 12px;
+			border: 1px solid #27304a;
+			border-radius: 8px;
+			background: #0f1525;
+			color: #e7ecff;
+		}
+		.share-ask-actions {
+			display: flex;
+			justify-content: center;
+			gap: 10px;
+			margin-top: 14px;
+			flex-wrap: wrap;
+		}
+		.share-ask-actions button {
+			min-width: 120px;
+			padding: 10px 14px;
+			border: 0;
+			border-radius: 8px;
+			background: #27304a;
+			color: #e7ecff;
+			font-weight: 700;
+			cursor: pointer;
+		}
+		.share-ask-actions .primary {
+			background: #2aebad;
+			color: #032217;
+		}
 		[hidden] { display: none !important; }
 		@media (max-width: 700px) {
 			.app { padding: 1.5vh 3vw; grid-template-rows: 8% 1fr 10%; gap: 1%; }
@@ -353,6 +433,7 @@
 		<button class="menu-action fullscreen" id="fullscreenBtn" type="button">⛶ Pantalla completa</button>
 		<button class="menu-action" id="indexBtn" type="button">👨&zwj;💻 Menu</button>
 		<button class="menu-action" id="adminBtn" type="button">⚙ Admin</button>
+		<button class="menu-action primary" id="shareAskBtn" type="button">🔗 Comparteix</button>
 		<div class="menu-separator"></div>
 		<button class="menu-action primary" id="menuPauseBtn" type="button">⏸ Pausa</button>
 		<button class="menu-action" id="skipBtn" type="button">⏭ Saltar fase</button>
@@ -391,6 +472,18 @@
 		<span class="error-message-text" id="errorText"></span>
 		<button class="error-close" id="closeErrorBtn" type="button" aria-label="Tancar missatge d'error">×</button>
 	</div>
+	<div class="share-ask-modal" id="shareAskModal" role="dialog" aria-modal="true" aria-labelledby="shareAskTitle">
+		<div class="share-ask-box">
+			<h2 id="shareAskTitle">Compartir ASK</h2>
+			<div class="share-ask-spinner" id="shareAskSpinner" aria-hidden="true"></div>
+			<p class="share-ask-message" id="shareAskMessage">Pujant...</p>
+			<input class="share-ask-url" id="shareAskUrl" type="text" readonly hidden>
+			<div class="share-ask-actions">
+				<button class="primary" id="copyAskUrlBtn" type="button" hidden>Copiar URL</button>
+				<button id="closeShareAskBtn" type="button">Tancar</button>
+			</div>
+		</div>
+	</div>
 
 	<script>
 		const PREFS_KEY = 'sTICdOpos_ask_preferences';
@@ -399,6 +492,7 @@
 		const root = (urlParams.get('root') || 'apunts_new').replace(/\/$/, '');
 		const tema = urlParams.get('tema') || '';
 		const filename = urlParams.get('fitxer') || '';
+		const cloudFile = String(urlParams.get('cloudFile') || '').trim();
 		const elements = {
 			title: document.getElementById('gameTitle'),
 			progress: document.getElementById('progressLabel'),
@@ -417,6 +511,12 @@
 			menu: document.getElementById('menuPanel'),
 			menuButton: document.getElementById('menuBtn'),
 			menuPause: document.getElementById('menuPauseBtn'),
+			shareAsk: document.getElementById('shareAskBtn'),
+			shareAskModal: document.getElementById('shareAskModal'),
+			shareAskSpinner: document.getElementById('shareAskSpinner'),
+			shareAskMessage: document.getElementById('shareAskMessage'),
+			shareAskUrl: document.getElementById('shareAskUrl'),
+			copyAskUrl: document.getElementById('copyAskUrlBtn'),
 			fullscreen: document.getElementById('fullscreenBtn')
 		};
 		let gameData = null;
@@ -438,6 +538,8 @@
 		let wakeLockSentinel = null;
 		let speechToken = 0;
 		let visibilityPaused = false;
+		let askShareStorage = null;
+		let askShareSiteId = null;
 
 		function readPreferences() {
 			try {
@@ -520,6 +622,23 @@
 				sessionStorage.removeItem('sTICdOpos_ask_manual_name');
 			}
 			const manualJson = isReload ? null : sessionStorage.getItem(MANUAL_JSON_KEY);
+			if (cloudFile) {
+				if (!/^[a-z0-9]+(?:-[a-z0-9]+)*\.json$/.test(cloudFile)) {
+					throw new Error('El paràmetre cloudFile no és vàlid.');
+				}
+				const username = getShareUsername();
+				const [{ ref, getDownloadURL }] = await Promise.all([
+					import('https://www.gstatic.com/firebasejs/9.22.2/firebase-storage.js')
+				]);
+				const storage = await getAskShareStorage();
+				const downloadUrl = await getDownloadURL(ref(storage, `ask/${username}/${cloudFile}`));
+				const response = await fetch(downloadUrl);
+				if (!response.ok) throw new Error(`No s'ha pogut descarregar el fitxer compartit (HTTP ${response.status}).`);
+				const cloudData = await response.json();
+				const cloudError = validateData(cloudData);
+				if (cloudError) throw new Error(cloudError);
+				return cloudData;
+			}
 			if (manualJson) {
 				try {
 					const parsed = JSON.parse(manualJson);
@@ -553,12 +672,129 @@
 
 		function showError(message) {
 			elements.errorText.textContent = message;
+			elements.error.classList.remove('success');
+			elements.error.hidden = false;
+		}
+
+		function showSuccess(message) {
+			elements.errorText.textContent = message;
+			elements.error.classList.add('success');
 			elements.error.hidden = false;
 		}
 
 		function clearError() {
 			elements.error.hidden = true;
+			elements.error.classList.remove('success');
 			elements.errorText.textContent = '';
+		}
+
+		function normalizeAskName(value) {
+			const normalized = String(value || '')
+				.normalize('NFKD')
+				.replace(/[\u0300-\u036f]/g, '')
+				.toLowerCase()
+				.replace(/[^a-z0-9]+/g, '-')
+				.replace(/^-+|-+$/g, '')
+				.slice(0, 120)
+				.replace(/-+$/g, '');
+			if (!normalized) throw new Error('El camp name no es pot normalitzar per crear el fitxer.');
+			return normalized;
+		}
+
+		function getShareUsername() {
+			const username = String(localStorage.getItem(LS_KEYS.USER_NAME) || '').trim();
+			if (!username) throw new Error('No hi ha cap usuari definit.');
+			if (username === '.' || username === '..' || /[\/\\]/.test(username)) {
+				throw new Error('El nom d’usuari no és vàlid per compartir.');
+			}
+			return username;
+		}
+
+		async function getAskShareStorage() {
+			const siteId = String(localStorage.getItem(LS_KEYS.FIREBASE_SITE_ID) || '').trim();
+			if (!siteId) throw new Error('No hi ha cap Site ID de Firebase configurat.');
+			if (askShareStorage && askShareSiteId === siteId) return askShareStorage;
+
+			const [{ initializeApp, getApp, getApps }, { getStorage }] = await Promise.all([
+				import('https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js'),
+				import('https://www.gstatic.com/firebasejs/9.22.2/firebase-storage.js')
+			]);
+			const appName = `askShare-${siteId}`;
+			const app = getApps().find(item => item.name === appName) || initializeApp({
+				apiKey: "AIzaSyBNEaYUKHjSQ_n8nlluwDBSKjcY-a1ieww",
+				authDomain: `${siteId}.firebaseapp.com`,
+				projectId: siteId,
+				storageBucket: `${siteId}.firebasestorage.app`
+			}, appName);
+			askShareStorage = getStorage(getApp(appName));
+			askShareSiteId = siteId;
+			return askShareStorage;
+		}
+
+		async function shareAsk() {
+			const button = elements.shareAsk;
+			const originalText = button.textContent;
+			const modal = elements.shareAskModal;
+			const spinner = elements.shareAskSpinner;
+			const message = elements.shareAskMessage;
+			const urlInput = elements.shareAskUrl;
+			const copyButton = elements.copyAskUrl;
+			modal.classList.add('visible');
+			spinner.style.display = 'block';
+			message.classList.remove('error');
+			message.textContent = 'Pujant...';
+			urlInput.value = '';
+			urlInput.hidden = true;
+			copyButton.hidden = true;
+			button.disabled = true;
+			button.textContent = '⏳ Compartint...';
+			try {
+				if (!gameData) throw new Error('Encara no hi ha cap JSON carregat.');
+				const username = getShareUsername();
+				const normalizedName = normalizeAskName(gameData.name);
+				const [{ ref, uploadBytes }] = await Promise.all([
+					import('https://www.gstatic.com/firebasejs/9.22.2/firebase-storage.js')
+				]);
+				const storage = await getAskShareStorage();
+				const blob = new Blob([JSON.stringify(gameData, null, 2)], { type: 'application/json' });
+				await uploadBytes(
+					ref(storage, `ask/${username}/${normalizedName}.json`),
+					blob,
+					{ contentType: 'application/json' }
+				);
+				const shareUrl = new URL('leer_ask.html', window.location.href);
+				shareUrl.search = '';
+				shareUrl.searchParams.set('cloudFile', `${normalizedName}.json`);
+				spinner.style.display = 'none';
+				message.textContent = 'JSON pujat correctament.';
+				urlInput.value = shareUrl.href;
+				urlInput.hidden = false;
+				copyButton.hidden = false;
+			} catch (error) {
+				spinner.style.display = 'none';
+				message.classList.add('error');
+				message.textContent = `No s'ha pogut compartir el JSON: ${error.message || error}`;
+				console.error('Error compartint ASK:', error);
+			} finally {
+				button.disabled = false;
+				button.textContent = originalText;
+				closeMenu();
+			}
+		}
+
+		async function copyAskShareUrl() {
+			if (!elements.shareAskUrl.value) return;
+			try {
+				await navigator.clipboard.writeText(elements.shareAskUrl.value);
+			} catch {
+				elements.shareAskUrl.focus();
+				elements.shareAskUrl.select();
+				document.execCommand('copy');
+			}
+			elements.copyAskUrl.textContent = 'Copiat!';
+			setTimeout(() => {
+				elements.copyAskUrl.textContent = 'Copiar URL';
+			}, 1500);
 		}
 
 		async function requestScreenWakeLock() {
@@ -966,6 +1202,15 @@
 			});
 			document.getElementById('indexBtn').addEventListener('click', () => { location.href = 'index.html'; });
 			document.getElementById('adminBtn').addEventListener('click', openAdmin);
+			elements.shareAsk.addEventListener('click', shareAsk);
+			elements.shareAsk.disabled = true;
+			elements.copyAskUrl.addEventListener('click', copyAskShareUrl);
+			document.getElementById('closeShareAskBtn').addEventListener('click', () => {
+				elements.shareAskModal.classList.remove('visible');
+			});
+			elements.shareAskModal.addEventListener('click', event => {
+				if (event.target === event.currentTarget) elements.shareAskModal.classList.remove('visible');
+			});
 			document.getElementById('skipBtn').addEventListener('click', () => { skipQuestion(); closeMenu(); });
 			document.getElementById('restartBtn').addEventListener('click', () => { resetSession(); closeMenu(); });
 			elements.menuPause.addEventListener('click', () => { togglePause(); closeMenu(); });
@@ -1024,6 +1269,7 @@
 				elements.pause.disabled = true;
 				elements.next.disabled = true;
 				phase = 'ready';
+				elements.shareAsk.disabled = false;
 				sessionStorage.removeItem('sTICdOpos_ask_resume');
 				if (resumeState?.active) {
 					questionIndex = Math.min(Math.max(0, Number(resumeState.questionIndex) || 0), questions.length - 1);
