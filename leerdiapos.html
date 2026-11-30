@@ -128,6 +128,21 @@
       color: #991b1b;
     }
 
+    .slide-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slide-heading-type {
+      display: inline-flex;
+      align-items: center;
+      margin: 0;
+      padding: 3px 7px;
+      font-size: 0.72rem;
+      line-height: 1;
+    }
+
     .slide {
       margin: 40px auto;
       box-shadow: 0 4px 10px rgba(0,0,0,0.4);
@@ -657,8 +672,10 @@
       z-index: 11;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 5px;
-      padding: 6px 9px;
+      height: 32px;
+      padding: 0 10px;
       border: 0;
       border-radius: 6px;
       background: #12355b;
@@ -679,23 +696,26 @@
     .slide-collapse-btn {
       position: absolute;
       top: 8px;
-      right: 96px;
+      right: 94px;
       z-index: 11;
-      width: 34px;
-      height: 30px;
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
       padding: 0;
       border: 0;
       border-radius: 6px;
-      background: #27304a;
+      background: #12355b;
       color: #fff;
       cursor: pointer;
-      font: 700 1rem/30px system-ui, sans-serif;
+      font: 700 1rem/1 system-ui, sans-serif;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     }
 
     .slide-collapse-btn:hover,
     .slide-collapse-btn:focus-visible {
-      background: #3a4a6a;
-      outline: 2px solid #2aebad;
+      background: #2878bd;
+      outline: 2px solid #fff;
       outline-offset: 2px;
     }
 
@@ -723,6 +743,20 @@
         top: 15px;
         right: 15px;
         min-width: 150px;
+      }
+    }
+
+    @media (max-width: 399px) {
+      .slide-heading-details {
+        display: none;
+      }
+
+      .slide-heading-type {
+        display: inline-flex;
+      }
+
+      .slide-heading {
+        padding-left: 12px;
       }
 
       .back-to-top-btn {
@@ -853,7 +887,11 @@
         const presentation = slideTypePresentation(slideType(fileName));
         const heading = document.createElement('div');
         heading.className = 'slide-heading';
-        heading.textContent = `${index + 1} de ${imgs.length} - ${presentation.icon} ${presentation.label} - ${formatSlideName(fileName)}`;
+        heading.innerHTML = `
+          <span class="slide-heading-position">${index + 1} de ${imgs.length}</span>
+          <span class="slide-index-type slide-heading-type ${presentation.className}">${presentation.icon} ${presentation.label}</span>
+          <span class="slide-heading-details"> - ${escapeHtml(formatSlideName(fileName))}</span>
+        `;
         slideDiv.appendChild(heading);
         const collapseButton = document.createElement('button');
         collapseButton.type = 'button';
