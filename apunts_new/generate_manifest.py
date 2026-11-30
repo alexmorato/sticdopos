@@ -30,10 +30,10 @@ def slide_resource_sort_key(filename):
     lower_name = filename.lower()
     ordered_extensions = (
         (ASK_EXT, 4),
-        (MD_EXT, 0),
-        (IMG_EXT, 1),
-        (HTML_EXT, 2),
         (TTS_EXT, 3),
+        (MD_EXT, 2),
+        (HTML_EXT, 1),
+        (IMG_EXT, 0),
     )
 
     stem = lower_name

@@ -265,8 +265,22 @@
       font-weight: 700;
     }
 
-    .tts-toolbar button:hover {
+    .tts-toolbar button:hover,
+    .tts-toolbar a:hover {
       background: #2878bd;
+    }
+
+    .tts-toolbar a {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 7px;
+      background: #0f766e;
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      text-decoration: none;
     }
 
     .tts-toolbar button:disabled {
@@ -662,25 +676,35 @@
       outline-offset: 2px;
     }
 
-    .tts-online-btn {
+    .slide-collapse-btn {
       position: absolute;
       top: 8px;
       right: 96px;
       z-index: 11;
-      padding: 6px 9px;
+      width: 34px;
+      height: 30px;
+      padding: 0;
+      border: 0;
       border-radius: 6px;
-      background: #0f766e;
+      background: #27304a;
       color: #fff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-      font: 700 0.82rem/1 system-ui, sans-serif;
-      text-decoration: none;
+      cursor: pointer;
+      font: 700 1rem/30px system-ui, sans-serif;
     }
 
-    .tts-online-btn:hover,
-    .tts-online-btn:focus-visible {
-      background: #0b5f59;
-      outline: 2px solid #fff;
+    .slide-collapse-btn:hover,
+    .slide-collapse-btn:focus-visible {
+      background: #3a4a6a;
+      outline: 2px solid #2aebad;
       outline-offset: 2px;
+    }
+
+    .slide.collapsed {
+      margin-bottom: 18px;
+    }
+
+    .slide.collapsed > :not(.slide-heading):not(.slide-collapse-btn):not(.html-open-btn) {
+      display: none !important;
     }
 
     @media (max-width: 768px) {
@@ -831,6 +855,24 @@
         heading.className = 'slide-heading';
         heading.textContent = `${index + 1} de ${imgs.length} - ${presentation.icon} ${presentation.label} - ${formatSlideName(fileName)}`;
         slideDiv.appendChild(heading);
+        const collapseButton = document.createElement('button');
+        collapseButton.type = 'button';
+        collapseButton.className = 'slide-collapse-btn';
+        collapseButton.textContent = '🔼';
+        collapseButton.title = 'Col·lapsar element';
+        collapseButton.setAttribute('aria-expanded', 'true');
+        collapseButton.setAttribute('aria-label', `Col·lapsar ${formatSlideName(fileName)}`);
+        collapseButton.addEventListener('click', () => {
+          const collapsed = slideDiv.classList.toggle('collapsed');
+          collapseButton.textContent = collapsed ? '🔽' : '🔼';
+          collapseButton.title = collapsed ? 'Desplegar element' : 'Col·lapsar element';
+          collapseButton.setAttribute('aria-expanded', String(!collapsed));
+          collapseButton.setAttribute(
+            'aria-label',
+            `${collapsed ? 'Desplegar' : 'Col·lapsar'} ${formatSlideName(fileName)}`
+          );
+        });
+        slideDiv.appendChild(collapseButton);
         
         if (extension === 'html') {
           // Crear iframe para HTML
@@ -864,15 +906,6 @@
           slideDiv.appendChild(openMdButton);
           renderMarkdownSlide(slideDiv, resourceUrl);
         } else if (extension === 'tts') {
-          const ttsOnlineButton = document.createElement('a');
-          ttsOnlineButton.className = 'tts-online-btn';
-          ttsOnlineButton.href = 'https://www.text-to-speech.online/';
-          ttsOnlineButton.target = '_blank';
-          ttsOnlineButton.rel = 'noopener noreferrer';
-          ttsOnlineButton.textContent = 'TTS Online';
-          ttsOnlineButton.setAttribute('aria-label', 'Obrir Text to Speech Online en una pestanya nova');
-          slideDiv.appendChild(ttsOnlineButton);
-
           const openTtsButton = document.createElement('a');
           openTtsButton.className = 'html-open-btn';
           const readerParams = new URLSearchParams({
@@ -1267,6 +1300,8 @@
             <button type="button" class="tts-pause" disabled>Pausar</button>
             <button type="button" class="tts-stop" disabled>Aturar</button>
             <button type="button" class="tts-copy">📋 Copiar text</button>
+            <a href="https://www.text-to-speech.online/" target="_blank"
+              rel="noopener noreferrer" aria-label="Obrir TTS Online">🔊 TTS Online</a>
           </div>
           <div class="tts-text" id="${textId}">${escapeHtml(text)}</div>
         `;

@@ -77,16 +77,16 @@ Model:
 ```text
 Primer concepte. Explicació del concepte amb frases clares i naturals.
 
-Resum important. Síntesi breu de les idees decisives.
+Resum. Síntesi breu de les idees decisives.
 
-Clau a memoritzar. Fórmula curta, associació o resposta d'examen.
+Clau. Fórmula curta, associació o resposta d'examen.
 
 
 Segon concepte. Explicació del següent nucli.
 
-Resum important. Síntesi breu.
+Resum. Síntesi breu.
 
-Clau a memoritzar. Associació final.
+Clau. Associació final.
 ```
 
 S'hi poden deixar dos salts de línia entre un concepte i el següent si això
@@ -96,6 +96,7 @@ Al final del fitxer, afegeix:
 
 1. Un resum final.
 2. Una clau final a memoritzar.
+3. Ultima linia amb el text "Final del text d'estudi, sort el dia de l'examen."
 
 ## Com explicar cada concepte
 
@@ -202,11 +203,11 @@ Cada resum important ha de:
 Exemples:
 
 ```text
-Resum important. El Títol vuitè reuneix les normes constitucionals sobre municipis, províncies i comunitats autònomes.
+Resum. El Títol vuitè reuneix les normes constitucionals sobre municipis, províncies i comunitats autònomes.
 ```
 
 ```text
-Resum important. Municipis i províncies tenen autonomia local. Les comunitats autònomes tenen autonomia política.
+Resum. Municipis i províncies tenen autonomia local. Les comunitats autònomes tenen autonomia política.
 ```
 
 ## Claus a memoritzar
@@ -225,15 +226,15 @@ Han de funcionar com:
 Exemples:
 
 ```text
-Clau a memoritzar. Organització territorial igual a Títol vuitè.
+Clau. Organització territorial igual a Títol vuitè.
 ```
 
 ```text
-Clau a memoritzar. Article cent quaranta-tres igual a accés a l'autonomia. Article cent trenta-set igual a organització territorial.
+Clau. Article cent quaranta-tres igual a accés a l'autonomia. Article cent trenta-set igual a organització territorial.
 ```
 
 ```text
-Clau a memoritzar. Autonomia no és sobirania.
+Clau. Autonomia no és sobirania.
 ```
 
 La clau final del document ha de poder memoritzar-se com una síntesi completa de
