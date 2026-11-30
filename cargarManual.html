@@ -135,11 +135,12 @@
   <script src="assets/js/localstorage-utils.js"></script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
-    import { getStorage, ref, getDownloadURL } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-storage.js";
+    import { getStorage, ref, getDownloadURL, listAll } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-storage.js";
 
     async function loadSharedErrors() {
       const params = new URLSearchParams(window.location.search);
       const sharedUsername = String(params.get('lasterrors') || '').trim();
+      const sharedStamp = String(params.get('stamp') || '').trim();
       if (!sharedUsername) return;
 
       const textarea = document.getElementById('historialTextarea');
@@ -169,7 +170,26 @@
           storageBucket: `${siteId}.firebasestorage.app`
         }, `sharedErrors-${siteId}`);
         const storage = getStorage(app);
-        const downloadUrl = await getDownloadURL(ref(storage, `lastErrors/${sharedUsername}.json`));
+        let targetRef;
+        if (sharedStamp) {
+          targetRef = ref(storage, `lastErrors/${sharedUsername}/${sharedStamp}.json`);
+        } else {
+          try {
+            const listing = await listAll(ref(storage, `lastErrors/${sharedUsername}/`));
+            const latest = listing.items
+              .filter(item => item.name.toLowerCase().endsWith('.json'))
+              .sort((a, b) => b.name.localeCompare(a.name))[0];
+            targetRef = latest || ref(storage, `lastErrors/${sharedUsername}.json`);
+          } catch (listingError) {
+            if (listingError?.code === 'storage/object-not-found') {
+              targetRef = ref(storage, `lastErrors/${sharedUsername}.json`);
+            } else {
+              throw listingError;
+            }
+          }
+        }
+
+        const downloadUrl = await getDownloadURL(targetRef);
         const response = await fetch(downloadUrl);
         if (!response.ok) throw new Error(`No s'ha pogut descarregar el fitxer (${response.status}).`);
 

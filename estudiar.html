@@ -2426,7 +2426,7 @@
   </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
-    import { getStorage, ref, uploadBytes } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-storage.js";
+    import { getStorage, ref, uploadBytes, listAll, deleteObject } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-storage.js";
 
     let shareStorage = null;
     let shareStorageSiteId = null;
@@ -2461,6 +2461,29 @@
         throw new Error('El nom d\'usuari no és vàlid per compartir errors.');
       }
       return username;
+    }
+
+    async function getFirebaseLimit(username) {
+      const usersData = await fetch(`assets/users.json?v=${Date.now()}`, { cache: 'no-store' })
+        .then(response => {
+          if (!response.ok) throw new Error('No s\'ha pogut carregar la configuració d\'usuaris.');
+          return response.json();
+        });
+      const user = usersData?.users?.find(item => item.name === username);
+      const configuredLimit = Number(user?.firebase_limit);
+      return Number.isInteger(configuredLimit) && configuredLimit > 0 ? configuredLimit : 10;
+    }
+
+    function createShareTimestamp() {
+      return new Date().toISOString().replace(/[:.]/g, '-');
+    }
+
+    async function trimSharedErrors(storage, username, limit) {
+      const folder = ref(storage, `lastErrors/${username}/`);
+      const result = await listAll(folder);
+      const ordered = result.items.sort((a, b) => b.name.localeCompare(a.name));
+      await Promise.all(ordered.slice(limit).map(item => deleteObject(item)));
+      return ordered[0]?.name?.replace(/\.json$/i, '') || '';
     }
 
     function ensureShareStorage() {
@@ -2528,12 +2551,16 @@
 
         const username = getSafeUsername();
         const storage = ensureShareStorage();
+        const limit = await getFirebaseLimit(username);
+        const timestamp = createShareTimestamp();
         const blob = new Blob([JSON.stringify(errors, null, 2)], { type: 'application/json' });
         message.textContent = 'Pujant els errors al núvol...';
-        await uploadBytes(ref(storage, `lastErrors/${username}.json`), blob);
+        await uploadBytes(ref(storage, `lastErrors/${username}/${timestamp}.json`), blob);
+        await trimSharedErrors(storage, username, limit);
 
         const shareUrl = new URL('cargarManual.html', window.location.href);
         shareUrl.searchParams.set('lasterrors', username);
+        shareUrl.searchParams.set('stamp', timestamp);
 
         spinner.style.display = 'none';
         message.textContent = `S'han compartit ${errors.length} errors correctament.`;

@@ -1463,7 +1463,7 @@
   </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
-    import { getStorage, ref, uploadBytes } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-storage.js";
+    import { getStorage, ref, uploadBytes, listAll, deleteObject } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-storage.js";
 
     let shareStorage = null;
     let shareStorageSiteId = null;
@@ -1500,6 +1500,23 @@
       shareStorage = getStorage(app);
       shareStorageSiteId = siteId;
       return shareStorage;
+    }
+
+    async function getFirebaseLimit(username) {
+      const usersData = await fetch(`assets/users.json?v=${Date.now()}`, { cache: 'no-store' })
+        .then(response => {
+          if (!response.ok) throw new Error('No s\'ha pogut carregar la configuració d\'usuaris.');
+          return response.json();
+        });
+      const user = usersData?.users?.find(item => item.name === username);
+      const configuredLimit = Number(user?.firebase_limit);
+      return Number.isInteger(configuredLimit) && configuredLimit > 0 ? configuredLimit : 10;
+    }
+
+    async function trimSharedErrors(storage, username, limit) {
+      const result = await listAll(ref(storage, `lastErrors/${username}/`));
+      const ordered = result.items.sort((a, b) => b.name.localeCompare(a.name));
+      await Promise.all(ordered.slice(limit).map(item => deleteObject(item)));
     }
 
     function closeShareErrorsModal() {
@@ -1540,12 +1557,16 @@
 
         const username = getSafeUsername();
         const storage = ensureShareStorage();
+        const limit = await getFirebaseLimit(username);
+        const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
         const blob = new Blob([JSON.stringify(selected, null, 2)], { type: 'application/json' });
         message.textContent = 'Pujant els errors al núvol...';
-        await uploadBytes(ref(storage, `lastErrors/${username}.json`), blob);
+        await uploadBytes(ref(storage, `lastErrors/${username}/${timestamp}.json`), blob);
+        await trimSharedErrors(storage, username, limit);
 
         const shareUrl = new URL('cargarManual.html', window.location.href);
         shareUrl.searchParams.set('lasterrors', username);
+        shareUrl.searchParams.set('stamp', timestamp);
         spinner.style.display = 'none';
         message.textContent = `S'han compartit ${selected.length} error${selected.length > 1 ? 's' : ''} correctament.`;
         input.value = shareUrl.href;
