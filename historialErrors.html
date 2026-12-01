@@ -150,11 +150,6 @@
         justify-content: flex-start;
       }
     }
-    if (btnCompartir) {
-      btnCompartir.textContent = seleccionadas === 0
-        ? '🔗 Compartir Historial'
-        : `🔗 Compartir ${seleccionadas} de ${total}`;
-    }
     .btn {
       padding: 8px 16px;
       border-radius: 8px;
@@ -1197,6 +1192,11 @@
           } else {
             btnRepassar.textContent = `🔁 Repassar ${seleccionadas} de ${total}`;
           }
+        }
+        if (btnCompartir) {
+          btnCompartir.textContent = seleccionadas === 0
+            ? '🔗 Compartir Historial'
+            : `🔗 Compartir ${seleccionadas} de ${total}`;
         }
         if (btnBorrar) {
           if (seleccionadas === 0) {
