@@ -30,19 +30,19 @@
           "name": "Contitu - Congreso.es"
         }
       ],
-      "pdfs": [
-        "CE_empara_reforma.pdf",
-        "T01 RESUM - La CE.pdf",
-        "T01 Resum Constitució Espanyola Bloc 1 PPT MARC.pdf",
-        "T01-XAVI.pdf",
-        "T01_FORMAR-TE.pdf"
-      ],
       "htmls": [
         "T01-Alex-CopilotPRO.html"
       ],
       "info": [
         "info/T01-General.jpg",
         "info/T01_CE_empara_reforma.jpg"
+      ],
+      "pdfs": [
+        "CE_empara_reforma.pdf",
+        "T01 RESUM - La CE.pdf",
+        "T01 Resum Constitució Espanyola Bloc 1 PPT MARC.pdf",
+        "T01-XAVI.pdf",
+        "T01_FORMAR-TE.pdf"
       ],
       "slides": [
         {
@@ -126,13 +126,13 @@
           "type": "youtube"
         }
       ],
+      "htmls": [
+        "Tema_2_·_El_Govern_composició,_funcions_i_control_parlamentari CLAUDE MATTEO.html"
+      ],
       "pdfs": [
         "T02 RESUM - El Govern.pdf",
         "Tema 2 Bloc1 Composició i funcions PPT MARC.pdf",
         "Xavi - T02.pdf"
-      ],
-      "htmls": [
-        "Tema_2_·_El_Govern_composició,_funcions_i_control_parlamentari CLAUDE MATTEO.html"
       ],
       "slides": [
         {
@@ -232,10 +232,6 @@
           "newTab": true
         }
       ],
-      "pdfs": [
-        "T03 RESUM - Les Corts.pdf",
-        "Xavi - T03.pdf"
-      ],
       "htmls": [
         "T03 - Defensor Poble i Tribunal de Comptes.html",
         "Tema 3 · Les Corts Generals CLAUDE MATTEO.html"
@@ -243,6 +239,10 @@
       "info": [
         "info/T03-Alex-Notebook-General.jpg",
         "info/T03_Infografia_esquema Les Corts Generals ESTER.jpg"
+      ],
+      "pdfs": [
+        "T03 RESUM - Les Corts.pdf",
+        "Xavi - T03.pdf"
       ],
       "slides": [
         {
@@ -519,12 +519,12 @@
           "newTab": true
         }
       ],
+      "htmls": [
+        "Temes 6 i 7 — L'Administració Pública i l'AGE.html"
+      ],
       "pdfs": [
         "T06-T07-Apunts-Xavi.pdf",
         "T06-T07-RESUM-Oscar.pdf"
-      ],
-      "htmls": [
-        "Temes 6 i 7 — L'Administració Pública i l'AGE.html"
       ],
       "slides": [
         {
@@ -1541,18 +1541,18 @@
           "type": "youtube"
         }
       ],
+      "ask": [
+        "T16-Ejemplo_tabla_del_5_ca.json",
+        "T16-Ejemplo_tabla_del_5_es.json",
+        "T16-Igualtat_generic.json",
+        "T16-Traduccions_Ca_to_ENG.json"
+      ],
       "pdfs": [
         "T16  RESUM - Protecció de dades_Resum.pdf",
         "T16 Pla d’igualtat i protecció de dades - Matteo.pdf",
         "T16 RESUM - III Pla d_Igualtat.pdf",
         "T16_part1_FORMAR-TE.pdf",
         "T16_part2_FORMAR-TE.pdf"
-      ],
-      "ask": [
-        "T16-Ejemplo_tabla_del_5_ca.json",
-        "T16-Ejemplo_tabla_del_5_es.json",
-        "T16-Igualtat_generic.json",
-        "T16-Traduccions_Ca_to_ENG.json"
       ],
       "infografies_svg": [
         "igualtat_model_organitzatiu.svg"
@@ -1642,15 +1642,15 @@
       ]
     },
     "T18": {
+      "info": [
+        "info/T18_esquelet_transparecia_acces info publica - Ester.jpg"
+      ],
       "pdfs": [
         "T18 - Bon Govern - Punts Clau - Matteo.pdf",
         "T18 - Resum MARC PPT.pdf",
         "T18 RESUM - Bon Govern, Transparència, Bustia i Codi Ètic.pdf",
         "T18 Resum - Marc.pdf",
         "Tècnic Superior Ajuntament de Barcelona - Temari comú - Tema 18 - Apunts.pdf"
-      ],
-      "info": [
-        "info/T18_esquelet_transparecia_acces info publica - Ester.jpg"
       ]
     }
   }

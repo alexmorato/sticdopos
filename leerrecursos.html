@@ -1054,7 +1054,7 @@
             <div class="recursos-title">📄 PDFs</div>
             <div class="recursos-list">
               ${tema.recursos.pdfs.map((pdf, idx) => `
-                <a class="recurso-item" id="recurso-pdf-${tema.tema}-${idx}" onclick="guardarUltimoRecursoClicado('pdf', ${escaparHtml(JSON.stringify(tema.tema))}, ${idx})" href="${rootSinOpos}/${encodeURIComponent(tema.tema)}/PDFS/${encodeURIComponent(pdf)}" target="_blank" rel="noopener noreferrer">
+                <a class="recurso-item" id="recurso-pdf-${tema.tema}-${idx}" onclick="guardarUltimoRecursoClicado('pdf', ${escaparHtml(JSON.stringify(tema.tema))}, ${idx})" href="${rootSinOpos}/${encodeURIComponent(tema.tema)}/pdfs/${encodeURIComponent(pdf)}" target="_blank" rel="noopener noreferrer">
                   <div class="recurso-name">${escaparHtml(pdf)}</div>
                   <span class="recurso-btn btn-info">📄 Obrir PDF</span>
                 </a>

@@ -152,7 +152,7 @@ def generate_manifest(base_dir):
                     tema_data["infografies_svg"] = svg_files
                 continue
 
-            if item.upper() == "PDFS":
+            if item.lower() == "pdfs":
                 pdf_files = list_files_with_ext(item_path, ".pdf")
                 if pdf_files:
                     tema_data["pdfs"] = pdf_files
