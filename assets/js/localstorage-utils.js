@@ -48,7 +48,8 @@ const LS_KEYS = {
   CONVERTER_TEMA_UI: 'sTICdOpos_converterTemaUI',
   CONVERTER_DIFFICULTY_UI: 'sTICdOpos_converterDifficultyUI',
   INFOGRAFIA_PADDING: 'sTICdOpos_infografiaPadding',
-  DIAPOS_PADDING: 'sTICdOpos_diaposPadding'
+  DIAPOS_PADDING: 'sTICdOpos_diaposPadding',
+  RECURSOS_FLAGS: 'sTICdOpos_recursosFlags'
 };
 
 const LS_SENSITIVE_KEYS = Object.freeze(
@@ -107,4 +108,39 @@ function registrarInicioTests(fileNames) {
   });
 
   localStorage.setItem(LS_KEYS.HISTORIAL_TESTS_INICIADOS, JSON.stringify(historial));
+}
+
+// Banderetes de valoració per recurs (verd/taronja/vermell), sincronitzables via "Gestio de Sessio"
+const RECURSO_FLAG_CYCLE = ['', 'green', 'orange', 'red'];
+
+function obtenerRecursosFlags() {
+  try {
+    const data = JSON.parse(localStorage.getItem(LS_KEYS.RECURSOS_FLAGS) || '{}');
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return {};
+    return data;
+  } catch (e) {
+    return {};
+  }
+}
+
+function obtenerRecursoFlag(recursoKey) {
+  if (!recursoKey) return '';
+  const flags = obtenerRecursosFlags();
+  return flags[recursoKey] || '';
+}
+
+function ciclarRecursoFlag(recursoKey) {
+  if (!recursoKey) return '';
+  const flags = obtenerRecursosFlags();
+  const current = flags[recursoKey] || '';
+  const next = RECURSO_FLAG_CYCLE[(RECURSO_FLAG_CYCLE.indexOf(current) + 1) % RECURSO_FLAG_CYCLE.length];
+
+  if (next === '') {
+    delete flags[recursoKey];
+  } else {
+    flags[recursoKey] = next;
+  }
+
+  localStorage.setItem(LS_KEYS.RECURSOS_FLAGS, JSON.stringify(flags));
+  return next;
 }

@@ -218,6 +218,27 @@
       box-shadow: 0 0 20px rgba(42, 235, 173, 0.3);
       animation: pulsoDestacado 2s ease-in-out;
     }
+    .recurso-item.flag-green {
+      border-left: 4px solid #3ecf6b;
+    }
+    .recurso-item.flag-orange {
+      border-left: 4px solid #f5a623;
+    }
+    .recurso-item.flag-red {
+      border-left: 4px solid #e5484d;
+    }
+    .recurso-flag {
+      cursor: pointer;
+      font-size: 1.1rem;
+      line-height: 1;
+      padding: 2px 4px;
+      border-radius: 6px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .recurso-flag:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
     @keyframes pulsoDestacado {
       0%, 100% { box-shadow: 0 0 20px rgba(42, 235, 173, 0.3); }
       50% { box-shadow: 0 0 30px rgba(42, 235, 173, 0.5); }
@@ -1017,14 +1038,18 @@
           <div class="recursos-section">
             <div class="recursos-title">📊 Presentacions</div>
             <div class="recursos-list">
-              ${tema.recursos.slides.map((slide, idx) => `
-                <div class="recurso-item" id="recurso-slides-${tema.tema}-${slide.dir.replace(/[^a-zA-Z0-9]/g, '_')}" onclick='abrirSlides("${tema.tema}", "${slide.dir}", ${JSON.stringify(slide.imgs)})'>
+              ${tema.recursos.slides.map((slide, idx) => {
+                const flagKey = `slides-${tema.tema}-${slide.dir.replace(/[^a-zA-Z0-9]/g, '_')}`;
+                return `
+                <div class="recurso-item ${flagClassFor(obtenerRecursoFlag(flagKey))}" id="recurso-${flagKey}" onclick='abrirSlides("${tema.tema}", "${slide.dir}", ${JSON.stringify(slide.imgs)})'>
                   <div class="recurso-name">${slide.dir.replace(/^slides\//i, '')}</div>
+                  ${renderFlag(flagKey)}
                   <button class="recurso-btn btn-slides" onclick='event.stopPropagation(); abrirSlides("${tema.tema}", "${slide.dir}", ${JSON.stringify(slide.imgs)})'>
                     👁️ Veure
                   </button>
                 </div>
-              `).join('')}
+              `;
+              }).join('')}
             </div>
           </div>
         `;
@@ -1036,12 +1061,16 @@
           <div class="recursos-section">
             <div class="recursos-title">🌐 Recursos HTML</div>
             <div class="recursos-list">
-              ${tema.recursos.htmls.map((htmlFile, idx) => `
-                <a class="recurso-item" id="recurso-html-${tema.tema}-${idx}" onclick="guardarUltimoRecursoClicado('html', ${escaparHtml(JSON.stringify(tema.tema))}, ${idx})" href="iframe_viewer.html?url=${encodeURIComponent(`${rootSinOpos}/${encodeURIComponent(tema.tema)}/htmls/${encodeURIComponent(htmlFile)}`)}&amp;name=${encodeURIComponent(htmlFile)}&amp;type=web&amp;fullscreen=true" rel="noopener noreferrer">
+              ${tema.recursos.htmls.map((htmlFile, idx) => {
+                const flagKey = `html-${tema.tema}-${idx}`;
+                return `
+                <a class="recurso-item ${flagClassFor(obtenerRecursoFlag(flagKey))}" id="recurso-${flagKey}" onclick="guardarUltimoRecursoClicado('html', ${escaparHtml(JSON.stringify(tema.tema))}, ${idx})" href="iframe_viewer.html?url=${encodeURIComponent(`${rootSinOpos}/${encodeURIComponent(tema.tema)}/htmls/${encodeURIComponent(htmlFile)}`)}&amp;name=${encodeURIComponent(htmlFile)}&amp;type=web&amp;fullscreen=true" rel="noopener noreferrer">
                   <div class="recurso-name">${escaparHtml(htmlFile)}</div>
+                  ${renderFlag(flagKey)}
                   <span class="recurso-tag">👀🖼️ Veure HTML</span>
                 </a>
-              `).join('')}
+              `;
+              }).join('')}
             </div>
           </div>
         `;
@@ -1053,12 +1082,16 @@
           <div class="recursos-section">
             <div class="recursos-title">📄 PDFs</div>
             <div class="recursos-list">
-              ${tema.recursos.pdfs.map((pdf, idx) => `
-                <a class="recurso-item" id="recurso-pdf-${tema.tema}-${idx}" onclick="guardarUltimoRecursoClicado('pdf', ${escaparHtml(JSON.stringify(tema.tema))}, ${idx})" href="${rootSinOpos}/${encodeURIComponent(tema.tema)}/pdfs/${encodeURIComponent(pdf)}" target="_blank" rel="noopener noreferrer">
+              ${tema.recursos.pdfs.map((pdf, idx) => {
+                const flagKey = `pdf-${tema.tema}-${idx}`;
+                return `
+                <a class="recurso-item ${flagClassFor(obtenerRecursoFlag(flagKey))}" id="recurso-${flagKey}" onclick="guardarUltimoRecursoClicado('pdf', ${escaparHtml(JSON.stringify(tema.tema))}, ${idx})" href="${rootSinOpos}/${encodeURIComponent(tema.tema)}/pdfs/${encodeURIComponent(pdf)}" target="_blank" rel="noopener noreferrer">
                   <div class="recurso-name">${escaparHtml(pdf)}</div>
+                  ${renderFlag(flagKey)}
                   <span class="recurso-btn btn-info">📄 Obrir PDF</span>
                 </a>
-              `).join('')}
+              `;
+              }).join('')}
             </div>
           </div>
         `;
@@ -1070,14 +1103,18 @@
           <div class="recursos-section">
             <div class="recursos-title">🖼️ Infografies</div>
             <div class="recursos-list">
-              ${tema.recursos.infografies.map((info, idx) => `
-                <div class="recurso-item" id="recurso-info-${tema.tema}-${info.file.replace(/[^a-zA-Z0-9]/g, '_')}" onclick="abrirInfografia('${tema.tema}', '${info.file}')">
+              ${tema.recursos.infografies.map((info, idx) => {
+                const flagKey = `info-${tema.tema}-${info.file.replace(/[^a-zA-Z0-9]/g, '_')}`;
+                return `
+                <div class="recurso-item ${flagClassFor(obtenerRecursoFlag(flagKey))}" id="recurso-${flagKey}" onclick="abrirInfografia('${tema.tema}', '${info.file}')">
                   <div class="recurso-name">${info.file.replace(/^info\//i, '')}</div>
+                  ${renderFlag(flagKey)}
                   <button class="recurso-btn btn-info" onclick="event.stopPropagation(); abrirInfografia('${tema.tema}', '${info.file}')">
                     👁️ Veure
                   </button>
                 </div>
-              `).join('')}
+              `;
+              }).join('')}
             </div>
           </div>
         `;
@@ -1089,12 +1126,16 @@
           <div class="recursos-section">
             <div class="recursos-title">🖼️ Infografies SVG</div>
             <div class="recursos-list">
-              ${tema.recursos.infografiesSvg.map((svgFile, idx) => `
-                <a class="recurso-item" id="recurso-svg-${tema.tema}-${idx}" onclick="guardarUltimoRecursoClicado('svg', ${escaparHtml(JSON.stringify(tema.tema))}, ${idx})" href="leerinfografia.html?root=${encodeURIComponent(rootSinOpos)}&amp;tema=${encodeURIComponent(tema.tema)}&amp;fitxer=${encodeURIComponent('svg/' + svgFile)}">
+              ${tema.recursos.infografiesSvg.map((svgFile, idx) => {
+                const flagKey = `svg-${tema.tema}-${idx}`;
+                return `
+                <a class="recurso-item ${flagClassFor(obtenerRecursoFlag(flagKey))}" id="recurso-${flagKey}" onclick="guardarUltimoRecursoClicado('svg', ${escaparHtml(JSON.stringify(tema.tema))}, ${idx})" href="leerinfografia.html?root=${encodeURIComponent(rootSinOpos)}&amp;tema=${encodeURIComponent(tema.tema)}&amp;fitxer=${encodeURIComponent('svg/' + svgFile)}">
                   <div class="recurso-name">${escaparHtml(svgFile)}</div>
+                  ${renderFlag(flagKey)}
                   <span class="recurso-btn btn-info">🖼️ Veure</span>
                 </a>
-              `).join('')}
+              `;
+              }).join('')}
             </div>
           </div>
         `;
@@ -1106,14 +1147,18 @@
           <div class="recursos-section">
             <div class="recursos-title">📝 Apunts</div>
             <div class="recursos-list">
-              ${tema.recursos.apunts.map((apunt, idx) => `
-                <div class="recurso-item" id="recurso-apunts-${tema.tema}-${apunt.file.replace(/[^a-zA-Z0-9]/g, '_')}" onclick="abrirApunts('${tema.tema}', '${apunt.file}')">
+              ${tema.recursos.apunts.map((apunt, idx) => {
+                const flagKey = `apunts-${tema.tema}-${apunt.file.replace(/[^a-zA-Z0-9]/g, '_')}`;
+                return `
+                <div class="recurso-item ${flagClassFor(obtenerRecursoFlag(flagKey))}" id="recurso-${flagKey}" onclick="abrirApunts('${tema.tema}', '${apunt.file}')">
                   <div class="recurso-name">${apunt.file}</div>
+                  ${renderFlag(flagKey)}
                   <button class="recurso-btn btn-apunts" onclick="event.stopPropagation(); abrirApunts('${tema.tema}', '${apunt.file}')">
                     📖 Llegir
                   </button>
                 </div>
-              `).join('')}
+              `;
+              }).join('')}
             </div>
           </div>
         `;
@@ -1125,14 +1170,18 @@
           <div class="recursos-section">
             <div class="recursos-title">🔊 Textos TTS</div>
             <div class="recursos-list">
-              ${tema.recursos.tts.map((tts, idx) => `
-                <div class="recurso-item" id="recurso-tts-${tema.tema}-${tts.file.replace(/[^a-zA-Z0-9]/g, '_')}" onclick="abrirTTS('${tema.tema}', '${tts.file}')">
+              ${tema.recursos.tts.map((tts, idx) => {
+                const flagKey = `tts-${tema.tema}-${tts.file.replace(/[^a-zA-Z0-9]/g, '_')}`;
+                return `
+                <div class="recurso-item ${flagClassFor(obtenerRecursoFlag(flagKey))}" id="recurso-${flagKey}" onclick="abrirTTS('${tema.tema}', '${tts.file}')">
                   <div class="recurso-name">${tts.file}</div>
+                  ${renderFlag(flagKey)}
                   <button class="recurso-btn btn-tts" onclick="event.stopPropagation(); abrirTTS('${tema.tema}', '${tts.file}')">
                     🔊 Escoltar
                   </button>
                 </div>
-              `).join('')}
+              `;
+              }).join('')}
             </div>
           </div>
         `;
@@ -1144,12 +1193,16 @@
           <div class="recursos-section">
             <div class="recursos-title">❓ Ask</div>
             <div class="recursos-list">
-              ${tema.recursos.ask.map((askFile, idx) => `
-                <a class="recurso-item" id="recurso-ask-${tema.tema}-${idx}" onclick="guardarUltimoRecursoClicado('ask', ${escaparHtml(JSON.stringify(tema.tema))}, ${idx})" href="leer_ask.html?root=${encodeURIComponent(rootSinOpos)}&amp;tema=${encodeURIComponent(tema.tema)}&amp;fitxer=${encodeURIComponent(askFile)}">
+              ${tema.recursos.ask.map((askFile, idx) => {
+                const flagKey = `ask-${tema.tema}-${idx}`;
+                return `
+                <a class="recurso-item ${flagClassFor(obtenerRecursoFlag(flagKey))}" id="recurso-${flagKey}" onclick="guardarUltimoRecursoClicado('ask', ${escaparHtml(JSON.stringify(tema.tema))}, ${idx})" href="leer_ask.html?root=${encodeURIComponent(rootSinOpos)}&amp;tema=${encodeURIComponent(tema.tema)}&amp;fitxer=${encodeURIComponent(askFile)}">
                   <div class="recurso-name">${escaparHtml(askFile)}</div>
+                  ${renderFlag(flagKey)}
                   <span class="recurso-btn btn-ask">❓ Ask me</span>
                 </a>
-              `).join('')}
+              `;
+              }).join('')}
             </div>
           </div>
         `;
@@ -1164,9 +1217,11 @@
               ${tema.recursos.tests.map((test, idx) => {
                 const hits = typeof obtenerHitsTestIniciado === 'function' ? obtenerHitsTestIniciado(test.file) : 0;
                 const hitsHtml = hits > 0 ? `<span class="test-hit-badge">#${hits}</span>` : '';
+                const flagKey = `test-${tema.tema}-${test.file.replace(/[^a-zA-Z0-9]/g, '_')}`;
                 return `
-                <div class="recurso-item" id="recurso-test-${tema.tema}-${test.file.replace(/[^a-zA-Z0-9]/g, '_')}" onclick="abrirTest('${tema.tema}', '${test.file}')">
+                <div class="recurso-item ${flagClassFor(obtenerRecursoFlag(flagKey))}" id="recurso-${flagKey}" onclick="abrirTest('${tema.tema}', '${test.file}')">
                   <div class="recurso-name">${test.name}${hitsHtml}</div>
+                  ${renderFlag(flagKey)}
                   <button class="recurso-btn btn-test" onclick="event.stopPropagation(); abrirTest('${tema.tema}', '${test.file}')">
                     ▶️ Fer test
                   </button>
@@ -1191,9 +1246,11 @@
                 const safeTemaId = String(tema.tema).replace(/'/g, "\\'");
                 const safeEncodedUrl = encodeURIComponent(urlData.url).replace(/'/g, '%27');
                 const safeEncodedName = encodeURIComponent(urlData.name).replace(/'/g, '%27');
+                const flagKey = `url-${tema.tema}-${idx}`;
                 return `
-                  <div class="recurso-item" id="recurso-url-${tema.tema}-${idx}" onclick="abrirURL('${safeTemaId}', '${safeEncodedUrl}', '${safeEncodedName}', ${idx})">
+                  <div class="recurso-item ${flagClassFor(obtenerRecursoFlag(flagKey))}" id="recurso-${flagKey}" onclick="abrirURL('${safeTemaId}', '${safeEncodedUrl}', '${safeEncodedName}', ${idx})">
                     <div class="recurso-name">${urlData.name}</div>
+                    ${renderFlag(flagKey)}
                     <button class="recurso-btn ${btnClass}" onclick="event.stopPropagation(); abrirURL('${safeTemaId}', '${safeEncodedUrl}', '${safeEncodedName}', ${idx})">
                       ${icon} ${urlData.type === 'youtube' ? 'Veure' : 'Obrir'}${newTabIcon}
                     </button>
@@ -1211,6 +1268,39 @@
 
       return html;
     }
+
+    // Banderetes de valoració (verd/taronja/vermell) per recurs
+    const FLAG_EMOJIS = { '': '⚪', green: '🟢', orange: '🟠', red: '🔴' };
+    const FLAG_TITLES = {
+      '': 'Marcar recurs (sense marcar)',
+      green: 'Útil per recordar',
+      orange: 'Està bé',
+      red: 'Dolent'
+    };
+
+    function flagClassFor(estado) {
+      return estado ? `flag-${estado}` : '';
+    }
+
+    function renderFlag(recursoKey) {
+      const estado = obtenerRecursoFlag(recursoKey);
+      const safeKey = escaparHtml(recursoKey);
+      return `<span class="recurso-flag" data-flag-key="${safeKey}" title="${escaparHtml(FLAG_TITLES[estado])}" onclick="event.stopPropagation(); event.preventDefault(); manejarClickFlag(event, '${safeKey}')">${FLAG_EMOJIS[estado]}</span>`;
+    }
+
+    window.manejarClickFlag = function(event, recursoKey) {
+      const nuevoEstado = ciclarRecursoFlag(recursoKey);
+      const flagSpan = event.currentTarget;
+      flagSpan.textContent = FLAG_EMOJIS[nuevoEstado];
+      flagSpan.title = FLAG_TITLES[nuevoEstado];
+
+      const item = flagSpan.closest('.recurso-item');
+      if (item) {
+        item.classList.remove('flag-green', 'flag-orange', 'flag-red');
+        const flagClass = flagClassFor(nuevoEstado);
+        if (flagClass) item.classList.add(flagClass);
+      }
+    };
 
     function escaparHtml(text) {
       return String(text).replace(/[&<>"']/g, character => ({
