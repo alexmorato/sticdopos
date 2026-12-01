@@ -41,7 +41,8 @@ No utilitzis:
 - títols Markdown;
 - negreta;
 - cursiva;
-- llistes amb guions o numeració estil Markdown;
+- llistes amb guions o numeració estil Markdown, excepte la llista final de
+  conceptes clau, que ha d'anar numerada en text pla;
 - capçaleres H1, H2 o H3;
 - taules;
 - etiquetes HTML;
@@ -49,12 +50,34 @@ No utilitzis:
 - emojis;
 - notes entre parèntesis destinades al motor.
 
+La primera línia ha de contenir sempre un títol en text pla, abans de qualsevol
+altra frase. Utilitza exactament aquest format:
+
+```text
+Títol: TTS d'estudi de [referència del tema]. [Títol del tema o infografia].
+```
+
+Adapta la preposició de la referència al nom del tema. Per exemple:
+
+```text
+Títol: TTS d'estudi del tema 4. Visió global del Poder Judicial.
+```
+
+```text
+Títol: TTS d'estudi del tema 4. Organització judicial i CGPJ.
+```
+
+Si el material ja indica un títol, conserva'l. Si no n'indica cap, dedueix un
+títol breu i fidel a partir del contingut principal. No afegeixis cap introducció
+abans d'aquesta línia i deixa un salt de línia després del títol.
+
 Sí que pots utilitzar frases de transició com:
 
 - Primer concepte.
 - Resum important.
 - Clau a memoritzar.
 - Segon concepte.
+- Llista final de conceptes clau.
 - Resum final.
 - Clau final a memoritzar.
 
@@ -62,6 +85,9 @@ Sí que pots utilitzar frases de transició com:
 
 Organitza el text per conceptes d'estudi. No segueixis necessàriament l'ordre
 visual de les caixes de la infografia. Ordena els conceptes de manera pedagògica.
+
+La primera línia del text ha de ser sempre la línia de títol indicada a la regla
+principal de format.
 
 Per cada concepte, fes:
 
@@ -75,6 +101,8 @@ Per cada concepte, fes:
 Model:
 
 ```text
+Títol: TTS d'estudi del tema 4. Organització judicial i CGPJ.
+
 Primer concepte. Explicació del concepte amb frases clares i naturals.
 
 Resum. Síntesi breu de les idees decisives.
@@ -94,9 +122,45 @@ facilita la lectura o el muntatge de l'àudio.
 
 Al final del fitxer, afegeix:
 
-1. Un resum final.
-2. Una clau final a memoritzar.
-3. Ultima linia amb el text "Final del text d'estudi, sort el dia de l'examen."
+1. La capçalera exacta `Llista final de conceptes clau.`.
+2. Una llista numerada de conceptes clau, amb una frase a cada línia.
+3. Un resum final.
+4. Una clau final a memoritzar.
+5. Última línia amb el text "Final del text d'estudi, sort el dia de l'examen."
+
+## Llista final de conceptes clau
+
+Després de l'últim concepte i abans del resum final, afegeix una llista que
+repeteixi els aspectes essencials del text. La primera línia ha de ser:
+
+```text
+Llista final de conceptes clau.
+```
+
+Els criteris de la llista són:
+
+- frases curtes, clares i memorables;
+- una idea principal per frase;
+- numeració consecutiva en text pla;
+- repetició selectiva de definicions, titulars, normes, xifres, terminis,
+  contrastos i excepcions clau;
+- ordre coherent, preferentment el mateix ordre dels conceptes explicats;
+- no introduir cap idea nova;
+- evitar frases de farciment o valoracions;
+- incloure tots els punts que val la pena recordar abans d'un examen.
+
+Exemple:
+
+```text
+Llista final de conceptes clau.
+1. El Poder Judicial és un dels tres poders de l'Estat, juntament amb el Legislatiu i l'Executiu.
+2. El Poder Judicial està regulat al Títol sisè de la Constitució.
+3. La justícia és exercida per jutges i magistrats.
+4. La justícia emana del poble i s'administra en nom del rei.
+```
+
+Després de la llista, deixa un salt de línia i afegeix el resum final i la clau
+final a memoritzar.
 
 ## Com explicar cada concepte
 
@@ -296,18 +360,26 @@ converteixis l'àudio en la transcripció completa d'una llei.
 5. Redacta l'explicació de cada bloc.
 6. Afegeix un resum important després de cada explicació.
 7. Afegeix una clau a memoritzar.
-8. Afegeix el resum final i la clau final.
-9. Repassa pronúncia, xifres, articles, lleis i titulars.
-10. Escriu o actualitza el fitxer TTS.
+8. Afegeix la llista final de conceptes clau.
+9. Afegeix el resum final i la clau final.
+10. Repassa pronúncia, xifres, articles, lleis i titulars.
+11. Escriu o actualitza el fitxer TTS.
 
 ## Validació abans de finalitzar
 
 Comprova que:
 
 - el fitxer conté només text pla;
+- la primera línia comença exactament per "Títol: TTS d'estudi" i identifica el
+  tema;
 - no hi ha asteriscos, coixinets, etiquetes ni marques de format;
 - tots els conceptes tenen explicació, resum i clau;
 - cada bloc queda separat per salts de línia;
+- després dels conceptes hi ha la capçalera exacta "Llista final de conceptes
+  clau.";
+- la llista final està numerada consecutivament i conté frases curtes;
+- cada element de la llista repeteix una idea essencial ja explicada;
+- no hi ha idees noves, farciment ni repeticions inútils a la llista final;
 - els números estan escrits o formulats de manera pronunciable;
 - els articles i les majories són correctes;
 - les sigles difícils s'han desenvolupat;
@@ -348,4 +420,5 @@ El TTS ha de funcionar bé en tres moments:
 3. memòria abans de l'examen.
 
 Per tant, cada concepte ha d'explicar, resumir i deixar una frase curta i potent
-per memoritzar.
+per memoritzar. Després, la llista final de conceptes clau ha de permetre un
+repàs ràpid i reforçar la memòria del contingut essencial.
