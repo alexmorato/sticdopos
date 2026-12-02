@@ -736,6 +736,7 @@
     let playSessionActive = false;
     let wakeLockSentinel = null;
     let currentDocRef = '';
+    let completionAudioContext = null;
 
     // ---------- Generic helpers ----------
     function saveSetting(key, value) {
@@ -1029,20 +1030,53 @@
       }
     }
 
+    function prepareCompletionAudio() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+
+      if (!completionAudioContext) {
+        completionAudioContext = new AudioContextClass();
+      }
+      if (completionAudioContext.state === 'suspended') {
+        completionAudioContext.resume().catch(err => {
+          console.warn('No s\'ha pogut activar l\'alerta sonora:', err);
+        });
+      }
+    }
+
+    function playCompletionAlert() {
+      if (!completionAudioContext || completionAudioContext.state !== 'running') return;
+
+      const start = completionAudioContext.currentTime;
+      [0, 0.18].forEach((delay, index) => {
+        const oscillator = completionAudioContext.createOscillator();
+        const gain = completionAudioContext.createGain();
+        const toneStart = start + delay;
+
+        oscillator.type = 'sine';
+        oscillator.frequency.value = index === 0 ? 880 : 1174.66;
+        gain.gain.setValueAtTime(0.0001, toneStart);
+        gain.gain.exponentialRampToValueAtTime(0.22, toneStart + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, toneStart + 0.14);
+        oscillator.connect(gain);
+        gain.connect(completionAudioContext.destination);
+        oscillator.start(toneStart);
+        oscillator.stop(toneStart + 0.15);
+      });
+    }
+
     function speakSegment(segIndex, chunkIndex) {
       // Guards against a race where a pending setTimeout (scheduled from a previous
       // utterance's onend/onerror) fires after the user already pressed Stop.
       if (!playSessionActive) return;
 
       if (segIndex >= segments.length) {
-        playSessionActive = false;
-        releaseWakeLock();
-        segments.forEach(s => s.el.classList.remove('active'));
         currentSegIndex = 0;
         currentChunkIndex = 0;
         saveProgress();
-        setStatus('Lectura completada', false);
-        updateToggleButton();
+        setStatus('Lectura completada. Tornant a començar...', false);
+        playCompletionAlert();
+        setTimeout(() => speakSegment(0, 0), 650);
         return;
       }
 
@@ -1093,6 +1127,7 @@
       }
 
       window.speechSynthesis.cancel();
+      prepareCompletionAudio();
       playSessionActive = true;
       requestWakeLock();
       updateToggleButton();
