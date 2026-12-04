@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decret llei i reglament</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+  :root {
+    --paper: #F6F3EC; --card: #ECE6DA; --line: #D6CCBA;
+    --ink: #1B2A3A; --ink-2: #33404D; --muted: #5E6670;
+    --accent: #B8432F; --accent-dark: #8E3322; --accent-soft: #E58A6F; --cool: #C9D3DD;
+    --serif: "EB Garamond", Georgia, serif; --sans: "Public Sans", Arial, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #111; }
+  body { font-family: var(--sans); color: var(--ink-2); }
+  .deck { position: fixed; inset: 0; display: grid; place-items: center; }
+  .slide {
+    position: absolute; width: 1920px; height: 1080px; background: var(--paper);
+    overflow: hidden; padding: 110px 128px 145px; display: flex; flex-direction: column; gap: 34px;
+    transform-origin: center center; opacity: 0; pointer-events: none; transition: opacity .35s ease;
+  }
+  .slide.active { opacity: 1; pointer-events: auto; }
+  .slide.dark { background: var(--ink); color: var(--cool); }
+  .eyebrow { font-size: 23px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); }
+  .dark .eyebrow { color: var(--accent-soft); }
+  h1, h2 { font-family: var(--serif); color: var(--ink); font-weight: 500; line-height: 1.05; }
+  h1 { font-size: 94px; max-width: 1520px; } h2 { font-size: 58px; max-width: 1580px; }
+  .dark h1, .dark h2 { color: #fff; }
+  h3 { font-family: var(--serif); color: var(--ink); font-size: 36px; line-height: 1.08; font-weight: 600; }
+  p, li, td, th { font-size: 27px; line-height: 1.38; }
+  .subtitle { font-family: var(--serif); font-size: 43px; color: var(--ink-2); max-width: 1450px; }
+  .small { font-size: 23px; color: var(--muted); }
+  strong, .em { color: var(--accent-dark); font-weight: 700; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; flex: 1; min-height: 0; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 24px; flex: 1; min-height: 0; }
+  .card { background: var(--card); border-radius: 6px; padding: 27px 32px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .card h3 { margin-bottom: 2px; }
+  .card p { font-size: 25px; }
+  .trap { border-left: 7px solid var(--accent); background: #fff; padding: 20px 28px; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: baseline; }
+  .trap strong { font-size: 25px; }
+  .trap p { font-size: 24px; }
+  .list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .list li { padding-left: 27px; position: relative; font-size: 24px; }
+  .list li::before { content: ""; position: absolute; left: 0; top: .58em; width: 11px; height: 11px; background: var(--accent); }
+  .steps { counter-reset: s; display: flex; flex-direction: column; gap: 15px; }
+  .steps li { list-style: none; counter-increment: s; display: grid; grid-template-columns: 52px 1fr; gap: 19px; align-items: center; }
+  .steps li::before { content: counter(s); width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: #fff; font: 600 25px/52px var(--sans); text-align: center; }
+  .steps p { font-size: 25px; }
+  .figure-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+  .figure { font-family: var(--serif); font-size: 74px; color: var(--accent); line-height: .95; font-weight: 600; }
+  .figure-box p { font-size: 22px; color: var(--muted); max-width: 520px; }
+  .big-line { font-family: var(--serif); font-size: 38px; line-height: 1.15; color: var(--ink); padding-top: 6px; border-top: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; min-width: 0; }
+  th { background: var(--ink); color: #fff; text-align: left; padding: 13px 17px; font-size: 23px; }
+  td { padding: 11px 17px; border-bottom: 1px solid var(--line); font-size: 23px; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--card); }
+  .qa { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 30px; flex: 1; align-content: start; }
+  .qa .item { background: #fff; border-left: 5px solid var(--accent); padding: 20px 24px; }
+  .qa .q { font-size: 25px; font-weight: 600; color: var(--ink); }
+  .qa .a { font-size: 22px; color: var(--accent-dark); margin-top: 8px; }
+  .traps { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 26px; flex: 1; }
+  .traps .card { padding: 20px 24px; }
+  .traps .card p:first-child { color: var(--ink); font-size: 23px; }
+  .traps .card .small { font-size: 21px; }
+  .sources { max-width: 1450px; }
+  .sources li { font-size: 24px; margin-bottom: 14px; padding-left: 30px; }
+  .cover { justify-content: center; gap: 30px; }
+  .cover .rule { width: 190px; height: 7px; background: var(--accent); }
+  .footer { position: absolute; left: 128px; right: 128px; bottom: 48px; display: flex; justify-content: space-between; font-size: 20px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+  .dark .footer { color: var(--cool); border-color: #4b5965; }
+  [data-step] { transition: opacity .28s ease, transform .28s ease; }
+  [data-step].hidden { opacity: 0; transform: translateY(14px); }
+  .notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 34vh; overflow: auto; background: rgba(27,42,58,.97); color: #fff; padding: 16px 24px; font-size: 16px; line-height: 1.5; display: none; z-index: 10; }
+  .notes.visible { display: block; }
+  .dark .card { background: #263948; }
+  .dark .card h3, .dark .big-line { color: #fff; }
+  .dark strong, .dark .figure { color: var(--accent-soft); }
+  .dark .small, .dark .figure-box p { color: var(--cool); }
+  @media print {
+    @page { size: 1920px 1080px; margin: 0; }
+    html, body { overflow: visible; background: none; }
+    .deck { position: static; display: block; }
+    .slide { position: relative; opacity: 1 !important; transform: none !important; page-break-after: always; break-after: page; }
+    [data-step].hidden { opacity: 1; transform: none; }
+    .notes { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="deck" id="deck"><section class="slide cover" aria-roledescription="slide" data-notes="Objectiu: identificar fonts, òrgans, rangs i procediments del Tema 5.">
+    <div class="eyebrow">Temari comú A1 · Ajuntament de Barcelona · Tema 5 · 05</div>
+    <div class="rule"></div><h1>Decret llei i reglament</h1><p class="subtitle">Urgència amb rang de llei · potestat reglamentària</p>
+    <p class="small">CE · Llei 50/1997 · Llei 39/2015 · Sessió d'estudi, desembre de 2026</p>
+  </section>
+<section class="slide" aria-roledescription="slide" data-notes="Presenta la base jurídica abans de desenvolupar els conceptes.">
+    <div class="eyebrow">Urgència i reglamentació · Tema 5</div><h2>Marc normatiu de la sessió</h2>
+    <div class="cards"><article class="card"><h3>Art. 86 CE</h3><p>Decret llei: pressupòsit, exclusions i control parlamentari.</p></article><article class="card"><h3>Art. 97 CE</h3><p>Funció executiva i potestat reglamentària del Govern.</p></article><article class="card"><h3>Art. 106 CE</h3><p>Control judicial de la legalitat administrativa i de la potestat reglamentària.</p></article><article class="card"><h3>Llei 39/2015</h3><p>Jerarquia normativa, inderogabilitat singular i elaboració administrativa.</p></article></div>
+    <div class="footer"><span>Tema 5 · Decret llei i reglament</span><span class="page"></span></div>
+  </section>
+<section class="slide" aria-roledescription="slide" data-notes="La provisionalitat depèn del control posterior del Congrés.">
+      <div class="eyebrow">Decret llei · art. 86 CE</div><h2>Què és i per què pot existir?</h2><div class="figure-box"><div class="figure">Urgència</div><p>extraordinària i urgent necessitat</p></div><div class="cols"><article class="card"><h3>Autor</h3><p>El <strong>Govern</strong>, sense delegació legislativa prèvia.</p></article><article class="card"><h3>Norma</h3><p>Disposició legislativa provisional amb <strong>rang de llei</strong> des de la publicació.</p></article></div><div class="footer"><span>Tema 5 · Decret llei i reglament</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Formula els límits literalment i evita reduir el títol I només als drets fonamentals.">
+      <div class="eyebrow">Límits · art. 86.1 CE</div><h2>Quatre àmbits exclosos</h2><div class="cards"><article class="card"><h3>Institucions bàsiques</h3><p>No pot afectar-ne l’ordenament.</p></article><article class="card"><h3>Títol I</h3><p>No pot afectar drets, deures i llibertats del títol I.</p></article><article class="card"><h3>Comunitats autònomes</h3><p>No pot alterar-ne el règim constitucional.</p></article><article class="card"><h3>Electoral general</h3><p>No pot afectar el dret electoral general.</p></article></div><div class="footer"><span>Tema 5 · Decret llei i reglament</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="És control polític i jurisdiccional. El primer no substitueix el control de constitucionalitat.">
+      <div class="eyebrow">Control · art. 86.2 CE</div><h2>El Congrés decideix en 30 dies</h2><ol class="steps"><li><p>El decret llei entra en vigor després de la publicació.</p></li><li><p>El <b>Congrés dels Diputats</b> el sotmet immediatament a debat i votació de totalitat.</p></li><li><p>Dins de <b>30 dies</b> decideix convalidar-lo o derogar-lo.</p></li><li><p>Si el Congrés no està reunit, s’ha de convocar expressament.</p></li></ol><div class="footer"><span>Tema 5 · Decret llei i reglament</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="La tramitació com a projecte pot desembocar en una nova llei aprovada pel procés legislatiu.">
+      <div class="eyebrow">Convalidació · art. 86.2 CE</div><h2>Convalidar manté vigent; no transforma</h2><div class="cols"><article class="card"><h3>Convalidar</h3><p>El decret llei continua vigent. La decisió no el converteix per si sola en una llei parlamentària.</p></article><article class="card"><h3>Tramitar com a projecte</h3><p>El Congrés pot acordar la tramitació com a projecte pel procediment d’urgència.</p></article></div><div class="trap"><strong>Clica mental.</strong><p>Convalidació i conversió en llei són decisions diferents.</p></div><div class="footer"><span>Tema 5 · Decret llei i reglament</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Ambdós tenen rang de llei, però neixen per causes constitucionals diferents.">
+      <div class="eyebrow">Urgència · contrast</div><h2>Decret legislatiu o decret llei?</h2><table><thead><tr><th>Element</th><th>Decret legislatiu</th><th>Decret llei</th></tr></thead><tbody><tr><td>Pressupòsit</td><td>Delegació prèvia</td><td>Extraordinària i urgent necessitat</td></tr><tr><td>Autor</td><td>Govern per habilitació</td><td>Govern</td></tr><tr><td>Control típic</td><td>Judicial i el que fixi la delegació</td><td>Congrés en 30 dies</td></tr><tr><td>Rang</td><td>Llei</td><td>Llei</td></tr></tbody></table><div class="footer"><span>Tema 5 · Decret llei i reglament</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="El reglament és norma jurídica, però no necessita una investidura parlamentària i està subordinat.">
+      <div class="eyebrow">Reglament · art. 97 CE</div><h2>Què significa reglament?</h2><div class="cols"><article class="card"><h3>Definició</h3><p>Disposició general dictada per l’executiu o l’Administració.</p></article><article class="card"><h3>Subordinació</h3><p>Cal respectar la Constitució, les lleis i els reglaments de rang superior.</p></article></div><div class="figure-box"><div class="figure">No</div><p>té rang de llei</p></div><div class="footer"><span>Tema 5 · Decret llei i reglament</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="No tots els reials decrets són reglamentaris: cal identificar el fonament i contingut.">
+      <div class="eyebrow">Titulars · art. 97 CE</div><h2>Qui exerceix la potestat reglamentària?</h2><div class="cards"><article class="card"><h3>Govern</h3><p>Exerceix la potestat reglamentària de l’Estat.</p></article><article class="card"><h3>Consell de Ministres</h3><p>Aprova reials decrets d’acord amb les competències constitucionals.</p></article><article class="card"><h3>Ministres</h3><p>Aproven ordres ministerials dins del seu àmbit.</p></article><article class="card"><h3>Territoris</h3><p>CCAA i ens locals tenen potestat dins de la seva competència.</p></article></div><div class="footer"><span>Tema 5 · Decret llei i reglament</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="El reglament independent no és “lliure”: queda subjecte al sistema constitucional i competencial.">
+      <div class="eyebrow">Tipus · relació amb la llei</div><h2>Reglament executiu i reglament independent</h2><div class="cols"><article class="card"><h3>Executiu</h3><p>Desenvolupa o executa una llei i n’exerceix el desplegament reglamentari.</p></article><article class="card"><h3>Independent</h3><p>Regula matèries no reservades a la llei dins de l’àmbit competencial corresponent.</p></article></div><div class="footer"><span>Tema 5 · Decret llei i reglament</span><span class="page"></span></div>
+    </section>
+<section class="slide dark" aria-roledescription="slide" data-notes="L’article 47.2 de la Llei 39/2015 inclou la nul·litat de ple dret de les disposicions administratives.">
+      <div class="eyebrow">Jerarquia i reserva · art. 47 Llei 39/2015</div><h2>La regla de prevalença</h2><ol class="steps"><li><p>Una norma inferior no pot contradir la superior.</p></li><li><p>Les disposicions reglamentàries de rang inferior estan sota la CE, la llei i les de rang superior.</p></li><li><p>Són nul·les les disposicions administratives contràries a l’ordenament.</p></li><li><p>El reglament no pot ocupar matèries reservades a la llei.</p></li></ol><div class="footer"><span>Tema 5 · Decret llei i reglament</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Explica que la derogació exigeix una norma del mateix rang i no una excepció informal.">
+      <div class="eyebrow">Eficàcia · art. 37.2 Llei 39/2015</div><h2>Inderogabilitat singular</h2><div class="figure-box"><div class="figure">Inderogable</div><p>una disposició general no es vulnera amb una resolució particular</p></div><div class="cols"><article class="card"><h3>Principi</h3><p>La decisió particular no pot contradir el reglament vigent.</p></article><article class="card"><h3>Jerarquia</h3><p>Ni tan sols serveix que la resolució provingui d’un òrgan igual o superior.</p></article></div><div class="footer"><span>Tema 5 · Decret llei i reglament</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="No entres en terminologia processal si no és necessària; conserva la idea de control directe, indirecte o per excepció.">
+      <div class="eyebrow">Control judicial · art. 106.1 CE</div><h2>Els tribunals controlen la legalitat reglamentària</h2><div class="cols"><article class="card"><h3>Control directe</h3><p>Recurs contra la disposició general davant l’òrgan jurisdiccional competent.</p></article><article class="card"><h3>Control indirecte</h3><p>Impugnació de l’acte d’aplicació o plantejament de la il·legalitat quan la norma és admisible dins del procés.</p></article></div><div class="big-line">La potestat reglamentària es controla; <strong>el reglament no queda fora de la jurisdicció</strong>.</div><div class="footer"><span>Tema 5 · Decret llei i reglament</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Aquestes preguntes orienten; després cal comprovar el procediment, l’òrgan i la competència.">
+      <div class="eyebrow">Manteniment del mapa · Tema 5</div><h2>Tres preguntes decideixen la classificació</h2><table><thead><tr><th>Pregunta</th><th>Resposta</th><th>Norma</th></tr></thead><tbody><tr><td>Hi ha delegació prèvia?</td><td>Sí</td><td>Decret legislatiu</td></tr><tr><td>Hi ha extraordinària i urgent necessitat?</td><td>Sí, dins dels límits de l’art. 86</td><td>Decret llei</td></tr><tr><td>Desenvolupa una llei i no té rang legal?</td><td>Sí</td><td>Reglament</td></tr></tbody></table><div class="footer"><span>Tema 5 · Decret llei i reglament</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Llegeix l'afirmació, deixa pensar i només després descobreix la correcció.">
+    <div class="eyebrow">Trampes d’examen · correcció raonada</div><h2>Sis afirmacions que cal tombar</h2>
+    <div class="traps"><article class="card"><p><strong>Fals:</strong> «El Senat convalida el decret llei.»</p><p class="small">La convalidació correspon al Congrés. (art. 86.2 CE)</p></article><article class="card"><p><strong>Fals:</strong> «La convalidació el converteix en llei parlamentària.»</p><p class="small">No; cal tramitar-lo expressament com a projecte de llei.</p></article><article class="card"><p><strong>Fals:</strong> «El decret llei pot regular qualsevol matèria.»</p><p class="small">No pot afectar els quatre àmbits exclosos de l’art. 86.1 CE.</p></article><article class="card"><p><strong>Fals:</strong> «Tot reial decret té rang de llei.»</p><p class="small">No: pot ser reglamentari. Cal identificar-ne el fonament.</p></article><article class="card"><p><strong>Fals:</strong> «Un reglament pot contradir la llei.»</p><p class="small">No: la jerarquia normativa i la legalitat impedeixen aquesta contradicció.</p></article><article class="card"><p><strong>Fals:</strong> «Una resolució particular pot excepcionar un reglament.»</p><p class="small">No pel principi d’inderogabilitat singular.</p></article></div><div class="footer"><span>Tema 5 · Decret llei i reglament</span><span class="page"></span></div>
+  </section>
+<section class="slide" aria-roledescription="slide" data-notes="Cada clic revela una resposta. Són preguntes de repàs creades a partir del material local, no preguntes d'una convocatòria oficial.">
+      <div class="eyebrow">Test ràpid · Repàs del material T05 (1/2)</div><h2>Respondre abans de clicar</h2>
+      <div class="qa"><article class="item"><p class="q"><b>1.</b> Quin pressupòsit justifica un decret llei?</p><p class="a" data-step>Extraordinària i urgent necessitat. (art. 86.1 CE)</p></article><article class="item"><p class="q"><b>2.</b> Qui el convalida o deroga?</p><p class="a" data-step>El Congrés dels Diputats. (art. 86.2 CE)</p></article><article class="item"><p class="q"><b>3.</b> Quin termini té el Congrés?</p><p class="a" data-step>30 dies des de la promulgació.</p></article><article class="item"><p class="q"><b>4.</b> El decret llei té rang de llei?</p><p class="a" data-step>Sí.</p></article></div><div class="footer"><span>Tema 5 · Decret llei i reglament</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Cada clic revela una resposta. Són preguntes de repàs creades a partir del material local, no preguntes d'una convocatòria oficial.">
+      <div class="eyebrow">Test ràpid · Repàs del material T05 (2/2)</div><h2>Respondre abans de clicar</h2>
+      <div class="qa"><article class="item"><p class="q"><b>5.</b> Qui exerceix la potestat reglamentària estatal?</p><p class="a" data-step>El Govern. (art. 97 CE)</p></article><article class="item"><p class="q"><b>6.</b> El reglament té rang de llei?</p><p class="a" data-step>No.</p></article><article class="item"><p class="q"><b>7.</b> Què és un reglament executiu?</p><p class="a" data-step>El que desenvolupa o executa una llei.</p></article><article class="item"><p class="q"><b>8.</b> Qui controla judicialment la potestat reglamentària?</p><p class="a" data-step>Els tribunals. (art. 106.1 CE)</p></article></div><div class="footer"><span>Tema 5 · Decret llei i reglament</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Repàs final. Demana a l'alumnat que recuperi la paraula associada abans de mostrar-la.">
+    <div class="eyebrow">Síntesi · sis parelles de memòria</div><h2>El Tema 5 en trenta segons</h2>
+    <div class="cards"><article class="card"><h3>Decret legislatiu</h3><p>delegació</p></article><article class="card"><h3>Decret llei</h3><p>urgència</p></article><article class="card"><h3>Congrés</h3><p>convalida o deroga en 30 dies</p></article><article class="card"><h3>Reglament</h3><p>sense rang de llei</p></article><article class="card"><h3>Llei 39/2015</h3><p>jerarquia, inderogabilitat i nul·litat</p></article><article class="card"><h3>Tribunals</h3><p>control de la potestat reglamentària</p></article></div><div class="footer"><span>Tema 5 · Decret llei i reglament</span><span class="page"></span></div>
+  </section>
+<section class="slide" aria-roledescription="slide" data-notes="Remarca que les cites jurídiques s'han de contrastar amb el text consolidat oficial.">
+    <div class="eyebrow">Fonts · rastre de verificació</div><h2>Fonts utilitzades</h2>
+    <ul class="sources list"><li>Constitució espanyola, BOE-A-1978-31229, arts. 86, 97 i 106.</li><li>Llei 50/1997, BOE-A-1997-25336, art. 5.1.c.</li><li>Llei 39/2015, BOE-A-2015-10565, arts. 37.2 i 47.2.</li><li>Material docent T05-Apunts-Xavi.md.</li><li>Preguntes de repàs: T05_05_decretllei_reglament.ask.json.</li></ul><div class="footer"><span>Tema 5 · Decret llei i reglament</span><span class="page"></span></div>
+  </section></main>
+<aside class="notes" id="notes" aria-live="polite"></aside>
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const notes = document.getElementById('notes');
+  let current = 0;
+  slides.forEach((slide, i) => {
+    slide.setAttribute('aria-label', 'Diapositiva ' + (i + 1) + ' de ' + slides.length);
+    const page = slide.querySelector('.page');
+    if (page) page.textContent = i + 1;
+    slide.querySelectorAll('[data-step]').forEach(el => el.classList.add('hidden'));
+  });
+  function fit() {
+    const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    slides.forEach(s => { s.style.transform = 'scale(' + scale + ')'; });
+  }
+  function show(index) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    notes.textContent = slides[current].dataset.notes || '';
+    history.replaceState(null, '', '#' + (current + 1));
+  }
+  function next() {
+    const pending = slides[current].querySelector('[data-step].hidden');
+    if (pending) pending.classList.remove('hidden');
+    else if (current < slides.length - 1) show(current + 1);
+  }
+  function prev() {
+    const shown = [...slides[current].querySelectorAll('[data-step]:not(.hidden)')].pop();
+    if (shown) shown.classList.add('hidden');
+    else if (current > 0) show(current - 1);
+  }
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key.toLowerCase() === 'n') notes.classList.toggle('visible');
+  });
+  document.addEventListener('click', e => {
+    if (e.target.closest('a, button, .notes')) return;
+    e.clientX > window.innerWidth / 2 ? next() : prev();
+  });
+  let touchX = null;
+  document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) (dx < 0 ? next : prev)();
+    touchX = null;
+  });
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', () => show(parseInt(location.hash.slice(1), 10) - 1 || 0));
+  fit();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+</body>
+</html>

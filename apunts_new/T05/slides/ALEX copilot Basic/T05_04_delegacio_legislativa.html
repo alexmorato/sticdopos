@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delegació legislativa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+  :root {
+    --paper: #F6F3EC; --card: #ECE6DA; --line: #D6CCBA;
+    --ink: #1B2A3A; --ink-2: #33404D; --muted: #5E6670;
+    --accent: #B8432F; --accent-dark: #8E3322; --accent-soft: #E58A6F; --cool: #C9D3DD;
+    --serif: "EB Garamond", Georgia, serif; --sans: "Public Sans", Arial, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #111; }
+  body { font-family: var(--sans); color: var(--ink-2); }
+  .deck { position: fixed; inset: 0; display: grid; place-items: center; }
+  .slide {
+    position: absolute; width: 1920px; height: 1080px; background: var(--paper);
+    overflow: hidden; padding: 110px 128px 145px; display: flex; flex-direction: column; gap: 34px;
+    transform-origin: center center; opacity: 0; pointer-events: none; transition: opacity .35s ease;
+  }
+  .slide.active { opacity: 1; pointer-events: auto; }
+  .slide.dark { background: var(--ink); color: var(--cool); }
+  .eyebrow { font-size: 23px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); }
+  .dark .eyebrow { color: var(--accent-soft); }
+  h1, h2 { font-family: var(--serif); color: var(--ink); font-weight: 500; line-height: 1.05; }
+  h1 { font-size: 94px; max-width: 1520px; } h2 { font-size: 58px; max-width: 1580px; }
+  .dark h1, .dark h2 { color: #fff; }
+  h3 { font-family: var(--serif); color: var(--ink); font-size: 36px; line-height: 1.08; font-weight: 600; }
+  p, li, td, th { font-size: 27px; line-height: 1.38; }
+  .subtitle { font-family: var(--serif); font-size: 43px; color: var(--ink-2); max-width: 1450px; }
+  .small { font-size: 23px; color: var(--muted); }
+  strong, .em { color: var(--accent-dark); font-weight: 700; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; flex: 1; min-height: 0; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 24px; flex: 1; min-height: 0; }
+  .card { background: var(--card); border-radius: 6px; padding: 27px 32px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .card h3 { margin-bottom: 2px; }
+  .card p { font-size: 25px; }
+  .trap { border-left: 7px solid var(--accent); background: #fff; padding: 20px 28px; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: baseline; }
+  .trap strong { font-size: 25px; }
+  .trap p { font-size: 24px; }
+  .list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .list li { padding-left: 27px; position: relative; font-size: 24px; }
+  .list li::before { content: ""; position: absolute; left: 0; top: .58em; width: 11px; height: 11px; background: var(--accent); }
+  .steps { counter-reset: s; display: flex; flex-direction: column; gap: 15px; }
+  .steps li { list-style: none; counter-increment: s; display: grid; grid-template-columns: 52px 1fr; gap: 19px; align-items: center; }
+  .steps li::before { content: counter(s); width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: #fff; font: 600 25px/52px var(--sans); text-align: center; }
+  .steps p { font-size: 25px; }
+  .figure-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+  .figure { font-family: var(--serif); font-size: 74px; color: var(--accent); line-height: .95; font-weight: 600; }
+  .figure-box p { font-size: 22px; color: var(--muted); max-width: 520px; }
+  .big-line { font-family: var(--serif); font-size: 38px; line-height: 1.15; color: var(--ink); padding-top: 6px; border-top: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; min-width: 0; }
+  th { background: var(--ink); color: #fff; text-align: left; padding: 13px 17px; font-size: 23px; }
+  td { padding: 11px 17px; border-bottom: 1px solid var(--line); font-size: 23px; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--card); }
+  .qa { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 30px; flex: 1; align-content: start; }
+  .qa .item { background: #fff; border-left: 5px solid var(--accent); padding: 20px 24px; }
+  .qa .q { font-size: 25px; font-weight: 600; color: var(--ink); }
+  .qa .a { font-size: 22px; color: var(--accent-dark); margin-top: 8px; }
+  .traps { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 26px; flex: 1; }
+  .traps .card { padding: 20px 24px; }
+  .traps .card p:first-child { color: var(--ink); font-size: 23px; }
+  .traps .card .small { font-size: 21px; }
+  .sources { max-width: 1450px; }
+  .sources li { font-size: 24px; margin-bottom: 14px; padding-left: 30px; }
+  .cover { justify-content: center; gap: 30px; }
+  .cover .rule { width: 190px; height: 7px; background: var(--accent); }
+  .footer { position: absolute; left: 128px; right: 128px; bottom: 48px; display: flex; justify-content: space-between; font-size: 20px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+  .dark .footer { color: var(--cool); border-color: #4b5965; }
+  [data-step] { transition: opacity .28s ease, transform .28s ease; }
+  [data-step].hidden { opacity: 0; transform: translateY(14px); }
+  .notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 34vh; overflow: auto; background: rgba(27,42,58,.97); color: #fff; padding: 16px 24px; font-size: 16px; line-height: 1.5; display: none; z-index: 10; }
+  .notes.visible { display: block; }
+  .dark .card { background: #263948; }
+  .dark .card h3, .dark .big-line { color: #fff; }
+  .dark strong, .dark .figure { color: var(--accent-soft); }
+  .dark .small, .dark .figure-box p { color: var(--cool); }
+  @media print {
+    @page { size: 1920px 1080px; margin: 0; }
+    html, body { overflow: visible; background: none; }
+    .deck { position: static; display: block; }
+    .slide { position: relative; opacity: 1 !important; transform: none !important; page-break-after: always; break-after: page; }
+    [data-step].hidden { opacity: 1; transform: none; }
+    .notes { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="deck" id="deck"><section class="slide cover" aria-roledescription="slide" data-notes="Objectiu: identificar fonts, òrgans, rangs i procediments del Tema 5.">
+    <div class="eyebrow">Temari comú A1 · Ajuntament de Barcelona · Tema 5 · 04</div>
+    <div class="rule"></div><h1>Delegació legislativa</h1><p class="subtitle">Corts → Govern → decret legislatiu · arts. 82–85 CE</p>
+    <p class="small">Constitució espanyola · Sessió d'estudi, desembre de 2026</p>
+  </section>
+<section class="slide" aria-roledescription="slide" data-notes="Presenta la base jurídica abans de desenvolupar els conceptes.">
+    <div class="eyebrow">Normes amb rang de llei · Tema 5</div><h2>Marc normatiu de la sessió</h2>
+    <div class="cards"><article class="card"><h3>Art. 82 CE</h3><p>Règim, requisits, límits i control de la delegació.</p></article><article class="card"><h3>Art. 83 CE</h3><p>Lleis de bases: matèria, límits i precisió de la retroactivitat.</p></article><article class="card"><h3>Art. 84 CE</h3><p>Funcionament davant normes incompatibles mentre la delegació és vigent.</p></article><article class="card"><h3>Art. 85 CE</h3><p>El Govern formula text articulat o text refós per decret legislatiu.</p></article></div>
+    <div class="footer"><span>Tema 5 · Delegació legislativa</span><span class="page"></span></div>
+  </section>
+<section class="slide" aria-roledescription="slide" data-notes="Repeteix el flux perquè l’alumnat no intercanviï delegant i delegat.">
+      <div class="eyebrow">Delegació · art. 82 CE</div><h2>Qui delega i qui exercita?</h2><ol class="steps"><li><p><b>Corts Generals:</b> deleguen.</p></li><li><p><b>Llei de delegació:</b> fixa la matèria, límits i terminis.</p></li><li><p><b>Govern:</b> exerceix la facultat delegada.</p></li><li><p><b>Decret legislatiu:</b> és el resultat amb rang de llei.</p></li></ol><div class="footer"><span>Tema 5 · Delegació legislativa</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Un text articulat s’utilitza quan la delegació permet redactar una regulació nova dins dels marcadors de la llei de bases.">
+      <div class="eyebrow">Via 1 · art. 82.2 CE</div><h2>Llei de bases → text articulat</h2><div class="cols"><article class="card"><h3>La llei de bases fixa</h3><ul class="list"><li>Objecte de la delegació</li><li>Abast</li><li>Principis</li><li>Criteris d’actuació</li></ul></article><article class="card"><h3>El Govern elabora</h3><div class="figure-box"><div class="figure">Text articulat</div><p>aprovat per decret legislatiu</p></div></article></div><div class="footer"><span>Tema 5 · Delegació legislativa</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Llei ordinària d’autorització no és una habilitació general ni equival a una llei de bases.">
+      <div class="eyebrow">Via 2 · art. 82.5 CE</div><h2>Llei ordinària → text refós</h2><div class="cols"><article class="card"><h3>L’autorització exigeix</h3><p>Delimitar l’àmbit normatiu dels textos que es volen refondre.</p></article><article class="card"><h3>Ha de precisar si</h3><p>Només formula un <strong>text únic</strong> o també pot regularitzar, aclarir i harmonitzar els textos refosos.</p></article></div><div class="figure-box"><div class="figure">Text refós</div><p>un sol text a partir de normes legals</p></div><div class="footer"><span>Tema 5 · Delegació legislativa</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Resol la confusió entre procés, producte i forma normativa.">
+      <div class="eyebrow">Resultats · art. 85 CE</div><h2>Dos textos, la mateixa forma final</h2><table><thead><tr><th>Origen</th><th>Resultat</th><th>Norma que l’aprova</th></tr></thead><tbody><tr><td>Llei de bases</td><td>Text articulat</td><td>Decret legislatiu</td></tr><tr><td>Llei ordinària d’autorització</td><td>Text refós</td><td>Decret legislatiu</td></tr></tbody></table><div class="big-line">La forma final no és “text articulat” o “text refós”, sinó <strong>decret legislatiu</strong>.</div><div class="footer"><span>Tema 5 · Delegació legislativa</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Recorda que “per al Govern” ja forma part de la fórmula de la delegació de l’art. 82.">
+      <div class="eyebrow">Requisits · art. 82 CE</div><h2>Expressa, concreta, temporal</h2><div class="cards"><article class="card"><h3>Expressa</h3><p>No es presumeix ni es concedeix de manera implícita.</p></article><article class="card"><h3>Concreta</h3><p>S’ha de fixar una matèria determinada.</p></article><article class="card"><h3>Temporal</h3><p>Ha d’indicar un termini per al Govern.</p></article><article class="card"><h3>No subdelegable</h3><p>La potestat recau en el Govern; aquest no la transmet.</p></article></div><div class="footer"><span>Tema 5 · Delegació legislativa</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Límit material: àmbit reservat. Límit objectiu: matèria i mandats de la llei de delegació.">
+      <div class="eyebrow">Reserva · art. 82.1 CE</div><h2>No es pot delegar tot</h2><div class="cols"><article class="card"><h3>Matèries excloses</h3><p>No poden ser objecte de delegació les matèries reservades a <strong>llei orgànica</strong>.</p></article><article class="card"><h3>Forma de delegar</h3><p>La delegació ha de venir d’una <strong>llei</strong> de les Corts, amb la delimitació adequada.</p></article></div><div class="trap"><strong>Atenció.</strong><p>El Govern no pot ampliar la delegació més enllà de l’abast autoritzat pel parlament.</p></div><div class="footer"><span>Tema 5 · Delegació legislativa</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Presenta la regla de manera literal: cap autorització per modificar la llei de bases ni per dictar retroactivament.">
+      <div class="eyebrow">Lleis de bases · art. 83 CE</div><h2>Dues prohibicions específiques</h2><div class="cols"><article class="card"><h3>Sense autoalteració</h3><p>La llei de bases no pot autoritzar la seva pròpia modificació.</p></article><article class="card"><h3>Sense retroactivitat</h3><p>No pot facultar el dictat de normes amb caràcter retroactiu.</p></article></div><div class="footer"><span>Tema 5 · Delegació legislativa</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Evita afirmar una regla uniforme per a delegacions amb ús singular o successiu; la llei concreta determina la mecànica.">
+      <div class="eyebrow">Vigència · art. 82.2 CE</div><h2>La delegació no és indefinida</h2><ol class="steps"><li><p>La llei estableix un termini.</p></li><li><p>El Govern exerceix la delegació dins de l’abast rebut.</p></li><li><p>La publicació de la norma genera el resultat previst.</p></li><li><p>La delegació s’esgota amb l’ús, en els termes de la llei.</p></li></ol><div class="footer"><span>Tema 5 · Delegació legislativa</span><span class="page"></span></div>
+    </section>
+<section class="slide dark" aria-roledescription="slide" data-notes="Aquest article protegeix la delegació vigent sense convertir-la en una cessió irreversible.">
+      <div class="eyebrow">Competències parlamentàries · art. 84 CE</div><h2>Què passa si una proposició xoca amb la delegació vigent?</h2><ol class="steps"><li><p>El Govern pot <b>oposar-se</b> a la tramitació de la proposició o esmena.</p></li><li><p>Les Corts poden superar el problema revocant totalment o parcialment la delegació.</p></li><li><p>També ho permet una proposició de llei de derogació.</p></li></ol><div class="footer"><span>Tema 5 · Delegació legislativa</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="No equiparis automàticament aquest control a la convalidació del decret llei, que no s’aplica al decret legislatiu.">
+      <div class="eyebrow">Control · art. 82.6 CE</div><h2>Control jurisdiccional i controls addicionals</h2><div class="cols"><article class="card"><h3>Tribunals</h3><p>Controlen l’excés de delegació i l’adequació de l’actuació governamental al mandat.</p></article><article class="card"><h3>Llei de delegació</h3><p>Pot establir fórmules addicionals de control en cada cas.</p></article></div><div class="footer"><span>Tema 5 · Delegació legislativa</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Correcció obligatòria de la taula mitjançant el control final.">
+      <div class="eyebrow">Comparativa · arts. 82 i 150 CE</div><h2>Llei de bases no és llei marc</h2><table><thead><tr><th>Element</th><th>Llei de bases</th><th>Llei marc</th></tr></thead><tbody><tr><td>Destinatari</td><td>Govern</td><td>Comunitats autònomes</td></tr><tr><td>Resultat</td><td>Text articulat del Govern</td><td>Normes legislatives autonòmiques</td></tr><tr><td>Marc legal</td><td>Arts. 82–85 CE</td><td>Art. 150.1 CE</td></tr></tbody></table><div class="footer"><span>Tema 5 · Delegació legislativa</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Utilitza la seqüència com a checklist en preguntes de cas.">
+      <div class="eyebrow">Formula de repàs · delegació</div><h2>Set preguntes abans d’acceptar el mandat</h2><ol class="steps"><li><p>Hi ha una habilitació expressa?</p></li><li><p>Qui la concedeix i qui l’exerceix?</p></li><li><p>La matèria és concreta?</p></li><li><p>Hi ha termini?</p></li><li><p>És una matèria no reservada a llei orgànica?</p></li><li><p>S’ajusta al tipus: bases o autorització?</p></li><li><p>Quin text resulta?</p></li></ol><div class="footer"><span>Tema 5 · Delegació legislativa</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Llegeix l'afirmació, deixa pensar i només després descobreix la correcció.">
+    <div class="eyebrow">Trampes d’examen · correcció raonada</div><h2>Sis afirmacions que cal tombar</h2>
+    <div class="traps"><article class="card"><p><strong>Fals:</strong> «La delegació legislativa és implícita.»</p><p class="small">Ha de ser expressa. (art. 82.3 CE)</p></article><article class="card"><p><strong>Fals:</strong> «El Govern pot delegar de nou la potestat rebuda.»</p><p class="small">No: la delegació és no subdelegable.</p></article><article class="card"><p><strong>Fals:</strong> «Llei de bases i llei marc són equivalents.»</p><p class="small">La primera habilita el Govern; la segona, comunitats autònomes.</p></article><article class="card"><p><strong>Fals:</strong> «Un text refós deriva d’una llei de bases.»</p><p class="small">Deriva d’una llei ordinària d’autorització.</p></article><article class="card"><p><strong>Fals:</strong> «El decret legislatiu requereix convalidació en 30 dies.»</p><p class="small">Aquest control és propi del decret llei.</p></article><article class="card"><p><strong>Fals:</strong> «Es poden delegar matèries de llei orgànica.»</p><p class="small">L’art. 82.1 CE ho exclou.</p></article></div><div class="footer"><span>Tema 5 · Delegació legislativa</span><span class="page"></span></div>
+  </section>
+<section class="slide" aria-roledescription="slide" data-notes="Cada clic revela una resposta. Són preguntes de repàs creades a partir del material local, no preguntes d'una convocatòria oficial.">
+      <div class="eyebrow">Test ràpid · Repàs del material T05 (1/2)</div><h2>Respondre abans de clicar</h2>
+      <div class="qa"><article class="item"><p class="q"><b>1.</b> Quin òrgan delega en favor del Govern?</p><p class="a" data-step>Les Corts Generals. (art. 82 CE)</p></article><article class="item"><p class="q"><b>2.</b> Quin resultat té l’exercici de la delegació?</p><p class="a" data-step>Un decret legislatiu. (art. 85 CE)</p></article><article class="item"><p class="q"><b>3.</b> Quin text deriva d’una llei de bases?</p><p class="a" data-step>Un text articulat.</p></article><article class="item"><p class="q"><b>4.</b> Quin text deriva d’una llei d’autorització?</p><p class="a" data-step>Un text refós.</p></article></div><div class="footer"><span>Tema 5 · Delegació legislativa</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Cada clic revela una resposta. Són preguntes de repàs creades a partir del material local, no preguntes d'una convocatòria oficial.">
+      <div class="eyebrow">Test ràpid · Repàs del material T05 (2/2)</div><h2>Respondre abans de clicar</h2>
+      <div class="qa"><article class="item"><p class="q"><b>5.</b> Pot ser indefinida la delegació?</p><p class="a" data-step>No; s’ha de fixar el termini.</p></article><article class="item"><p class="q"><b>6.</b> Pot el Govern subdelegar?</p><p class="a" data-step>No. (art. 82.3 CE)</p></article><article class="item"><p class="q"><b>7.</b> Pot una llei de bases autoritzar la seva modificació?</p><p class="a" data-step>No. (art. 83 CE)</p></article><article class="item"><p class="q"><b>8.</b> La delegació pot afectar matèries orgàniques?</p><p class="a" data-step>No. (art. 82.1 CE)</p></article></div><div class="footer"><span>Tema 5 · Delegació legislativa</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Repàs final. Demana a l'alumnat que recuperi la paraula associada abans de mostrar-la.">
+    <div class="eyebrow">Síntesi · sis parelles de memòria</div><h2>El Tema 5 en trenta segons</h2>
+    <div class="cards"><article class="card"><h3>Flux</h3><p>Corts → Govern → decret legislatiu</p></article><article class="card"><h3>Bases</h3><p>text articulat</p></article><article class="card"><h3>Autorització</h3><p>text refós</p></article><article class="card"><h3>Mandat</h3><p>expressa + concreta + temporal</p></article><article class="card"><h3>Límit</h3><p>no subdelegable ni sobre llei orgànica</p></article><article class="card"><h3>Control</h3><p>tribunals i fórmules addicionals</p></article></div><div class="footer"><span>Tema 5 · Delegació legislativa</span><span class="page"></span></div>
+  </section>
+<section class="slide" aria-roledescription="slide" data-notes="Remarca que les cites jurídiques s'han de contrastar amb el text consolidat oficial.">
+    <div class="eyebrow">Fonts · rastre de verificació</div><h2>Fonts utilitzades</h2>
+    <ul class="sources list"><li>Constitució espanyola, BOE-A-1978-31229, arts. 82–85.</li><li>Material docent T05-Apunts-Xavi.md.</li><li>Material docent T05-EMMA_2026-04-30.md.</li><li>Preguntes de repàs: T05_04_delegacio_legislativa.ask.json.</li></ul><div class="footer"><span>Tema 5 · Delegació legislativa</span><span class="page"></span></div>
+  </section></main>
+<aside class="notes" id="notes" aria-live="polite"></aside>
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const notes = document.getElementById('notes');
+  let current = 0;
+  slides.forEach((slide, i) => {
+    slide.setAttribute('aria-label', 'Diapositiva ' + (i + 1) + ' de ' + slides.length);
+    const page = slide.querySelector('.page');
+    if (page) page.textContent = i + 1;
+    slide.querySelectorAll('[data-step]').forEach(el => el.classList.add('hidden'));
+  });
+  function fit() {
+    const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    slides.forEach(s => { s.style.transform = 'scale(' + scale + ')'; });
+  }
+  function show(index) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    notes.textContent = slides[current].dataset.notes || '';
+    history.replaceState(null, '', '#' + (current + 1));
+  }
+  function next() {
+    const pending = slides[current].querySelector('[data-step].hidden');
+    if (pending) pending.classList.remove('hidden');
+    else if (current < slides.length - 1) show(current + 1);
+  }
+  function prev() {
+    const shown = [...slides[current].querySelectorAll('[data-step]:not(.hidden)')].pop();
+    if (shown) shown.classList.add('hidden');
+    else if (current > 0) show(current - 1);
+  }
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key.toLowerCase() === 'n') notes.classList.toggle('visible');
+  });
+  document.addEventListener('click', e => {
+    if (e.target.closest('a, button, .notes')) return;
+    e.clientX > window.innerWidth / 2 ? next() : prev();
+  });
+  let touchX = null;
+  document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) (dx < 0 ? next : prev)();
+    touchX = null;
+  });
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', () => show(parseInt(location.hash.slice(1), 10) - 1 || 0));
+  fit();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+</body>
+</html>
