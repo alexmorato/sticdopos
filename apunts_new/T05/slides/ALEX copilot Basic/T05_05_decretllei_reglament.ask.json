@@ -1,0 +1,166 @@
+{
+  "name": "T05-05. Decret llei i reglament",
+  "description": "Repàs oral sobre el decret llei, la potestat reglamentària, els tipus de reglaments i els seus mecanismes de control.",
+  "language": "ca",
+  "answer_language": "ca",
+  "settings": {
+    "default_answer_time_seconds": 8,
+    "secs_with_tick": 4,
+    "time_between_questions_seconds": 1,
+    "aleatorio": true,
+    "intro_phrase": "Comencem les preguntes.",
+    "question_prefix": "Pregunta."
+  },
+  "questions": [
+    {
+      "que": "Quin article de la Constitució regula el decret llei?",
+      "ans": "L'article 86 de la Constitució espanyola.",
+      "secs": 5
+    },
+    {
+      "que": "Què és un decret llei?",
+      "ans": "Una disposició legislativa provisional dictada pel Govern en cas d'extraordinària i urgent necessitat.",
+      "secs": 10
+    },
+    {
+      "que": "El decret llei té rang de llei?",
+      "ans": "Sí, té rang de llei.",
+      "secs": 4
+    },
+    {
+      "que": "El decret llei requereix delegació legislativa prèvia?",
+      "ans": "No, no requereix delegació legislativa prèvia.",
+      "secs": 6
+    },
+    {
+      "que": "Quina circumstància justifica l'aprovació d'un decret llei?",
+      "ans": "L'existència d'una extraordinària i urgent necessitat.",
+      "secs": 7
+    },
+    {
+      "que": "Pot un decret llei afectar l'ordenament de les institucions bàsiques de l'Estat?",
+      "ans": "No, és una de les matèries excloses.",
+      "secs": 7
+    },
+    {
+      "que": "Pot un decret llei afectar els drets, deures i llibertats del títol primer de la Constitució?",
+      "ans": "No, aquesta matèria està exclosa.",
+      "secs": 8
+    },
+    {
+      "que": "Pot un decret llei afectar el règim de les comunitats autònomes?",
+      "ans": "No, aquesta matèria està exclosa.",
+      "secs": 7
+    },
+    {
+      "que": "Pot un decret llei afectar el dret electoral general?",
+      "ans": "No, aquesta matèria està exclosa.",
+      "secs": 7
+    },
+    {
+      "que": "Quin òrgan controla políticament el decret llei?",
+      "ans": "El Congrés dels Diputats.",
+      "secs": 5
+    },
+    {
+      "que": "Quines dues decisions pot adoptar el Congrés respecte d'un decret llei?",
+      "ans": "Convalidar-lo o derogar-lo.",
+      "secs": 6
+    },
+    {
+      "que": "Quina majoria requereix la convalidació d'un decret llei?",
+      "ans": "Majoria simple.",
+      "secs": 5
+    },
+    {
+      "que": "En quin termini ha de pronunciar-se el Congrés sobre un decret llei?",
+      "ans": "Dins dels trenta dies següents a la promulgació.",
+      "secs": 8
+    },
+    {
+      "que": "Qui convalida un decret llei, el Congrés o el Senat?",
+      "ans": "El Congrés dels Diputats.",
+      "secs": 5
+    },
+    {
+      "que": "La convalidació converteix automàticament el decret llei en una llei parlamentària?",
+      "ans": "No, la convalidació no implica aquesta transformació automàtica.",
+      "secs": 8
+    },
+    {
+      "que": "Durant el termini de trenta dies, què poden acordar les Corts respecte del decret llei?",
+      "ans": "La seva tramitació com a projecte de llei pel procediment d'urgència.",
+      "secs": 10
+    },
+    {
+      "que": "Quin article de la Constitució regula la potestat reglamentària del Govern?",
+      "ans": "L'article 97 de la Constitució espanyola.",
+      "secs": 6
+    },
+    {
+      "que": "Què és un reglament?",
+      "ans": "Una disposició general subordinada a la Constitució i a les lleis.",
+      "secs": 8
+    },
+    {
+      "que": "El reglament té rang de llei?",
+      "ans": "No, el reglament no té rang de llei.",
+      "secs": 5
+    },
+    {
+      "que": "Qui exerceix la potestat reglamentària a l'Estat?",
+      "ans": "El Govern.",
+      "secs": 4
+    },
+    {
+      "que": "Qui aprova els reials decrets en l'àmbit estatal?",
+      "ans": "El Consell de Ministres.",
+      "secs": 5
+    },
+    {
+      "que": "Qui aprova les ordres ministerials?",
+      "ans": "Els ministres dins les seves competències.",
+      "secs": 6
+    },
+    {
+      "que": "Existeix potestat reglamentària a les comunitats autònomes i als ens locals?",
+      "ans": "Sí, dins dels seus respectius àmbits competencials.",
+      "secs": 7
+    },
+    {
+      "que": "Què són els reglaments executius?",
+      "ans": "Els que desenvolupen o executen una llei.",
+      "secs": 6
+    },
+    {
+      "que": "Què són els reglaments independents?",
+      "ans": "Els que regulen àmbits no reservats a la llei dins els límits de l'ordenament.",
+      "secs": 10
+    },
+    {
+      "que": "Pot un reglament contradir una llei?",
+      "ans": "No, pel principi de jerarquia normativa.",
+      "secs": 6
+    },
+    {
+      "que": "Quina relació jeràrquica existeix entre un reial decret reglamentari i una ordre ministerial?",
+      "ans": "El reial decret reglamentari és superior a l'ordre ministerial.",
+      "secs": 8
+    },
+    {
+      "que": "Què estableix el principi de reserva de llei respecte dels reglaments?",
+      "ans": "Que no poden substituir la llei en matèries reservades.",
+      "secs": 8
+    },
+    {
+      "que": "Què significa el principi d'inderogabilitat singular?",
+      "ans": "Que una resolució particular no pot vulnerar un reglament vigent.",
+      "secs": 9
+    },
+    {
+      "que": "Quin article de la Constitució atribueix als tribunals el control de la potestat reglamentària?",
+      "ans": "L'article 106.1 de la Constitució espanyola.",
+      "secs": 7
+    }
+  ]
+}
