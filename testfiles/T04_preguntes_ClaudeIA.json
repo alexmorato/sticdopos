@@ -1,0 +1,1862 @@
+[
+  {
+    "guid": "15fe448e-71f4-4613-802f-9c20da93c701",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 117.1 de la Constitució, els jutges i magistrats que integren el poder judicial són:",
+    "answerOptions": [
+      {
+        "text": "Independents, inamovibles, irresponsables i sotmesos únicament a la Constitució.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Són responsables, i la Constitució parla de l'«imperi de la llei»."
+      },
+      {
+        "text": "Independents, elegibles, responsables i sotmesos a les instruccions del CGPJ.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Són inamovibles, i ningú, ni tan sols el CGPJ, no els pot donar instruccions sobre com interpreten el dret (art. 12.3 LOPJ)."
+      },
+      {
+        "text": "Independents, inamovibles, responsables i sotmesos únicament a l'imperi de la llei.",
+        "isCorrect": true,
+        "rationale": "Correcta. Literal de l'art. 117.1 CE. L'art. 1 LOPJ hi afegeix la submissió «a la Constitució»."
+      },
+      {
+        "text": "Imparcials, inamovibles, responsables i sotmesos a les ordres dels tribunals superiors.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Constitució diu «independents» i sotmesos únicament a l'imperi de la llei; els superiors només corregeixen per via de recurs (art. 12.2 LOPJ)."
+      }
+    ],
+    "hint": "Quatre notes; l'última exclou qualsevol altra submissió."
+  },
+  {
+    "guid": "61f0d7c0-3f64-4176-b52b-6537f257841f",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 117.2 de la Constitució, els jutges i magistrats no poden ser separats, suspesos, traslladats ni jubilats:",
+    "answerOptions": [
+      {
+        "text": "Sinó per alguna de les causes i amb les garanties que preveu la llei.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 117.2 CE: és la garantia d'inamovibilitat, que desenvolupa la LOPJ."
+      },
+      {
+        "text": "Sinó per acord del Consell de Ministres, oït el CGPJ.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Govern no decideix sobre l'estatut dels jutges; la garantia és la reserva de llei."
+      },
+      {
+        "text": "Sinó per decisió del president del Tribunal Suprem, amb audiència prèvia.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Cap president no pot separar o traslladar un jutge discrecionalment: calen causes i garanties legals."
+      },
+      {
+        "text": "En cap cas, ni tan sols com a conseqüència d'una sanció disciplinària.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La llei preveu, per exemple, el trasllat forçós, la suspensió i la separació com a sancions (art. 420 LOPJ) i la jubilació forçosa (art. 386)."
+      }
+    ],
+    "hint": "Inamovibilitat no vol dir intocabilitat."
+  },
+  {
+    "guid": "dd2cd6b8-2457-44e7-bd32-bb1e02d7a40f",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 117.3 de la Constitució, l'exercici de la potestat jurisdiccional, jutjant i fent executar el que s'ha jutjat, correspon:",
+    "answerOptions": [
+      {
+        "text": "Als jutjats i tribunals i, per a l'execució, al Ministeri de Justícia.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Fer executar el que s'ha jutjat també forma part de la potestat jurisdiccional, exclusiva dels tribunals."
+      },
+      {
+        "text": "Al CGPJ i als jutjats i tribunals que aquest fixi per reglament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El CGPJ governa el poder judicial però no jutja, i els tribunals els determina la llei."
+      },
+      {
+        "text": "Als tribunals i a les administracions quan resolen recursos.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Resoldre un recurs administratiu és una funció administrativa, revisable pels tribunals (art. 106.1 CE)."
+      },
+      {
+        "text": "Exclusivament als jutjats i tribunals determinats per les lleis.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 117.3 CE, segons les normes de competència i procediment que les lleis estableixin (també art. 2 LOPJ)."
+      }
+    ],
+    "hint": "Jutjar i executar: les dues coses."
+  },
+  {
+    "guid": "e1a55631-54d6-4596-be32-dec8b30b5e8d",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "D'acord amb l'art. 117.4 de la Constitució, els jutjats i tribunals:",
+    "answerOptions": [
+      {
+        "text": "Poden exercir funcions administratives sempre que ho autoritzi el Ple del CGPJ per majoria absoluta.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les funcions no jurisdiccionals només les pot atribuir la llei, i en garantia de drets."
+      },
+      {
+        "text": "Només exerceixen la funció jurisdiccional i les que la llei els atribueixi en garantia de drets.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 117.4 CE: no exerceixen més funcions que les de l'apartat 3 i les que expressament els atribueixi la llei en garantia de qualsevol dret."
+      },
+      {
+        "text": "Poden assumir funcions consultives del Govern quan ho sol·liciti el Ministeri de Justícia.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La funció consultiva del Govern correspon al Consell d'Estat (art. 107 CE), no als tribunals."
+      },
+      {
+        "text": "Exerceixen, a més de la jurisdiccional, la potestat reglamentària en matèria processal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Constitució no els atribueix potestat reglamentària; la té el Govern (art. 97 CE)."
+      }
+    ],
+    "hint": "És la cara negativa de l'exclusivitat."
+  },
+  {
+    "guid": "dced695f-bae3-4d86-b7bc-c6efaf505b41",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 117.5 de la Constitució, el principi d'unitat jurisdiccional:",
+    "answerOptions": [
+      {
+        "text": "És la base dels tribunals; la jurisdicció militar es limita a l'àmbit castrense i a l'estat de setge.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 117.5 CE: la llei regula la jurisdicció militar en l'àmbit estrictament castrense i en els supòsits d'estat de setge."
+      },
+      {
+        "text": "Va suprimir la jurisdicció militar, que des de 1978 s'integra en l'ordre penal de la jurisdicció ordinària.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La jurisdicció militar es manté (LO 4/1987), limitada a l'àmbit castrense i a l'estat de setge; al TS té la Sala Cinquena."
+      },
+      {
+        "text": "Implica que tots els tribunals depenen jeràrquicament del CGPJ, que és l'òrgan jurisdiccional superior.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'òrgan jurisdiccional superior és el TS (art. 123.1 CE); el CGPJ és l'òrgan de govern i no jutja."
+      },
+      {
+        "text": "Permet crear tribunals especials durant l'estat d'excepció, sota el control del Congrés.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els tribunals d'excepció estan prohibits en tot cas (art. 117.6 CE)."
+      }
+    ],
+    "hint": "Hi ha una jurisdicció especial que sobreviu, però molt acotada."
+  },
+  {
+    "guid": "885fcf7e-81af-4d49-a681-1de76139933f",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Pel que fa als tribunals d'excepció, la Constitució:",
+    "answerOptions": [
+      {
+        "text": "Els admet en l'estat de setge, si ho acorda el Congrés per majoria absoluta.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La prohibició de l'art. 117.6 CE no té excepcions; en estat de setge només s'amplia l'àmbit de la jurisdicció militar (117.5)."
+      },
+      {
+        "text": "Els admet per jutjar delictes de terrorisme, amb seu a l'Audiència Nacional de Madrid.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'Audiència Nacional és un tribunal ordinari predeterminat per la llei, no un tribunal d'excepció."
+      },
+      {
+        "text": "Els permet si els crea una llei orgànica i els controla el Tribunal Suprem.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Ni tan sols una llei orgànica pot crear tribunals d'excepció."
+      },
+      {
+        "text": "Els prohibeix, en connexió amb el dret al jutge ordinari predeterminat per la llei.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 117.6 CE («Es prohibeixen els tribunals d'excepció») i art. 24.2 CE."
+      }
+    ],
+    "hint": "Lliga amb el dret al jutge ordinari de l'art. 24.2."
+  },
+  {
+    "guid": "003bd050-3b8e-4fd9-af09-b7d244c168f5",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 118 de la Constitució, complir les sentències i altres resolucions fermes dels jutges i tribunals:",
+    "answerOptions": [
+      {
+        "text": "És obligatori per als particulars, però les administracions les poden suspendre per interès públic.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'obligació de l'art. 118 CE és general i afecta també les administracions públiques."
+      },
+      {
+        "text": "És obligatori, i també ho és prestar-los la col·laboració que requereixin en el procés i en l'execució.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 118 CE: és obligat complir les sentències i resolucions fermes i prestar la col·laboració requerida en el curs del procés i en l'execució del que s'ha resolt."
+      },
+      {
+        "text": "Només és obligatori un cop el Consell General del Poder Judicial les ha declarat executives.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El CGPJ no intervé en l'execució de les resolucions judicials; la fermesa les fa obligatòries."
+      },
+      {
+        "text": "És obligatori, però col·laborar amb els tribunals és voluntari fora del procés penal i de la fase d'execució.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 118 CE obliga a col·laborar en el curs del procés i en l'execució, sigui quin sigui l'ordre."
+      }
+    ],
+    "hint": "Obligació general, també per a les administracions."
+  },
+  {
+    "guid": "2b2a9043-6f24-4e2c-a169-adbb9f81c59e",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 119 de la Constitució, la justícia és gratuïta:",
+    "answerOptions": [
+      {
+        "text": "Sempre i per a tothom, ja que la Constitució prohibeix qualsevol taxa per accedir als jutjats i tribunals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La gratuïtat universal no és un mandat constitucional: és gratuïta quan ho disposi la llei i, en tot cas, per a qui no tingui recursos."
+      },
+      {
+        "text": "Només en l'ordre penal i per a qui acrediti insuficiència de recursos per litigar.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 119 CE no la limita a cap ordre jurisdiccional."
+      },
+      {
+        "text": "Quan ho disposi la llei i, en tot cas, per a qui acrediti insuficiència de recursos per litigar.",
+        "isCorrect": true,
+        "rationale": "Correcta. Literal de l'art. 119 CE, desenvolupat per la Llei 1/1996, d'assistència jurídica gratuïta."
+      },
+      {
+        "text": "Només quan ho acordi el jutge en cada cas, valorant les circumstàncies de les parts.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El dret el reconeix la Constitució i el regula la llei; no depèn d'una decisió discrecional del jutge."
+      }
+    ],
+    "hint": "Hi ha una garantia mínima que la llei no pot suprimir."
+  },
+  {
+    "guid": "0e49b00b-a001-429d-b70e-3bf43828a096",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "D'acord amb l'art. 120 de la Constitució, quina d'aquestes afirmacions és correcta?",
+    "answerOptions": [
+      {
+        "text": "Les actuacions judicials són secretes, llevat que la llei de procediment disposi el contrari.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La regla és la inversa: les actuacions són públiques, amb les excepcions que prevegin les lleis de procediment (120.1)."
+      },
+      {
+        "text": "El procediment és predominantment escrit, i les sentències només es motiven si ho demana una part.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Predomina l'oralitat (120.2) i les sentències són sempre motivades (120.3)."
+      },
+      {
+        "text": "Les sentències es pronuncien sempre a porta tancada per protegir la intimitat de totes les parts implicades.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les sentències es pronuncien en audiència pública (120.3)."
+      },
+      {
+        "text": "El procediment és predominantment oral, sobretot en matèria criminal, i les sentències es motiven sempre.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 120.2 i 120.3 CE; les sentències, a més, es pronuncien en audiència pública."
+      }
+    ],
+    "hint": "Publicitat, oralitat i motivació."
+  },
+  {
+    "guid": "2cd15192-5e24-4e5a-9bfa-ceb585525ff1",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 121 de la Constitució, els danys causats per error judicial o per funcionament anormal de l'Administració de justícia:",
+    "answerOptions": [
+      {
+        "text": "Donen dret a una indemnització a càrrec del jutge o magistrat que els va causar.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Respon l'Estat; des de la LO 7/2015 el perjudicat no pot demandar directament el jutge (art. 296 LOPJ)."
+      },
+      {
+        "text": "Donen dret a una indemnització a càrrec de l'Estat, d'acord amb la llei.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 121 CE. L'art. 296 LOPJ precisa que el perjudicat no es pot adreçar directament contra el jutge, i que l'Estat pot repetir-hi si hi ha dol o culpa greu."
+      },
+      {
+        "text": "Donen dret a una indemnització a càrrec del CGPJ, com a òrgan de govern dels jutges.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La indemnització és a càrrec de l'Estat, no del CGPJ."
+      },
+      {
+        "text": "No donen dret a cap indemnització si la sentència és ferma i ha passat en cosa jutjada.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'error judicial es declara precisament respecte de resolucions fermes, i dona dret a indemnització."
+      }
+    ],
+    "hint": "Qui paga?"
+  },
+  {
+    "guid": "0992638a-1b29-4064-8f0b-4ce9e72b71cc",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 125 de la Constitució, els ciutadans poden participar en l'Administració de justícia:",
+    "answerOptions": [
+      {
+        "text": "Elegint per sufragi universal els jutges de pau i els magistrats dels tribunals superiors de justícia de cada comunitat autònoma.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Cap jutge no s'elegeix per sufragi universal; el jutge de pau l'elegeix el Ple de l'ajuntament (art. 101 LOPJ)."
+      },
+      {
+        "text": "Mitjançant el jurat en els processos civils i laborals, i la iniciativa popular per crear nous tribunals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Constitució vincula el jurat als processos penals que fixi la llei, i la iniciativa popular és legislativa (art. 87.3 CE)."
+      },
+      {
+        "text": "Mitjançant l'acció popular, el jurat en els processos penals que fixi la llei i els tribunals consuetudinaris i tradicionals.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 125 CE. El jurat el regula la LO 5/1995, del Tribunal del Jurat."
+      },
+      {
+        "text": "Mitjançant l'acció popular i la proposta ciutadana de candidats a magistrat del Tribunal Suprem.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els magistrats del TS els nomena el CGPJ; no hi ha cap proposta ciutadana."
+      }
+    ],
+    "hint": "Tres vies; cap no és electoral."
+  },
+  {
+    "guid": "77259688-630a-4762-8bed-eef080988384",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 126 de la Constitució, la policia judicial, en les funcions d'averiguació del delicte i de descobriment i assegurament del delinqüent, depèn:",
+    "answerOptions": [
+      {
+        "text": "Dels jutges, dels tribunals i del Ministeri Fiscal, en els termes que la llei estableixi.",
+        "isCorrect": true,
+        "rationale": "Correcta. Literal de l'art. 126 CE."
+      },
+      {
+        "text": "Exclusivament del Ministeri de l'Interior, que n'informa periòdicament el CGPJ.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Orgànicament pot dependre de l'Interior, però en aquestes funcions depèn de jutges, tribunals i Ministeri Fiscal."
+      },
+      {
+        "text": "Del Consell General del Poder Judicial, per mitjà del seu Servei d'Inspecció.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El CGPJ no dirigeix la policia judicial."
+      },
+      {
+        "text": "Dels jutges i tribunals, però mai del Ministeri Fiscal, que no pot dirigir investigacions.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 126 CE inclou expressament el Ministeri Fiscal."
+      }
+    ],
+    "hint": "Tres destinataris."
+  },
+  {
+    "guid": "86fc9c47-0734-47b7-8e9e-1b348937f5c2",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 127.1 de la Constitució, els jutges, magistrats i fiscals, mentre estiguin en actiu:",
+    "answerOptions": [
+      {
+        "text": "Poden pertànyer a sindicats, però no a partits polítics ni a cap mena d'associació professional.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els sindicats també estan prohibits, i les associacions professionals estan permeses."
+      },
+      {
+        "text": "No poden exercir altres càrrecs públics ni ser de partits o sindicats, però sí d'associacions professionals.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 127.1 CE: la llei estableix el sistema i les modalitats d'associació professional."
+      },
+      {
+        "text": "No poden pertànyer a partits, però sí exercir càrrecs públics electius en l'àmbit local.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La prohibició d'exercir altres càrrecs públics és general."
+      },
+      {
+        "text": "Poden pertànyer a partits polítics sempre que no hi exerceixin càrrecs de direcció ni de representació pública.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La prohibició de pertànyer a partits és absoluta mentre estiguin en actiu."
+      }
+    ],
+    "hint": "Fixa't en què sí que poden fer."
+  },
+  {
+    "guid": "08d5f8cf-177c-4893-8fab-592342985f39",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 106.1 de la Constitució, els tribunals controlen:",
+    "answerOptions": [
+      {
+        "text": "La constitucionalitat de les lleis i dels decrets llei, que poden declarar nuls amb efectes generals per a tothom i d'ofici.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Declarar inconstitucional una llei és un monopoli del Tribunal Constitucional (arts. 161 i 163 CE)."
+      },
+      {
+        "text": "Només la legalitat dels actes administratius, però no els reglaments, que controla el Consell d'Estat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 106.1 CE inclou expressament la potestat reglamentària."
+      },
+      {
+        "text": "La potestat reglamentària, la legalitat de l'actuació administrativa i el seu sotmetiment als fins que la justifiquen.",
+        "isCorrect": true,
+        "rationale": "Correcta. Literal de l'art. 106.1 CE. És la base de la jurisdicció contenciosa administrativa, que revisa també els actes i els reglaments municipals."
+      },
+      {
+        "text": "L'oportunitat política de les decisions del Govern i dels ajuntaments, a instància de qualsevol ciutadà.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els tribunals controlen la legalitat, no l'oportunitat política."
+      }
+    ],
+    "hint": "És la base de la jurisdicció contenciosa administrativa."
+  },
+  {
+    "guid": "3d7021d3-caed-4a9c-8ad7-d606e99dbee9",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 53.2 de la Constitució, la tutela dels drets de l'art. 14 i de la secció 1a del capítol II es pot demanar davant els tribunals ordinaris:",
+    "answerOptions": [
+      {
+        "text": "Per un procediment basat en els principis de preferència i sumarietat i, si escau, en empara davant el TC.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 53.2 CE. El recurs d'empara també s'aplica a l'objecció de consciència de l'art. 30."
+      },
+      {
+        "text": "Només després d'haver esgotat el recurs d'empara davant el Tribunal Constitucional en el termini legalment establert.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'ordre és l'invers: primer els tribunals ordinaris i, si escau, l'empara, que és subsidiària."
+      },
+      {
+        "text": "Per un procediment ordinari, sense cap preferència, i després en cassació davant el Tribunal Suprem.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El procediment ha de ser preferent i sumari."
+      },
+      {
+        "text": "Per un procediment especial davant el CGPJ, que en resol amb caràcter definitiu.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El CGPJ no exerceix funcions jurisdiccionals."
+      }
+    ],
+    "hint": "Primer la jurisdicció ordinària; després, si escau, el TC."
+  },
+  {
+    "guid": "34111059-d014-4e68-b911-a77b295ac5c1",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quan un jutge considera que una llei aplicable al cas, de la validesa de la qual depèn la decisió, pot ser contrària a la Constitució:",
+    "answerOptions": [
+      {
+        "text": "Pot deixar d'aplicar-la en aquell cas concret, motivant-ho a la sentència.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Això ho pot fer amb un reglament (art. 6 LOPJ), no amb una llei."
+      },
+      {
+        "text": "L'ha d'aplicar i comunicar el dubte al CGPJ perquè n'informi el Govern.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La via és la qüestió d'inconstitucionalitat davant el TC."
+      },
+      {
+        "text": "Ha d'interposar un recurs d'inconstitucionalitat dins dels tres mesos següents a la seva publicació.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els jutges no estan legitimats per al recurs d'inconstitucionalitat (art. 162.1.a CE); plantegen la qüestió."
+      },
+      {
+        "text": "Ha de plantejar la qüestió d'inconstitucionalitat davant el Tribunal Constitucional.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 163 CE i art. 5.2 LOPJ: el jutge no pot inaplicar la llei; només el TC la pot declarar inconstitucional."
+      }
+    ],
+    "hint": "Amb un reglament seria diferent."
+  },
+  {
+    "guid": "23dd315c-3398-4f77-8ae1-bb1e96a1545e",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 1 de la LOPJ, els jutges i magistrats estan sotmesos:",
+    "answerOptions": [
+      {
+        "text": "Únicament a les instruccions del CGPJ.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Ni el CGPJ no els pot donar instruccions sobre la interpretació del dret (art. 12.3 LOPJ)."
+      },
+      {
+        "text": "A la llei i a les circulars del Ministeri.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La independència exclou qualsevol submissió a instruccions de l'executiu."
+      },
+      {
+        "text": "A la Constitució i a l'imperi de la llei.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 1 LOPJ repeteix l'art. 117.1 CE i hi afegeix la Constitució; la CE diu «únicament a l'imperi de la llei»."
+      },
+      {
+        "text": "Al Govern i a l'imperi de la llei.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La independència exclou qualsevol submissió al Govern."
+      }
+    ],
+    "hint": "La LOPJ afegeix una paraula a l'art. 117.1 CE."
+  },
+  {
+    "guid": "8077dc62-81ca-475b-a5aa-f261f42a46bd",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 6 de la LOPJ, els jutges i tribunals no aplicaran els reglaments o qualsevol altra disposició que siguin contraris:",
+    "answerOptions": [
+      {
+        "text": "Només a la Constitució, després d'una qüestió prejudicial.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No cal cap qüestió prèvia, i el control abasta també la llei i la jerarquia normativa."
+      },
+      {
+        "text": "Al dret de la Unió Europea, i només amb l'autorització prèvia del TC.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 6 LOPJ no exigeix cap autorització del Tribunal Constitucional."
+      },
+      {
+        "text": "A les instruccions del CGPJ sobre interpretació del dret.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El CGPJ no pot donar aquestes instruccions (art. 12.3 LOPJ), i el paràmetre és la Constitució, la llei i la jerarquia."
+      },
+      {
+        "text": "A la Constitució, a la llei o al principi de jerarquia normativa.",
+        "isCorrect": true,
+        "rationale": "Correcta. Literal de l'art. 6 LOPJ. Davant una llei, en canvi, cal plantejar la qüestió d'inconstitucionalitat."
+      }
+    ],
+    "hint": "Tres paràmetres de control."
+  },
+  {
+    "guid": "650d2ca5-125b-4b70-9615-ba9c2833bdae",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quins són els ordres jurisdiccionals que enumera l'art. 9 de la LOPJ?",
+    "answerOptions": [
+      {
+        "text": "Civil, penal, contenciós administratiu i social.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 9 LOPJ. La jurisdicció militar es regeix per la LO 4/1987, dins del principi d'unitat (art. 117.5 CE)."
+      },
+      {
+        "text": "Civil, penal, administratiu, laboral i constitucional.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La jurisdicció constitucional correspon al TC, que no forma part del poder judicial."
+      },
+      {
+        "text": "Civil, penal, mercantil i contenciós administratiu.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El mercantil s'integra en l'ordre civil, i hi falta el social."
+      },
+      {
+        "text": "Civil, penal, social i de menors.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Menors és una especialització dins l'ordre penal, i hi falta el contenciós administratiu."
+      }
+    ],
+    "hint": "Quatre ordres; la militar té llei pròpia."
+  },
+  {
+    "guid": "040f146f-7985-4831-8b0e-9afe5f52a3e2",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 9.2 de la LOPJ, l'ordre jurisdiccional civil coneix:",
+    "answerOptions": [
+      {
+        "text": "Només de les matèries que li atribueix expressament la Llei d'enjudiciament civil.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. A més de les pròpies, coneix de les no atribuïdes a cap altre ordre."
+      },
+      {
+        "text": "De les matèries que li són pròpies i de totes les que no estiguin atribuïdes a un altre ordre.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'ordre civil té caràcter residual o «vis atractiva»."
+      },
+      {
+        "text": "De les reclamacions contra les administracions públiques en matèria de contractes.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els contractes administratius corresponen a l'ordre contenciós administratiu."
+      },
+      {
+        "text": "De les matèries no atribuïdes a cap altre ordre, però mai de les qüestions mercantils ni concursals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les qüestions mercantils i concursals formen part de l'ordre civil."
+      }
+    ],
+    "hint": "Té caràcter residual."
+  },
+  {
+    "guid": "4a0b2356-b23d-4537-b342-869a0a974eaf",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 12 de la LOPJ, els jutges i tribunals poden corregir la interpretació del dret feta pels seus inferiors en l'ordre jeràrquic:",
+    "answerOptions": [
+      {
+        "text": "Només quan administren justícia en virtut dels recursos que les lleis estableixin.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 12.2 LOPJ. A més, ni els superiors ni el CGPJ no poden donar instruccions sobre com aplicar el dret (12.3)."
+      },
+      {
+        "text": "Mitjançant instruccions generals aprovades per la Sala de Govern del tribunal superior.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les instruccions sobre la interpretació del dret estan prohibides (art. 12.3 LOPJ)."
+      },
+      {
+        "text": "Quan ho sol·liciti el CGPJ, després d'una inspecció del jutjat o tribunal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El CGPJ tampoc no pot donar instruccions sobre l'aplicació del dret."
+      },
+      {
+        "text": "En qualsevol moment, perquè el principi de jerarquia és la base dels tribunals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La base és la unitat jurisdiccional (art. 117.5 CE), i la correcció només es fa per via de recurs."
+      }
+    ],
+    "hint": "La jerarquia judicial només funciona per via de recurs."
+  },
+  {
+    "guid": "917dbe13-f570-4e48-98ff-d1031ecf80d6",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Amb la LO 1/2025, d'eficiència del servei públic de justícia, els antics jutjats unipersonals:",
+    "answerOptions": [
+      {
+        "text": "Passen a ser seccions de l'audiència provincial, que n'hi ha una per província.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'audiència provincial continua sent un òrgan diferent, de segona instància i d'enjudiciament dels delictes més greus."
+      },
+      {
+        "text": "S'integren com a seccions d'un tribunal d'instància, que n'hi ha un per partit judicial.",
+        "isCorrect": true,
+        "rationale": "Correcta. La LO 1/2025 substitueix els jutjats unipersonals per tribunals d'instància organitzats en seccions (art. 84 LOPJ)."
+      },
+      {
+        "text": "Es mantenen com a jutjats, però agrupats en un servei comú per comunitat autònoma.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Desapareix el jutjat com a unitat orgànica; el que s'organitza en serveis comuns és l'Oficina judicial."
+      },
+      {
+        "text": "S'integren en el tribunal superior de justícia de la comunitat com a sales territorials.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El TSJ manté les seves sales; els tribunals d'instància són per partit judicial."
+      }
+    ],
+    "hint": "Un tribunal per partit, dividit en seccions."
+  },
+  {
+    "guid": "0ddd6581-860c-4334-aec4-3fed9c4231ee",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons la LOPJ, els jutges de pau i els seus substituts:",
+    "answerOptions": [
+      {
+        "text": "Els elegeix l'alcalde, oïda la junta de govern local, i els nomena el CGPJ per cinc anys.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'elecció és del Ple, per majoria absoluta, i el nomenament de la Sala de Govern del TSJ, per quatre anys."
+      },
+      {
+        "text": "Els elegeixen els veïns per sufragi universal cada quatre anys, coincidint amb les eleccions municipals ordinàries.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Ni la Constitució ni la LOPJ no preveuen l'elecció popular de cap jutge."
+      },
+      {
+        "text": "Els elegeix el Ple de l'ajuntament per majoria simple i els nomena el president del TSJ per sis anys.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Cal majoria absoluta, el nomenament és de la Sala de Govern i el mandat és de quatre anys."
+      },
+      {
+        "text": "Els elegeix el Ple de l'ajuntament per majoria absoluta i els nomena la Sala de Govern del TSJ per quatre anys.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 101 LOPJ: el Ple els elegeix entre les persones que ho sol·licitin i reuneixin les condicions legals."
+      }
+    ],
+    "hint": "El Ple municipal hi té un paper clau."
+  },
+  {
+    "guid": "8fc4f597-2958-4e12-a08e-b8d590a3175b",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons la LOPJ, hi ha un jutge de pau:",
+    "answerOptions": [
+      {
+        "text": "A cada districte de les ciutats de més de 250.000 habitants, com ara Barcelona.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els districtes municipals no tenen jutge de pau; on hi ha tribunal d'instància, no n'hi ha."
+      },
+      {
+        "text": "A cada comarca, amb seu a la capital comarcal i jurisdicció a tots els seus municipis.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La comarca no és demarcació judicial; l'àmbit del jutge de pau és el municipi."
+      },
+      {
+        "text": "A cada municipi on no hi hagi tribunal d'instància, amb jurisdicció al terme municipal.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 99 LOPJ. Per això a Barcelona, seu de tribunal d'instància, no n'hi ha."
+      },
+      {
+        "text": "A cada partit judicial, com a secció del tribunal d'instància per als assumptes de menor quantia.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El jutge de pau no és una secció del tribunal d'instància."
+      }
+    ],
+    "hint": "Per això a Barcelona no n'hi ha."
+  },
+  {
+    "guid": "d8b63852-de8a-4af4-874d-c1f641de3741",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 30 de la LOPJ, a efectes judicials l'Estat s'organitza territorialment en:",
+    "answerOptions": [
+      {
+        "text": "Municipis, comarques, províncies i comunitats autònomes.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La comarca no és demarcació judicial; ho és el partit."
+      },
+      {
+        "text": "Districtes, partits, províncies i comunitats autònomes.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La unitat bàsica és el municipi, no el districte."
+      },
+      {
+        "text": "Municipis, partits, vegueries i comunitats autònomes.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La demarcació judicial segueix la província, no la vegueria."
+      },
+      {
+        "text": "Municipis, partits, províncies i comunitats autònomes.",
+        "isCorrect": true,
+        "rationale": "Correcta. Literal de l'art. 30 LOPJ. El partit judicial agrupa un o més municipis limítrofs d'una mateixa província (art. 32)."
+      }
+    ],
+    "hint": "Quatre nivells; la comarca no hi és."
+  },
+  {
+    "guid": "67826fce-77cf-4b1b-9597-8235c29f2f96",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quin és l'àmbit territorial d'un tribunal d'instància, segons la LOPJ després de la LO 1/2025?",
+    "answerOptions": [
+      {
+        "text": "El partit judicial.",
+        "isCorrect": true,
+        "rationale": "Correcta. Hi ha un tribunal d'instància a cada partit judicial; l'audiència provincial té àmbit provincial i el TSJ, autonòmic."
+      },
+      {
+        "text": "La província.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La província és l'àmbit de l'audiència provincial."
+      },
+      {
+        "text": "La comunitat autònoma.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És l'àmbit del tribunal superior de justícia."
+      },
+      {
+        "text": "El municipi.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El municipi és l'àmbit del jutge de pau, on no hi ha tribunal d'instància."
+      }
+    ],
+    "hint": "Un nivell per sota de la província."
+  },
+  {
+    "guid": "fa3d4895-9afe-4fa6-b48c-719302d87226",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 152.1 de la Constitució, les instàncies processals successives:",
+    "answerOptions": [
+      {
+        "text": "S'esgoten sempre davant el Tribunal Suprem, que és l'última instància de tots els processos.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 152.1 CE vol que s'esgotin a la mateixa comunitat, sens perjudici de la jurisdicció del TS."
+      },
+      {
+        "text": "S'esgoten davant l'Audiència Nacional quan el procés afecta més d'una comunitat autònoma.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 152.1 CE no preveu aquesta regla; la competència de l'AN la fixa la LOPJ per matèries."
+      },
+      {
+        "text": "S'esgoten davant òrgans radicats en la comunitat on hi ha l'òrgan competent en primera instància.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 152.1 CE, sens perjudici del que disposa l'art. 123 sobre el Tribunal Suprem."
+      },
+      {
+        "text": "S'esgoten davant el Tribunal Constitucional quan s'hi invoquen drets fonamentals reconeguts a l'Estatut.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El TC no és cap instància processal ordinària; l'empara és subsidiària i només per drets de la Constitució."
+      }
+    ],
+    "hint": "Que el procés s'acabi a la mateixa comunitat."
+  },
+  {
+    "guid": "6e8a6bff-b40c-471a-a2bb-45bd5aa69192",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quina d'aquestes sales NO forma part de l'Audiència Nacional?",
+    "answerOptions": [
+      {
+        "text": "La Sala d'Apel·lació.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És una de les sales de l'AN i revisa les resolucions de la seva Sala Penal."
+      },
+      {
+        "text": "La Sala Civil.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'AN té Sala d'Apel·lació, Sala Penal, Sala Contenciosa administrativa i Sala Social; no té ni Sala Civil ni Sala Militar."
+      },
+      {
+        "text": "La Sala Social.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Coneix, per exemple, dels conflictes col·lectius d'àmbit superior a una comunitat autònoma."
+      },
+      {
+        "text": "La Sala Penal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És la sala que jutja, entre d'altres, el terrorisme, els delictes contra la Corona i el narcotràfic organitzat (art. 65 LOPJ)."
+      }
+    ],
+    "hint": "L'AN no té ni la primera ni l'última de les sales del TS."
+  },
+  {
+    "guid": "c5911911-42d7-4710-a4ef-23c7349d4e63",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quin d'aquests delictes enjudicia la Sala Penal de l'Audiència Nacional?",
+    "answerOptions": [
+      {
+        "text": "Els delictes comesos per diputats i senadors en l'exercici del seu càrrec parlamentari.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els diputats i senadors són aforats davant la Sala Penal del TS (art. 71.3 CE)."
+      },
+      {
+        "text": "Els delictes comesos pel president de la Generalitat dins de Catalunya.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Correspon al Tribunal Superior de Justícia de Catalunya (art. 70.2 EAC)."
+      },
+      {
+        "text": "Els delictes contra el titular de la Corona i els alts organismes de la nació.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 65.1 LOPJ, que hi inclou també, entre d'altres, la falsificació de moneda, les grans defraudacions, el narcotràfic organitzat i els delictes comesos fora del territori."
+      },
+      {
+        "text": "Els delictes de violència sobre la dona comesos a més d'una província.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Corresponen a les seccions de violència sobre la dona dels tribunals d'instància."
+      }
+    ],
+    "hint": "Pensa en delictes d'abast estatal."
+  },
+  {
+    "guid": "703f70c4-aa95-48d5-b17f-4b7731678400",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Amb caràcter general, el judici amb jurat se celebra en l'àmbit de:",
+    "answerOptions": [
+      {
+        "text": "La secció penal del tribunal d'instància.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La secció penal jutja delictes menys greus, sense jurat."
+      },
+      {
+        "text": "L'Audiència Provincial.",
+        "isCorrect": true,
+        "rationale": "Correcta. La LO 5/1995, del Tribunal del Jurat, el situa a l'audiència provincial, llevat dels casos d'aforament; el formen nou jurats i un magistrat que el presideix."
+      },
+      {
+        "text": "La Sala Civil i Penal del TSJ, en tots els casos.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El TSJ només hi intervé per raó d'aforament de l'acusat."
+      },
+      {
+        "text": "L'Audiència Nacional.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Llei del Tribunal del Jurat no l'atribueix a l'Audiència Nacional."
+      }
+    ],
+    "hint": "Delictes greus, òrgan provincial."
+  },
+  {
+    "guid": "5cd49c13-8995-4689-b03e-f2df2a6f9626",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "L'art. 122.2 de la Constitució diu que la llei orgànica ha d'establir les funcions del CGPJ, en particular en matèria de:",
+    "answerOptions": [
+      {
+        "text": "Nomenaments, retribucions, pressupostos i mitjans materials.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Retribucions, pressupostos i mitjans materials són sobretot del Govern i de les comunitats amb competències."
+      },
+      {
+        "text": "Nomenaments, ascensos, inspecció i potestat jurisdiccional.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El CGPJ no exerceix potestat jurisdiccional, que és exclusiva dels jutjats i tribunals (117.3 CE)."
+      },
+      {
+        "text": "Organització de la policia judicial i nomenament de fiscals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La policia judicial depèn funcionalment de jutges, tribunals i MF (art. 126 CE), i el CGPJ no nomena fiscals."
+      },
+      {
+        "text": "Nomenaments, ascensos, inspecció i règim disciplinari.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 122.2 CE: el CGPJ és l'òrgan de govern del poder judicial."
+      }
+    ],
+    "hint": "Quatre matèries de gestió de la carrera judicial."
+  },
+  {
+    "guid": "a4f4c5f4-1b34-4b5f-948c-6e77ed08a4a2",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "D'acord amb la LOPJ, quants vocals del CGPJ elegeix cada cambra de les Corts Generals?",
+    "answerOptions": [
+      {
+        "text": "Deu: sis del torn judicial i quatre juristes de competència reconeguda.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 567 LOPJ: Congrés i Senat n'elegeixen deu cadascun, per 3/5. La CE només fixa els quatre juristes de cada cambra; el repartiment dels dotze judicials és de la LOPJ."
+      },
+      {
+        "text": "Deu, tots entre jutges i magistrats en actiu de qualsevol categoria.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Dels deu de cada cambra, quatre són juristes, no jutges."
+      },
+      {
+        "text": "Quatre, perquè els dotze vocals judicials els elegeixen els mateixos jutges.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Segons la LOPJ, també els dotze judicials els elegeixen les Corts (sis cada cambra), entre candidats del torn judicial."
+      },
+      {
+        "text": "Onze el Congrés i nou el Senat, per la diferència de membres de cada cambra.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El repartiment és paritari: deu i deu."
+      }
+    ],
+    "hint": "Repartiment paritari entre Congrés i Senat."
+  },
+  {
+    "guid": "48f2b088-f1df-46bb-893f-2ec8b5e953fb",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 122.3 de la Constitució, els vocals del CGPJ proposats pel Congrés i pel Senat que no són jutges han de ser:",
+    "answerOptions": [
+      {
+        "text": "Catedràtics de dret amb més de deu anys de docència i investigació a la universitat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La CE parla d'advocats i altres juristes, i amb més de quinze anys."
+      },
+      {
+        "text": "Advocats i altres juristes de competència reconeguda amb més de quinze anys d'exercici professional.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 122.3 CE: quatre a proposta de cada cambra, elegits per majoria de 3/5."
+      },
+      {
+        "text": "Advocats i juristes de competència reconeguda amb més de vint-i-cinc anys d'exercici professional efectiu.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Vint-i-cinc anys és un dels requisits per ser president del CGPJ si no és magistrat del TS (art. 586 LOPJ)."
+      },
+      {
+        "text": "Funcionaris del subgrup A1 amb més de quinze anys d'antiguitat en l'Administració de justícia.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No és un requisit de funcionari, sinó d'exercici professional com a jurista."
+      }
+    ],
+    "hint": "Quinze anys, no vint-i-cinc."
+  },
+  {
+    "guid": "2dceeeaf-d132-48ba-866a-58c01119310f",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Per quina majoria elegeix cada cambra els vocals del CGPJ que li corresponen?",
+    "answerOptions": [
+      {
+        "text": "Per majoria absoluta dels seus membres en primera votació.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La majoria exigida és de 3/5."
+      },
+      {
+        "text": "Per majoria de dues terceres parts dels seus membres.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Dues terceres parts és la majoria d'algunes reformes constitucionals (art. 168 CE), no la del CGPJ."
+      },
+      {
+        "text": "Per majoria simple dels presents, després d'una compareixença.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La compareixença existeix, però la majoria és de 3/5."
+      },
+      {
+        "text": "Per majoria de tres cinquenes parts dels seus membres.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 122.3 CE (per als juristes) i art. 567 LOPJ (per a tots els vocals que elegeix cada cambra)."
+      }
+    ],
+    "hint": "La mateixa majoria que per a altres òrgans de consens."
+  },
+  {
+    "guid": "9c8fd350-e201-4f5b-b4c9-5b60237bf6de",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 122.3 de la Constitució, els vint vocals del CGPJ:",
+    "answerOptions": [
+      {
+        "text": "Els nomena el Rei per un període de cinc anys.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 122.3 CE. El CGPJ es renova sencer cada cinc anys (art. 568 LOPJ)."
+      },
+      {
+        "text": "Els nomena el president del Govern per un període de cinc anys.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els nomena el Rei."
+      },
+      {
+        "text": "Els nomena el Rei per un període de quatre anys, coincidint amb la legislatura.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El mandat és de cinc anys, desvinculat de la legislatura."
+      },
+      {
+        "text": "Els nomena el Rei per nou anys, i es renoven per terceres parts cada tres.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest és el règim dels magistrats del Tribunal Constitucional (art. 159.3 CE)."
+      }
+    ],
+    "hint": "Mandat més llarg que la legislatura."
+  },
+  {
+    "guid": "18dc5fe3-86e3-4a27-9ba7-e45b2055fb01",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons la LOPJ, el president del Tribunal Suprem i del CGPJ:",
+    "answerOptions": [
+      {
+        "text": "L'elegeix el Congrés per majoria absoluta, a proposta del Govern, per cinc anys.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'elegeix el Ple del CGPJ, no el Congrés."
+      },
+      {
+        "text": "L'elegeixen els magistrats del TS d'entre ells, per majoria simple, per un mandat de quatre anys.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'elegeix el Ple del CGPJ per 3/5, i el mandat coincideix amb el del Consell."
+      },
+      {
+        "text": "L'elegeix el Ple del CGPJ per 3/5 i el nomena el Rei, i pot ser reelegit una sola vegada.",
+        "isCorrect": true,
+        "rationale": "Correcta. Arts. 586 i 587 LOPJ i art. 123.2 CE (el nomena el Rei a proposta del CGPJ); el mandat coincideix amb el del Consell que l'ha elegit. Ha de ser magistrat del TS amb els requisits de president de sala o jurista amb més de 25 anys."
+      },
+      {
+        "text": "El nomena directament el Rei, a proposta del ministre de Justícia, oït el CGPJ.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'esquema «proposta del Govern, oït el CGPJ» és el del Fiscal General (art. 124.4 CE)."
+      }
+    ],
+    "hint": "L'elegeix el mateix Consell."
+  },
+  {
+    "guid": "131b68a4-f6b6-465a-b7aa-3c01f28b0bad",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Com està composta la Comissió Permanent del CGPJ?",
+    "answerOptions": [
+      {
+        "text": "Pel president i set vocals: quatre del torn judicial i tres del torn de juristes.",
+        "isCorrect": true,
+        "rationale": "Correcta. És l'única comissió amb dedicació exclusiva dels vocals, i els seus membres es renoven cada any."
+      },
+      {
+        "text": "Pel president i cinc vocals: tres del torn judicial i dos del torn de juristes.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Tres i dos és la composició de la Comissió de Qualificació (art. 610 bis LOPJ)."
+      },
+      {
+        "text": "Pel president i tots els vocals del torn judicial, amb dedicació exclusiva.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Permanent és reduïda i mixta: set vocals dels dos torns."
+      },
+      {
+        "text": "Pel president, el vicepresident del TS i deu vocals designats cada any pel Ple per sorteig.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No hi ha sorteig, i la formen set vocals a més del president."
+      }
+    ],
+    "hint": "És l'única amb dedicació exclusiva."
+  },
+  {
+    "guid": "d1692bb4-43f0-47d0-8788-b3e78b097f71",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quants magistrats del Tribunal Constitucional proposa el CGPJ, segons l'art. 159.1 de la Constitució?",
+    "answerOptions": [
+      {
+        "text": "Quatre, els mateixos que el Senat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. En proposa dos; quatre en proposen el Congrés i el Senat cadascun."
+      },
+      {
+        "text": "Dos, per majoria absoluta del Ple.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La LOPJ exigeix 3/5."
+      },
+      {
+        "text": "Dos, i els proposa per majoria de 3/5.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 159.1 CE: quatre a proposta del Congrés, quatre del Senat, dos del Govern i dos del CGPJ; la majoria de 3/5 del Ple la fixa la LOPJ."
+      },
+      {
+        "text": "Cap: els proposa el Govern, oït el CGPJ.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Govern en proposa dos i el CGPJ uns altres dos."
+      }
+    ],
+    "hint": "Els mateixos que el Govern."
+  },
+  {
+    "guid": "85f8e6eb-b0b7-4a57-af1c-bdc6bd370e58",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Després de la LO 4/2021, el CGPJ amb el mandat caducat (en funcions):",
+    "answerOptions": [
+      {
+        "text": "Conserva totes les seves atribucions fins que es constitueix el nou Consell, sense cap mena de limitació legal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La LO 4/2021 va limitar precisament les atribucions del Consell en funcions."
+      },
+      {
+        "text": "No pot fer nomenaments discrecionals, però des de la LO 8/2022 sí que pot proposar els dos magistrats del TC.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 570 bis LOPJ: la LO 4/2021 en limita les atribucions mentre està en funcions, i la LO 8/2022 hi va recuperar la proposta dels magistrats del TC."
+      },
+      {
+        "text": "Queda dissolt automàticament i les seves funcions les assumeix el president del Tribunal Suprem.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Continua en funcions, amb atribucions limitades."
+      },
+      {
+        "text": "Només pot fer nomenaments de magistrats del TS, però no de presidents de tribunals superiors de justícia.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els nomenaments discrecionals, inclosos els de magistrats del TS, són precisament els que no pot fer."
+      }
+    ],
+    "hint": "Dues reformes successives."
+  },
+  {
+    "guid": "b0c010d8-e739-40ac-ba3f-653660b5aedd",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Davant de qui es poden recórrer els acords del Ple i de la Comissió Permanent del CGPJ?",
+    "answerOptions": [
+      {
+        "text": "Davant el Tribunal Constitucional, en recurs d'empara directe.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'empara és subsidiària i només per drets fonamentals; el control ordinari és contenciós."
+      },
+      {
+        "text": "Davant la Sala Contenciosa administrativa de l'Audiència Nacional.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La competència és de la Sala Tercera del TS."
+      },
+      {
+        "text": "Davant el mateix Ple, sense cap recurs jurisdiccional posterior.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els actes del CGPJ estan subjectes a control jurisdiccional."
+      },
+      {
+        "text": "Davant la Sala Contenciosa administrativa del Tribunal Suprem.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 638 LOPJ: en coneix una secció de la Sala Tercera del TS."
+      }
+    ],
+    "hint": "Control contenciós, al màxim nivell."
+  },
+  {
+    "guid": "5e0dbdd3-5e5d-41d2-8848-1fca415cc5b7",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Després de la LO 3/2024, quina majoria del Ple del CGPJ requereixen els nomenaments dels magistrats del Tribunal Suprem?",
+    "answerOptions": [
+      {
+        "text": "Majoria absoluta.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És la regla general del Ple, però per a aquests nomenaments la LO 3/2024 exigeix 3/5."
+      },
+      {
+        "text": "Dues terceres parts.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La majoria exigida és de 3/5."
+      },
+      {
+        "text": "Tres cinquenes parts.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 630.1 LOPJ: també els presidents de sala del TS i els presidents de l'AN, dels TSJ i de les audiències provincials."
+      },
+      {
+        "text": "Majoria simple dels presents.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Cal una majoria qualificada de 3/5."
+      }
+    ],
+    "hint": "La mateixa que fan servir les cambres per elegir els vocals."
+  },
+  {
+    "guid": "15117700-1684-47c5-89a1-a338b2b7cada",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quina d'aquestes NO és una comissió del CGPJ?",
+    "answerOptions": [
+      {
+        "text": "La Comissió Disciplinària.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És una de les comissions legals del CGPJ."
+      },
+      {
+        "text": "La Comissió d'Igualtat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És una de les comissions legals del CGPJ."
+      },
+      {
+        "text": "La Comissió de Qualificació.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La va crear la LO 3/2024 per informar els nomenaments del Ple."
+      },
+      {
+        "text": "La Comissió de Justícia.",
+        "isCorrect": true,
+        "rationale": "Correcta. La Comissió de Justícia és una comissió del Congrés i del Senat. Les comissions legals del CGPJ són la Permanent, la de Qualificació, la Disciplinària, la d'Afers Econòmics i la d'Igualtat (art. 595 LOPJ)."
+      }
+    ],
+    "hint": "Una és parlamentària."
+  },
+  {
+    "guid": "0a09fa9e-fc52-4aac-a747-143d589b0978",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 124.1 de la Constitució, el Ministeri Fiscal té per missió promoure l'acció de la justícia en defensa:",
+    "answerOptions": [
+      {
+        "text": "Del Govern, de l'Administració General de l'Estat i dels interessos patrimonials de la Corona.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La defensa jurídica de l'Estat correspon a l'Advocacia de l'Estat, no al Ministeri Fiscal."
+      },
+      {
+        "text": "De la legalitat, dels drets dels ciutadans i de l'interès públic tutelat per la llei.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 124.1 CE: d'ofici o a petició dels interessats; també ha de vetllar per la independència dels tribunals i procurar la satisfacció de l'interès social."
+      },
+      {
+        "text": "Només de la legalitat penal, perseguint els delictes d'ofici o per denúncia.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La missió del Ministeri Fiscal no es limita a l'àmbit penal."
+      },
+      {
+        "text": "De la legalitat i dels drets dels ciutadans, però només a petició dels interessats.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. També actua d'ofici, i defensa l'interès públic tutelat per la llei."
+      }
+    ],
+    "hint": "Tres objectes de defensa; no és l'advocat del Govern."
+  },
+  {
+    "guid": "8f8a50f0-0889-454c-a3c4-9b4c44ef53db",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 124.2 de la Constitució, quins principis regeixen l'organització del Ministeri Fiscal i quins n'han de presidir sempre l'actuació?",
+    "answerOptions": [
+      {
+        "text": "Unitat d'actuació i dependència jeràrquica; i, en tot cas, legalitat i imparcialitat.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 124.2 CE: actua per mitjà d'òrgans propis conforme als principis d'unitat d'actuació i dependència jeràrquica i amb subjecció, en tot cas, als de legalitat i imparcialitat."
+      },
+      {
+        "text": "Independència i inamovibilitat; i, en tot cas, legalitat, oportunitat i proporcionalitat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Independència i inamovibilitat són notes dels jutges (art. 117.1 i 117.2 CE)."
+      },
+      {
+        "text": "Unitat jurisdiccional i exclusivitat; i, en tot cas, publicitat i oralitat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Són principis dels tribunals (arts. 117 i 120 CE)."
+      },
+      {
+        "text": "Autonomia i coordinació; i, en tot cas, eficàcia i submissió a les ordres del Govern.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La dependència jeràrquica és interna, no envers el Govern."
+      }
+    ],
+    "hint": "Dos orgànics i dos funcionals."
+  },
+  {
+    "guid": "f9a33671-787d-4eaa-9b40-5554841c82df",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 124.4 de la Constitució, el Fiscal General de l'Estat:",
+    "answerOptions": [
+      {
+        "text": "El nomena el Rei, a proposta del CGPJ, oït el Govern i la Comissió de Justícia del Congrés.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La proposta és del Govern; el CGPJ només és oït."
+      },
+      {
+        "text": "El nomena el Rei, a proposta del Govern, oït el Consell General del Poder Judicial.",
+        "isCorrect": true,
+        "rationale": "Correcta. Literal de l'art. 124.4 CE. El president del TS, en canvi, el nomena el Rei a proposta del CGPJ (art. 123.2)."
+      },
+      {
+        "text": "L'elegeix el Congrés per majoria de 3/5, a proposta de la Comissió de Justícia.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No l'elegeix el Congrés: el nomena el Rei a proposta del Govern."
+      },
+      {
+        "text": "El nomena el president del Govern, oït el Consell d'Estat i el Tribunal Suprem.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El nomena el Rei, i l'òrgan que és oït és el CGPJ."
+      }
+    ],
+    "hint": "Compara'l amb el president del TS."
+  },
+  {
+    "guid": "e966d3b2-f178-4125-acd4-164e9ffc00e3",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quina d'aquestes funcions NO atribueix al Ministeri Fiscal l'art. 124.1 de la Constitució?",
+    "answerOptions": [
+      {
+        "text": "Exercir la potestat jurisdiccional en la fase d'instrucció del procés penal.",
+        "isCorrect": true,
+        "rationale": "Correcta. La potestat jurisdiccional és exclusiva dels jutjats i tribunals (art. 117.3 CE)."
+      },
+      {
+        "text": "Vetllar per la independència dels tribunals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Ho preveu expressament l'art. 124.1 CE."
+      },
+      {
+        "text": "Procurar davant els tribunals la satisfacció de l'interès social.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Ho preveu expressament l'art. 124.1 CE."
+      },
+      {
+        "text": "Promoure l'acció de la justícia en defensa dels drets dels ciutadans, també d'ofici.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És el nucli de la missió de l'art. 124.1 CE."
+      }
+    ],
+    "hint": "Hi ha una potestat que és exclusiva d'uns altres."
+  },
+  {
+    "guid": "bd927bcc-802c-4e65-9be4-7f8d7a670e21",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 123.1 de la Constitució, el Tribunal Suprem:",
+    "answerOptions": [
+      {
+        "text": "Té jurisdicció a tota Espanya i és l'òrgan superior en tots els ordres, inclosa la matèria de garanties constitucionals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les garanties constitucionals en queden excloses: són del TC."
+      },
+      {
+        "text": "És l'òrgan de govern del poder judicial i el seu president ho és també del Tribunal Constitucional.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'òrgan de govern és el CGPJ; el president del TS presideix el CGPJ, no el TC."
+      },
+      {
+        "text": "Té jurisdicció a tota Espanya, però en l'ordre penal l'òrgan superior és l'Audiència Nacional.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El TS és superior en tots els ordres, també en el penal; l'AN n'és un òrgan inferior."
+      },
+      {
+        "text": "Té jurisdicció a tota Espanya i és l'òrgan superior en tots els ordres, excepte en garanties constitucionals.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 123.1 CE; les garanties constitucionals corresponen al TC. Té la seu a Madrid i cap altre òrgan no pot dur el títol de «Suprem» (art. 53 LOPJ)."
+      }
+    ],
+    "hint": "La paraula clau és «constitucionals»."
+  },
+  {
+    "guid": "a042f0ac-848f-49fd-a4ec-09dd834b90d9",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quina és la Sala Cinquena del Tribunal Suprem?",
+    "answerOptions": [
+      {
+        "text": "La Sala Social.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Social és la Quarta."
+      },
+      {
+        "text": "La Sala d'Apel·lació.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Sala d'Apel·lació és de l'Audiència Nacional, no del TS."
+      },
+      {
+        "text": "La Sala Militar.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 55 LOPJ: 1a Civil, 2a Penal, 3a Contenciosa administrativa, 4a Social i 5a Militar (regulada per la LO 4/1987)."
+      },
+      {
+        "text": "La Sala de l'art. 61.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Sala de l'art. 61 és una sala especial, no una de les cinc numerades."
+      }
+    ],
+    "hint": "Ci-Pe-Co-So-Mi."
+  },
+  {
+    "guid": "6cc0773b-4721-4e83-8b51-3f1fe057140c",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 102.1 de la Constitució, la responsabilitat criminal del president i dels altres membres del Govern és exigible:",
+    "answerOptions": [
+      {
+        "text": "Davant la Sala Penal del Tribunal Suprem.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 102.1 CE (i art. 57 LOPJ). Si l'acusació és per traïció o per delictes contra la seguretat de l'Estat, cal a més la iniciativa d'1/4 del Congrés i la majoria absoluta (102.2)."
+      },
+      {
+        "text": "Davant la Sala Penal de l'Audiència Nacional.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els membres del Govern són aforats davant el TS."
+      },
+      {
+        "text": "Davant el Congrés, constituït en alt tribunal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Congrés intervé en la iniciativa per traïció, però no jutja."
+      },
+      {
+        "text": "Davant el Tribunal Constitucional, en ple.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El TC no exerceix jurisdicció penal."
+      }
+    ],
+    "hint": "Aforament al màxim nivell."
+  },
+  {
+    "guid": "929acf71-51bb-448b-adf8-d3e7d4b3b60d",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Qui forma la Sala especial de l'art. 61 de la LOPJ?",
+    "answerOptions": [
+      {
+        "text": "El president del TS i tots els magistrats de les sales Civil i Penal, reunits en ple jurisdiccional.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Hi són representades totes les sales, no només la Civil i la Penal."
+      },
+      {
+        "text": "El president del CGPJ, els vocals de la Comissió Permanent i el Fiscal General.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És una sala jurisdiccional del TS; no hi participen ni vocals ni fiscals."
+      },
+      {
+        "text": "El president del TS, els presidents de sala i el magistrat més antic i el més modern de cada sala.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 61 LOPJ. Coneix, entre altres assumptes, de la il·legalització de partits polítics, de recursos de revisió contra sentències de sala i de la responsabilitat de magistrats del TS."
+      },
+      {
+        "text": "El president del TS, els presidents de sala i dos magistrats elegits per sorteig a cada sala.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No és per sorteig: el magistrat més antic i el més modern de cada sala."
+      }
+    ],
+    "hint": "Hi són representades totes les sales."
+  },
+  {
+    "guid": "0b959e12-1557-4302-92ad-4b889cc52008",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Qui coneix, en única instància, dels recursos contenciosos contra els actes i disposicions del Consell de Ministres?",
+    "answerOptions": [
+      {
+        "text": "La Sala Contenciosa de l'Audiència Nacional.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'AN coneix dels actes de ministres i secretaris d'Estat, no del Consell de Ministres."
+      },
+      {
+        "text": "La Sala Tercera del Tribunal Suprem.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 58 LOPJ, que hi inclou també els de les comissions delegades del Govern i del CGPJ, i determinats actes d'òrgans de les Corts, el TC, el Tribunal de Comptes i el Defensor del Poble."
+      },
+      {
+        "text": "El Tribunal Constitucional, en conflicte de competència.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els conflictes de competència enfronten l'Estat i les comunitats; no són recursos contra actes del Govern."
+      },
+      {
+        "text": "La Sala Contenciosa del TSJ de Madrid.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El TSJ no coneix dels actes del Consell de Ministres."
+      }
+    ],
+    "hint": "Màxim òrgan, ordre contenciós."
+  },
+  {
+    "guid": "fbc5f871-fec3-4f4e-9d1a-bf73b0b42eb6",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 95.1 de l'Estatut d'autonomia de Catalunya, el Tribunal Superior de Justícia de Catalunya:",
+    "answerOptions": [
+      {
+        "text": "És l'òrgan de govern del poder judicial a Catalunya, amb funcions equivalents a les del CGPJ.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'únic òrgan de govern del poder judicial és el CGPJ; la STC 31/2010 ho va recordar en anul·lar el Consell de Justícia com a òrgan de govern."
+      },
+      {
+        "text": "És un òrgan de la Generalitat integrat en el Departament de Justícia.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És un òrgan del poder judicial, que és únic i de l'Estat."
+      },
+      {
+        "text": "És un òrgan jurisdiccional especial que només coneix del dret civil propi de Catalunya.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És un òrgan ordinari, amb sales Civil i Penal, Contenciosa administrativa i Social."
+      },
+      {
+        "text": "És l'òrgan jurisdiccional en què culmina l'organització judicial a Catalunya.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 95.1 EAC (i art. 152.1 CE), sens perjudici de la jurisdicció del Tribunal Suprem."
+      }
+    ],
+    "hint": "Un verb: culminar."
+  },
+  {
+    "guid": "bab37ace-2f56-461e-805c-24806e12cf43",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 95 de l'Estatut, al Tribunal Superior de Justícia de Catalunya li correspon en exclusiva:",
+    "answerOptions": [
+      {
+        "text": "La unificació de la interpretació del dret de Catalunya.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 95.3 EAC. La unificació de doctrina queda reservada al Tribunal Suprem (95.2)."
+      },
+      {
+        "text": "La unificació de doctrina en tots els processos iniciats a Catalunya.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La unificació de doctrina és del Tribunal Suprem (art. 95.2 EAC)."
+      },
+      {
+        "text": "El control de constitucionalitat de les lleis del Parlament de Catalunya.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És un monopoli del Tribunal Constitucional."
+      },
+      {
+        "text": "La resolució dels conflictes de jurisdicció amb la Generalitat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els conflictes de jurisdicció amb l'Administració els resol el Tribunal de Conflictes de Jurisdicció (art. 38 LOPJ)."
+      }
+    ],
+    "hint": "Doctrina, TS; dret català, TSJC."
+  },
+  {
+    "guid": "0cf642ec-6ff5-4531-bf33-174774c246eb",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 95.5 de l'Estatut, el president o presidenta del Tribunal Superior de Justícia de Catalunya:",
+    "answerOptions": [
+      {
+        "text": "L'elegeix el Parlament de Catalunya per majoria de 3/5, a proposta del Govern.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Ni el Parlament ni el Govern de la Generalitat no intervenen en el nomenament."
+      },
+      {
+        "text": "El nomena el president de la Generalitat, a proposta del Consell de Justícia de Catalunya.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El nomena el Rei a proposta del CGPJ; la participació del Consell de Justícia la va anul·lar la STC 31/2010."
+      },
+      {
+        "text": "L'elegeixen els magistrats del TSJC d'entre ells i el nomena el CGPJ per cinc anys.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La proposta és del CGPJ i el nomenament, del Rei."
+      },
+      {
+        "text": "És el representant del poder judicial a Catalunya i el nomena el Rei, a proposta del CGPJ.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 95.5 EAC. La STC 31/2010 va anul·lar l'incís que hi afegia la participació del Consell de Justícia de Catalunya; el president de la Generalitat n'ordena la publicació al DOGC."
+      }
+    ],
+    "hint": "Nomenament estatal, publicació al DOGC."
+  },
+  {
+    "guid": "ee2f53c6-3907-48de-92e9-13fe3913907f",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quina sala del Tribunal Superior de Justícia de Catalunya coneix dels recursos de cassació fonamentats en el dret civil català?",
+    "answerOptions": [
+      {
+        "text": "La Sala Contenciosa administrativa.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Revisa els actes de la Generalitat i dels ens locals."
+      },
+      {
+        "text": "La Sala Social.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Coneix dels recursos de l'ordre social."
+      },
+      {
+        "text": "La Sala Civil i Penal.",
+        "isCorrect": true,
+        "rationale": "Correcta. Coneix també de les causes penals contra aforats autonòmics, com el president de la Generalitat, els consellers i els diputats del Parlament."
+      },
+      {
+        "text": "La Sala de Govern.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Sala de Govern té funcions de govern intern, no jurisdiccionals."
+      }
+    ],
+    "hint": "La mateixa que jutja els aforats autonòmics."
+  },
+  {
+    "guid": "550d4ffd-6a0d-4b67-8f18-530c8db74392",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 70.2 de l'Estatut, la responsabilitat penal del president o presidenta de la Generalitat és exigible:",
+    "answerOptions": [
+      {
+        "text": "Sempre davant la Sala Penal del Tribunal Suprem, sigui on sigui que s'hagin comès els fets investigats.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Pels fets comesos a Catalunya, és competent el TSJC."
+      },
+      {
+        "text": "Davant el TSJC pels fets comesos a Catalunya; fora de Catalunya, davant la Sala Penal del TS.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 70.2 EAC. El mateix règim tenen els consellers (art. 74.2) i els diputats del Parlament (art. 57.2)."
+      },
+      {
+        "text": "Davant l'Audiència Provincial de Barcelona, amb jurat, com qualsevol altre ciutadà.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El president de la Generalitat és aforat."
+      },
+      {
+        "text": "Davant el Parlament de Catalunya, que decideix per majoria absoluta si el jutja.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Parlament no exerceix cap funció jurisdiccional."
+      }
+    ],
+    "hint": "Depèn d'on s'hagin comès els fets."
+  },
+  {
+    "guid": "9e99d065-5bf4-4a7b-bcde-751ddf36bebb",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Què va decidir la STC 31/2010 sobre el Consell de Justícia de Catalunya previst a l'Estatut?",
+    "answerOptions": [
+      {
+        "text": "El va declarar constitucional com a òrgan desconcentrat del CGPJ amb competències pròpies a Catalunya.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La STC va rebutjar que pogués actuar com a òrgan de govern del poder judicial."
+      },
+      {
+        "text": "Va declarar que substitueix la Sala de Govern del TSJC en totes les seves funcions.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Sala de Govern del TSJC es manté, subordinada al CGPJ."
+      },
+      {
+        "text": "El va convertir en una sala del TSJC encarregada dels assumptes disciplinaris dels jutges.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La potestat disciplinària sobre els jutges és del CGPJ."
+      },
+      {
+        "text": "El va anul·lar com a òrgan de govern del poder judicial, perquè aquesta funció és només del CGPJ.",
+        "isCorrect": true,
+        "rationale": "Correcta. La sentència va declarar inconstitucional l'art. 97 EAC i parts dels arts. 98 a 101, perquè l'art. 122 CE fa del CGPJ l'únic òrgan de govern d'un poder judicial que és únic."
+      }
+    ],
+    "hint": "El poder judicial és únic."
+  },
+  {
+    "guid": "69edcd2c-d664-4003-ba95-674aed314518",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 96 de l'Estatut, el fiscal o la fiscal superior de Catalunya:",
+    "answerOptions": [
+      {
+        "text": "L'elegeix el Parlament de Catalunya i depèn del Departament de Justícia.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És un òrgan del Ministeri Fiscal, que és únic per a tot l'Estat."
+      },
+      {
+        "text": "És el fiscal en cap del TSJC i representa el Ministeri Fiscal a Catalunya.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 96 EAC. El president de la Generalitat n'ordena la publicació del nomenament al DOGC."
+      },
+      {
+        "text": "És el fiscal en cap de l'Audiència Provincial de Barcelona i n'acumula la de Girona.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És el fiscal en cap del TSJC."
+      },
+      {
+        "text": "El nomena el president de la Generalitat, a proposta del Consell de Justícia.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El president de la Generalitat només n'ordena la publicació al DOGC."
+      }
+    ],
+    "hint": "Encapçala la fiscalia del TSJC."
+  },
+  {
+    "guid": "6f702610-c001-4a51-a9c7-2b26023be330",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 299 de la LOPJ, la carrera judicial consta de tres categories:",
+    "answerOptions": [
+      {
+        "text": "Magistrat del Tribunal Suprem, magistrat i jutge.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 299 LOPJ. Formen un cos únic (art. 122.1 CE)."
+      },
+      {
+        "text": "Magistrat del Tribunal Suprem, magistrat i jutge de pau.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els jutges de pau no formen part de la carrera judicial."
+      },
+      {
+        "text": "President de tribunal, magistrat i jutge substitut.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La presidència és un càrrec, no una categoria, i els substituts no són de carrera."
+      },
+      {
+        "text": "Magistrat, jutge i lletrat de l'Administració de Justícia.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els lletrats de l'Administració de Justícia són un cos diferent, no jutges."
+      }
+    ],
+    "hint": "Els jutges de pau no en formen part."
+  },
+  {
+    "guid": "db21a858-7b8e-48ea-8334-7b9d72695abc",
+    "subjectId": "T04",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Després de la LO 7/2015, si un jutge causa danys en l'exercici de les seves funcions, el perjudicat:",
+    "answerOptions": [
+      {
+        "text": "Pot demandar directament el jutge davant la sala civil del tribunal superior.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La LO 7/2015 va suprimir l'acció directa contra el jutge."
+      },
+      {
+        "text": "Ha de reclamar al CGPJ, que respon amb el seu pressupost de manera subsidiària.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Respon l'Estat, no el CGPJ."
+      },
+      {
+        "text": "Reclama a l'Estat, que pot repetir contra el jutge si hi ha hagut dol o culpa greu.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 296 LOPJ: els danys donen lloc a responsabilitat de l'Estat per error judicial o funcionament anormal, sense que el perjudicat es pugui adreçar directament contra el jutge."
+      },
+      {
+        "text": "No pot reclamar res, perquè els jutges són irresponsables pels seus actes jurisdiccionals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Són responsables (art. 117.1 CE) i els danys s'indemnitzen a càrrec de l'Estat (art. 121 CE)."
+      }
+    ],
+    "hint": "Hi ha un intermediari que paga."
+  }
+]
