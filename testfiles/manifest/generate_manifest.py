@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 palabras_prohibidas = ["manifest"]  # Modifica según necesidad
 # Fecha ISO 8601 a partir de la cual se mantienen las fechas existentes.
 # Puede sobrescribirse con --fecha-limite.
-FECHA_LIMITE_ACTUALIZACION = "2026-11-22T00:00:00Z"
+FECHA_LIMITE_ACTUALIZACION = "2026-12-02T00:00:00Z"
 
 
 def parsear_fecha(valor):
