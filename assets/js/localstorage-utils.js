@@ -3,6 +3,7 @@
 // Claves usadas en localStorage
 const LS_KEYS = {
   TEMAS: 'sTICdOpos_temas',
+  TEMA_FILTER: 'sTICdOpos_temaFilter',
   TIPO_PREGUNTA: 'sTICdOpos_tipoPregunta',
   DIFICULTAT: 'sTICdOpos_dificultat',
   ORIGIN: 'sTICdOpos_origin',

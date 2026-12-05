@@ -37,8 +37,13 @@
       color: #9fb0ff;
       font-size: 0.98rem;
     }
+    .filter-input-row {
+      display: flex;
+      gap: 8px;
+    }
     #temaFilterInput {
-      width: 100%;
+      flex: 1;
+      min-width: 0;
       box-sizing: border-box;
       background: #141a2a;
       color: #e7ecff;
@@ -52,10 +57,39 @@
       border-color: #6ae0a7;
       box-shadow: 0 0 0 2px #6ae0a744;
     }
+    #clearTemaFilterBtn {
+      background: #27304a;
+      border: 1.5px solid #27304a;
+      border-radius: 8px;
+      color: #e7ecff;
+      cursor: pointer;
+      font-size: 1.1rem;
+      padding: 8px 12px;
+    }
+    #clearTemaFilterBtn:focus-visible {
+      outline: 2px solid #6ae0a7;
+      outline-offset: 2px;
+    }
+    @keyframes tema-filter-pulse {
+      50% { box-shadow: 0 0 0 6px #6ae0a777, 0 0 18px #6ae0a7; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      #temaFilterInput.pulse {
+        animation: tema-filter-pulse 0.7s ease-in-out 4;
+      }
+    }
     .logbox {
       width: 90vw; max-width: 700px; min-height: 320px; background: #141a2a; color: #e7ecff;
       border: 1.5px solid #27304a; border-radius: 10px; font-family: monospace; font-size: 1.05rem;
       padding: 18px 14px; margin-bottom: 10px; box-shadow: 0 4px 18px #0002; white-space: pre-wrap; overflow-y: auto;
+    }
+    .button-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      width: 90vw;
+      max-width: 700px;
+      margin-bottom: 12px;
     }
     #comencarBtn { width: 100%; max-width: 300px; background: linear-gradient(180deg,#2aebad,#21c08d); color: #032217; font-weight: bold; font-size: 1.1rem; padding: 14px 0; border-radius: 12px; border: none; cursor: pointer; margin-top: 10px; }
     #comencarBtn:disabled { opacity: 0.5; pointer-events: none; }
@@ -100,11 +134,16 @@
   <div class="center">
     <div class="filter-wrap">
       <label for="temaFilterInput">Filtrar per tema (subjectid, ex: T03 o T03 T04)</label>
-      <input id="temaFilterInput" type="text" placeholder="Exemple: T03 T04 o T03,T04" maxlength="120" autocomplete="off">
+      <div class="filter-input-row">
+        <input id="temaFilterInput" type="text" placeholder="Exemple: T03 T04 o T03,T04" maxlength="120" autocomplete="off">
+        <button id="clearTemaFilterBtn" type="button" aria-label="Esborrar el filtre de tema" title="Esborrar el filtre de tema">🗑️</button>
+      </div>
+    </div>
+    <div class="button-row">
+      <button id="comencarBtn" disabled>començar!</button>
+      <button id="tornarBtn">⬅️ Tornar</button>
     </div>
     <div class="logbox" id="logbox"></div>
-    <button id="comencarBtn" disabled>començar!</button>
-    <button id="tornarBtn">⬅️ Tornar</button>
   </div>
   <script>
     // Mostrar spinner hasta que se cargue el manifest
@@ -119,6 +158,23 @@
 
     // Log helper
     const logbox = document.getElementById('logbox');
+    const temaFilterInput = document.getElementById('temaFilterInput');
+    temaFilterInput.value = localStorage.getItem(LS_KEYS.TEMA_FILTER) || '';
+
+    document.getElementById('clearTemaFilterBtn').onclick = function() {
+      temaFilterInput.value = '';
+      temaFilterInput.classList.remove('pulse');
+      temaFilterInput.focus();
+    };
+
+    function finalizarCarga() {
+      if (typeof hideLoadingSpinner === 'function') hideLoadingSpinner();
+      if (temaFilterInput.value) {
+        temaFilterInput.focus({ preventScroll: true });
+        temaFilterInput.classList.add('pulse');
+      }
+    }
+
     function log(msg) {
       logbox.textContent += msg + '\n';
       logbox.scrollTop = logbox.scrollHeight;
@@ -132,6 +188,7 @@
 
     if (!temas.length) {
       log('No hi ha temes seleccionats.');
+      finalizarCarga();
     } else {
       log('Temes seleccionats: ' + temas.join(', '));
       // Mostrar tipo de test seleccionado
@@ -163,7 +220,7 @@
           let files = Array.isArray(manifest.files) ? manifest.files : [];
           if (!Array.isArray(files)) {
             log('Manifest incorrecte.');
-            if (typeof hideLoadingSpinner === 'function') hideLoadingSpinner();
+            finalizarCarga();
             return;
           }
           // Filtrar por temas seleccionados
@@ -177,7 +234,7 @@
             log('No s\'ha trobat cap fitxer per als temes seleccionats.');
             document.getElementById('comencarBtn').disabled = true;
             document.getElementById('tornarBtn').style.display = 'block';
-            if (typeof hideLoadingSpinner === 'function') hideLoadingSpinner();
+            finalizarCarga();
             return;
           }
           // Ordenar primero por tema, luego por fecha descendente
@@ -270,11 +327,11 @@
             localStorage.setItem(LS_KEYS.FITXER, JSON.stringify(seleccionats));
             document.getElementById('comencarBtn').disabled = true;
           };
-          if (typeof hideLoadingSpinner === 'function') hideLoadingSpinner();
+          finalizarCarga();
         })
         .catch(() => {
           log('No s\'ha pogut carregar el manifest de fitxers.');
-          if (typeof hideLoadingSpinner === 'function') hideLoadingSpinner();
+          finalizarCarga();
         });
     }
 
@@ -293,8 +350,9 @@
         window.location.href = 'estudiar.html';
       }
 
-      const temaFilterInput = document.getElementById('temaFilterInput');
-      const temaFilterRaw = (temaFilterInput && temaFilterInput.value ? temaFilterInput.value : '').trim().toUpperCase();
+      const temaFilterValue = temaFilterInput.value;
+      localStorage.setItem(LS_KEYS.TEMA_FILTER, temaFilterValue);
+      const temaFilterRaw = temaFilterValue.trim().toUpperCase();
       const temaFilters = temaFilterRaw
         ? [...new Set(temaFilterRaw.replace(/[^A-Z0-9]+/g, ' ').split(/\s+/).map(t => t.trim()).filter(Boolean))]
         : [];
