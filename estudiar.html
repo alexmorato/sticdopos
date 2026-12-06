@@ -2069,10 +2069,13 @@
     }
 
     /**
-     * Puja el scroll a dalt de tot en canviar de pregunta, per veure-la des de l'inici (sobretot mobile)
+     * Puja el scroll a dalt de tot en canviar de pregunta, per veure-la des de l'inici.
+     * Només en mòbil (mateix breakpoint que el CSS responsive, 768px): en desktop ja es veu tota la pregunta.
      */
     function scrollToQuestionTop() {
-      window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+      if (window.matchMedia('(max-width: 768px)').matches) {
+        window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+      }
     }
 
     // ============================================================
