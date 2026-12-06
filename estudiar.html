@@ -2045,6 +2045,7 @@
       if (currentQuestion < preguntes.length - 1) {
         currentQuestion++;
         showQuestion(currentQuestion);
+        scrollToQuestionTop();
       } else {
         showResults();
       }
@@ -2062,8 +2063,16 @@
         } else {
           showQuestion(currentQuestion);
         }
+        scrollToQuestionTop();
       }
       resetInactivityTimer();
+    }
+
+    /**
+     * Puja el scroll a dalt de tot en canviar de pregunta, per veure-la des de l'inici (sobretot mobile)
+     */
+    function scrollToQuestionTop() {
+      window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
     }
 
     // ============================================================
