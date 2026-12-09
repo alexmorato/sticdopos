@@ -212,6 +212,12 @@
         welcomeMessage.style.display = 'none';
       }
       
+      //Event per registrar visita a la home
+      const homeEvent = { event: 'home_view' };
+      homeEvent.home_user_id = !username ? 'no_login' : username;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(homeEvent);
+
       // Verificar rol VIP del usuario
       let isVIP = false;
       let isUser = false;
