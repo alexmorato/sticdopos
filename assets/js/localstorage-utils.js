@@ -36,6 +36,7 @@ const LS_KEYS = {
   IFRAME_NOTES: 'sTICdOpos_iframe_notes',
   DIAPOS_PAUSADO: 'sTICdOpos_diaposPausado',
   DIAPOS_CONTINUE: 'sTICdOpos_diaposContinue',
+  ACCESSOS: 'sTICdOpos_accessos',
   MD_PAUSADO: 'sTICdOpos_mdPausado',
   MD_CONTINUE: 'sTICdOpos_mdContinue',
   TTS_RATE: 'sTICdOpos_tts_rate',
