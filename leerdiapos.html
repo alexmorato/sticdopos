@@ -149,6 +149,16 @@
       scroll-margin-top: 80px;
     }
 
+    .slide.index-highlight {
+      outline: 4px solid #f5c542;
+      outline-offset: -4px;
+    }
+
+    .slide.index-highlight .slide-heading {
+      background: #f5c542;
+      color: #172033;
+    }
+
     .slide img {
       width: 100%;
       display: block;
@@ -1073,7 +1083,12 @@
         if (!link) return;
         event.preventDefault();
         const target = document.querySelector(link.getAttribute('href'));
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (target) {
+          const previousTarget = container.querySelector('.slide.index-highlight');
+          if (previousTarget) previousTarget.classList.remove('index-highlight');
+          target.classList.add('index-highlight');
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       });
     }
 

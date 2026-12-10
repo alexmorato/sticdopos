@@ -1372,9 +1372,9 @@
 
       // Construir ruta: root/tema/fitxer. El fitxer pot incloure subcarpetes.
       const relativeFitxer = fitxer.replace(/^\/+/, '');
-      let markdownUrl = tema
-        ? `/${root}/${tema}/${relativeFitxer}`
-        : `/${root}/${relativeFitxer}`;
+      const markdownUrl = tema
+        ? `${root}/${tema}/${relativeFitxer}`
+        : `${root}/${relativeFitxer}`;
 
       try {
         const resp = await fetch(markdownUrl);
