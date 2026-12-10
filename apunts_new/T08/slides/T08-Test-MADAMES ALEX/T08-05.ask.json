@@ -1,0 +1,26 @@
+{
+	"name": "T08 MADAMES 05. Competències i tancament",
+	"description": "Articles cent quaranta-vuit, cent quaranta-nou i cent cinquanta, residualitat i supletorietat",
+	"language": "ca",
+	"answer_language": "ca",
+	"settings": {
+		"default_answer_time_seconds": 8,
+		"secs_with_tick": 4,
+		"time_between_questions_seconds": 1,
+		"aleatorio": true,
+		"intro_phrase": "Comencem les preguntes.",
+		"question_prefix": "Pregunta."
+	},
+	"questions": [
+		{"que": "Quin article conté les competències que poden assumir les comunitats autònomes?", "ans": "L'article cent quaranta-vuit.", "secs": 6},
+		{"que": "El sistema monetari és competència de qui?", "ans": "És competència exclusiva de l'Estat.", "secs": 6},
+		{"que": "En quin apartat constitucional es menciona el servei de la cultura com deure essencial de l'Estat?", "ans": "A l'article cent quaranta-nou punt dos.", "secs": 8},
+		{"que": "Quines condicions exigeix la via lenta per ampliar competències?", "ans": "Cinc anys i reforma de l'Estatut.", "secs": 8},
+		{"que": "Què succeeix amb les matèries no assumides per l'Estatut segons l'article cent quaranta-nou punt tres?", "ans": "La competència pot correspondre a l'Estat, les normes del qual tindran prevalença en el seu àmbit.", "secs": 10},
+		{"que": "Quin principi estableix que el dret estatal omple les llacunes del dret autonòmic?", "ans": "La supletorietat del dret estatal.", "secs": 8},
+		{"que": "Pot una llei estatal ser supletòria sense que l'Estat tingui títol competencial propi?", "ans": "No.", "secs": 6},
+		{"que": "Les lleis marc de l'article cent cinquanta punt u són ordinàries o orgàniques?", "ans": "Són lleis ordinàries.", "secs": 6},
+		{"que": "Per quin tipus de llei es transfereixen o deleguen competències segons l'article cent cinquanta punt dos?", "ans": "Per llei orgànica.", "secs": 8},
+		{"que": "Les lleis d'harmonització de l'article cent cinquanta punt tres són lleis orgàniques?", "ans": "No. Són lleis ordinàries aprovades després de l'apreciació constitucional prevista.", "secs": 10}
+	]
+}

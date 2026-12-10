@@ -1,0 +1,66 @@
+{
+	"name": "T08-05. Òrgans autonòmics i control",
+	"description": "Institucions de les comunitats autònomes, funcions i controls constitucionals",
+	"language": "ca",
+	"answer_language": "ca",
+	"settings": {
+		"default_answer_time_seconds": 8,
+		"secs_with_tick": 4,
+		"time_between_questions_seconds": 1,
+		"aleatorio": true,
+		"intro_phrase": "Comencem les preguntes.",
+		"question_prefix": "Pregunta."
+	},
+	"questions": [
+		{
+			"que": "Quins són els quatre òrgans institucionals bàsics que cal recordar en una comunitat autònoma?",
+			"ans": "Parlament o Assemblea Legislativa, President, Consell de Govern i Tribunal Superior de Justícia.",
+			"secs": 10
+		},
+		{
+			"que": "Com és l'Assemblea Legislativa autonòmica quant al nombre de cambres?",
+			"ans": "És unicameral.",
+			"secs": 6
+		},
+		{
+			"que": "Quina és la funció principal del Parlament o Assemblea Legislativa autonòmica?",
+			"ans": "Exercir la potestat legislativa dins l'àmbit competencial de la comunitat.",
+			"secs": 8
+		},
+		{
+			"que": "Qui elegeix i qui nomena el President de la comunitat autònoma?",
+			"ans": "L'Assemblea l'elegeix entre els seus membres i el Rei el nomena.",
+			"secs": 8
+		},
+		{
+			"que": "Quines tres funcions representatives i directives caracteritzen el President autonòmic?",
+			"ans": "Màxima representació de la comunitat, representació ordinària de l'Estat i direcció del Govern.",
+			"secs": 12
+		},
+		{
+			"que": "Quin és l'òrgan executiu col·legiat de la comunitat autònoma?",
+			"ans": "El Consell de Govern.",
+			"secs": 6
+		},
+		{
+			"que": "Hi ha un poder judicial propi i separat per a cada comunitat autònoma?",
+			"ans": "No. El poder judicial és únic per a tot l'Estat i el Tribunal Superior de Justícia n'és la culminació territorial.",
+			"secs": 10
+		},
+		{
+			"que": "Quins quatre controls estableix l'article cent cinquanta-tres de la Constitució?",
+			"ans": "Tribunal Constitucional, Govern, jurisdicció contenciosa administrativa i Tribunal de Comptes.",
+			"secs": 12
+		},
+		{
+			"que": "En què es diferencia l'article cent cinquanta-cinc de l'article cent cinquanta-tres?",
+			"ans": "L'article cent cinquanta-tres conté controls ordinaris; l'article cent cinquanta-cinc és un control polític excepcional.",
+			"secs": 10
+		},
+		{
+			"que": "Quina majoria del Senat s'exigeix per autoritzar mesures de l'article cent cinquanta-cinc?",
+			"ans": "La majoria absoluta del Senat.",
+			"secs": 8
+		}
+	]
+}

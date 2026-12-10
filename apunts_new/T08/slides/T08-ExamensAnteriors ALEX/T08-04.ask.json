@@ -1,0 +1,66 @@
+{
+	"name": "T08-04. Estatuts d'autonomia",
+	"description": "Naturalesa, contingut mínim i reforma dels Estatuts d'autonomia",
+	"language": "ca",
+	"answer_language": "ca",
+	"settings": {
+		"default_answer_time_seconds": 8,
+		"secs_with_tick": 4,
+		"time_between_questions_seconds": 1,
+		"aleatorio": true,
+		"intro_phrase": "Comencem les preguntes.",
+		"question_prefix": "Pregunta."
+	},
+	"questions": [
+		{
+			"que": "Quina és la definició constitucional de l'Estatut d'autonomia?",
+			"ans": "És la norma institucional bàsica de cada comunitat autònoma.",
+			"secs": 6
+		},
+		{
+			"que": "Quina naturalesa jurídica tenen els Estatuts d'autonomia en l'ordenament espanyol?",
+			"ans": "Són lleis orgàniques i formen part del bloc de constitucionalitat.",
+			"secs": 8
+		},
+		{
+			"que": "L'Estatut és una llei ordinària aprovada només pel Parlament autonòmic?",
+			"ans": "No. És una llei orgànica aprovada per les Corts Generals després del procediment constitucional corresponent.",
+			"secs": 10
+		},
+		{
+			"que": "Quins quatre elements mínims exigeix l'article cent quaranta-set punt dos?",
+			"ans": "Denominació, delimitació territorial, denominació i organització de les institucions amb la seu, i competències assumides amb les bases del traspàs dels serveis.",
+			"secs": 12
+		},
+		{
+			"que": "El procediment d'investidura del President forma part obligatòria de l'article cent quaranta-set punt dos?",
+			"ans": "No.",
+			"secs": 6
+		},
+		{
+			"que": "Qui aprova definitivament els Estatuts com a lleis orgàniques?",
+			"ans": "Les Corts Generals.",
+			"secs": 6
+		},
+		{
+			"que": "Quina regla estableix l'article cent quaranta-set punt tres per reformar un Estatut?",
+			"ans": "Cal seguir el procediment previst al mateix Estatut i obtenir l'aprovació de les Corts Generals per llei orgànica.",
+			"secs": 10
+		},
+		{
+			"que": "Pot un Estatut assumir competències sense respectar la Constitució?",
+			"ans": "No. La delimitació competencial ha de quedar dins el marc constitucional.",
+			"secs": 8
+		},
+		{
+			"que": "Quina és la posició de l'Estatut dins l'ordenament de la comunitat autònoma?",
+			"ans": "És la norma institucional superior i bàsica a la qual se sotmet la producció normativa autonòmica.",
+			"secs": 10
+		},
+		{
+			"que": "Quina formulació permet reconèixer la resposta correcta sobre la naturalesa de l'Estatut?",
+			"ans": "Norma institucional bàsica, integrada a l'ordenament espanyol i aprovada com a llei orgànica.",
+			"secs": 10
+		}
+	]
+}

@@ -1,12 +1,14 @@
 {
   "base": "apunts_new",
   "temes": {
+    "Exams": {
+      "info": [
+        "Temari A1 vs A2.jpg"
+      ]
+    },
     "T01": {
       "md": [
         "T01-constitucion-espanola-1978.md"
-      ],
-      "info": [
-        "T01-alex-notebooklm.jpg"
       ],
       "urls": [
         {
@@ -22,11 +24,69 @@
         {
           "url": "https://github.com/hpalacio/leyes/blob/master/constitucion-espanola-1978.adoc",
           "name": "T01 Consti 78 completa"
+        },
+        {
+          "url": "https://app.congreso.es/consti/constitucion/indice/index.htm",
+          "name": "Contitu - Congreso.es"
         }
+      ],
+      "htmls": [
+        "T01-Alex-CopilotPRO.html",
+        "links_youtube.html"
+      ],
+      "info": [
+        "info/T01-General.jpg",
+        "info/T01_CE_empara_reforma.jpg"
+      ],
+      "pdfs": [
+        "CE_empara_reforma.pdf",
+        "T01 RESUM - La CE.pdf",
+        "T01 Resum Constitució Espanyola Bloc 1 PPT MARC.pdf",
+        "T01-XAVI.pdf",
+        "T01_FORMAR-TE.pdf"
       ],
       "slides": [
         {
-          "dir": "T01-alex",
+          "dir": "slides/CE_Ppis_rectors_39-55",
+          "imgs": [
+            "img_01.jpg",
+            "img_02.jpg",
+            "img_03.jpg",
+            "img_04.jpg",
+            "img_05.jpg",
+            "img_06.jpg",
+            "img_07.jpg",
+            "img_08.jpg",
+            "img_09.jpg",
+            "img_10.jpg",
+            "img_11.jpg",
+            "img_12.jpg",
+            "img_13.jpg",
+            "img_14.jpg",
+            "img_15.jpg"
+          ]
+        },
+        {
+          "dir": "slides/T01 - Bloc 2 · Drets de la persona (art. 10–18)",
+          "imgs": [
+            "img_01.jpg",
+            "img_02.jpg",
+            "img_03.jpg",
+            "img_04.jpg",
+            "img_05.jpg",
+            "img_06.jpg",
+            "img_07.jpg",
+            "img_08.jpg",
+            "img_09.jpg",
+            "img_10.jpg",
+            "img_11.jpg",
+            "img_12.jpg",
+            "img_13.jpg",
+            "img_14.jpg"
+          ]
+        },
+        {
+          "dir": "slides/T01-alex",
           "imgs": [
             "img_01.jpg",
             "img_02.jpg",
@@ -60,9 +120,36 @@
       "info": [
         "T02-alex-esquema.jpg"
       ],
+      "urls": [
+        {
+          "url": "https://www.youtube.com/watch?v=4qO6iQFA6QM",
+          "name": "PACO BARBIE - 12.- Constitución Española - Título IV. Del Gobierno y de la Administración.",
+          "type": "youtube"
+        }
+      ],
+      "htmls": [
+        "Tema_2_·_El_Govern_composició,_funcions_i_control_parlamentari CLAUDE MATTEO.html"
+      ],
+      "pdfs": [
+        "T02 RESUM - El Govern.pdf",
+        "Tema 2 Bloc1 Composició i funcions PPT MARC.pdf",
+        "Xavi - T02.pdf"
+      ],
       "slides": [
         {
-          "dir": "T02-alex",
+          "dir": "slides/T02 RESUM - El Govern",
+          "imgs": [
+            "img_01.jpg",
+            "img_02.jpg",
+            "img_03.jpg",
+            "img_04.jpg",
+            "img_05.jpg",
+            "img_06.jpg",
+            "img_07.jpg"
+          ]
+        },
+        {
+          "dir": "slides/T02-alex",
           "imgs": [
             "img_01.jpg",
             "img_02.jpg",
@@ -79,12 +166,1490 @@
             "img_13.jpg",
             "img_14.jpg"
           ]
+        },
+        {
+          "dir": "slides/T02_FORMAR-TE",
+          "imgs": [
+            "img_01.jpg",
+            "img_02.jpg",
+            "img_03.jpg",
+            "img_04.jpg",
+            "img_05.jpg",
+            "img_06.jpg",
+            "img_07.jpg",
+            "img_08.jpg",
+            "img_09.jpg",
+            "img_10.jpg",
+            "img_11.jpg",
+            "img_12.jpg",
+            "img_13.jpg",
+            "img_14.jpg",
+            "img_15.jpg",
+            "img_16.jpg",
+            "img_17.jpg",
+            "img_18.jpg",
+            "img_19.jpg",
+            "img_20.jpg",
+            "img_21.jpg",
+            "img_22.jpg",
+            "img_23.jpg",
+            "img_24.jpg",
+            "img_25.jpg",
+            "img_26.jpg",
+            "img_27.jpg",
+            "img_28.jpg"
+          ]
         }
       ]
     },
     "T03": {
       "md": [
-        "T03-Adams-esquema.md"
+        "T03-Apuntes-CEF-TS.md",
+        "T03-Apunts.md"
+      ],
+      "tts": [
+        "T03-Def_Pob_Trib_comptes-ALEX.tts",
+        "T03-Trib_comptes-ALEX.tts"
+      ],
+      "urls": [
+        {
+          "url": "https://youtu.be/qZVSY0t3vDI",
+          "name": "T03 alex video",
+          "type": "youtube"
+        },
+        {
+          "url": "https://youtu.be/kk8QyT7uCBo",
+          "name": "T03 - EMMA - Video - 20210225   Classe 05 Part 01   Tema 3 les Corts Generals",
+          "type": "youtube"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=OIuwF7bKZok",
+          "name": "PACO BARBIE - Tribunal de Cuentas - Ley Orgánica 2/1982, de 12 de mayo.",
+          "type": "youtube"
+        },
+        {
+          "url": "https://notebooklm.google.com/notebook/fd799f13-a68b-424b-ac0a-eb87698a0934",
+          "name": "🤖 T03 - NotebookLM - Alex",
+          "newTab": true
+        }
+      ],
+      "htmls": [
+        "T03 - Defensor Poble i Tribunal de Comptes.html",
+        "Tema 3 · Les Corts Generals CLAUDE MATTEO.html",
+        "links_youtube.html"
+      ],
+      "info": [
+        "info/T03-Alex-Notebook-General.jpg",
+        "info/T03_Infografia_esquema Les Corts Generals ESTER.jpg"
+      ],
+      "pdfs": [
+        "T03 RESUM - Les Corts.pdf",
+        "Xavi - T03.pdf"
+      ],
+      "slides": [
+        {
+          "dir": "T03 Alex PPT notebooklm",
+          "imgs": [
+            "img_01.jpg",
+            "img_02.jpg",
+            "img_03.jpg",
+            "img_04.jpg",
+            "img_05.jpg",
+            "img_06.jpg",
+            "img_07.jpg",
+            "img_08.jpg",
+            "img_09.jpg",
+            "img_10.jpg",
+            "img_11.jpg",
+            "img_12.jpg",
+            "img_13.jpg",
+            "img_14.jpg"
+          ]
+        },
+        {
+          "dir": "T03_FORMAR-TE",
+          "imgs": [
+            "img_01.jpg",
+            "img_02.jpg",
+            "img_03.jpg",
+            "img_04.jpg",
+            "img_05.jpg",
+            "img_06.jpg",
+            "img_07.jpg",
+            "img_08.jpg",
+            "img_09.jpg",
+            "img_10.jpg",
+            "img_11.jpg",
+            "img_12.jpg",
+            "img_13.jpg",
+            "img_14.jpg",
+            "img_15.jpg",
+            "img_16.jpg",
+            "img_17.jpg",
+            "img_18.jpg",
+            "img_19.jpg",
+            "img_20.jpg",
+            "img_21.jpg",
+            "img_22.jpg",
+            "img_23.jpg",
+            "img_24.jpg",
+            "img_25.jpg",
+            "img_26.jpg",
+            "img_27.jpg",
+            "img_28.jpg",
+            "img_29.jpg",
+            "img_30.jpg",
+            "img_31.jpg",
+            "img_32.jpg"
+          ]
+        },
+        {
+          "dir": "slides/T03 Alex Infografies",
+          "imgs": [
+            "T03-01-cortsGenerals.jpg",
+            "T03-02-CongresDiputats.jpg",
+            "T03-03-Senat.jpg",
+            "T03-04-Congres_vs_Senat.jpg",
+            "T03-05-Defensor-TribCuentas.jpg",
+            "T03-06-TribunaCuentas.jpg"
+          ]
+        }
+      ]
+    },
+    "T04": {
+      "htmls": [
+        "Tema 4 · El poder judicial.html",
+        "links_youtube.html"
+      ],
+      "pdfs": [
+        "ELENA_T4_Poder_Judicial_A1_Ajuntament_Barcelona_Guia_Completa.pdf",
+        "T04 RESUM - El Poder Judicial.pdf",
+        "T04_FORMAR-TE.pdf"
+      ],
+      "slides": [
+        {
+          "dir": "slides/ALEX copilot basic",
+          "imgs": [
+            "T04_01_poder_judicial_general.jpg",
+            "T04_01_poder_judicial_general.md",
+            "T04_01_poder_judicial_general.tts",
+            "T04_01_poder_judicial_general.ask.json",
+            "T04_02_organitzacio_CGPJ.jpg",
+            "T04_02_organitzacio_CGPJ.md",
+            "T04_02_organitzacio_CGPJ.tts",
+            "T04_02_organitzacio_CGPJ.ask.json",
+            "T04_03_ministeri_fiscal.jpg",
+            "T04_03_ministeri_fiscal.md",
+            "T04_03_ministeri_fiscal.tts",
+            "T04_03_ministeri_fiscal.ask.json",
+            "T04_04_tribunal_suprem_tsjc.jpg",
+            "T04_04_TS_TSJC.md",
+            "T04_04_TS_TSJC.tts",
+            "T04_04_TS_TSJC.ask.json"
+          ]
+        }
+      ]
+    },
+    "T05": {
+      "md": [
+        "T05-Apunts-Xavi.md",
+        "T05-EMMA_2026-04-30.md"
+      ],
+      "tts": [
+        "T05-tts_texto_aritculad_vs_refundido.tts"
+      ],
+      "urls": [
+        {
+          "url": "https://youtu.be/61JIt74D7Ow",
+          "name": "20210301 Classe 06 Part 01 Tema 5 les fonts del dret",
+          "type": "youtube"
+        },
+        {
+          "url": "https://youtu.be/_iFurziY-nc",
+          "name": "20210225 Classe 05 Part 02 Tema 5 les fonts del dret",
+          "type": "youtube"
+        },
+        {
+          "url": "https://youtu.be/9_QfvyYg-aU",
+          "name": "20210301 Classe 06 Part 02 Tema 5 fins 0h30m les fonts del dret i Tema 6 i 7 l Administració Púb",
+          "type": "youtube"
+        },
+        {
+          "url": "https://youtu.be/ARAJ0PBW_68",
+          "name": "20240306 de 16-18h (T5 1) CEF",
+          "type": "youtube"
+        },
+        {
+          "url": "https://youtu.be/r6PIhuNlhsM",
+          "name": "20240313 de 18-20h (T5.2) CEF",
+          "type": "youtube"
+        },
+        {
+          "url": "https://notebooklm.google.com/notebook/8643b258-5cbf-42f7-b1c0-985b2bc736f2",
+          "name": "🤖 T05 - NotebookLM - Alex",
+          "type": "notebook",
+          "newTab": "true"
+        }
+      ],
+      "htmls": [
+        "Tema 5 · Les fonts del Dret Públic.html",
+        "links_youtube.html"
+      ],
+      "pdfs": [
+        "ELENA_T5_Dossier Complet_ Les Fonts del Dret Públic.pdf",
+        "T05  RESUM - Les fonts de dret públic.pdf",
+        "T05_FORMAR-TE.pdf"
+      ],
+      "slides": [
+        {
+          "dir": "slides/ALEX copilot Basic",
+          "imgs": [
+            "T05_01_visio_global.jpg",
+            "T05_01_visio_global.html",
+            "T05_01_visio_global.md",
+            "T05_01_visio_global.tts",
+            "T05_01_visio_global.ask.json",
+            "T05_02_potestat_iniciativa.jpg",
+            "T05_02_potestat_iniciativa.html",
+            "T05_02_potestat_iniciativa.md",
+            "T05_02_potestat_iniciativa.tts",
+            "T05_02_potestat_iniciativa.ask.json",
+            "T05_03_tipus_lleis.jpg",
+            "T05_03_tipus_lleis.html",
+            "T05_03_tipus_lleis.md",
+            "T05_03_tipus_lleis.tts",
+            "T05_03_tipus_lleis.ask.json",
+            "T05_04_delegacio_legislativa.jpg",
+            "T05_04_delegacio_legislativa.html",
+            "T05_04_delegacio_legislativa.md",
+            "T05_04_delegacio_legislativa.tts",
+            "T05_04_delegacio_legislativa.ask.json",
+            "T05_05_decretllei_reglament.jpg",
+            "T05_05_decretllei_reglament.html",
+            "T05_05_decretllei_reglament.md",
+            "T05_05_decretllei_reglament.tts",
+            "T05_05_decretllei_reglament.ask.json",
+            "ZZ_Alex_Errors_T05.tts"
+          ]
+        }
+      ]
+    },
+    "T06": {
+      "md": [
+        "T06-T07-Apunts-Xavi.md"
+      ],
+      "tts": [
+        "T06-Fallos-alex.tts",
+        "T06-resum.tts"
+      ],
+      "urls": [
+        {
+          "url": "https://youtu.be/9_QfvyYg-aU",
+          "name": "20210301 Classe 06 Part 02 Tema 5 fins 0h30m les fonts del dret i Tema 6 i 7 l Administració Púb",
+          "type": "youtube",
+          "notes": "inici tema 6 i 7 T:0h40m00s",
+          "origin": "https://drive.google.com/drive/folders/1k_qbiDwGd6ae_w_3JJXQP3ynMOoyIKn0?usp=drive_link"
+        },
+        {
+          "url": "https://youtu.be/b89LWMo1wqU",
+          "name": "20210304 Classe 07 Part 01 Tema 6 i 7 l'Administració",
+          "type": "youtube",
+          "notes": "inici tema 6 i 7 T:0h4m29s",
+          "origin": "https://drive.google.com/drive/folders/1k_qbiDwGd6ae_w_3JJXQP3ynMOoyIKn0?usp=drive_link"
+        },
+        {
+          "url": "https://youtu.be/TTD8u-BUoec",
+          "name": "20210304 Classe 07 Part 02 Tema 6 i 7 fins 0h50m l'Administració i Tema 8 les Comunitats Autònom",
+          "type": "youtube",
+          "notes": "nomes la primera hora es tema 6 i 7.",
+          "origin": "https://drive.google.com/drive/folders/1k_qbiDwGd6ae_w_3JJXQP3ynMOoyIKn0?usp=drive_link"
+        },
+        {
+          "url": "https://youtu.be/M3VL62eypNI",
+          "name": "Tema 5 i 6 - Formar-TE",
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1tY-5SqrZkrwgvLLfV71zUDP9e4gTkx_6",
+          "notes": "primera parte del T05, el T06 empieza a partir de T:2h22m31s"
+        },
+        {
+          "url": "https://notebooklm.google.com/notebook/7fd4a548-06c5-4614-b111-30c567f057c3",
+          "name": "🤖 T06 - NotebookLM - Alex",
+          "target": "notebook",
+          "newTab": true
+        }
+      ],
+      "htmls": [
+        "Temes 6 i 7 — L'Administració Pública i l'AGE.html"
+      ],
+      "pdfs": [
+        "ELENA_T6_Administracio_Publica_Espanyola_Guia_i_Test.pdf",
+        "T06-T07-Apunts-Xavi.pdf",
+        "T06-T07-RESUM-Oscar.pdf"
+      ],
+      "slides": [
+        {
+          "dir": "T06-7  RESUM - AdmPública al ordenament Esp",
+          "imgs": [
+            "img_01.jpg",
+            "img_02.jpg",
+            "img_03.jpg",
+            "img_04.jpg",
+            "img_05.jpg",
+            "img_06.jpg",
+            "img_07.jpg",
+            "img_08.jpg",
+            "img_09.jpg",
+            "img_10.jpg",
+            "img_11.jpg",
+            "img_12.jpg",
+            "img_13.jpg",
+            "img_14.jpg",
+            "img_15.jpg"
+          ]
+        },
+        {
+          "dir": "T06-FORMAR-TE",
+          "imgs": [
+            "img_01.jpg",
+            "img_02.jpg",
+            "img_03.jpg",
+            "img_04.jpg",
+            "img_05.jpg",
+            "img_06.jpg",
+            "img_07.jpg",
+            "img_08.jpg",
+            "img_09.jpg",
+            "img_10.jpg",
+            "img_11.jpg",
+            "img_12.jpg",
+            "img_13.jpg",
+            "img_14.jpg",
+            "img_15.jpg",
+            "img_16.jpg",
+            "img_17.jpg",
+            "img_18.jpg",
+            "img_19.jpg",
+            "img_20.jpg",
+            "img_21.jpg",
+            "img_22.jpg",
+            "img_23.jpg",
+            "img_24.jpg",
+            "img_25.jpg",
+            "img_26.jpg"
+          ]
+        },
+        {
+          "dir": "slides/Marc",
+          "imgs": [
+            "Tema 6 Marc 1 ppis consti actuacio i tipologia admin publiques.html",
+            "Tema 6 Marc 2 Cooperacio i competencia.html"
+          ]
+        },
+        {
+          "dir": "slides/T06-Ester",
+          "imgs": [
+            "T06_bloc1_infografia_ester.jpg",
+            "T06_bloc2_infografia_ester.jpg"
+          ]
+        },
+        {
+          "dir": "slides/T06-Infografies-CopilotBasic-ALEX",
+          "imgs": [
+            "T06_01_Ppis_Adm_Publica.jpg",
+            "T06_01_Ppis_Adm_Publica.html",
+            "T06_02_Competencia_Administrativa.jpg",
+            "T06_02_Competencia_Administrativa.html",
+            "T06_03_Organs_Administratius.jpg",
+            "T06_03_Organs_Administratius.html",
+            "T06_04_Relacions_interadministratives.jpg",
+            "T06_04_RelacionsInteradministratives.html",
+            "T06_05_Organs_Cooperacio.jpg",
+            "T06_05_OrgansCooperacio.html",
+            "T06_06_SectoPublic_AGE.html",
+            "T06_07_Llei40vs39.html"
+          ]
+        }
+      ]
+    },
+    "T07": {
+      "tts": [
+        "T07-Alex-Copilot.tts"
+      ],
+      "urls": [
+        {
+          "url": "https://youtu.be/vnFbQ8kSZFU",
+          "name": "T7 i T8 - Formarte",
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1tY-5SqrZkrwgvLLfV71zUDP9e4gTkx_6",
+          "notes": ""
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Wb48ohZxmJM",
+          "name": "Ley 40/2015: la Administración General del Estado",
+          "type": "youtube"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=66um_vERkUI",
+          "name": "PACO BARBIE - Ley 40/2015 - Organización de la Administración General del Estado",
+          "type": "youtube"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=SJFwp0MGaoA",
+          "name": "📜 Ley 40/2015: Organización de la ADMINISTRACIÓN GENERAL DEL ESTADO【APRENDE con EJEMPLOS】\"PARTE 7\"",
+          "type": "youtube"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=27S58gXRE4s&list=PLFPDaK5cuTEJyAsB6aMnNgTPsYwgUyfOC",
+          "name": "Derecho Virtual - 📜 Ley 40/2015: - 10 partes",
+          "type": "youtube"
+        }
+      ],
+      "ask": [
+        "T07-alex-copilot.json"
+      ],
+      "htmls": [
+        "T07-Alex-Copilot.html",
+        "Tema 7 diapositives Marc.html"
+      ],
+      "info": [
+        "info/T07-Organització-Basica.jpg",
+        "info/T07-Organització.jpg"
+      ],
+      "pdfs": [
+        "ELENA_T7_AGE_Resum_i_Test_Llei_40_2015.pdf"
+      ],
+      "slides": [
+        {
+          "dir": "slides/T07-Infografies-CopilotBasic-ALEX",
+          "imgs": [
+            "t7-1.html",
+            "t7-2.html",
+            "t7-3.html",
+            "t7-4.html",
+            "t7-5.html",
+            "t7-6.html",
+            "t7-7.html"
+          ]
+        }
+      ]
+    },
+    "T08": {
+      "md": [
+        "T08-Apunts-Xavi-Diagrames-deepseek.md",
+        "T08-Apunts-Xavi.md",
+        "T08-CEF-2021.md",
+        "T08-Examen_y_MADAMES.md"
+      ],
+      "urls": [
+        {
+          "url": "https://youtu.be/TTD8u-BUoec",
+          "name": "20210304 Classe 07 Part 02 Tema 6 i 7 fins 0h50m l'Administració i Tema 8 les Comunitats Autònom",
+          "type": "youtube",
+          "notes": "El tema 8 comença a partir de T:1h04m30s",
+          "origin": "https://drive.google.com/drive/folders/1k_qbiDwGd6ae_w_3JJXQP3ynMOoyIKn0?usp=drive_link"
+        },
+        {
+          "url": "https://youtu.be/KEk8vMDlz0A",
+          "name": "20210308 - Classe 08 Part 01 - Tema 8 (les Comunitats Autònomes)",
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1k_qbiDwGd6ae_w_3JJXQP3ynMOoyIKn0?usp=drive_link"
+        },
+        {
+          "url": "https://youtu.be/h3pQlK-lUko",
+          "name": "20210308 Classe 08 Part 02 Tema 9 el municipi 1",
+          "notes": "La primera part es el final del tema 8.",
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1k_qbiDwGd6ae_w_3JJXQP3ynMOoyIKn0?usp=drive_link"
+        },
+        {
+          "url": "https://notebooklm.google.com/notebook/41858dd2-5e5d-47dd-a521-1cc5facb55e5",
+          "name": "🤖 T08 - NotebookLM - Alex",
+          "target": "notebook",
+          "newTab": true
+        }
+      ],
+      "htmls": [
+        "T08-ALEX.html",
+        "links_youtube.html"
+      ],
+      "pdfs": [
+        "ELENA_T8_Resum_Comunitats_Autonomes_i_Test_2026-11-01.pdf",
+        "T08  RESUM - Org Territorial.pdf"
+      ],
+      "slides": [
+        {
+          "dir": "slides/Copilot Basic ALEX",
+          "imgs": [
+            "General.jpg",
+            "General.md",
+            "General.tts",
+            "General.ask.json",
+            "T08 Copilot 1de3 Acces i estatus.jpg",
+            "T08 Copilot 1de3 Acces i estatus.md",
+            "T08 Copilot 1de3 Acces i estatus.tts",
+            "T08 Copilot 1de3 Acces i estatus.ask.json",
+            "T08 Copilot 2de3 Competencies.jpg",
+            "T08 Copilot 2de3 Competencies.md",
+            "T08 Copilot 2de3 Competencies.tts",
+            "T08 Copilot 2de3 Competencies.ask.json",
+            "T08 Copilot 3de3 organitzacio relacions control.jpg",
+            "T08 Copilot 3de3 organitzacio relacions control.md",
+            "T08 Copilot 3de3 organitzacio relacions control.tts",
+            "T08 Copilot 3de3 organitzacio relacions control.ask.json"
+          ]
+        },
+        {
+          "dir": "slides/T08-ExamensAnteriors ALEX",
+          "imgs": [
+            "Analisis.md",
+            "T08-01.html",
+            "T08-02.html",
+            "T08-02.tts",
+            "T08-02.ask.json",
+            "T08-03.html",
+            "T08-03.tts",
+            "T08-03.ask.json",
+            "T08-04.html",
+            "T08-04.tts",
+            "T08-04.ask.json",
+            "T08-05.html",
+            "T08-05.tts",
+            "T08-05.ask.json",
+            "T08-06.html",
+            "T08-06.tts",
+            "T08-06.ask.json"
+          ]
+        },
+        {
+          "dir": "slides/T08-Test-MADAMES ALEX",
+          "imgs": [
+            "analisis.md",
+            "T08-01.html",
+            "T08-02.html",
+            "T08-02.tts",
+            "T08-02.ask.json",
+            "T08-03.html",
+            "T08-03.tts",
+            "T08-03.ask.json",
+            "T08-04.html",
+            "T08-04.tts",
+            "T08-04.ask.json",
+            "T08-05.html",
+            "T08-05.tts",
+            "T08-05.ask.json",
+            "T08-06.html",
+            "T08-06.tts",
+            "T08-06.ask.json",
+            "T08-07.html",
+            "T08-07.tts",
+            "T08-07.ask.json"
+          ]
+        }
+      ]
+    },
+    "T09": {
+      "md": [
+        "T09-Apunts-CEF.md",
+        "T09-Apunts-FormarTE.md",
+        "T09-Apunts-Xavi.md"
+      ],
+      "urls": [
+        {
+          "url": "https://youtu.be/h3pQlK-lUko",
+          "name": "20210308 Classe 08 Part 02 Tema 9 el municipi 1",
+          "notes": "La primera part es el final del tema 8.",
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1k_qbiDwGd6ae_w_3JJXQP3ynMOoyIKn0?usp=drive_link"
+        },
+        {
+          "url": "https://youtu.be/4Jl32ZQVz1Q",
+          "name": "20210311 - Classe 09 Part 01 - Tema 9 (el municipi)",
+          "notes": null,
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1k_qbiDwGd6ae_w_3JJXQP3ynMOoyIKn0?usp=drive_link"
+        },
+        {
+          "url": "https://youtu.be/p2RhfxL-Sik",
+          "name": "20210311 Classe 09 Part 02 Tema 9 el municipi",
+          "notes": null,
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1k_qbiDwGd6ae_w_3JJXQP3ynMOoyIKn0?usp=drive_link"
+        }
+      ],
+      "pdfs": [
+        "ELENA_T9_Dossier_Complet_Municipi_Regim_Local.pdf"
+      ],
+      "slides": [
+        {
+          "dir": "T09  RESUM - El municipi",
+          "imgs": [
+            "img_01.jpg",
+            "img_02.jpg",
+            "img_03.jpg",
+            "img_04.jpg",
+            "img_05.jpg",
+            "img_06.jpg",
+            "img_07.jpg",
+            "img_08.jpg",
+            "img_09.jpg",
+            "img_10.jpg"
+          ]
+        },
+        {
+          "dir": "T09_FORMAR-TE",
+          "imgs": [
+            "img_01.jpg",
+            "img_02.jpg",
+            "img_03.jpg",
+            "img_04.jpg",
+            "img_05.jpg",
+            "img_06.jpg",
+            "img_07.jpg",
+            "img_08.jpg",
+            "img_09.jpg",
+            "img_10.jpg",
+            "img_11.jpg",
+            "img_12.jpg",
+            "img_13.jpg",
+            "img_14.jpg",
+            "img_15.jpg",
+            "img_16.jpg",
+            "img_17.jpg",
+            "img_18.jpg",
+            "img_19.jpg",
+            "img_20.jpg",
+            "img_21.jpg",
+            "img_22.jpg",
+            "img_23.jpg",
+            "img_24.jpg",
+            "img_25.jpg",
+            "img_26.jpg",
+            "img_27.jpg",
+            "img_28.jpg",
+            "img_29.jpg",
+            "img_30.jpg",
+            "img_31.jpg",
+            "img_32.jpg",
+            "img_33.jpg",
+            "img_34.jpg",
+            "img_35.jpg",
+            "img_36.jpg",
+            "img_37.jpg",
+            "img_38.jpg",
+            "img_39.jpg",
+            "img_40.jpg",
+            "img_41.jpg",
+            "img_42.jpg",
+            "img_43.jpg",
+            "img_44.jpg",
+            "img_45.jpg",
+            "img_46.jpg",
+            "img_47.jpg",
+            "img_48.jpg",
+            "img_49.jpg",
+            "img_50.jpg",
+            "img_51.jpg",
+            "img_52.jpg",
+            "img_53.jpg",
+            "img_54.jpg",
+            "img_55.jpg",
+            "img_56.jpg",
+            "img_57.jpg"
+          ]
+        }
+      ]
+    },
+    "T10": {
+      "md": [
+        "T10-Apunts-Xavi.md",
+        "T10-EAC-2006.md"
+      ],
+      "tts": [
+        "T10-conceptes.tts"
+      ],
+      "urls": [
+        {
+          "url": "https://youtu.be/Ae2SknLIz3w",
+          "name": "20210315 Classe 10 Part 01 Tema 10 l'Estatut d'Autonomia de Catalunya",
+          "notes": "El tema 10 comença a partir de T:09m30s. El xavi té un problema amb la taça al T:25m:30s",
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1k_qbiDwGd6ae_w_3JJXQP3ynMOoyIKn0"
+        },
+        {
+          "url": "https://youtu.be/yEJUu0zlZFM",
+          "name": "20210315   Classe 10 Part 02   Tema 10 l'Estatut d'Autonomia de Catalunya",
+          "notes": null,
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1k_qbiDwGd6ae_w_3JJXQP3ynMOoyIKn0"
+        },
+        {
+          "url": "https://youtu.be/LNIZTJkkH9o",
+          "name": "Prepara’t Ajuntament - Estatut d'Autonomia de Catalunya - Llei orgànica 6/2006, de 19 de juliol",
+          "notes": null,
+          "type": "youtube"
+        },
+        {
+          "url": "https://notebooklm.google.com/notebook/f7fafeab-7d73-420d-86fd-2b5f94f1f7bd",
+          "name": "🤖 T10 - NotebookLM - Alex",
+          "target": "notebook",
+          "newTab": true
+        },
+        {
+          "url": "https://redopositor.com/blog/es-estatuto-autonomia-cataluna-resumen-oposiciones/",
+          "name": "🎧 redopositor.com - Estatut Autonomia Resumen",
+          "newTab": true
+        },
+        {
+          "url": "https://wordwall.net/embed/play/113232/227/630",
+          "name": "🎲 Game - T10 - Test"
+        },
+        {
+          "url": "https://wordwall.net/embed/play/113238/726/438",
+          "name": "🎲 Game - T10 EAC 2006 - ordenació - Examens passats"
+        },
+        {
+          "url": "https://wordwall.net/play/113262/443/966",
+          "name": "🎲 Game - T10 EAC 2006 - fill gap"
+        }
+      ],
+      "htmls": [
+        "T10 PPT Alex.html",
+        "links_youtube.html"
+      ],
+      "pdfs": [
+        "ELENA_T10_Estatut_Catalunya_2006_Guia_Completa.pdf",
+        "T10  RESUM - Estatut.pdf",
+        "T10_FORMAR-TE.pdf"
+      ],
+      "slides": [
+        {
+          "dir": "slides/ALEX errors 8 i 10",
+          "imgs": [
+            "errors_tema_8_10.txt.html",
+            "errors_tema_8_10.txt.md",
+            "errors_tema_8_10.txt.tts",
+            "errors_tema_8_10.txt.ask.json"
+          ]
+        },
+        {
+          "dir": "slides/Copilot Basic ALEX",
+          "imgs": [
+            "T10-00-General.jpg",
+            "T10-00-General.tts",
+            "T10-00-General.ask.json",
+            "T10-01-ppis fonam i drets i deures.jpg",
+            "T10-01-ppis fonam i drets i deures.tts",
+            "T10-01-ppis fonam i drets i deures.ask.json",
+            "T10-02-Institucions i poder judicial.jpg",
+            "T10-02-Institucions i poder judicial.tts",
+            "T10-02-Institucions i poder judicial.ask.json",
+            "T10-03-competencies financament i reforma.jpg",
+            "T10-03-competencies financament i reforma.tts",
+            "T10-03-competencies financament i reforma.ask.json"
+          ]
+        },
+        {
+          "dir": "slides/Examens OPOS Anteriors ALEX",
+          "imgs": [
+            "analisis.md",
+            "T10-01.html",
+            "T10-02.html",
+            "T10-02.tts",
+            "T10-02.ask.json",
+            "T10-03.html",
+            "T10-03.tts",
+            "T10-03.ask.json",
+            "T10-04.html",
+            "T10-04.tts",
+            "T10-04.ask.json",
+            "T10-05.html",
+            "T10-05.tts",
+            "T10-05.ask.json",
+            "T10-06.html",
+            "T10-06.tts",
+            "T10-06.ask.json"
+          ]
+        },
+        {
+          "dir": "slides/Madames tests ALEX",
+          "imgs": [
+            "analisis.md",
+            "T10-01.html",
+            "T10-01.tts",
+            "T10-01.ask.json",
+            "T10-02.html",
+            "T10-02.tts",
+            "T10-02.ask.json",
+            "T10-03.html",
+            "T10-03.tts",
+            "T10-03.ask.json",
+            "T10-04.html",
+            "T10-04.tts",
+            "T10-04.ask.json",
+            "T10-05.html",
+            "T10-05.tts",
+            "T10-05.ask.json",
+            "T10-06.html",
+            "T10-06.tts",
+            "T10-06.ask.json",
+            "T10-07.html",
+            "T10-07.tts",
+            "T10-07.ask.json",
+            "T10-08.html",
+            "T10-08.tts",
+            "T10-08.ask.json"
+          ]
+        }
+      ]
+    },
+    "T11": {
+      "pdfs": [
+        "ELENA_T11_Carta_Municipal_Barcelona_Resum_Oficial.pdf"
+      ],
+      "slides": [
+        {
+          "dir": "T11  RESUM - Carta Municipal",
+          "imgs": [
+            "img_01.jpg",
+            "img_02.jpg",
+            "img_03.jpg",
+            "img_04.jpg",
+            "img_05.jpg",
+            "img_06.jpg",
+            "img_07.jpg",
+            "img_08.jpg",
+            "img_09.jpg"
+          ]
+        },
+        {
+          "dir": "T11_FORMAR-TE",
+          "imgs": [
+            "img_01.jpg",
+            "img_02.jpg",
+            "img_03.jpg",
+            "img_04.jpg",
+            "img_05.jpg",
+            "img_06.jpg",
+            "img_07.jpg",
+            "img_08.jpg",
+            "img_09.jpg",
+            "img_10.jpg",
+            "img_11.jpg",
+            "img_12.jpg",
+            "img_13.jpg",
+            "img_14.jpg",
+            "img_15.jpg",
+            "img_16.jpg",
+            "img_17.jpg",
+            "img_18.jpg",
+            "img_19.jpg",
+            "img_20.jpg",
+            "img_21.jpg",
+            "img_22.jpg",
+            "img_23.jpg",
+            "img_24.jpg"
+          ]
+        }
+      ]
+    },
+    "T12": {
+      "md": [
+        "T12-Apunts-Xavi.md"
+      ],
+      "tts": [
+        "T12-resumen_TTS_Claude_es_ES.tts"
+      ],
+      "urls": [
+        {
+          "url": "https://youtu.be/MiBnqa6z7Pc",
+          "name": "20210211 - Classe 01 Part 01 - Tema 12(l'acte administratiu)",
+          "notes": "sense info",
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1l4N_yOHPC27pFfV8HfZhsVXkmFIAGxU8"
+        },
+        {
+          "url": "https://youtu.be/74RZcqaemNo",
+          "name": "20210211 - Classe 01 Part 02 - Tema 12 (l'acte administratiu)",
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1l4N_yOHPC27pFfV8HfZhsVXkmFIAGxU8"
+        },
+        {
+          "url": "https://youtu.be/JHij6AJFyZM",
+          "name": "20210215 - Classe 02 Part 01 - Tema 12 (l'acte administratiu)",
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1l4N_yOHPC27pFfV8HfZhsVXkmFIAGxU8"
+        },
+        {
+          "url": "https://youtu.be/O38idM5-hcM",
+          "name": "20210215 - Classe 02 Part 02 - Tema 12 (l'acte administratiu)",
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1l4N_yOHPC27pFfV8HfZhsVXkmFIAGxU8"
+        },
+        {
+          "url": "https://youtu.be/xiHfGRihiH8",
+          "name": "20210218 Classe 03 Part 01 Tema 12 l'acte administratiu",
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1k_qbiDwGd6ae_w_3JJXQP3ynMOoyIKn0"
+        },
+        {
+          "url": "https://youtu.be/zrNKkpGPuCk",
+          "name": "20210218 Classe 03 Part 02 Tema 12 fins 1h08m l'acte administratiu i Tema 01 la Constitució",
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1k_qbiDwGd6ae_w_3JJXQP3ynMOoyIKn0"
+        }
+      ],
+      "pdfs": [
+        "ELENA_T12_L_Acte Administratiu_ Guia d_Estudi i Banc de Test.pdf"
+      ],
+      "slides": [
+        {
+          "dir": "T12  RESUM - ActeAdm",
+          "imgs": [
+            "img_01.jpg",
+            "img_02.jpg",
+            "img_03.jpg",
+            "img_04.jpg",
+            "img_05.jpg",
+            "img_06.jpg",
+            "img_07.jpg",
+            "img_08.jpg",
+            "img_09.jpg",
+            "img_10.jpg",
+            "img_11.jpg",
+            "img_12.jpg",
+            "img_13.jpg",
+            "img_14.jpg",
+            "img_15.jpg",
+            "img_16.jpg",
+            "img_17.jpg",
+            "img_18.jpg",
+            "img_19.jpg",
+            "img_20.jpg",
+            "img_21.jpg",
+            "img_22.jpg",
+            "img_23.jpg",
+            "img_24.jpg",
+            "img_25.jpg",
+            "img_26.jpg",
+            "img_27.jpg"
+          ]
+        },
+        {
+          "dir": "T12_FORMAR-TE",
+          "imgs": [
+            "img_01.jpg",
+            "img_02.jpg",
+            "img_03.jpg",
+            "img_04.jpg",
+            "img_05.jpg",
+            "img_06.jpg",
+            "img_07.jpg",
+            "img_08.jpg",
+            "img_09.jpg",
+            "img_10.jpg",
+            "img_11.jpg",
+            "img_12.jpg",
+            "img_13.jpg",
+            "img_14.jpg",
+            "img_15.jpg",
+            "img_16.jpg",
+            "img_17.jpg",
+            "img_18.jpg",
+            "img_19.jpg",
+            "img_20.jpg",
+            "img_21.jpg",
+            "img_22.jpg",
+            "img_23.jpg",
+            "img_24.jpg",
+            "img_25.jpg",
+            "img_26.jpg",
+            "img_27.jpg",
+            "img_28.jpg"
+          ]
+        }
+      ]
+    },
+    "T13": {
+      "md": [
+        "T13-Apunts-Xavi.md"
+      ],
+      "tts": [
+        "T13-Frases_TTS_Copilot_ca_ES.tts",
+        "T13-resumen_TTS_Copilot_es_ES.tts"
+      ],
+      "urls": [
+        {
+          "url": "https://youtu.be/1x99kTPkUPM",
+          "name": "20210317 - Classe 11 Part 02 - Tema 10 fins 0h10m, Tema 11 fins 1h10m i Tema 13",
+          "notes": "El tema 13 comença a partir de T:70m0s",
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1l4N_yOHPC27pFfV8HfZhsVXkmFIAGxU8"
+        },
+        {
+          "url": "https://youtu.be/_X3Zfmff6Bc",
+          "name": "20210325 Classe 13 Part 01 Tema 13 Hisendes locals",
+          "notes": "sense info",
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1l4N_yOHPC27pFfV8HfZhsVXkmFIAGxU8"
+        },
+        {
+          "url": "https://youtu.be/ZDZhWku_Qt8",
+          "name": "20210325 Classe 13 Part 02 Tema 13 Hisendes locals",
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1l4N_yOHPC27pFfV8HfZhsVXkmFIAGxU8"
+        },
+        {
+          "url": "https://youtu.be/JdJ1OvE3-Do",
+          "name": "20210325 Classe 13 Part 01 Tema 13 Hisendes locals",
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1l4N_yOHPC27pFfV8HfZhsVXkmFIAGxU8"
+        },
+        {
+          "url": "https://youtu.be/saH2NJO7J1g",
+          "name": "20210325 Classe 13 Part 02 Tema 13 Hisendes locals",
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1l4N_yOHPC27pFfV8HfZhsVXkmFIAGxU8"
+        },
+        {
+          "url": "https://youtu.be/yA8hRnBeHhY",
+          "name": "20210329   Classe 14 Part 01   Tema 13 Hisendes locals fins 0h40m i Tema 14 Funció pública",
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1l4N_yOHPC27pFfV8HfZhsVXkmFIAGxU8"
+        },
+        {
+          "url": "https://www.boe.es/eli/es/rdlg/2004/03/05/2/con",
+          "name": "Real Decreto Legislativo 2/2004, de 5 de marzo: TRLRHL",
+          "newTab": true
+        }
+      ],
+      "pdfs": [
+        "ELENA_T13_Hisendes_Locals_Resum_i_Tipus_Test.pdf"
+      ],
+      "slides": [
+        {
+          "dir": "T13  RESUM - Hisenda Local",
+          "imgs": [
+            "img_01.jpg",
+            "img_02.jpg",
+            "img_03.jpg",
+            "img_04.jpg",
+            "img_05.jpg",
+            "img_06.jpg",
+            "img_07.jpg",
+            "img_08.jpg",
+            "img_09.jpg",
+            "img_10.jpg",
+            "img_11.jpg",
+            "img_12.jpg",
+            "img_13.jpg",
+            "img_14.jpg",
+            "img_15.jpg",
+            "img_16.jpg",
+            "img_17.jpg",
+            "img_18.jpg"
+          ]
+        },
+        {
+          "dir": "T13_FORMAR-TE",
+          "imgs": [
+            "img_01.jpg",
+            "img_02.jpg",
+            "img_03.jpg",
+            "img_04.jpg",
+            "img_05.jpg",
+            "img_06.jpg",
+            "img_07.jpg",
+            "img_08.jpg",
+            "img_09.jpg",
+            "img_10.jpg",
+            "img_11.jpg",
+            "img_12.jpg",
+            "img_13.jpg",
+            "img_14.jpg",
+            "img_15.jpg",
+            "img_16.jpg",
+            "img_17.jpg",
+            "img_18.jpg",
+            "img_19.jpg",
+            "img_20.jpg",
+            "img_21.jpg",
+            "img_22.jpg",
+            "img_23.jpg",
+            "img_24.jpg",
+            "img_25.jpg",
+            "img_26.jpg",
+            "img_27.jpg",
+            "img_28.jpg"
+          ]
+        }
+      ]
+    },
+    "T14": {
+      "md": [
+        "T14-Apunts-Xavi.md"
+      ],
+      "tts": [
+        "T14-TTS-claves.chati.tts",
+        "T14-TTS-completo-Claude.tts"
+      ],
+      "urls": [
+        {
+          "url": "https://youtu.be/yA8hRnBeHhY",
+          "name": "20210329   Classe 14 Part 01   Tema 13 Hisendes locals fins 0h40m i Tema 14 Funció pública",
+          "type": "youtube",
+          "notes": "El tema 14 comença a partir de T:40m0s",
+          "origin": "https://drive.google.com/drive/folders/1l4N_yOHPC27pFfV8HfZhsVXkmFIAGxU8"
+        },
+        {
+          "url": "https://youtu.be/HZVp_KpJa-s",
+          "name": "20210329 Classe 14 Part 02 Tema 14 Funció pública",
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1l4N_yOHPC27pFfV8HfZhsVXkmFIAGxU8"
+        },
+        {
+          "url": "https://youtu.be/34Pd6HiVDjs",
+          "name": "20210406 Classe 15 Part 01 Tema 14 Funció pública",
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1l4N_yOHPC27pFfV8HfZhsVXkmFIAGxU8"
+        },
+        {
+          "url": "https://youtu.be/EocfhrmiaSY",
+          "name": "20210406 Classe 15 Part 02 Tema 14 Funció pública",
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1l4N_yOHPC27pFfV8HfZhsVXkmFIAGxU8"
+        },
+        {
+          "url": "https://youtu.be/fS1szLF1nMs",
+          "name": "20210408 Classe 16 Part 01 Tema 14 Funció pública",
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1l4N_yOHPC27pFfV8HfZhsVXkmFIAGxU8"
+        },
+        {
+          "url": "https://youtu.be/2W0xsorsgHk",
+          "name": "20210408 Classe 16 Part 02 Tema 14 Funció pública",
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1l4N_yOHPC27pFfV8HfZhsVXkmFIAGxU8"
+        },
+        {
+          "url": "https://youtu.be/XA4XOXAlgPI",
+          "name": "20210412 Classe 17 Part 01 Tema 14 fins 0h47m Funció pública i Tema 15 Funció pública",
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1l4N_yOHPC27pFfV8HfZhsVXkmFIAGxU8"
+        },
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11719",
+          "name": "Real Decreto Legislativo 5/2015, de 30 de octubre, TREBEP",
+          "newTab": true
+        }
+      ],
+      "pdfs": [
+        "ELENA_T14_SINDICATS_ultimes modificacions_El teu temps, els teus drets (Personal no uniformat).pdf",
+        "ELENA_T14_compendi-trebep-funcio-publica.pdf"
+      ],
+      "slides": [
+        {
+          "dir": "T14  RESUM - TREBEP",
+          "imgs": [
+            "img_01.jpg",
+            "img_02.jpg",
+            "img_03.jpg",
+            "img_04.jpg",
+            "img_05.jpg",
+            "img_06.jpg",
+            "img_07.jpg",
+            "img_08.jpg",
+            "img_09.jpg",
+            "img_10.jpg",
+            "img_11.jpg"
+          ]
+        },
+        {
+          "dir": "T14_FORMAR-TE",
+          "imgs": [
+            "img_01.jpg",
+            "img_02.jpg",
+            "img_03.jpg",
+            "img_04.jpg",
+            "img_05.jpg",
+            "img_06.jpg",
+            "img_07.jpg",
+            "img_08.jpg",
+            "img_09.jpg",
+            "img_10.jpg",
+            "img_11.jpg",
+            "img_12.jpg",
+            "img_13.jpg",
+            "img_14.jpg",
+            "img_15.jpg",
+            "img_16.jpg",
+            "img_17.jpg",
+            "img_18.jpg",
+            "img_19.jpg",
+            "img_20.jpg",
+            "img_21.jpg",
+            "img_22.jpg",
+            "img_23.jpg",
+            "img_24.jpg",
+            "img_25.jpg",
+            "img_26.jpg",
+            "img_27.jpg",
+            "img_28.jpg",
+            "img_29.jpg",
+            "img_30.jpg",
+            "img_31.jpg",
+            "img_32.jpg",
+            "img_33.jpg",
+            "img_34.jpg",
+            "img_35.jpg",
+            "img_36.jpg",
+            "img_37.jpg"
+          ]
+        }
+      ]
+    },
+    "T15": {
+      "urls": [
+        {
+          "url": "https://youtu.be/XA4XOXAlgPI",
+          "name": "20210412 Classe 17 Part 01 Tema 14 fins 0h47m Funció pública i Tema 15 Funció pública",
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1l4N_yOHPC27pFfV8HfZhsVXkmFIAGxU8"
+        },
+        {
+          "url": "https://youtu.be/e1Zq6RSLHec",
+          "name": "20210412 Classe 17 Part 02 Tema 15 Funció pública",
+          "type": "youtube",
+          "origin": "https://drive.google.com/drive/folders/1l4N_yOHPC27pFfV8HfZhsVXkmFIAGxU8"
+        }
+      ],
+      "pdfs": [
+        "ELENA_T15_temari-funcio-publica-resum-i-test.pdf"
+      ],
+      "slides": [
+        {
+          "dir": "T15  RESUM - Accés a l_ocupació_Resum",
+          "imgs": [
+            "img_01.jpg",
+            "img_02.jpg",
+            "img_03.jpg",
+            "img_04.jpg",
+            "img_05.jpg",
+            "img_06.jpg",
+            "img_07.jpg",
+            "img_08.jpg",
+            "img_09.jpg",
+            "img_10.jpg",
+            "img_11.jpg",
+            "img_12.jpg",
+            "img_13.jpg",
+            "img_14.jpg"
+          ]
+        },
+        {
+          "dir": "T15_FORMAR-TE",
+          "imgs": [
+            "img_01.jpg",
+            "img_02.jpg",
+            "img_03.jpg",
+            "img_04.jpg",
+            "img_05.jpg",
+            "img_06.jpg",
+            "img_07.jpg",
+            "img_08.jpg",
+            "img_09.jpg",
+            "img_10.jpg",
+            "img_11.jpg",
+            "img_12.jpg",
+            "img_13.jpg",
+            "img_14.jpg",
+            "img_15.jpg",
+            "img_16.jpg",
+            "img_17.jpg",
+            "img_18.jpg",
+            "img_19.jpg",
+            "img_20.jpg",
+            "img_21.jpg",
+            "img_22.jpg",
+            "img_23.jpg",
+            "img_24.jpg",
+            "img_25.jpg",
+            "img_26.jpg",
+            "img_27.jpg",
+            "img_28.jpg",
+            "img_29.jpg",
+            "img_30.jpg",
+            "img_31.jpg",
+            "img_32.jpg",
+            "img_33.jpg",
+            "img_34.jpg",
+            "img_35.jpg",
+            "img_36.jpg",
+            "img_37.jpg",
+            "img_38.jpg",
+            "img_39.jpg",
+            "img_40.jpg",
+            "img_41.jpg",
+            "img_42.jpg",
+            "img_43.jpg",
+            "img_44.jpg",
+            "img_45.jpg",
+            "img_46.jpg",
+            "img_47.jpg",
+            "img_48.jpg",
+            "img_49.jpg"
+          ]
+        }
+      ]
+    },
+    "T16": {
+      "md": [
+        "T16-Alex_igualtat.md"
+      ],
+      "tts": [
+        "T16-Alex.tts",
+        "T16-Alex_Igualtat_2.tts",
+        "T16-Alex_RPGD_7drets.tts",
+        "T16-Alex_RPGD_7ppis.tts",
+        "T16-Alex_RPGD_general.tts"
+      ],
+      "urls": [
+        {
+          "url": "https://www.youtube.com/watch?v=SVPoNxAIlXU",
+          "name": "Paco Barbie - Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres.",
+          "type": "youtube"
+        },
+        {
+          "url": "https://ajuntament.barcelona.cat/dones/sites/default/files/documentacio/iii_pla_digualtat_2020-2023.pdf",
+          "name": "III Pla d'Igualtat 2020-2023",
+          "type": "pdf"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=XhD9BNo1sx4",
+          "name": "Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales",
+          "type": "youtube"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=sXwZPEcPasI",
+          "name": "Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales. 2ª Parte",
+          "type": "youtube"
+        }
+      ],
+      "ask": [
+        "T16-Ejemplo_tabla_del_5_ca.json",
+        "T16-Ejemplo_tabla_del_5_es.json",
+        "T16-Igualtat_generic.json",
+        "T16-Traduccions_Ca_to_ENG.json"
+      ],
+      "pdfs": [
+        "ELENA_T16_Dossier_Temari_Igualtat_Proteccio_Dades_BCN.pdf",
+        "ELENA_T16_Test_Oposicio_Amb_Solucions_BCN.pdf",
+        "T16  RESUM - Protecció de dades_Resum.pdf",
+        "T16 Pla d’igualtat i protecció de dades - Matteo.pdf",
+        "T16 RESUM - III Pla d_Igualtat.pdf",
+        "T16_part1_FORMAR-TE.pdf",
+        "T16_part2_FORMAR-TE.pdf"
+      ],
+      "infografies_svg": [
+        "igualtat_model_organitzatiu.svg"
+      ],
+      "slides": [
+        {
+          "dir": "slides/T16 RGPD Alex",
+          "imgs": [
+            "0_RPGD_general.jpg",
+            "1_RGPD_detall.jpg"
+          ]
+        },
+        {
+          "dir": "slides/T16 igualtat Alex",
+          "imgs": [
+            "0_general.jpg",
+            "0_model_organitzatiu.jpg",
+            "1_7ambits.jpg",
+            "2_conceptes_clau.jpg"
+          ]
+        }
+      ]
+    },
+    "T17": {
+      "md": [
+        "T17-Alex.md"
+      ],
+      "tts": [
+        "T17-tts_Alex-Explicar-Grup-Estudi.tts",
+        "T17-tts_alex_madames.tts",
+        "T17-tts_frases_clave_test_claude.tts"
+      ],
+      "pdfs": [
+        "ELENA_T17_Administracio_Electronica_Resum_i_Test.pdf"
+      ],
+      "slides": [
+        {
+          "dir": "T17 RESUM -Administració electrónica",
+          "imgs": [
+            "img_01.jpg",
+            "img_02.jpg",
+            "img_03.jpg",
+            "img_04.jpg",
+            "img_05.jpg",
+            "img_06.jpg",
+            "img_07.jpg",
+            "img_08.jpg",
+            "img_09.jpg",
+            "img_10.jpg",
+            "img_11.jpg",
+            "img_12.jpg",
+            "img_13.jpg",
+            "img_14.jpg",
+            "img_15.jpg"
+          ]
+        },
+        {
+          "dir": "T17-Matteo-Rela_electr_Adminstracio",
+          "imgs": [
+            "img_01.jpg",
+            "img_02.jpg",
+            "img_03.jpg",
+            "img_04.jpg",
+            "img_05.jpg",
+            "img_06.jpg",
+            "img_07.jpg",
+            "img_08.jpg",
+            "img_09.jpg",
+            "img_10.jpg",
+            "img_11.jpg",
+            "img_12.jpg",
+            "img_13.jpg",
+            "img_14.jpg",
+            "img_15.jpg",
+            "img_16.jpg",
+            "img_17.jpg",
+            "img_18.jpg",
+            "img_19.jpg"
+          ]
+        },
+        {
+          "dir": "T17-Resum dels conceptes_ Notificacions_Documents_i_Seu_AAA_ENI",
+          "imgs": [
+            "img_01.jpg",
+            "img_02.jpg",
+            "img_03.jpg",
+            "img_04.jpg"
+          ]
+        }
+      ]
+    },
+    "T18": {
+      "info": [
+        "info/T18_esquelet_transparecia_acces info publica - Ester.jpg"
+      ],
+      "pdfs": [
+        "ELENA_T18_Dossier_Bon_Govern_Transparencia_Barcelona.pdf",
+        "T18 - Bon Govern - Punts Clau - Matteo.pdf",
+        "T18 - Resum MARC PPT.pdf",
+        "T18 RESUM - Bon Govern, Transparència, Bustia i Codi Ètic.pdf",
+        "T18 Resum - Marc.pdf",
+        "Tècnic Superior Ajuntament de Barcelona - Temari comú - Tema 18 - Apunts.pdf"
       ]
     }
   }

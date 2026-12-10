@@ -1,0 +1,66 @@
+{
+	"name": "T10-OPOS-02. Identitat, llengua i ciutadania",
+	"description": "Senyera, règim lingüístic, doctrina constitucional i condició política catalana.",
+	"language": "ca",
+	"answer_language": "ca",
+	"settings": {
+		"default_answer_time_seconds": 8,
+		"secs_with_tick": 4,
+		"time_between_questions_seconds": 1,
+		"aleatorio": true,
+		"intro_phrase": "Comencem les preguntes.",
+		"question_prefix": "Pregunta."
+	},
+	"questions": [
+		{
+			"que": "Com descriu literalment l'article vuitè la senyera?",
+			"ans": "Com la bandera amb quatre barres vermelles sobre fons groc.",
+			"secs": 8
+		},
+		{
+			"que": "Quina llengua és la llengua pròpia de Catalunya segons l'article sis?",
+			"ans": "El català.",
+			"secs": 6
+		},
+		{
+			"que": "Quines llengües tenen caràcter oficial a Catalunya?",
+			"ans": "El català i el castellà.",
+			"secs": 6
+		},
+		{
+			"que": "Quina funció atribueix l'article sis al català respecte de les administracions i els mitjans públics?",
+			"ans": "La funció de llengua d'ús normal. L'incís i preferent no resta vigent perquè fou declarat inconstitucional i nul.",
+			"secs": 10
+		},
+		{
+			"que": "Quin efecte va produir la sentència del Tribunal Constitucional trenta-u de dos mil deu sobre l'incís i preferent de l'article sis punt u?",
+			"ans": "El va declarar inconstitucional i nul, de manera que l'incís no forma part de la formulació vigent.",
+			"secs": 12
+		},
+		{
+			"que": "Per què llengua pròpia i llengua oficial no són conceptes equivalents?",
+			"ans": "Perquè llengua pròpia designa el català per al seu vincle propi amb Catalunya, mentre el caràcter d'oficial el comparteixen el català i el castellà.",
+			"secs": 10
+		},
+		{
+			"que": "Qui gaudeix de la condició política de català segons l'article set?",
+			"ans": "Els ciutadans espanyols que tenen veïnatge administratiu a Catalunya.",
+			"secs": 8
+		},
+		{
+			"que": "És suficient tenir una residència temporal a Catalunya per gaudir de la condició política de català?",
+			"ans": "No. L'Estatut exigeix veïnatge administratiu a Catalunya i ciutadania espanyola.",
+			"secs": 8
+		},
+		{
+			"que": "Quin és l'error si es confon la senyera amb una bandera de quatre barres grogues?",
+			"ans": "L'ordre dels colors. Les barres són vermelles i el fons és groc.",
+			"secs": 8
+		},
+		{
+			"que": "Com es relacionen els articles sis, set i vuit?",
+			"ans": "L'article sis regula les llengües, l'article set la condició política de català i l'article vuit els símbols nacionals, inclosa la senyera.",
+			"secs": 10
+		}
+	]
+}

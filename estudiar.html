@@ -24,8 +24,19 @@
       color: #9fb0ff;
       margin-bottom: 7px;
     }
-    body { font-family: system-ui, sans-serif; background: #0b1020; color: #e7ecff; margin: 0; padding: 10px; }
-    .container { max-width: 800px; margin: 0 auto; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0b1020;
+      color: #e7ecff;
+      margin: 0;
+      padding: 10px 0;
+    }
+    .container {
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 var(--study-side-padding, 2%);
+      box-sizing: border-box;
+    }
     .header {
       text-align: center;
       color: #6ae0a7;
@@ -60,11 +71,38 @@
       margin-bottom: 15px;
     }
     .question-text {
-      font-size: 1.1rem;
+      font-size: var(--question-answer-font-size, 1.1rem);
       line-height: 1.5;
       margin-bottom: 25px;
       color: #e7ecff;
       white-space: pre-line;
+    }
+    .question-image-wrapper {
+      margin: 0 0 22px 0;
+      padding: 12px;
+      background: #0f1525;
+      border: 1px solid #27304a;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .question-image {
+      display: block;
+      max-width: 100%;
+      max-height: 420px;
+      width: auto;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 8px;
+    }
+    .question-image-warning {
+      margin: 0 0 22px 0;
+      padding: 12px 14px;
+      background: #2c2110;
+      border: 1px solid #6e5520;
+      border-left: 5px solid #f2b84b;
+      border-radius: 10px;
+      color: #ffd37a;
+      font-size: 0.95rem;
     }
     .answer-option {
       background: #27304a;
@@ -76,7 +114,7 @@
       transition: all 0.2s ease;
       display: flex;
       align-items: center;
-      font-size: 1.1rem;
+      font-size: var(--question-answer-font-size, 1.1rem);
     }
     .answer-option:hover {
       border-color: #6ae0a7;
@@ -172,6 +210,10 @@
       background: #27304a;
       color: #e7ecff;
     }
+    .nav-btn.terciary {
+      background: #8a5f2a;
+      color: #e7ecff;
+    }
     .nav-btn:hover:not(:disabled) {
       transform: translateY(-2px);
       box-shadow: 0 4px 12px rgba(42, 235, 173, 0.3);
@@ -179,6 +221,13 @@
     .results {
       text-align: center;
       padding: 40px 20px;
+    }
+    .results-actions {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 20px;
     }
     .score {
       font-size: 3rem;
@@ -264,6 +313,7 @@
       max-width: 800px;
       margin-left: auto;
       margin-right: auto;
+      white-space: pre-line;
     }
     .hint-area.mostrando {
       background: #0f1525;
@@ -433,6 +483,170 @@
       transform: translateY(-1px);
     }
 
+    .menu-separator {
+      height: 1px;
+      background: #27304a;
+      margin: 5px 0;
+    }
+
+    .font-size-controls {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .btn-font {
+      flex: 1;
+      padding: 12px;
+      background: #27304a;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #e7ecff;
+      transition: all 0.2s;
+    }
+
+    .btn-font:hover {
+      background: #3a4a6a;
+      transform: translateY(-1px);
+    }
+
+    .padding-controls {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .padding-controls button {
+      flex: 1;
+      height: 44px;
+      padding: 0;
+      font-size: 1.5rem;
+    }
+
+    .padding-controls button:disabled {
+      opacity: 0.4;
+      cursor: default;
+      transform: none;
+    }
+
+    /* Modal de previsualització del resultat */
+    #resultPreviewModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: rgba(0,0,0,0.75);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #resultPreviewModal.visible {
+      display: flex;
+    }
+    .result-preview-box {
+      background: #141a2a;
+      border: 2px solid #27304a;
+      border-radius: 14px;
+      padding: 20px;
+      max-width: 95vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.7);
+      overflow: auto;
+    }
+    .result-preview-box img {
+      max-width: 100%;
+      border-radius: 10px;
+      border: 1px solid #27304a;
+    }
+    .result-preview-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    #shareErrorsModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9001;
+      background: rgba(0,0,0,0.78);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #shareErrorsModal.visible {
+      display: flex;
+    }
+    .share-errors-box {
+      width: min(620px, 96vw);
+      background: #141a2a;
+      border: 2px solid #27304a;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.7);
+      text-align: center;
+    }
+    .share-errors-box h3 {
+      margin: 0 0 12px;
+      color: #6ae0a7;
+      font-size: 1.35rem;
+    }
+    .share-errors-spinner {
+      width: 42px;
+      height: 42px;
+      margin: 18px auto;
+      border: 4px solid #27304a;
+      border-top-color: #2aebad;
+      border-radius: 50%;
+      animation: share-errors-spin 0.8s linear infinite;
+    }
+    @keyframes share-errors-spin {
+      to { transform: rotate(360deg); }
+    }
+    .share-errors-message {
+      color: #c6cee7;
+      line-height: 1.45;
+    }
+    .share-errors-message.error {
+      color: #ff8b8b;
+    }
+    .share-errors-url {
+      width: 100%;
+      margin: 16px 0 8px;
+      padding: 10px 12px;
+      border: 1px solid #3a4a6a;
+      border-radius: 8px;
+      background: #0f1525;
+      color: #e7ecff;
+      box-sizing: border-box;
+    }
+    .share-test-title {
+      width: 100%;
+      margin: 12px 0 4px;
+      padding: 11px 12px;
+      border: 1px solid #3a4a6a;
+      border-radius: 8px;
+      background: #0f1525;
+      color: #e7ecff;
+      box-sizing: border-box;
+      font: inherit;
+    }
+    .share-test-title::placeholder {
+      color: #8390ae;
+    }
+    .share-errors-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     @media (max-width: 768px) {
       .menu-btn {
         width: 45px;
@@ -489,6 +703,20 @@
     <button class="btn-menu-historial" id="menuHistorialBtn">
       📋 Historial
     </button>
+    <div class="menu-separator"></div>
+    <div class="font-size-controls">
+      <button class="btn-font" id="btnFontDecrease" type="button" aria-label="Disminuir la mida de la lletra">A-</button>
+      <button class="btn-font" id="btnFontIncrease" type="button" aria-label="Augmentar la mida de la lletra">A+</button>
+    </div>
+    <div class="padding-controls" role="group" aria-label="Marges laterals">
+      <button class="btn-menu-tornar" id="increasePaddingBtn" type="button"
+        title="Augmentar marges laterals" aria-label="Augmentar marges laterals">⛶-</button>
+      <button class="btn-menu-tornar" id="decreasePaddingBtn" type="button"
+        title="Reduir marges laterals" aria-label="Reduir marges laterals">⛶+</button>
+    </div>
+    <button class="btn-fullscreen" id="shareTestMenuBtn" type="button" hidden>
+      🔗 Compartir test
+    </button>
   </div>
 
   <div class="container">
@@ -508,6 +736,48 @@
   <div id="removeFromHistoryContainer" style="text-align:center;margin:10px 0; display:none;">
     <button class="historial-btn remove-btn" id="removeFromHistoryBtn" onclick="eliminarDelHistorial()" disabled>✅ Eliminar encertada (tecla "E")</button>
   </div>
+  <!-- Modal previsualització resultat -->
+  <div id="resultPreviewModal">
+    <div class="result-preview-box">
+      <img id="resultPreviewImg" src="" alt="Resultat del test">
+      <div class="result-preview-actions">
+        <button class="nav-btn" id="copyResultBtn">📋 Copiar al porta-retalls</button>
+        <button class="nav-btn secondary" onclick="tancarPreviewResultat()">Tancar</button>
+      </div>
+    </div>
+  </div>
+  <div id="shareErrorsModal" role="dialog" aria-modal="true" aria-labelledby="shareErrorsTitle">
+    <div class="share-errors-box">
+      <h3 id="shareErrorsTitle">Compartir errors</h3>
+      <div class="share-errors-spinner" id="shareErrorsSpinner" aria-hidden="true"></div>
+      <p class="share-errors-message" id="shareErrorsMessage">Preparant el fitxer d'errors...</p>
+      <input class="share-errors-url" id="shareErrorsUrl" type="text" readonly hidden
+        aria-label="Enllaç per compartir els errors">
+      <div class="share-errors-actions">
+        <button class="nav-btn" id="copyErrorsLinkBtn" type="button" hidden>📋 Copiar enllaç</button>
+        <button class="nav-btn secondary" id="closeShareErrorsBtn" type="button">Tancar</button>
+      </div>
+    </div>
+  </div>
+  <div id="shareTestModal" role="dialog" aria-modal="true" aria-labelledby="shareTestTitle"
+    style="display:none;position:fixed;inset:0;z-index:9002;background:rgba(0,0,0,0.78);align-items:center;justify-content:center;padding:20px;">
+    <div class="share-errors-box">
+      <h3 id="shareTestTitle">Compartir test</h3>
+      <label for="shareTestName" style="display:block;color:#c6cee7;">Títol del test</label>
+      <input class="share-test-title" id="shareTestName" type="text" maxlength="120"
+        placeholder="Escriu un títol" autocomplete="off">
+      <div class="share-errors-spinner" id="shareTestSpinner" aria-hidden="true" hidden></div>
+      <p class="share-errors-message" id="shareTestMessage">Escriu un títol abans de pujar el test.</p>
+      <input class="share-errors-url" id="shareTestUrl" type="text" readonly hidden
+        aria-label="Enllaç per compartir el test">
+      <div class="share-errors-actions">
+        <button class="nav-btn" id="uploadShareTestBtn" type="button">⬆️ Pujar i compartir</button>
+        <button class="nav-btn" id="copyTestLinkBtn" type="button" hidden>📋 Copiar enllaç</button>
+        <button class="nav-btn secondary" id="closeShareTestBtn" type="button">Tancar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Cronómetro anclado -->
   <div id="cronometroAnchor">
     <div id="cronometroBox">00:00</div>
@@ -540,6 +810,31 @@
     const menuTornarBtn = document.getElementById('menuTornarBtn');
     const menuIndexBtn = document.getElementById('menuIndexBtn');
     const menuHistorialBtn = document.getElementById('menuHistorialBtn');
+    const btnFontDecrease = document.getElementById('btnFontDecrease');
+    const btnFontIncrease = document.getElementById('btnFontIncrease');
+    const questionContainer = document.getElementById('questionContainer');
+    const studyContainer = document.querySelector('.container');
+    let questionAnswerFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.1;
+    const minQuestionAnswerFontSize = 10;
+    const maxQuestionAnswerFontSize = 30;
+    const decreasePaddingBtn = document.getElementById('decreasePaddingBtn');
+    const increasePaddingBtn = document.getElementById('increasePaddingBtn');
+    const storedSidePadding = parseFloat(localStorage.getItem(LS_KEYS.ESTUDIAR_PADDING));
+    let lateralPadding = Number.isFinite(storedSidePadding)
+      ? Math.min(40, Math.max(0, storedSidePadding))
+      : 2;
+
+    function updatePadding() {
+      studyContainer.style.setProperty('--study-side-padding', `${lateralPadding}%`);
+      decreasePaddingBtn.disabled = lateralPadding === 0;
+      increasePaddingBtn.disabled = lateralPadding === 40;
+    }
+
+    function adjustPadding(change) {
+      lateralPadding = Math.min(40, Math.max(0, lateralPadding + change));
+      updatePadding();
+      localStorage.setItem(LS_KEYS.ESTUDIAR_PADDING, lateralPadding.toString());
+    }
 
     // Toggle menú
     menuBtn.addEventListener('click', () => {
@@ -582,6 +877,22 @@
       }
     });
 
+    // Tancar modal de previsualització al clicar el backdrop
+    document.getElementById('resultPreviewModal').addEventListener('click', function(e) {
+      if (e.target === this) tancarPreviewResultat();
+    });
+
+    // Tancar modal de previsualització amb Escape
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('resultPreviewModal');
+        if (modal.classList.contains('visible')) {
+          tancarPreviewResultat();
+          e.preventDefault();
+        }
+      }
+    });
+
     // Botón tornar
     menuTornarBtn.addEventListener('click', irAtrasMenu);
 
@@ -599,12 +910,26 @@
       }
     }
     menuIndexBtn.addEventListener('click', () => {
-      window.location.href = 'index.html';
+      window.location.href = 'index.html?highlight=test';
     });
 
     menuHistorialBtn.addEventListener('click', () => {
       window.location.href = 'historialErrors.html';
     });
+
+    function changeQuestionAnswerFontSize(amount) {
+      questionAnswerFontSize = Math.min(
+        maxQuestionAnswerFontSize,
+        Math.max(minQuestionAnswerFontSize, questionAnswerFontSize + amount)
+      );
+      questionContainer.style.setProperty('--question-answer-font-size', `${questionAnswerFontSize}px`);
+    }
+
+    btnFontDecrease.addEventListener('click', () => changeQuestionAnswerFontSize(-2));
+    btnFontIncrease.addEventListener('click', () => changeQuestionAnswerFontSize(2));
+    decreasePaddingBtn.addEventListener('click', () => adjustPadding(-2));
+    increasePaddingBtn.addEventListener('click', () => adjustPadding(2));
+    updatePadding();
 
     // Fullscreen toggle al clicar el header
     document.addEventListener('DOMContentLoaded', function() {
@@ -739,6 +1064,7 @@
       if (cronometroSaveInterval) clearInterval(cronometroSaveInterval);
       cronometroSaveInterval = setInterval(saveCronometroToLocalStorage, 20000);
       updateCronometroDisplay();
+      resetInactivityTimer();
     }
     function stopCronometro() {
       if (!cronometroRunning) return;
@@ -756,6 +1082,7 @@
       } else {
         startCronometro();
       }
+      resetInactivityTimer();
     });
     updateCronometroDisplay();
     // ============================================================
@@ -850,23 +1177,42 @@
     /**
      * Mostrar pista de la pregunta actual
      */
+    function getHintTextForQuestion(pregunta) {
+      let hint = pregunta && (pregunta.hint || pregunta.pista || pregunta.clue);
+      let examTrap = pregunta && pregunta.examTrap;
+      let legalReference = pregunta && pregunta.legalReference;
+
+      // Si es tipo flashcard, ofuscar el rationale del answerOption correcto
+      if (pregunta && pregunta.type === 'flashcard' && Array.isArray(pregunta.answerOptions)) {
+        const correctOption = pregunta.answerOptions.find(opt => opt.isCorrect && opt.rationale);
+        if (correctOption && correctOption.rationale) {
+          hint = correctOption.rationale.replace(/(\w{2})(\w+)([\.,;:!?¿¡()\[\]{}"'`]*)/g, function(match, p1, p2, p3) {
+            return p1 + '*'.repeat(p2.length) + p3;
+          });
+        } else {
+          hint = '(No hi ha pista per aquesta pregunta)';
+        }
+      }
+
+      // Construir el texto completo concatenando hint + examTrap + legalReference
+      let fullText = hint ? hint : '(No hi ha pista per aquesta pregunta)';
+      
+      if (examTrap) {
+        fullText += '\n\n--- TRAMPA ---\n' + examTrap;
+      }
+      
+      if (legalReference && Array.isArray(legalReference) && legalReference.length > 0) {
+        fullText += '\n\n--- LEGAL REF. ---\n' + legalReference.join('\n');
+      }
+
+      return fullText;
+    }
+
     function mostrarHint() {
       const hintDiv = document.getElementById('hintArea');
       if (!hintDiv.classList.contains('mostrando')) {
         const pregunta = preguntes[currentQuestion];
-        let hint = pregunta && (pregunta.hint || pregunta.pista || pregunta.clue);
-        // Si es tipo flashcard, ofuscar el rationale del answerOption correcto
-        if (pregunta && pregunta.type === 'flashcard' && Array.isArray(pregunta.answerOptions)) {
-          const correctOption = pregunta.answerOptions.find(opt => opt.isCorrect && opt.rationale);
-          if (correctOption && correctOption.rationale) {
-            hint = correctOption.rationale.replace(/(\w{2})(\w+)([\.,;:!?¿¡()\[\]{}"'`]*)/g, function(match, p1, p2, p3) {
-              return p1 + '*'.repeat(p2.length) + p3;
-            });
-          } else {
-            hint = '(No hi ha pista per aquesta pregunta)';
-          }
-        }
-        hintDiv.textContent = hint ? hint : '(No hi ha pista per aquesta pregunta)';
+        hintDiv.textContent = getHintTextForQuestion(pregunta);
         hintDiv.classList.add('mostrando');
       }
     }
@@ -900,6 +1246,54 @@
     function getDifficultyText(difficulty) {
       if (!difficulty) return 'D?';
       return difficultyMap[difficulty] || 'D?';
+    }
+
+    function escapeHtmlAttribute(value) {
+      return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function getEmbeddedImageMimeType(src) {
+      const match = String(src || '').match(/^data:([^;,]+)[;,]/i);
+      return match ? match[1].toLowerCase() : null;
+    }
+
+    function isRenderableQuestionImage(mimeType) {
+      return [
+        'image/png',
+        'image/jpeg',
+        'image/jpg',
+        'image/gif',
+        'image/webp',
+        'image/avif',
+        'image/svg+xml',
+        'image/bmp'
+      ].includes(mimeType);
+    }
+
+    function buildQuestionImageHtml(imageSrc) {
+      if (!imageSrc || typeof imageSrc !== 'string') {
+        return '';
+      }
+
+      const trimmedSrc = imageSrc.trim();
+      if (!/^data:image\/.+;base64,/i.test(trimmedSrc)) {
+        return '<div class="question-image-warning">La imatge de la pregunta no té un format base64 compatible.</div>';
+      }
+
+      const mimeType = getEmbeddedImageMimeType(trimmedSrc);
+      if (!mimeType || !isRenderableQuestionImage(mimeType)) {
+        return `<div class="question-image-warning">La imatge de la pregunta no es pot mostrar amb aquest format: ${escapeHtmlAttribute(mimeType || 'desconegut')}.</div>`;
+      }
+
+      return `
+        <div class="question-image-wrapper">
+          <img class="question-image" src="${escapeHtmlAttribute(trimmedSrc)}" alt="Imatge de la pregunta">
+        </div>
+      `;
     }
 
   // ============================================================
@@ -1040,27 +1434,30 @@
       const pregunta = preguntes[index];
       const container = document.getElementById('questionContainer');
 
-      // Ocultar hint por defecto
-      ocultarHint();
-      
       // Mostrar u ocultar el área de hint según si la pregunta tiene hint
       const hintDiv = document.getElementById('hintArea');
       const tieneHint = pregunta && (pregunta.hint || pregunta.pista || pregunta.clue);
-      if (tieneHint) {
-        hintDiv.style.display = '';
-      } else {
-        hintDiv.style.display = 'none';
-      }
       
-      // Detectar si hay más de una respuesta correcta
+      // Determinar si el usuario ya respondió
       const answerOptions = pregunta.answerOptions || [];
       const correctAnswers = answerOptions.filter(opt => opt.isCorrect);
       const isMultiCorrect = correctAnswers.length > 1;
-      
-      // Determinar si el usuario ya respondió
       const userAnswered = isMultiCorrect 
         ? (multiCorrectChecked[index] === true)
         : (answers[index] !== null);
+
+      if (tieneHint) {
+        hintDiv.style.display = '';
+        if (userAnswered) {
+          hintDiv.textContent = getHintTextForQuestion(pregunta);
+          hintDiv.classList.add('mostrando');
+        } else {
+          ocultarHint();
+        }
+      } else {
+        hintDiv.style.display = 'none';
+      }
+
       
       const currentExpanded = expandedOptions[index] || [];
       
@@ -1081,6 +1478,7 @@
             ${contestadaText}${fallosText}
           </div>
           <div class="question-text">${pregunta.pregunta || pregunta.question || 'Pregunta no disponible'}</div>
+          ${buildQuestionImageHtml(pregunta.img)}
       `;
 
       // Obtener opciones de respuesta (answerOptions)
@@ -1389,6 +1787,290 @@
       mostrarHint();
     }
 
+    function isQuestionAnsweredCorrectly(pregunta, answer) {
+      const opciones = pregunta.answerOptions || [];
+      const correctIndices = opciones
+        .map((opt, idx) => opt.isCorrect ? idx : -1)
+        .filter(idx => idx !== -1);
+
+      if (correctIndices.length > 1) {
+        const selectedIndices = Array.isArray(answer) ? [...answer].sort((a, b) => a - b) : [];
+        return JSON.stringify(selectedIndices) === JSON.stringify([...correctIndices].sort((a, b) => a - b));
+      }
+
+      const selectedOption = opciones[answer];
+      return !!(selectedOption && selectedOption.isCorrect);
+    }
+
+    function getResultSummary() {
+      const summaryByTopic = {};
+      let correctAnswers = 0;
+
+      preguntes.forEach((pregunta, index) => {
+        const topicId = String(pregunta.subjectId || '??');
+        const isCorrect = isQuestionAnsweredCorrectly(pregunta, answers[index]);
+
+        if (!summaryByTopic[topicId]) {
+          summaryByTopic[topicId] = { topicId, correct: 0, total: 0 };
+        }
+
+        summaryByTopic[topicId].total++;
+        if (isCorrect) {
+          correctAnswers++;
+          summaryByTopic[topicId].correct++;
+        }
+      });
+
+      const totalQuestions = preguntes.length;
+      const percentage = totalQuestions ? Math.round((correctAnswers / totalQuestions) * 100) : 0;
+      const topics = Object.values(summaryByTopic).sort((a, b) => a.topicId.localeCompare(b.topicId, undefined, { numeric: true }));
+      let sourceFiles = [];
+      try {
+        const sourceRaw = localStorage.getItem(LS_KEYS.FITXERS_ESTUDIANT);
+        const parsed = sourceRaw ? JSON.parse(sourceRaw) : [];
+        sourceFiles = Array.isArray(parsed) ? parsed.filter(Boolean) : [];
+      } catch (e) {
+        sourceFiles = [];
+      }
+
+      return {
+        percentage,
+        correctAnswers,
+        totalQuestions,
+        topics,
+        sourceFiles
+      };
+    }
+
+    function createCanvasBlob(canvas) {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob(blob => {
+          if (blob) {
+            resolve(blob);
+            return;
+          }
+          reject(new Error('No s\'ha pogut generar la imatge del resultat.'));
+        }, 'image/png');
+      });
+    }
+
+    function wrapCanvasText(context, text, maxWidth) {
+      const words = String(text || '').split(/\s+/).filter(Boolean);
+      if (!words.length) return [''];
+
+      const lines = [];
+      let currentLine = words[0];
+
+      for (let i = 1; i < words.length; i++) {
+        const candidate = `${currentLine} ${words[i]}`;
+        if (context.measureText(candidate).width <= maxWidth) {
+          currentLine = candidate;
+        } else {
+          lines.push(currentLine);
+          currentLine = words[i];
+        }
+      }
+
+      lines.push(currentLine);
+      return lines;
+    }
+
+    function getCronometroActualMs() {
+      let ms = cronometroElapsed;
+      if (cronometroRunning && cronometroStart) {
+        ms += Date.now() - cronometroStart;
+      }
+      return Math.max(0, ms);
+    }
+
+    function formatElapsedForFooter(ms) {
+      const totalSec = Math.floor(ms / 1000);
+      const hours = Math.floor(totalSec / 3600);
+      const minutes = Math.floor((totalSec % 3600) / 60);
+      const seconds = totalSec % 60;
+
+      const hh = String(hours).padStart(2, '0');
+      const mm = String(minutes).padStart(2, '0');
+      const ss = String(seconds).padStart(2, '0');
+      return `${hh}:${mm}:${ss}`;
+    }
+
+    async function buildResultSummaryImageBlob(summary) {
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('2d');
+      const width = 800;
+      const padding = 70;
+      const contentWidth = width - (padding * 2);
+      const topicLineHeight = 25;
+      context.font = '28px system-ui, sans-serif';
+      const topicEntries = summary.topics.map(topic => ({
+        topicId: topic.topicId,
+        lines: wrapCanvasText(context, `Tema ${topic.topicId}: ${topic.correct}/${topic.total}`, contentWidth - 60)
+      }));
+      const topicLineCount = topicEntries.reduce((sum, entry) => sum + entry.lines.length, 0);
+      const height = Math.max(680, 480 + (topicLineCount * (topicLineHeight + 12)));
+
+      canvas.width = width;
+      canvas.height = height;
+
+      const background = context.createLinearGradient(0, 0, width, height);
+      background.addColorStop(0, '#0b1020');
+      background.addColorStop(1, '#141a2a');
+      context.fillStyle = background;
+      context.fillRect(0, 0, width, height);
+
+      context.fillStyle = 'rgba(106, 224, 167, 0.10)';
+      context.fillRect(40, 40, width - 80, height - 80);
+      context.strokeStyle = '#27304a';
+      context.lineWidth = 3;
+      context.strokeRect(40, 40, width - 80, height - 80);
+
+      let y = padding + 30;
+      const centerX = Math.round(width / 2);
+
+      // Nom de l'app
+      context.font = 'bold 58px system-ui, sans-serif';
+      context.fillStyle = '#2aebad';
+      context.textAlign = 'center';
+      context.fillText('👨‍💻 sTIC d\'Opos ☕', centerX, y);
+
+      //y += 55;
+      //context.fillStyle = '#6ae0a7';
+      //context.font = 'bold 52px system-ui, sans-serif';
+      //context.fillText('Resultat del test', padding, y);
+      y += 30;
+      context.strokeStyle = '#2aebad';
+      context.lineWidth = 6;
+      context.beginPath();
+      context.moveTo(padding, y);
+      context.lineTo(width - padding, y);
+      context.stroke();
+
+      y += 140;
+      context.fillStyle = '#e7ecff';
+      context.font = 'bold 132px system-ui, sans-serif';
+      context.fillText(`${summary.percentage}%`, centerX, y);
+
+      y += 70;
+      context.font = '32px system-ui, sans-serif';
+      context.fillStyle = '#9fb0ff';
+      context.fillText(`Encerts: ${summary.correctAnswers} de ${summary.totalQuestions}`, centerX, y);
+
+      y += 30;
+      context.strokeStyle = '#2aebad';
+      context.lineWidth = 6;
+      context.beginPath();
+      context.moveTo(padding, y);
+      context.lineTo(width - padding, y);
+      context.stroke();
+
+      if (Array.isArray(summary.sourceFiles) && summary.sourceFiles.length) {
+        y += 44;
+        context.textAlign = 'left';
+        context.font = '24px system-ui, sans-serif';
+        context.fillStyle = '#9fb0ff';
+        context.fillText('Fonts:', padding, y);
+
+        y += 34;
+        context.font = '22px system-ui, sans-serif';
+        summary.sourceFiles.forEach(sourceFile => {
+          const sourceLines = wrapCanvasText(context, String(sourceFile), contentWidth - 20);
+          sourceLines.forEach((line, lineIndex) => {
+            const prefix = lineIndex === 0 ? '• ' : '  ';
+            context.fillText(`${prefix}${line}`, padding + 10, y);
+            y += 28;
+          });
+        });
+      }
+
+
+      y += 30;
+      context.fillStyle = '#6ae0a7';
+      context.font = 'bold 24px system-ui, sans-serif';
+      context.textAlign = 'left';
+      context.fillText('Preguntes per tema:', padding, y);
+
+      //y += 30;
+      //context.strokeStyle = '#27304a';
+      //context.lineWidth = 2;
+      //context.beginPath();
+      //context.moveTo(padding, y);
+      //context.lineTo(width - padding, y);
+      //context.stroke();
+
+      y += 40;
+      context.textAlign = 'left';
+      context.fillStyle = '#e7ecff';
+      context.font = '18px system-ui, sans-retoserif';
+      topicEntries.forEach(entry => {
+        entry.lines.forEach((line, lineIndex) => {
+          const prefix = lineIndex === 0 ? '• ' : '  ';
+          context.fillText(`${prefix}${line}`, padding, y);
+          y += topicLineHeight;
+        });
+      });
+
+      const username = "👤 " + localStorage.getItem(LS_KEYS.USER_NAME) || 'sense usuari';
+      const elapsedText = formatElapsedForFooter(getCronometroActualMs());
+      const footerText = `${new Date().toLocaleString('ca-ES')} - ${username} - ${elapsedText}`;
+      context.fillStyle = '#9fb0ff';
+      context.font = '20px system-ui, sans-serif';
+      context.textAlign = 'center';
+      context.fillText(footerText, centerX, height - 55);
+      context.textAlign = 'left';
+
+      return createCanvasBlob(canvas);
+    }
+
+    let _resultPreviewBlob = null;
+
+    function tancarPreviewResultat() {
+      const modal = document.getElementById('resultPreviewModal');
+      modal.classList.remove('visible');
+      const img = document.getElementById('resultPreviewImg');
+      if (img.src.startsWith('blob:')) URL.revokeObjectURL(img.src);
+      img.src = '';
+      _resultPreviewBlob = null;
+    }
+
+    async function compartirResultat() {
+      if (!showingResults) return;
+
+      try {
+        const summary = getResultSummary();
+        const imageBlob = await buildResultSummaryImageBlob(summary);
+        _resultPreviewBlob = imageBlob;
+
+        const objectUrl = URL.createObjectURL(imageBlob);
+        const img = document.getElementById('resultPreviewImg');
+        img.src = objectUrl;
+
+        const modal = document.getElementById('resultPreviewModal');
+        modal.classList.add('visible');
+
+        const copyBtn = document.getElementById('copyResultBtn');
+        copyBtn.onclick = async function() {
+          if (!navigator.clipboard || typeof navigator.clipboard.write !== 'function' || typeof ClipboardItem === 'undefined') {
+            toast.showToast('El navegador no permet copiar imatges al portapapers en aquest context.');
+            return;
+          }
+          try {
+            await navigator.clipboard.write([
+              new ClipboardItem({ 'image/png': _resultPreviewBlob })
+            ]);
+            toast.showToast('Resultat copiat al porta-retalls!');
+            tancarPreviewResultat();
+          } catch (err) {
+            console.error('Error copiant al portapapers:', err);
+            toast.showToast('No s\'ha pogut copiar la imatge.');
+          }
+        };
+      } catch (error) {
+        console.error('Error generant la previsualització:', error);
+        toast.showToast('No s\'ha pogut generar la imatge del resultat.');
+      }
+    }
+
 
     // ============================================================
     // RESULTADOS Y NAVEGACIÓN
@@ -1399,43 +2081,30 @@
      */
     function showResults() {
       localStorage.removeItem(LS_KEYS.ESTUDIO_WIP);
+      stopCronometro();
       showingResults = true;
-      
-      let correctAnswers = 0;
-      
-      preguntes.forEach((pregunta, index) => {
-        const opciones = pregunta.answerOptions || [];
-        const correctIndices = opciones
-          .map((opt, idx) => opt.isCorrect ? idx : -1)
-          .filter(idx => idx !== -1);
-        
-        // Comprobar si es pregunta con múltiples respuestas
-        if (correctIndices.length > 1) {
-          // Respuesta múltiple: verificar que coincidan exactamente
-          const selectedIndices = Array.isArray(answers[index]) ? answers[index].sort() : [];
-          if (JSON.stringify(selectedIndices) === JSON.stringify(correctIndices.sort())) {
-            correctAnswers++;
-          }
-        } else {
-          // Respuesta única
-          const selectedOption = opciones[answers[index]];
-          if (selectedOption && selectedOption.isCorrect) {
-            correctAnswers++;
-          }
-        }
-      });
-      
-      const percentage = Math.round((correctAnswers / preguntes.length) * 100);
+      const summary = getResultSummary();
+      const currentErrors = preguntes.reduce((count, pregunta, index) => {
+        const answer = answers[index];
+        const answered = Array.isArray(answer)
+          ? answer.length > 0
+          : answer !== null && answer !== undefined;
+        return count + (answered && !isQuestionAnsweredCorrectly(pregunta, answer) ? 1 : 0);
+      }, 0);
       
       const container = document.getElementById('questionContainer');
       container.innerHTML = `
         <div class="question-card results">
-          <div class="score">${percentage}%</div>
+          <div class="score">${summary.percentage}%</div>
           <div class="score-text">
-            Has encertat ${correctAnswers} de ${preguntes.length} preguntes
+            Has encertat ${summary.correctAnswers} de ${summary.totalQuestions} preguntes
           </div>
-          <button class="nav-btn" onclick="reviewAnswers()">Revisar respostes</button>
-          <button class="nav-btn secondary" onclick="restartTest()" style="margin-left: 15px;">Tornar a començar</button>
+          <div class="results-actions">
+            <button class="nav-btn" onclick="reviewAnswers()">Revisar respostes</button>
+            <button class="nav-btn terciary" onclick="compartirResultat()">📸 Compartir resultat</button>
+            <button class="nav-btn terciary" onclick="compartirErrors()" ${currentErrors === 0 ? 'disabled title="Aquest estudi no té errors"' : ''}>🔗 Compartir errors</button>
+            <button class="nav-btn secondary" onclick="restartTest()">Tornar a començar</button>
+          </div>
         </div>
       `;
       
@@ -1458,6 +2127,13 @@
      * Reiniciar test desde cero
      */
     function restartTest() {
+      //stopCronometro();
+      cronometroElapsed = 0;
+      cronometroStart = null;
+      localStorage.setItem(LS_KEYS.CRONOMETRO, 0);
+      updateCronometroDisplay();
+      startCronometro();
+
       currentQuestion = 0;
       answers = new Array(preguntes.length).fill(null);
       showingResults = false;
@@ -1479,6 +2155,7 @@
       if (currentQuestion < preguntes.length - 1) {
         currentQuestion++;
         showQuestion(currentQuestion);
+        scrollToQuestionTop();
       } else {
         showResults();
       }
@@ -1496,8 +2173,19 @@
         } else {
           showQuestion(currentQuestion);
         }
+        scrollToQuestionTop();
       }
       resetInactivityTimer();
+    }
+
+    /**
+     * Puja el scroll a dalt de tot en canviar de pregunta, per veure-la des de l'inici.
+     * Només en mòbil (mateix breakpoint que el CSS responsive, 768px): en desktop ja es veu tota la pregunta.
+     */
+    function scrollToQuestionTop() {
+      if (window.matchMedia('(max-width: 768px)').matches) {
+        window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+      }
     }
 
     // ============================================================
@@ -1892,6 +2580,313 @@
       }
     }
 
+  </script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
+    import { getStorage, ref, uploadBytes, listAll, deleteObject, getMetadata } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-storage.js";
+
+    let shareStorage = null;
+    let shareStorageSiteId = null;
+
+    function getShareErrorQuestions() {
+      return preguntes.reduce((errors, pregunta, index) => {
+        const answer = answers[index];
+        const answered = Array.isArray(answer)
+          ? answer.length > 0
+          : answer !== null && answer !== undefined;
+
+        if (!answered || isQuestionAnsweredCorrectly(pregunta, answer)) return errors;
+
+        const questionCopy = JSON.parse(JSON.stringify(pregunta));
+        questionCopy.fecha = new Date().toISOString();
+        questionCopy.count = 1;
+        if (Array.isArray(questionCopy.answerOptions)) {
+          const selectedIndexes = Array.isArray(answer) ? answer : [answer];
+          questionCopy.answerOptions.forEach((option, optionIndex) => {
+            option.selectedByUser = selectedIndexes.includes(optionIndex);
+          });
+        }
+        errors.push(questionCopy);
+        return errors;
+      }, []);
+    }
+
+    function getSafeUsername() {
+      const username = String(localStorage.getItem(LS_KEYS.USER_NAME) || '').trim();
+      if (!username) throw new Error('No hi ha cap usuari definit.');
+      if (username === '.' || username === '..' || /[\/\\]/.test(username)) {
+        throw new Error('El nom d\'usuari no és vàlid per compartir errors.');
+      }
+      return username;
+    }
+
+    async function canShareTests(username) {
+      const response = await fetch(`assets/users.json?v=${Date.now()}`, { cache: 'no-store' });
+      if (!response.ok) throw new Error('No s\'ha pogut carregar la configuració d\'usuaris.');
+      const usersData = await response.json();
+      const user = Array.isArray(usersData?.users)
+        ? usersData.users.find(item => item.name === username)
+        : null;
+      return user?.cloudTestEnabled === true;
+    }
+
+    function normalizeShareTestTitle(value) {
+      const normalized = String(value || '')
+        .normalize('NFKD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 120)
+        .replace(/-+$/g, '');
+      if (!normalized) throw new Error('El títol ha de contenir lletres o números.');
+      return normalized;
+    }
+
+    async function getCloudLimit(username) {
+      const usersData = await fetch(`assets/users.json?v=${Date.now()}`, { cache: 'no-store' })
+        .then(response => {
+          if (!response.ok) throw new Error('No s\'ha pogut carregar la configuració d\'usuaris.');
+          return response.json();
+        });
+      const user = usersData?.users?.find(item => item.name === username);
+      const configuredLimit = Number(user?.cloudLimit);
+      return Number.isInteger(configuredLimit) && configuredLimit > 0 ? configuredLimit : 10;
+    }
+
+    function createShareTimestamp() {
+      return new Date().toISOString().replace(/[:.]/g, '-');
+    }
+
+    async function trimSharedErrors(storage, username, limit) {
+      const folder = ref(storage, `lastErrors/${username}/`);
+      const result = await listAll(folder);
+      const ordered = result.items.sort((a, b) => b.name.localeCompare(a.name));
+      await Promise.all(ordered.slice(limit).map(item => deleteObject(item)));
+      return ordered[0]?.name?.replace(/\.json$/i, '') || '';
+    }
+
+    async function trimCloudFolder(storage, folderPath, limit) {
+      const result = await listAll(ref(storage, folderPath));
+      const itemsWithMetadata = await Promise.all(result.items.map(async item => {
+        const metadata = await getMetadata(item);
+        return {
+          item,
+          updated: new Date(metadata.updated || 0).getTime()
+        };
+      }));
+      itemsWithMetadata.sort((a, b) => b.updated - a.updated);
+      await Promise.all(itemsWithMetadata.slice(limit).map(entry => deleteObject(entry.item)));
+    }
+
+    function ensureShareStorage() {
+      const siteId = String(localStorage.getItem(LS_KEYS.FIREBASE_SITE_ID) || '').trim();
+      if (!siteId) throw new Error('No hi ha cap Site ID de Firebase configurat.');
+      if (shareStorage && shareStorageSiteId === siteId) return shareStorage;
+
+      const app = initializeApp({
+        apiKey: "AIzaSyBNEaYUKHjSQ_n8nlluwDBSKjcY-a1ieww",
+        authDomain: `${siteId}.firebaseapp.com`,
+        projectId: siteId,
+        storageBucket: `${siteId}.firebasestorage.app`
+      }, `lastErrors-${siteId}`);
+      shareStorage = getStorage(app);
+      shareStorageSiteId = siteId;
+      return shareStorage;
+    }
+
+    function resetShareModal() {
+      const modal = document.getElementById('shareErrorsModal');
+      const spinner = document.getElementById('shareErrorsSpinner');
+      const message = document.getElementById('shareErrorsMessage');
+      const urlInput = document.getElementById('shareErrorsUrl');
+      const copyButton = document.getElementById('copyErrorsLinkBtn');
+      spinner.style.display = 'block';
+      message.classList.remove('error');
+      message.textContent = 'Preparant el fitxer d\'errors...';
+      urlInput.value = '';
+      urlInput.hidden = true;
+      copyButton.hidden = true;
+      modal.classList.add('visible');
+    }
+
+    function closeShareErrorsModal() {
+      document.getElementById('shareErrorsModal').classList.remove('visible');
+    }
+
+    function resetShareTestModal() {
+      const modal = document.getElementById('shareTestModal');
+      const titleInput = document.getElementById('shareTestName');
+      const spinner = document.getElementById('shareTestSpinner');
+      const message = document.getElementById('shareTestMessage');
+      const urlInput = document.getElementById('shareTestUrl');
+      const uploadButton = document.getElementById('uploadShareTestBtn');
+      const copyButton = document.getElementById('copyTestLinkBtn');
+      titleInput.value = '';
+      titleInput.disabled = false;
+      spinner.hidden = true;
+      message.classList.remove('error');
+      message.textContent = 'Escriu un títol abans de pujar el test.';
+      urlInput.value = '';
+      urlInput.hidden = true;
+      uploadButton.disabled = false;
+      uploadButton.hidden = false;
+      copyButton.hidden = true;
+      modal.style.display = 'flex';
+      setTimeout(() => titleInput.focus(), 0);
+    }
+
+    function closeShareTestModal() {
+      document.getElementById('shareTestModal').style.display = 'none';
+    }
+
+    async function copyShareTestUrl() {
+      const input = document.getElementById('shareTestUrl');
+      if (!input.value) return;
+      try {
+        await navigator.clipboard.writeText(input.value);
+      } catch {
+        input.focus();
+        input.select();
+        document.execCommand('copy');
+      }
+      toast.showToast('Enllaç del test copiat al porta-retalls!');
+    }
+
+    async function uploadAndShareTest() {
+      const titleInput = document.getElementById('shareTestName');
+      const spinner = document.getElementById('shareTestSpinner');
+      const message = document.getElementById('shareTestMessage');
+      const urlInput = document.getElementById('shareTestUrl');
+      const uploadButton = document.getElementById('uploadShareTestBtn');
+      const copyButton = document.getElementById('copyTestLinkBtn');
+
+      try {
+        const normalizedTitle = normalizeShareTestTitle(titleInput.value);
+        if (!Array.isArray(preguntes) || !preguntes.length) {
+          throw new Error('No hi ha cap pregunta carregada per compartir.');
+        }
+        const username = getSafeUsername();
+        if (!await canShareTests(username)) {
+          throw new Error('Aquest usuari no té habilitada la compartició de tests.');
+        }
+        const limit = await getCloudLimit(username);
+
+        titleInput.disabled = true;
+        uploadButton.disabled = true;
+        spinner.hidden = false;
+        message.classList.remove('error');
+        message.textContent = 'Pujant el test...';
+        const storage = ensureShareStorage();
+        const blob = new Blob([JSON.stringify(preguntes, null, 2)], { type: 'application/json' });
+        await uploadBytes(
+          ref(storage, `test/${username}/${normalizedTitle}.json`),
+          blob,
+          { contentType: 'application/json' }
+        );
+        await trimCloudFolder(storage, `test/${username}/`, limit);
+
+        const shareUrl = new URL('cargarManual.html', window.location.href);
+        shareUrl.searchParams.set('cloudTest', `${username}/${normalizedTitle}.json`);
+        spinner.hidden = true;
+        message.textContent = `Test compartit com a "${titleInput.value.trim()}".`;
+        urlInput.value = shareUrl.href;
+        urlInput.hidden = false;
+        uploadButton.hidden = true;
+        copyButton.hidden = false;
+      } catch (error) {
+        spinner.hidden = true;
+        titleInput.disabled = false;
+        uploadButton.disabled = false;
+        message.classList.add('error');
+        message.textContent = `No s'ha pogut compartir el test: ${error.message || error}`;
+        console.error('Error compartint test:', error);
+      }
+    }
+
+    async function copyShareErrorsUrl() {
+      const url = document.getElementById('shareErrorsUrl').value;
+      if (!url) return;
+      try {
+        await navigator.clipboard.writeText(url);
+        toast.showToast('Enllaç copiat al porta-retalls!');
+      } catch (error) {
+        const input = document.getElementById('shareErrorsUrl');
+        input.focus();
+        input.select();
+        document.execCommand('copy');
+        toast.showToast('Enllaç copiat al porta-retalls!');
+      }
+    }
+
+    async function uploadAndShareErrors() {
+      resetShareModal();
+      const spinner = document.getElementById('shareErrorsSpinner');
+      const message = document.getElementById('shareErrorsMessage');
+      const urlInput = document.getElementById('shareErrorsUrl');
+      const copyButton = document.getElementById('copyErrorsLinkBtn');
+
+      try {
+        const errors = getShareErrorQuestions();
+        if (!errors.length) {
+          throw new Error('Aquest estudi no té errors per compartir.');
+        }
+
+        const username = getSafeUsername();
+        const storage = ensureShareStorage();
+        const limit = await getCloudLimit(username);
+        const timestamp = createShareTimestamp();
+        const blob = new Blob([JSON.stringify(errors, null, 2)], { type: 'application/json' });
+        message.textContent = 'Pujant els errors al núvol...';
+        await uploadBytes(ref(storage, `lastErrors/${username}/${timestamp}.json`), blob);
+        await trimSharedErrors(storage, username, limit);
+
+        const shareUrl = new URL('cargarManual.html', window.location.href);
+        shareUrl.searchParams.set('lasterrors', username);
+        shareUrl.searchParams.set('stamp', timestamp);
+
+        spinner.style.display = 'none';
+        message.textContent = `S'han compartit ${errors.length} errors correctament.`;
+        urlInput.value = shareUrl.href;
+        urlInput.hidden = false;
+        copyButton.hidden = false;
+      } catch (error) {
+        spinner.style.display = 'none';
+        message.classList.add('error');
+        message.textContent = `No s'han pogut compartir els errors: ${error.message || error}`;
+        console.error('Error compartint errors:', error);
+      }
+    }
+
+    window.compartirErrors = uploadAndShareErrors;
+    document.getElementById('copyErrorsLinkBtn').addEventListener('click', copyShareErrorsUrl);
+    document.getElementById('closeShareErrorsBtn').addEventListener('click', closeShareErrorsModal);
+    document.getElementById('shareErrorsModal').addEventListener('click', event => {
+      if (event.target === event.currentTarget) closeShareErrorsModal();
+    });
+    const shareTestMenuBtn = document.getElementById('shareTestMenuBtn');
+    shareTestMenuBtn.hidden = true;
+    (async () => {
+      try {
+        const username = getSafeUsername();
+        shareTestMenuBtn.hidden = !await canShareTests(username);
+      } catch (error) {
+        console.warn('No s\'ha pogut comprovar la compartició de tests:', error);
+      }
+    })();
+    shareTestMenuBtn.addEventListener('click', () => {
+      document.getElementById('menuPanel').classList.remove('visible');
+      resetShareTestModal();
+    });
+    document.getElementById('uploadShareTestBtn').addEventListener('click', uploadAndShareTest);
+    document.getElementById('copyTestLinkBtn').addEventListener('click', copyShareTestUrl);
+    document.getElementById('closeShareTestBtn').addEventListener('click', closeShareTestModal);
+    document.getElementById('shareTestModal').addEventListener('click', event => {
+      if (event.target === event.currentTarget) closeShareTestModal();
+    });
+    document.getElementById('shareTestName').addEventListener('keydown', event => {
+      if (event.key === 'Enter') uploadAndShareTest();
+    });
   </script>
 </body>
 </html>

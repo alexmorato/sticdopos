@@ -97,6 +97,33 @@
       cursor: not-allowed;
       opacity: 0.5;
     }
+    .shared-loading {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 12px 14px;
+      border: 1px solid #27304a;
+      border-radius: 8px;
+      background: #0f1525;
+      color: #c6cee7;
+    }
+    .shared-loading.visible {
+      display: flex;
+    }
+    .shared-spinner {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 auto;
+      border: 3px solid #27304a;
+      border-top-color: #2aebad;
+      border-radius: 50%;
+      animation: shared-spin 0.8s linear infinite;
+    }
+    @keyframes shared-spin {
+      to { transform: rotate(360deg); }
+    }
     .footer {
       text-align: center;
       font-size: 13px;
@@ -106,6 +133,106 @@
   </style>
   <script src="assets/js/toast.js"></script>
   <script src="assets/js/localstorage-utils.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
+    import { getStorage, ref, getDownloadURL, listAll } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-storage.js";
+
+    async function loadSharedErrors() {
+      const params = new URLSearchParams(window.location.search);
+      const sharedUsername = String(params.get('lasterrors') || '').trim();
+      const sharedStamp = String(params.get('stamp') || '').trim();
+      const cloudTest = String(params.get('cloudTest') || '').trim();
+      if (!sharedUsername && !cloudTest) return;
+
+      const textarea = document.getElementById('historialTextarea');
+      const loading = document.getElementById('sharedErrorsLoading');
+      const loadingText = document.getElementById('sharedErrorsLoadingText');
+      loading.classList.add('visible');
+      loadingText.textContent = cloudTest
+        ? 'Carregant test compartit...'
+        : `Carregant errors compartits de ${sharedUsername}...`;
+      textarea.placeholder = cloudTest
+        ? 'Carregant test compartit...'
+        : `Carregant errors compartits de ${sharedUsername}...`;
+      textarea.disabled = true;
+
+      try {
+        let cloudOwner = '';
+        let cloudFilename = '';
+        if (cloudTest) {
+          const match = cloudTest.match(/^([^/\\]+)\/([a-z0-9]+(?:-[a-z0-9]+)*\.json)$/);
+          if (!match || match[1] === '.' || match[1] === '..') {
+            throw new Error('El paràmetre cloudTest no és vàlid.');
+          }
+          cloudOwner = match[1];
+          cloudFilename = match[2];
+        } else if (sharedUsername === '.' || sharedUsername === '..' || /[\/\\]/.test(sharedUsername)) {
+          throw new Error('L\'usuari compartit no és vàlid.');
+        }
+
+        const siteIdParam = String(params.get('siteid') || '').trim();
+        const siteId = siteIdParam || String(localStorage.getItem(LS_KEYS.FIREBASE_SITE_ID) || '').trim();
+        if (!siteId) {
+          throw new Error('Falta el Site ID de Firebase per descarregar els errors.');
+        }
+        if (siteIdParam) localStorage.setItem(LS_KEYS.FIREBASE_SITE_ID, siteIdParam);
+
+        const app = initializeApp({
+          apiKey: "AIzaSyBNEaYUKHjSQ_n8nlluwDBSKjcY-a1ieww",
+          authDomain: `${siteId}.firebaseapp.com`,
+          projectId: siteId,
+          storageBucket: `${siteId}.firebasestorage.app`
+        }, `sharedErrors-${siteId}`);
+        const storage = getStorage(app);
+        let targetRef;
+        if (cloudTest) {
+          targetRef = ref(storage, `test/${cloudOwner}/${cloudFilename}`);
+        } else if (sharedStamp) {
+          targetRef = ref(storage, `lastErrors/${sharedUsername}/${sharedStamp}.json`);
+        } else {
+          try {
+            const listing = await listAll(ref(storage, `lastErrors/${sharedUsername}/`));
+            const latest = listing.items
+              .filter(item => item.name.toLowerCase().endsWith('.json'))
+              .sort((a, b) => b.name.localeCompare(a.name))[0];
+            targetRef = latest || ref(storage, `lastErrors/${sharedUsername}.json`);
+          } catch (listingError) {
+            if (listingError?.code === 'storage/object-not-found') {
+              targetRef = ref(storage, `lastErrors/${sharedUsername}.json`);
+            } else {
+              throw listingError;
+            }
+          }
+        }
+
+        const downloadUrl = await getDownloadURL(targetRef);
+        const response = await fetch(downloadUrl);
+        if (!response.ok) throw new Error(`No s'ha pogut descarregar el fitxer (${response.status}).`);
+
+        const sharedQuestions = await response.json();
+        if (!Array.isArray(sharedQuestions)) throw new Error('El fitxer compartit no conté un array de preguntes.');
+        textarea.value = JSON.stringify(sharedQuestions, null, 2);
+        textarea.disabled = false;
+        loading.classList.remove('visible');
+        textarea.dispatchEvent(new Event('input', { bubbles: true }));
+        toast.showToast(cloudTest
+          ? `${sharedQuestions.length} preguntes carregades del test compartit.`
+          : `${sharedQuestions.length} errors carregats de ${sharedUsername}.`);
+      } catch (error) {
+        textarea.disabled = false;
+        loading.classList.remove('visible');
+        textarea.placeholder = 'Enganxa aquí el JSON a estudiar...';
+        console.error('Error carregant errors compartits:', error);
+        toast.showToast(`No s'ha pogut carregar el JSON compartit: ${error.message || error}`);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', loadSharedErrors, { once: true });
+    } else {
+      loadSharedErrors();
+    }
+  </script>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -115,6 +242,10 @@
 
   <div class="container">
     <h2>Estudiar amb copy-paste ✂️</h2>
+    <div class="shared-loading" id="sharedErrorsLoading" role="status" aria-live="polite">
+      <span class="shared-spinner" aria-hidden="true"></span>
+      <span id="sharedErrorsLoadingText">Carregant...</span>
+    </div>
     <div class="btn-row">
       <button onclick="pegarDelPortapapeles()">📋 Pega</button>
       <button onclick="borrarTextarea()">🗑️ Esborrar</button>
@@ -207,9 +338,10 @@
       }
       const modo = document.getElementById('modoEstudio').value;
       if (modo === '1_estudiar') {
+        if (typeof borrarEstudioEnProgreso === 'function') borrarEstudioEnProgreso();
+        localStorage.setItem(LS_KEYS.FITXERS_ESTUDIANT, JSON.stringify(['Estudiar Copy-Paste']));
         localStorage.setItem(LS_KEYS.PREGUNTES, JSON.stringify(nuevasPreguntas));
         toast.showToast('Preguntes guardades! Redirigint...');
-        if (typeof borrarEstudioEnProgreso === 'function') borrarEstudioEnProgreso();
         setTimeout(function() {
           window.location.href = 'estudiar.html';
         }, 900);

@@ -9,6 +9,9 @@ OUTPUT_FILE = "apunts_new/manifest.json"
 
 MD_EXT = ".md"
 IMG_EXT = ".jpg"
+TTS_EXT = ".tts"
+HTML_EXT = ".html"
+ASK_EXT = ".ask.json"
 URL_MANIFEST = "manifest_url.json"
 
 # =========================
@@ -22,6 +25,26 @@ def list_files_with_ext(folder, ext):
         f for f in os.listdir(folder)
         if is_file_with_ext(os.path.join(folder, f), ext)
     )
+
+def slide_resource_sort_key(filename):
+    lower_name = filename.lower()
+    ordered_extensions = (
+        (ASK_EXT, 4),
+        (TTS_EXT, 3),
+        (MD_EXT, 2),
+        (HTML_EXT, 1),
+        (IMG_EXT, 0),
+    )
+
+    stem = lower_name
+    rank = 99
+    for extension, extension_rank in ordered_extensions:
+        if lower_name.endswith(extension):
+            stem = lower_name[:-len(extension)]
+            rank = extension_rank
+            break
+
+    return stem, rank, lower_name
 
 # =========================
 # LÓGICA PRINCIPAL
@@ -59,6 +82,11 @@ def generate_manifest(base_dir):
         if img_files:
             tema_data["info"] = img_files
 
+        # ---- TTS en root ----
+        tts_files = list_files_with_ext(tema_path, TTS_EXT)
+        if tts_files:
+            tema_data["tts"] = tts_files
+
         # ---- URLs desde manifest_url.json ----
         url_manifest_path = os.path.join(tema_path, URL_MANIFEST)
         if os.path.isfile(url_manifest_path):
@@ -79,6 +107,69 @@ def generate_manifest(base_dir):
             if not os.path.isdir(item_path):
                 continue
 
+            if item.lower() == "slides":
+                for presentation in sorted(os.listdir(item_path)):
+                    presentation_path = os.path.join(item_path, presentation)
+                    if not os.path.isdir(presentation_path):
+                        continue
+
+                    # Recursos renderizables dentro de la presentación.
+                    # Se conserva la clave "imgs" por compatibilidad con
+                    # leerrecursos.html y leerdiapos.html.
+                    files = []
+                    jpg_files = list_files_with_ext(presentation_path, IMG_EXT)
+                    html_files = list_files_with_ext(presentation_path, HTML_EXT)
+                    md_files = list_files_with_ext(presentation_path, MD_EXT)
+                    tts_files = list_files_with_ext(presentation_path, TTS_EXT)
+                    ask_files = list_files_with_ext(presentation_path, ASK_EXT)
+
+                    files.extend(jpg_files)
+                    files.extend(html_files)
+                    files.extend(md_files)
+                    files.extend(tts_files)
+                    files.extend(ask_files)
+                    files = sorted(files, key=slide_resource_sort_key)
+
+                    if files:
+                        slides.append({
+                            "dir": os.path.join(item, presentation).replace(os.sep, "/"),
+                            "imgs": files
+                        })
+                continue
+
+            if item.lower() == "info":
+                info_files = list_files_with_ext(item_path, IMG_EXT)
+                if info_files:
+                    tema_data.setdefault("info", []).extend(
+                        os.path.join(item, info_file).replace(os.sep, "/")
+                        for info_file in info_files
+                    )
+                continue
+
+            if item.lower() == "svg":
+                svg_files = list_files_with_ext(item_path, ".svg")
+                if svg_files:
+                    tema_data["infografies_svg"] = svg_files
+                continue
+
+            if item.lower() == "pdfs":
+                pdf_files = list_files_with_ext(item_path, ".pdf")
+                if pdf_files:
+                    tema_data["pdfs"] = pdf_files
+                continue
+
+            if item.lower() == "htmls":
+                html_files = list_files_with_ext(item_path, HTML_EXT)
+                if html_files:
+                    tema_data["htmls"] = html_files
+                continue
+
+            if item.lower() == "asks":
+                ask_files = list_files_with_ext(item_path, ".json")
+                if ask_files:
+                    tema_data["ask"] = ask_files
+                continue
+
             imgs = list_files_with_ext(item_path, IMG_EXT)
             if imgs:
                 slides.append({
@@ -88,6 +179,9 @@ def generate_manifest(base_dir):
 
         if slides:
             tema_data["slides"] = slides
+
+        if tema_data.get("info"):
+            tema_data["info"] = sorted(set(tema_data["info"]))
 
         # Solo añadir el tema si tiene contenido relevante
         if tema_data:

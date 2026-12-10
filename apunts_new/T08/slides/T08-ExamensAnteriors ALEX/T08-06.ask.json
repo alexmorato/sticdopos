@@ -1,0 +1,66 @@
+{
+	"name": "T08-06. Repartiment competencial",
+	"description": "Articles cent quaranta-vuit, cent quaranta-nou i cent cinquanta, tipus de competències i regles de tancament",
+	"language": "ca",
+	"answer_language": "ca",
+	"settings": {
+		"default_answer_time_seconds": 8,
+		"secs_with_tick": 4,
+		"time_between_questions_seconds": 1,
+		"aleatorio": true,
+		"intro_phrase": "Comencem les preguntes.",
+		"question_prefix": "Pregunta."
+	},
+	"questions": [
+		{
+			"que": "Quina diferència general hi ha entre els articles cent quaranta-vuit i cent quaranta-nou de la Constitució?",
+			"ans": "L'article cent quaranta-vuit enumera competències assumibles per les comunitats; el cent quaranta-nou conté matèries i funcions reservades a l'Estat.",
+			"secs": 12
+		},
+		{
+			"que": "Quin tipus de ports i aeroports poden assumir les comunitats segons l'article cent quaranta-vuit?",
+			"ans": "Els ports i aeroports que no desenvolupin activitats comercials.",
+			"secs": 8
+		},
+		{
+			"que": "Quines dues competències estatals destacades pels exàmens apareixen a l'article cent quaranta-nou?",
+			"ans": "La defensa i les forces armades, i la legislació sobre propietat intel·lectual i industrial.",
+			"secs": 10
+		},
+		{
+			"que": "Quan una competència és compartida de regulació, qui fixa les bases i qui les desenvolupa?",
+			"ans": "L'Estat fixa les bases i la comunitat autònoma les desenvolupa i executa.",
+			"secs": 10
+		},
+		{
+			"que": "Quan una competència és compartida d'execució, com es reparteixen legislació i execució?",
+			"ans": "L'Estat legisla i la comunitat autònoma executa.",
+			"secs": 10
+		},
+		{
+			"que": "Quines condicions exigeix l'article cent quaranta-vuit punt dos per ampliar competències?",
+			"ans": "Que transcorrin cinc anys i que es reformi l'Estatut.",
+			"secs": 8
+		},
+		{
+			"que": "Què conté l'article cent quaranta-nou punt tres?",
+			"ans": "La clàusula residual, la prevalença del dret estatal i la supletorietat.",
+			"secs": 8
+		},
+		{
+			"que": "Pot l'Estat crear una norma només amb la finalitat de ser supletòria sense títol competencial propi?",
+			"ans": "No. La supletorietat exigeix que l'Estat tingui un títol competencial propi.",
+			"secs": 10
+		},
+		{
+			"que": "Quin tipus de norma estableixen les lleis marc de l'article cent cinquanta punt u?",
+			"ans": "Lleis estatals ordinàries que habiliten les comunitats per regular o desenvolupar una matèria.",
+			"secs": 10
+		},
+		{
+			"que": "Per quin tipus de norma s'han de fer les transferències o delegacions de l'article cent cinquanta punt dos?",
+			"ans": "Per llei orgànica.",
+			"secs": 6
+		}
+	]
+}

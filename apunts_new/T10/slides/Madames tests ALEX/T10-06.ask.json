@@ -1,0 +1,26 @@
+{
+	"name": "T10-MADAMES-06. Parlament de Catalunya",
+	"description": "Preguntes de composició, òrgans, prerrogatives, sessions i delegació legislativa.",
+	"language": "ca",
+	"answer_language": "ca",
+	"settings": {
+		"default_answer_time_seconds": 8,
+		"secs_with_tick": 4,
+		"time_between_questions_seconds": 1,
+		"aleatorio": true,
+		"intro_phrase": "Comencem les preguntes.",
+		"question_prefix": "Pregunta."
+	},
+	"questions": [
+		{"que": "Quants diputats integren el Parlament de Catalunya?", "ans": "Cent trenta-cinc diputats.", "secs": 5},
+		{"que": "Quantes circumscripcions té l'elecció al Parlament?", "ans": "Quatre circumscripcions provincials.", "secs": 5},
+		{"que": "Quina província no té una assignació mínima inicial d'escons?", "ans": "Barcelona.", "secs": 5},
+		{"que": "Quants membres té la Mesa del Parlament?", "ans": "Set: president, dos vicepresidents i quatre secretaris.", "secs": 8},
+		{"que": "Què protegeix la inviolabilitat parlamentària?", "ans": "Els vots i les opinions emesos en l'exercici del càrrec.", "secs": 8},
+		{"que": "La inviolabilitat és una immunitat general per a qualsevol delicte?", "ans": "No. És una garantia funcional i no genera impunitat general.", "secs": 8},
+		{"que": "Qui convoca formalment una sessió extraordinària del Parlament?", "ans": "La Presidència del Parlament, a iniciativa dels subjectes legitimats.", "secs": 8},
+		{"que": "A qui pot delegar el Parlament la potestat legislativa en el supòsit estatutari?", "ans": "Només al Govern.", "secs": 5},
+		{"que": "Quins límits ha de tenir una delegació legislativa?", "ans": "Ha de ser expressa, per llei, referida a una matèria determinada i amb termini.", "secs": 10},
+		{"que": "Qui elabora i qui aprova els pressupostos?", "ans": "El Govern elabora el projecte i el Parlament l'aprova.", "secs": 8}
+	]
+}

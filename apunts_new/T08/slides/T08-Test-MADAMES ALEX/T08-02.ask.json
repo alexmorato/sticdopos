@@ -1,0 +1,26 @@
+{
+	"name": "T08 MADAMES 02. Vies d'accés",
+	"description": "Vies ordinària, especial i històrica, iniciativa i procediment estatutari",
+	"language": "ca",
+	"answer_language": "ca",
+	"settings": {
+		"default_answer_time_seconds": 8,
+		"secs_with_tick": 4,
+		"time_between_questions_seconds": 1,
+		"aleatorio": true,
+		"intro_phrase": "Comencem les preguntes.",
+		"question_prefix": "Pregunta."
+	},
+	"questions": [
+		{"que": "Quines tres fases cal separar en les vies d'accés a l'autonomia?", "ans": "Àmbit territorial, iniciativa i elaboració de l'Estatut.", "secs": 10},
+		{"que": "Quin article regula l'àmbit territorial general per constituir una comunitat?", "ans": "L'article cent quaranta-tres punt u.", "secs": 6},
+		{"que": "Quines majories exigeix la iniciativa de l'article cent quaranta-tres punt dos?", "ans": "Totes les diputacions o òrgans interinsulars i dues terceres parts dels municipis amb majoria del cens.", "secs": 12},
+		{"que": "Quin és el termini per exercir la iniciativa de la via ordinària?", "ans": "Sis mesos des del primer acord.", "secs": 6},
+		{"que": "Quines majories exigeix la via especial de l'article cent cinquanta-u punt u?", "ans": "Tres quartes parts dels municipis, majoria del cens i ratificació per referèndum.", "secs": 12},
+		{"que": "Quina comunitat va completar la via especial de l'article cent cinquanta-u punt u?", "ans": "Andalusia.", "secs": 6},
+		{"que": "Quin termini té la Comissió Constitucional per examinar el projecte estatutari de la via especial?", "ans": "Dos mesos.", "secs": 6},
+		{"que": "Pot evitar-se el referèndum en la via especial si la Comissió Constitucional arriba a un acord?", "ans": "No. El referèndum continua sent necessari.", "secs": 8},
+		{"que": "Quins territoris van utilitzar la disposició transitòria segona?", "ans": "Catalunya, el País Basc i Galícia.", "secs": 8},
+		{"que": "Qui actua a la clàusula de tancament de l'article cent quaranta-quatre i amb quina norma?", "ans": "Les Corts Generals mitjançant llei orgànica i per interès nacional.", "secs": 10}
+	]
+}

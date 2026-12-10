@@ -1,0 +1,66 @@
+{
+	"name": "T10-OPOS-04. Drets i principis rectors",
+	"description": "Drets socials, peticions, mitjans públics, bona administració i proteccions estatutàries.",
+	"language": "ca",
+	"answer_language": "ca",
+	"settings": {
+		"default_answer_time_seconds": 8,
+		"secs_with_tick": 4,
+		"time_between_questions_seconds": 1,
+		"aleatorio": true,
+		"intro_phrase": "Comencem les preguntes.",
+		"question_prefix": "Pregunta."
+	},
+	"questions": [
+		{
+			"que": "Quins tres components incorpora el dret laboral de l'article vint-i-cinc?",
+			"ans": "Formar-se, promoure's professionalment i accedir gratuïtament als serveis públics d'ocupació.",
+			"secs": 10
+		},
+		{
+			"que": "Qui pot dirigir peticions i queixes segons l'article vint-i-nou?",
+			"ans": "Totes les persones.",
+			"secs": 6
+		},
+		{
+			"que": "A quins òrgans o ens s'han d'adreçar les peticions i queixes estatutàries?",
+			"ans": "A les institucions i administracions de la Generalitat i als ens locals, dins el seu àmbit competencial.",
+			"secs": 10
+		},
+		{
+			"que": "Quina triple protecció exigeix l'article quaranta per a les famílies?",
+			"ans": "Protecció jurídica, econòmica i social de les diverses modalitats de família.",
+			"secs": 8
+		},
+		{
+			"que": "Quins àmbits comprèn la protecció i la integració de les persones amb discapacitat?",
+			"ans": "Els àmbits jurídic, social, econòmic i laboral.",
+			"secs": 8
+		},
+		{
+			"que": "Quina actuació de promoció d'habitatge recull el bloc estatutari analitzat?",
+			"ans": "Disponibilitat de sòl i promoció d'habitatge públic o protegit, amb atenció especial als joves i als col·lectius amb especials necessitats.",
+			"secs": 12
+		},
+		{
+			"que": "Per què no és correcta una resposta que redueix el mandat d'habitatge a una llista d'espera o una ajuda?",
+			"ans": "Perquè el mandat és més ampli i inclou la política de sòl i la promoció d'habitatge públic o protegit, a més d'instruments concrets.",
+			"secs": 10
+		},
+		{
+			"que": "Com han de presentar la informació els mitjans públics segons l'article cinquanta-dos?",
+			"ans": "De manera independent i neutral, amb respecte als criteris de proporcionalitat i pluralisme.",
+			"secs": 10
+		},
+		{
+			"que": "Quin significat no s'ha d'atribuir a la neutralitat informativa?",
+			"ans": "No significa indiferència, extensió ni completesa de la informació.",
+			"secs": 8
+		},
+		{
+			"que": "Quin mètode és útil per respondre preguntes negatives sobre principis o drets?",
+			"ans": "Reconèixer primer la formulació completa i exacta de la norma, i després descartar expressions que no en formen part.",
+			"secs": 8
+		}
+	]
+}

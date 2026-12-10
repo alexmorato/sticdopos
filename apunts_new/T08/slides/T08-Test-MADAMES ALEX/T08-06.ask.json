@@ -1,0 +1,26 @@
+{
+	"name": "T08 MADAMES 06. Estatuts d'autonomia",
+	"description": "Naturalesa, contingut obligatori, aprovació i distractors dels Estatuts",
+	"language": "ca",
+	"answer_language": "ca",
+	"settings": {
+		"default_answer_time_seconds": 8,
+		"secs_with_tick": 4,
+		"time_between_questions_seconds": 1,
+		"aleatorio": true,
+		"intro_phrase": "Comencem les preguntes.",
+		"question_prefix": "Pregunta."
+	},
+	"questions": [
+		{"que": "Quina és la naturalesa de l'Estatut dins la comunitat autònoma?", "ans": "És la norma institucional bàsica.", "secs": 6},
+		{"que": "Quina naturalesa té l'Estatut dins l'ordenament espanyol?", "ans": "És una llei orgànica i forma part del bloc de constitucionalitat.", "secs": 8},
+		{"que": "Quants elements mínims enumera l'article cent quaranta-set punt dos?", "ans": "Quatre elements mínims.", "secs": 6},
+		{"que": "Enumera els quatre elements mínims de l'Estatut.", "ans": "Denominació, delimitació territorial, institucions amb seu i competències assumides amb el traspàs de serveis.", "secs": 12},
+		{"que": "El procediment d'investidura del President forma part del contingut obligatori de l'article cent quaranta-set punt dos?", "ans": "No.", "secs": 6},
+		{"que": "N'hi ha prou amb l'aprovació exclusiva del Parlament autonòmic?", "ans": "No. La tramitació requereix l'aprovació de les Corts Generals.", "secs": 8},
+		{"que": "Amb quin tipus de norma aproven les Corts Generals un Estatut?", "ans": "Amb una llei orgànica.", "secs": 6},
+		{"que": "Els Estatuts formen part de la Constitució?", "ans": "No. Formen part del bloc de constitucionalitat i de l'ordenament jurídic espanyol.", "secs": 8},
+		{"que": "Quin Estatut va plebiscitar Catalunya durant la Segona República?", "ans": "L'Estatut de Núria de mil nou-cents trenta-dos.", "secs": 8},
+		{"que": "Quina és la trampa més freqüent sobre la reforma estatutària?", "ans": "Considerar que només l'Assemblea autonòmica la pot aprovar sense intervenció de les Corts.", "secs": 10}
+	]
+}

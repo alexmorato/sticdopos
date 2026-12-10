@@ -1,0 +1,26 @@
+{
+	"name": "T10-MADAMES-03. Generalitat i marc institucional",
+	"description": "Repàs de la definició, el territori, les relacions i l'analogia de l'article cent cinquanta-dos punt un de la Constitució.",
+	"language": "ca",
+	"answer_language": "ca",
+	"settings": {
+		"default_answer_time_seconds": 8,
+		"secs_with_tick": 4,
+		"time_between_questions_seconds": 1,
+		"aleatorio": true,
+		"intro_phrase": "Comencem les preguntes.",
+		"question_prefix": "Pregunta."
+	},
+	"questions": [
+		{"que": "Com defineix l'Estatut la Generalitat?", "ans": "Com el sistema institucional en què s'organitza políticament l'autogovern de Catalunya.", "secs": 10},
+		{"que": "La Generalitat és només el Govern?", "ans": "No. El Govern n'és una part, juntament amb el Parlament, la Presidència i altres institucions.", "secs": 8},
+		{"que": "D'on emanen els poders de la Generalitat?", "ans": "Del poble de Catalunya.", "secs": 5},
+		{"que": "Quins ens integren l'organització territorial de la Generalitat en la formulació estatutària?", "ans": "Els municipis, les vegueries, les comarques i altres ens locals, sense perjudici de l'autonomia local.", "secs": 10},
+		{"que": "Les províncies formen part de l'enumeració estatutària del sistema territorial de la Generalitat?", "ans": "No en la formulació institucional del precepte, però això no elimina la divisió provincial ni els seus efectes constitucionals.", "secs": 10},
+		{"que": "Quins quatre principis articulen les relacions amb l'Estat?", "ans": "Lleialtat institucional mútua, autonomia, bilateralitat i multilateralitat.", "secs": 10},
+		{"que": "Quina relació és incorrecta: autonomia i unilateralitat o autonomia i bilateralitat?", "ans": "Autonomia i unilateralitat és incorrecta; cal parlar de bilateralitat.", "secs": 8},
+		{"que": "Quins òrgans descriu l'article cent cinquanta-dos punt un de la Constitució?", "ans": "Una assemblea legislativa, un consell de govern i un president elegit per l'assemblea i responsable davant d'ella.", "secs": 10},
+		{"que": "Quin paper té l'article cent cinquanta-dos punt un en l'organització catalana?", "ans": "Explica el model institucional bàsic, sense confondre funcions ni substituir la regulació estatutària.", "secs": 10},
+		{"que": "Amb qui promou Catalunya comunicació i cooperació segons l'article dotze?", "ans": "Amb territoris que mantenen vincles històrics, lingüístics i culturals, pertanyin o no a l'Estat.", "secs": 10}
+	]
+}

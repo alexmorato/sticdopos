@@ -183,6 +183,103 @@
       transform: translateY(-1px);
     }
 
+    .btn-pausar-md {
+      width: 100%;
+      padding: 12px;
+      background: #e63946;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      transition: all 0.2s;
+    }
+
+    .btn-pausar-md:hover {
+      background: #ff5566;
+      transform: translateY(-1px);
+    }
+
+    .btn-marcar-estudi {
+      width: 100%;
+      padding: 12px;
+      background: #f5e7bf;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #5e4717;
+      transition: all 0.2s;
+    }
+
+    .btn-marcar-estudi:hover {
+      background: #f0db9c;
+      transform: translateY(-1px);
+    }
+
+    /* Indicador de continuar */
+    .continue-indicator-md {
+      background: #e63946;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(230, 57, 70, 0.4);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .continue-indicator-md::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 10px solid #e63946;
+    }
+
+    .continue-indicator-md .fecha {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .study-mark-indicator {
+      background: #fff6d9;
+      color: #4a3a12;
+      padding: 12px 24px;
+      border-radius: 8px;
+      border: 1px solid #d4bc77;
+      border-left: 6px solid #e1b83f;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(219, 188, 97, 0.35);
+      z-index: 99;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      width: fit-content;
+      margin: 0 auto 20px;
+    }
+
+    .study-mark-indicator .fecha {
+      font-size: 0.8rem;
+      font-weight: 600;
+      opacity: 0.85;
+      color: #6d5820;
+    }
+
     .menu-separator {
       height: 1px;
       background: #27304a;
@@ -230,6 +327,7 @@
     }
 
     #content {
+      position: relative;
       max-width: 900px;
       margin: 0 auto;
       line-height: 1.7;
@@ -325,6 +423,76 @@
     #content blockquote p:last-child {
       margin-bottom: 0;
     }
+
+    .markdown-alert {
+      margin: 1.5em 0;
+      padding: 14px 18px;
+      border: 1px solid #27304a;
+      border-left-width: 5px;
+      border-radius: 10px;
+      background: #141a2a;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    .markdown-alert-title {
+      margin-bottom: 0.7em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      font-size: 0.9em;
+    }
+
+    .markdown-alert p:last-child,
+    .markdown-alert ul:last-child,
+    .markdown-alert ol:last-child,
+    .markdown-alert pre:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-alert-note {
+      border-left-color: #4cb3ff;
+      background: #111d31;
+    }
+
+    .markdown-alert-note .markdown-alert-title {
+      color: #7bc7ff;
+    }
+
+    .markdown-alert-tip {
+      border-left-color: #2aebad;
+      background: #10241f;
+    }
+
+    .markdown-alert-tip .markdown-alert-title {
+      color: #6ae0a7;
+    }
+
+    .markdown-alert-important {
+      border-left-color: #b68cff;
+      background: #1a1630;
+    }
+
+    .markdown-alert-important .markdown-alert-title {
+      color: #d0b3ff;
+    }
+
+    .markdown-alert-warning {
+      border-left-color: #f2b84b;
+      background: #2c2110;
+    }
+
+    .markdown-alert-warning .markdown-alert-title {
+      color: #ffd37a;
+    }
+
+    .markdown-alert-caution {
+      border-left-color: #ff6b81;
+      background: #2d1419;
+    }
+
+    .markdown-alert-caution .markdown-alert-title {
+      color: #ff9eac;
+    }
     
     #content table {
       border-collapse: collapse;
@@ -371,6 +539,20 @@
       margin: 1em 0;
     }
 
+    .embedded-image-warning {
+      margin: 1em 0;
+      padding: 14px 16px;
+      border: 1px solid #5a3940;
+      border-left: 5px solid #ff6b81;
+      border-radius: 10px;
+      background: #241218;
+      color: #ffd6dc;
+    }
+
+    .embedded-image-warning strong {
+      color: #ff9eac;
+    }
+
     #content hr {
       border: none;
       border-top: 2px solid #27304a;
@@ -386,13 +568,15 @@
       padding: 20px;
       border-radius: 8px;
       border: 1px solid #27304a;
-      background: #141a2a;
+      background: #f3f6fb;
       display: flex;
       justify-content: center;
       min-height: 200px;
     }
 
     .mermaid svg {
+      background: #ffffff;
+      border-radius: 6px;
       max-width: 100% !important;
       height: auto !important;
       min-width: 400px;
@@ -529,6 +713,9 @@
     <button class="btn-tornar" id="tornarBtn">
       ⬅️ Tornar
     </button>
+    <button class="btn-tornar" id="menuHomeBtn">
+      👨‍💻 Menú
+    </button>
     <div class="menu-separator"></div>
     <div class="font-size-controls">
       <button class="btn-font" id="btnFontDecrease">A-</button>
@@ -536,6 +723,12 @@
     </div>
     <button class="btn-tornar" id="btnToggleToc">
       📑 Índex
+    </button>
+    <button class="btn-marcar-estudi" id="marcarEstudiBtn">
+      🟡 Marcar estudi actual
+    </button>
+    <button class="btn-pausar-md" id="pausarMdBtn">
+      ⏸️ Pausar apuntes
     </button>
   </div>
 
@@ -553,6 +746,8 @@
     </div>
   </div>
 
+  <script src="assets/js/toast.js"></script>
+  <script src="assets/js/localstorage-utils.js"></script>
   <script>
     // 1) Configura Mermaid (NO auto-start; lo hacemos tras insertar el HTML)
     mermaid.initialize({
@@ -569,7 +764,7 @@
     });
 
     // Variables globales
-    let tocVisible = true;
+    let tocVisible = window.innerWidth > 768; // Oculto por defecto en móvil
     let currentFontSize = 16;
     const minFontSize = 10;
     const maxFontSize = 30;
@@ -583,9 +778,54 @@
     const menuCloseBtn = document.getElementById('menuCloseBtn');
     const fullscreenBtn = document.getElementById('fullscreenBtn');
     const tornarBtn = document.getElementById('tornarBtn');
+    const menuHomeBtn = document.getElementById('menuHomeBtn');
     const btnToggleToc = document.getElementById('btnToggleToc');
     const btnFontIncrease = document.getElementById('btnFontIncrease');
     const btnFontDecrease = document.getElementById('btnFontDecrease');
+    const marcarEstudiBtn = document.getElementById('marcarEstudiBtn');
+    const pausarMdBtn = document.getElementById('pausarMdBtn');
+
+    // Aplicar estado inicial del TOC según tamaño de pantalla
+    if (!tocVisible) {
+      tocPanel.classList.add('hidden');
+      mainPanel.classList.add('full-width');
+    }
+
+    const PAUSABLE_SELECTOR = 'h1, h2, h3, h4, h5, h6, p, ul, ol, li, blockquote, pre';
+    const STUDY_MARK_KEY = (typeof LS_KEYS !== 'undefined' && LS_KEYS.MD_ESTUDI_ACTUAL)
+      ? LS_KEYS.MD_ESTUDI_ACTUAL
+      : 'MD_ESTUDI_ACTUAL';
+
+    // Verificar si hay datos de continuar MD
+    const continueMd = localStorage.getItem(LS_KEYS.MD_CONTINUE);
+    let headerIdInicio = null;
+    let fechaPausadoMd = null;
+    let continueDataMd = null;
+    let studyMarkDataMd = null;
+    if (continueMd === 'true') {
+      const datosGuardados = localStorage.getItem(LS_KEYS.MD_PAUSADO);
+      if (datosGuardados) {
+        try {
+          const datos = JSON.parse(datosGuardados);
+          continueDataMd = datos;
+          headerIdInicio = datos.headerId || null;
+          fechaPausadoMd = datos.fechaPausado || null;
+        } catch (err) {
+          console.warn('No se pudo parsear MD_PAUSADO:', err);
+        }
+      }
+      // Limpiar flag de continuar
+      localStorage.removeItem(LS_KEYS.MD_CONTINUE);
+    }
+
+    const datosMarcaGuardados = localStorage.getItem(STUDY_MARK_KEY);
+    if (datosMarcaGuardados) {
+      try {
+        studyMarkDataMd = JSON.parse(datosMarcaGuardados);
+      } catch (err) {
+        console.warn('No se pudo parsear MD_ESTUDI_ACTUAL:', err);
+      }
+    }
 
     // Obtener parámetro de la URL
     function getUrlParameter(name) {
@@ -593,13 +833,225 @@
       return urlParams.get(name);
     }
 
+    function getAlertTitle(type) {
+      const titles = {
+        note: 'Nota',
+        tip: 'Consell',
+        important: 'Important',
+        warning: 'Avís',
+        caution: 'Precaució'
+      };
+
+      return titles[type] || type.charAt(0).toUpperCase() + type.slice(1);
+    }
+
+    function renderAlertHtml(type, title, bodyLines) {
+      const normalizedType = type.toLowerCase();
+      const innerMarkdown = bodyLines.join('\n').trim();
+      const innerHtml = innerMarkdown
+        ? marked.parse(transformGitHubAlerts(innerMarkdown)).trim()
+        : '';
+
+      return [
+        `<div class="markdown-alert markdown-alert-${normalizedType}">`,
+        `<p class="markdown-alert-title">${title}</p>`,
+        innerHtml,
+        '</div>'
+      ].join('\n');
+    }
+
+    function collectQuotedBodyLines(lines, startIndex) {
+      const bodyLines = [];
+      let index = startIndex;
+
+      while (index < lines.length) {
+        const line = lines[index];
+
+        if (/^>\s?(.*)$/.test(line)) {
+          bodyLines.push(line.replace(/^>\s?/, ''));
+          index += 1;
+          continue;
+        }
+
+        if (line.trim() === '') {
+          bodyLines.push('');
+          index += 1;
+          continue;
+        }
+
+        break;
+      }
+
+      return { bodyLines, nextIndex: index };
+    }
+
+    function transformGitHubAlerts(mdText) {
+      const lines = mdText.split(/\r?\n/);
+      const output = [];
+
+      for (let index = 0; index < lines.length; index += 1) {
+        const alertMatch = lines[index].match(/^>\s*\[!([A-Z]+)\](?:\s+(.*))?\s*$/i);
+
+        if (alertMatch) {
+          const type = alertMatch[1].toLowerCase();
+          const title = (alertMatch[2] || '').trim() || getAlertTitle(type);
+          const { bodyLines, nextIndex } = collectQuotedBodyLines(lines, index + 1);
+
+          output.push(renderAlertHtml(type, title, bodyLines));
+          index = nextIndex - 1;
+          continue;
+        }
+
+        if (/^>\s?(.*)$/.test(lines[index])) {
+          const { bodyLines, nextIndex } = collectQuotedBodyLines(lines, index);
+
+          output.push(renderAlertHtml('note', getAlertTitle('note'), bodyLines));
+          index = nextIndex - 1;
+          continue;
+        }
+
+        output.push(lines[index]);
+      }
+
+      return output.join('\n');
+    }
+
+    function getEmbeddedImageMimeType(src) {
+      const match = src.match(/^data:([^;,]+)[;,]/i);
+      return match ? match[1].toLowerCase() : null;
+    }
+
+    function isRenderableEmbeddedImage(mimeType) {
+      return [
+        'image/png',
+        'image/jpeg',
+        'image/jpg',
+        'image/gif',
+        'image/webp',
+        'image/avif',
+        'image/svg+xml',
+        'image/bmp'
+      ].includes(mimeType);
+    }
+
+    function replaceUnsupportedEmbeddedImages(container) {
+      const images = container.querySelectorAll('img[src^="data:image/"]');
+
+      images.forEach(img => {
+        const mimeType = getEmbeddedImageMimeType(img.getAttribute('src') || '');
+
+        if (!mimeType || isRenderableEmbeddedImage(mimeType)) {
+          return;
+        }
+
+        const warning = document.createElement('div');
+        warning.className = 'embedded-image-warning';
+        warning.innerHTML = `
+          <strong>Imatge incrustada no compatible</strong><br>
+          El visor accepta imatges base64, però aquest format no el pot renderitzar el navegador: <code>${mimeType}</code>.<br>
+          Converteix-la a <code>image/png</code>, <code>image/jpeg</code>, <code>image/webp</code> o <code>image/svg+xml</code>.
+        `.trim();
+
+        img.replaceWith(warning);
+      });
+    }
+
+    function parseImageAttributeBlock(text) {
+      const match = String(text || '').trim().match(/^\{:\s*([^}]+)\s*\}$/);
+      if (!match) {
+        return null;
+      }
+
+      const attrs = {};
+      const attrRegex = /([\w-]+)\s*=\s*"([^"]*)"/g;
+      let attrMatch;
+
+      while ((attrMatch = attrRegex.exec(match[1])) !== null) {
+        attrs[attrMatch[1].toLowerCase()] = attrMatch[2].trim();
+      }
+
+      return Object.keys(attrs).length ? attrs : null;
+    }
+
+    function applyImageSizeAttrs(img, attrs) {
+      if (!img || !attrs) {
+        return;
+      }
+
+      const widthValue = attrs.width;
+      const heightValue = attrs.height;
+
+      if (widthValue) {
+        img.style.width = widthValue;
+        img.removeAttribute('width');
+      }
+
+      if (heightValue) {
+        img.style.height = heightValue;
+        img.removeAttribute('height');
+      }
+    }
+
+    function applyMarkdownImageAttributes(container) {
+      // Caso 1: ![...](...){: width="..."}
+      const inlineCandidates = Array.from(container.querySelectorAll('p'));
+      inlineCandidates.forEach((p) => {
+        const img = p.querySelector('img');
+        if (!img) {
+          return;
+        }
+
+        const attrs = parseImageAttributeBlock(p.textContent);
+        if (!attrs) {
+          return;
+        }
+
+        applyImageSizeAttrs(img, attrs);
+
+        // Si el párrafo solo contenía la imagen y el bloque de atributos, limpiamos el texto residual.
+        if (p.childElementCount === 1 && p.firstElementChild === img) {
+          p.textContent = '';
+          p.appendChild(img);
+        }
+      });
+
+      // Caso 2: ![...](...) en una línea y {: width="..."} en la siguiente.
+      const attrParagraphs = Array.from(container.querySelectorAll('p'));
+      attrParagraphs.forEach((p) => {
+        if (p.querySelector('*')) {
+          return;
+        }
+
+        const attrs = parseImageAttributeBlock(p.textContent);
+        if (!attrs) {
+          return;
+        }
+
+        let previous = p.previousElementSibling;
+        while (previous && previous.tagName === 'BR') {
+          previous = previous.previousElementSibling;
+        }
+
+        const prevImg = previous ? previous.querySelector('img') : null;
+        if (!prevImg) {
+          return;
+        }
+
+        applyImageSizeAttrs(prevImg, attrs);
+        p.remove();
+      });
+    }
+
     function mdToHtmlWithMermaid(mdText) {
       // Render básico a HTML
-      const html = marked.parse(mdText);
+      const html = marked.parse(transformGitHubAlerts(mdText));
 
       // Inyecta en el DOM primero
       const container = document.getElementById("content");
       container.innerHTML = html;
+
+      applyMarkdownImageAttributes(container);
+      replaceUnsupportedEmbeddedImages(container);
 
       // Busca bloques de código "mermaid" y reemplázalos por <div class="mermaid">...</div>
       const codeBlocks = container.querySelectorAll('pre > code.language-mermaid, pre > code.lang-mermaid, pre > code[class*="mermaid"]');
@@ -691,6 +1143,188 @@
       }
     }
 
+    function normalizeResumeText(text) {
+      return String(text || '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toLowerCase()
+        .slice(0, 240);
+    }
+
+    function getElementFingerprint(element) {
+      return normalizeResumeText(element?.textContent || '');
+    }
+
+    function getPausableTargetElement(target) {
+      if (!(target instanceof Element)) {
+        return null;
+      }
+      return target.closest(PAUSABLE_SELECTOR);
+    }
+
+    function getClosestHeaderForElement(element) {
+      if (!element) {
+        return null;
+      }
+
+      if (/^H[1-6]$/.test(element.tagName)) {
+        return element;
+      }
+
+      const allHeaders = Array.from(contentDiv.querySelectorAll('h1, h2, h3, h4, h5, h6'));
+      let closestHeader = null;
+
+      allHeaders.forEach((header) => {
+        if (header === element) {
+          closestHeader = header;
+          return;
+        }
+
+        if (header.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING) {
+          closestHeader = header;
+        }
+      });
+
+      return closestHeader;
+    }
+
+    function getSectionPausableElements(headerElement) {
+      const allPausable = Array.from(contentDiv.querySelectorAll(PAUSABLE_SELECTOR));
+      if (!headerElement) {
+        return allPausable;
+      }
+
+      const allHeaders = Array.from(contentDiv.querySelectorAll('h1, h2, h3, h4, h5, h6'));
+      const headerIndex = allHeaders.indexOf(headerElement);
+      const nextHeader = headerIndex >= 0 ? allHeaders[headerIndex + 1] : null;
+
+      return allPausable.filter((el) => {
+        const isAfterHeader = el === headerElement || Boolean(headerElement.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
+        if (!isAfterHeader) {
+          return false;
+        }
+
+        if (!nextHeader) {
+          return true;
+        }
+
+        return el !== nextHeader && Boolean(el.compareDocumentPosition(nextHeader) & Node.DOCUMENT_POSITION_FOLLOWING);
+      });
+    }
+
+    function buildSimpleCssPath(element) {
+      if (!(element instanceof Element)) {
+        return null;
+      }
+
+      const segments = [];
+      let node = element;
+
+      while (node && node !== contentDiv) {
+        let segment = node.tagName.toLowerCase();
+
+        if (node.id) {
+          segment += `#${node.id.replace(/[^a-zA-Z0-9_-]/g, '')}`;
+          segments.unshift(segment);
+          break;
+        }
+
+        let position = 1;
+        let sibling = node.previousElementSibling;
+        while (sibling) {
+          if (sibling.tagName === node.tagName) {
+            position += 1;
+          }
+          sibling = sibling.previousElementSibling;
+        }
+
+        segment += `:nth-of-type(${position})`;
+        segments.unshift(segment);
+        node = node.parentElement;
+      }
+
+      return segments.join(' > ');
+    }
+
+    function findContinueTargetElement(datos) {
+      if (!datos) {
+        return null;
+      }
+
+      const header = datos.headerId ? document.getElementById(datos.headerId) : null;
+      const expectedTag = String(datos.targetTag || '').toUpperCase();
+      const expectedFingerprint = normalizeResumeText(datos.textFingerprint || '');
+
+      if (Number.isInteger(datos.sectionIndex) && datos.sectionIndex >= 0) {
+        const sectionElements = getSectionPausableElements(header);
+        const candidate = sectionElements[datos.sectionIndex];
+        if (candidate) {
+          const tagOk = !expectedTag || candidate.tagName === expectedTag;
+          const textOk = !expectedFingerprint || getElementFingerprint(candidate) === expectedFingerprint;
+          if (tagOk && textOk) {
+            return candidate;
+          }
+        }
+      }
+
+      if (datos.cssPathSimple) {
+        try {
+          const byPath = contentDiv.querySelector(datos.cssPathSimple);
+          if (byPath) {
+            return byPath;
+          }
+        } catch (err) {
+          console.warn('cssPathSimple inválido:', err);
+        }
+      }
+
+      if (expectedFingerprint) {
+        const allPausable = Array.from(contentDiv.querySelectorAll(PAUSABLE_SELECTOR));
+        const byFingerprint = allPausable.find((el) => {
+          const tagOk = !expectedTag || el.tagName === expectedTag;
+          return tagOk && getElementFingerprint(el) === expectedFingerprint;
+        });
+
+        if (byFingerprint) {
+          return byFingerprint;
+        }
+      }
+
+      return header;
+    }
+
+    function isSameMarkdownContext(datos, root, fitxer, tema) {
+      if (!datos) {
+        return false;
+      }
+      return datos.root === root && datos.fitxer === fitxer && (datos.tema || null) === (tema || null);
+    }
+
+    function removeStudyMarkIndicator() {
+      const existing = document.getElementById('studyMarkIndicator');
+      if (existing) {
+        existing.remove();
+      }
+    }
+
+    function placeStudyMarkIndicator(targetElement, fechaMarca) {
+      if (!targetElement) {
+        return;
+      }
+
+      removeStudyMarkIndicator();
+
+      const indicator = document.createElement('div');
+      indicator.className = 'study-mark-indicator';
+      indicator.id = 'studyMarkIndicator';
+      indicator.innerHTML = `
+        <span>🟡 Marca d'estudi actual</span>
+        <span class="fecha">${fechaMarca ? new Date(fechaMarca).toLocaleDateString('ca-ES', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : ''}</span>
+      `;
+
+      targetElement.parentNode.insertBefore(indicator, targetElement);
+    }
+
     // Seguimiento activo del TOC
     function setupTocActiveTracking() {
       const headers = document.querySelectorAll('#content h1, #content h2, #content h3, #content h4, #content h5, #content h6');
@@ -736,8 +1370,11 @@
       const fileName = fitxer.replace(/\.[^/.]+$/, '');
       infoLabel.textContent = fileName;
 
-      // Construir ruta: root/tema/fitxer
-      let markdownUrl = tema ? `/${root}/${tema}/${fitxer}` : `/${root}/${fitxer}`;
+      // Construir ruta: root/tema/fitxer. El fitxer pot incloure subcarpetes.
+      const relativeFitxer = fitxer.replace(/^\/+/, '');
+      const markdownUrl = tema
+        ? `${root}/${tema}/${relativeFitxer}`
+        : `${root}/${relativeFitxer}`;
 
       try {
         const resp = await fetch(markdownUrl);
@@ -745,6 +1382,43 @@
         
         const text = await resp.text();
         mdToHtmlWithMermaid(text);
+
+        // Si hay datos de continuar, hacer scroll y mostrar indicador
+        if (continueDataMd || headerIdInicio) {
+          setTimeout(() => {
+            const fallbackData = continueDataMd || { headerId: headerIdInicio };
+            const targetElement = findContinueTargetElement(fallbackData);
+            
+            if (targetElement) {
+              // Crear indicador de continuar
+              const indicator = document.createElement('div');
+              indicator.className = 'continue-indicator-md';
+              indicator.id = 'continueIndicator';
+              indicator.innerHTML = `
+                <span>▼ Continuar apunts</span>
+                <span class="fecha">${fechaPausadoMd ? new Date(fechaPausadoMd).toLocaleDateString('ca-ES', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : ''}</span>
+              `;
+              indicator.style.marginBottom = '20px';
+              
+              // Insertar antes del elemento destino
+              targetElement.parentNode.insertBefore(indicator, targetElement);
+              
+              // Hacer scroll al indicador
+              setTimeout(() => {
+                indicator.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }, 100);
+            }
+          }, 500);
+        }
+
+        if (isSameMarkdownContext(studyMarkDataMd, root, fitxer, tema)) {
+          const targetMarkElement = findContinueTargetElement(studyMarkDataMd);
+          if (targetMarkElement) {
+            placeStudyMarkIndicator(targetMarkElement, studyMarkDataMd.fechaMarca);
+          }
+        } else {
+          removeStudyMarkIndicator();
+        }
       } catch (e) {
         document.getElementById("content").innerHTML = `
           <blockquote>
@@ -802,6 +1476,11 @@
       tiraPaAtras();
     });
 
+    // Botón menú (home)
+    menuHomeBtn.addEventListener('click', () => {
+      window.location.href = 'index.html';
+    });
+
     // Capturar tecla Backspace para volver atrás
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Backspace') {
@@ -848,6 +1527,111 @@
       if (currentFontSize > minFontSize) {
         currentFontSize -= 2;
         contentDiv.style.fontSize = `${currentFontSize}px`;
+      }
+    });
+
+    // Modo selección para pausar apuntes
+    let modoSeleccionPausa = false;
+    let modoSeleccionMarca = false;
+
+    // Botón marcar estudi actual
+    marcarEstudiBtn.addEventListener('click', () => {
+      menuPanel.classList.remove('visible');
+
+      // Activar solo modo marca
+      modoSeleccionPausa = false;
+      modoSeleccionMarca = true;
+      contentDiv.style.cursor = 'crosshair';
+
+      if (window.toast && toast.showToast) {
+        toast.showToast('👆 Toca el punt on vols posar la marca d\'estudi actual', 5000);
+      } else {
+        alert('Toca el punt on vols posar la marca d\'estudi actual');
+      }
+    });
+
+    // Botón pausar apuntes MD
+    pausarMdBtn.addEventListener('click', () => {
+      menuPanel.classList.remove('visible');
+      
+      // Activar modo selección
+      modoSeleccionMarca = false;
+      modoSeleccionPausa = true;
+      contentDiv.style.cursor = 'crosshair';
+      
+      // Mostrar toast informativo
+      if (window.toast && toast.showToast) {
+        toast.showToast('👆 Toca el títol o text on vols continuar la pròxima vegada', 5000);
+      } else {
+        alert('Toca el títol o text on vols continuar la pròxima vegada');
+      }
+    });
+
+    // Listener para capturar clic en modo selección
+    contentDiv.addEventListener('click', (e) => {
+      if (!modoSeleccionPausa && !modoSeleccionMarca) return;
+      const isPauseMode = modoSeleccionPausa;
+      
+      e.preventDefault();
+      e.stopPropagation();
+      
+      // Desactivar modo selección
+      modoSeleccionPausa = false;
+      modoSeleccionMarca = false;
+      contentDiv.style.cursor = '';
+      
+      const targetElement = getPausableTargetElement(e.target);
+      const headerElement = getClosestHeaderForElement(targetElement);
+      const headerId = headerElement ? headerElement.id : null;
+      const sectionElements = getSectionPausableElements(headerElement);
+      const sectionIndex = targetElement ? sectionElements.indexOf(targetElement) : -1;
+      const textFingerprint = targetElement ? getElementFingerprint(targetElement) : '';
+      const cssPathSimple = targetElement ? buildSimpleCssPath(targetElement) : null;
+      const targetTag = targetElement ? targetElement.tagName.toLowerCase() : null;
+      
+      // Guardar datos en localStorage
+      const root = getUrlParameter('root') || 'apunts_new';
+      const fitxer = getUrlParameter('fitxer');
+      const tema = getUrlParameter('tema');
+      
+      const datosMd = {
+        root: root,
+        fitxer: fitxer,
+        tema: tema,
+        headerId: headerId,
+        targetTag: targetTag,
+        sectionIndex: sectionIndex,
+        textFingerprint: textFingerprint,
+        cssPathSimple: cssPathSimple,
+        schemaVersion: 2,
+        fileName: fitxer ? fitxer.replace(/\.[^/.]+$/, '') : 'Apuntes',
+        fechaPausado: new Date().toISOString(),
+        urlCompleta: window.location.href
+      };
+      const targetText = targetElement
+        ? (targetElement.textContent || '').replace(/\s+/g, ' ').trim().substring(0, 45)
+        : 'inici';
+
+      if (isPauseMode) {
+        localStorage.setItem(LS_KEYS.MD_PAUSADO, JSON.stringify(datosMd));
+
+        // Mostrar confirmación y redirigir
+        alert(`Apuntes pausats a: "${targetText}..."\nPots continuar des del menú principal.`);
+        window.location.href = 'index.html?highlight=apuntes';
+        return;
+      }
+
+      const datosMarca = {
+        ...datosMd,
+        fechaMarca: new Date().toISOString()
+      };
+      localStorage.setItem(STUDY_MARK_KEY, JSON.stringify(datosMarca));
+      placeStudyMarkIndicator(targetElement || document.getElementById(headerId), datosMarca.fechaMarca);
+
+      if (window.toast && toast.showToast) {
+        toast.showToast(`🟡 Marca d'estudi guardada: ${targetText}...`, 3200);
+      } else {
+        alert(`Marca d'estudi guardada a: "${targetText}..."`);
       }
     });
 

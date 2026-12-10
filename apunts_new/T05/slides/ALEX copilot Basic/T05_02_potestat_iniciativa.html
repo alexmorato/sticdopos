@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potestat i iniciativa legislativa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+  :root {
+    --paper: #F6F3EC; --card: #ECE6DA; --line: #D6CCBA;
+    --ink: #1B2A3A; --ink-2: #33404D; --muted: #5E6670;
+    --accent: #B8432F; --accent-dark: #8E3322; --accent-soft: #E58A6F; --cool: #C9D3DD;
+    --serif: "EB Garamond", Georgia, serif; --sans: "Public Sans", Arial, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #111; }
+  body { font-family: var(--sans); color: var(--ink-2); }
+  .deck { position: fixed; inset: 0; display: grid; place-items: center; }
+  .slide {
+    position: absolute; width: 1920px; height: 1080px; background: var(--paper);
+    overflow: hidden; padding: 110px 128px 145px; display: flex; flex-direction: column; gap: 34px;
+    transform-origin: center center; opacity: 0; pointer-events: none; transition: opacity .35s ease;
+  }
+  .slide.active { opacity: 1; pointer-events: auto; }
+  .slide.dark { background: var(--ink); color: var(--cool); }
+  .eyebrow { font-size: 23px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); }
+  .dark .eyebrow { color: var(--accent-soft); }
+  h1, h2 { font-family: var(--serif); color: var(--ink); font-weight: 500; line-height: 1.05; }
+  h1 { font-size: 94px; max-width: 1520px; } h2 { font-size: 58px; max-width: 1580px; }
+  .dark h1, .dark h2 { color: #fff; }
+  h3 { font-family: var(--serif); color: var(--ink); font-size: 36px; line-height: 1.08; font-weight: 600; }
+  p, li, td, th { font-size: 27px; line-height: 1.38; }
+  .subtitle { font-family: var(--serif); font-size: 43px; color: var(--ink-2); max-width: 1450px; }
+  .small { font-size: 23px; color: var(--muted); }
+  strong, .em { color: var(--accent-dark); font-weight: 700; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; flex: 1; min-height: 0; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 24px; flex: 1; min-height: 0; }
+  .card { background: var(--card); border-radius: 6px; padding: 27px 32px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .card h3 { margin-bottom: 2px; }
+  .card p { font-size: 25px; }
+  .trap { border-left: 7px solid var(--accent); background: #fff; padding: 20px 28px; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: baseline; }
+  .trap strong { font-size: 25px; }
+  .trap p { font-size: 24px; }
+  .list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .list li { padding-left: 27px; position: relative; font-size: 24px; }
+  .list li::before { content: ""; position: absolute; left: 0; top: .58em; width: 11px; height: 11px; background: var(--accent); }
+  .steps { counter-reset: s; display: flex; flex-direction: column; gap: 15px; }
+  .steps li { list-style: none; counter-increment: s; display: grid; grid-template-columns: 52px 1fr; gap: 19px; align-items: center; }
+  .steps li::before { content: counter(s); width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: #fff; font: 600 25px/52px var(--sans); text-align: center; }
+  .steps p { font-size: 25px; }
+  .figure-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+  .figure { font-family: var(--serif); font-size: 74px; color: var(--accent); line-height: .95; font-weight: 600; }
+  .figure-box p { font-size: 22px; color: var(--muted); max-width: 520px; }
+  .big-line { font-family: var(--serif); font-size: 38px; line-height: 1.15; color: var(--ink); padding-top: 6px; border-top: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; min-width: 0; }
+  th { background: var(--ink); color: #fff; text-align: left; padding: 13px 17px; font-size: 23px; }
+  td { padding: 11px 17px; border-bottom: 1px solid var(--line); font-size: 23px; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--card); }
+  .qa { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 30px; flex: 1; align-content: start; }
+  .qa .item { background: #fff; border-left: 5px solid var(--accent); padding: 20px 24px; }
+  .qa .q { font-size: 25px; font-weight: 600; color: var(--ink); }
+  .qa .a { font-size: 22px; color: var(--accent-dark); margin-top: 8px; }
+  .traps { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 26px; flex: 1; }
+  .traps .card { padding: 20px 24px; }
+  .traps .card p:first-child { color: var(--ink); font-size: 23px; }
+  .traps .card .small { font-size: 21px; }
+  .sources { max-width: 1450px; }
+  .sources li { font-size: 24px; margin-bottom: 14px; padding-left: 30px; }
+  .cover { justify-content: center; gap: 30px; }
+  .cover .rule { width: 190px; height: 7px; background: var(--accent); }
+  .footer { position: absolute; left: 128px; right: 128px; bottom: 48px; display: flex; justify-content: space-between; font-size: 20px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+  .dark .footer { color: var(--cool); border-color: #4b5965; }
+  [data-step] { transition: opacity .28s ease, transform .28s ease; }
+  [data-step].hidden { opacity: 0; transform: translateY(14px); }
+  .notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 34vh; overflow: auto; background: rgba(27,42,58,.97); color: #fff; padding: 16px 24px; font-size: 16px; line-height: 1.5; display: none; z-index: 10; }
+  .notes.visible { display: block; }
+  .dark .card { background: #263948; }
+  .dark .card h3, .dark .big-line { color: #fff; }
+  .dark strong, .dark .figure { color: var(--accent-soft); }
+  .dark .small, .dark .figure-box p { color: var(--cool); }
+  @media print {
+    @page { size: 1920px 1080px; margin: 0; }
+    html, body { overflow: visible; background: none; }
+    .deck { position: static; display: block; }
+    .slide { position: relative; opacity: 1 !important; transform: none !important; page-break-after: always; break-after: page; }
+    [data-step].hidden { opacity: 1; transform: none; }
+    .notes { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="deck" id="deck"><section class="slide cover" aria-roledescription="slide" data-notes="Objectiu: identificar fonts, òrgans, rangs i procediments del Tema 5.">
+    <div class="eyebrow">Temari comú A1 · Ajuntament de Barcelona · Tema 5 · 02</div>
+    <div class="rule"></div><h1>Potestat i iniciativa legislativa</h1><p class="subtitle">Procediment estatal · termes, majories i òrgans clau</p>
+    <p class="small">CE · LO 3/1984 · Codi civil · Sessió d'estudi, desembre de 2026</p>
+  </section>
+<section class="slide" aria-roledescription="slide" data-notes="Presenta la base jurídica abans de desenvolupar els conceptes.">
+    <div class="eyebrow">Procediment legislatiu · Tema 5</div><h2>Marc normatiu de la sessió</h2>
+    <div class="cards"><article class="card"><h3>Art. 66 CE</h3><p>Les Corts Generals exerceixen la potestat legislativa de l’Estat.</p></article><article class="card"><h3>Arts. 87–89 CE</h3><p>Titulars i formes de la iniciativa legislativa estatal.</p></article><article class="card"><h3>Arts. 90–91 CE</h3><p>Tramitació al Congrés i Senat, sanció, promulgació i ordre de publicació.</p></article><article class="card"><h3>LO 3/1984</h3><p>Iniciativa legislativa popular: requisits, exclusions i terminis.</p></article></div>
+    <div class="footer"><span>Tema 5 · Potestat i iniciativa</span><span class="page"></span></div>
+  </section>
+<section class="slide" aria-roledescription="slide" data-notes="Diferencia amb la iniciativa abans d’entrar al procediment.">
+      <div class="eyebrow">Titularitat · art. 66.2 CE</div><h2>Qui aprova les lleis de l’Estat?</h2><div class="cols"><article class="card"><h3>Potestat legislativa</h3><p>Les <strong>Corts Generals</strong> exerceixen la potestat legislativa de l’Estat.</p></article><article class="card"><h3>Comunitats autònomes</h3><p>Els parlaments autonòmics aproven les seves lleis dins de les competències respectives.</p></article></div><div class="figure-box"><div class="figure">Aprovar</div><p>és exercir la potestat legislativa</p></div><div class="footer"><span>Tema 5 · Potestat i iniciativa</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Només el Govern presenta projectes; els altres legitimats presenten proposicions o activen les vies constitucionals.">
+      <div class="eyebrow">Iniciativa · arts. 87–88 CE</div><h2>Qui pot impulsar una llei?</h2><table><thead><tr><th>Subjecte</th><th>Instrument habitual</th></tr></thead><tbody><tr><td>Govern</td><td>Projecte de llei aprovat pel Consell de Ministres</td></tr><tr><td>Congrés i Senat</td><td>Proposició de llei</td></tr><tr><td>Assemblees autonòmiques</td><td>Sol·liciten projecte o presenten proposició al Congrés</td></tr><tr><td>Ciutadania</td><td>Iniciativa legislativa popular</td></tr></tbody></table><div class="footer"><span>Tema 5 · Potestat i iniciativa</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Recorda que l’iniciativa és el primer pas, no la culminació del procés legislatiu.">
+      <div class="eyebrow">Projecte o proposició · art. 88 CE</div><h2>La paraula inicial identifica l’origen</h2><div class="cols"><article class="card"><h3>Projecte de llei</h3><p>Prové del <strong>Govern</strong>. El Consell de Ministres l’aprova i el remet al Congrés amb l’exposició de motius i antecedents.</p></article><article class="card"><h3>Proposició de llei</h3><p>Prové d’altres subjectes legitimats. La cambra ha de decidir-ne la presa en consideració quan sigui procedent.</p></article></div><div class="trap"><strong>Trampa.</strong><p>“Presentar una proposta” no equival sempre a “aprovar una llei”.</p></div><div class="footer"><span>Tema 5 · Potestat i iniciativa</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Les quatre exclusions i els terminis són elements de test especialment recurrents.">
+      <div class="eyebrow">ILP · art. 87.3 CE</div><h2>Cinc-centes mil signatures acreditades</h2><div class="figure-box"><div class="figure">500.000</div><p>signatures acreditades com a mínim</p></div><div class="cards"><article class="card"><h3>Bases</h3><p>Art. 87.3 CE i Llei orgànica 3/1984.</p></article><article class="card"><h3>Exclusions</h3><p>Llei orgànica, tributació, caràcter internacional i prerrogativa de gràcia.</p></article><article class="card"><h3>Termini</h3><p>9 mesos per recollir signatures des de la notificació d’admissió.</p></article><article class="card"><h3>Pròrroga</h3><p>3 mesos més per causa major apreciada per la Mesa del Congrés.</p></article></div><div class="footer"><span>Tema 5 · Potestat i iniciativa</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Aquesta és l’estructura general. Els reglaments de les cambres detallen els tràmits interns.">
+      <div class="eyebrow">Procediment · art. 90 CE</div><h2>El text avança en sis fases</h2><ol class="steps"><li><p>Iniciativa: projecte o proposició de llei.</p></li><li><p>Congrés: debat, esmenes i aprovació.</p></li><li><p>Senat: aprovació, esmenes o veto.</p></li><li><p>Retorn al Congrés si el Senat intervé.</p></li><li><p>Sanció, promulgació i publicació.</p></li><li><p>Entrada en vigor en el termini que estableix la norma.</p></li></ol><div class="footer"><span>Tema 5 · Potestat i iniciativa</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="No detallis tràmits internament variables; conserva el mapa de l’examen.">
+      <div class="eyebrow">Congrés · art. 90 CE</div><h2>Primer examen del text</h2><div class="cols"><article class="card"><h3>Tramitació</h3><ul class="list"><li>Publicació del text</li><li>Termini d’esmenes</li><li>Treball de la comissió</li><li>Debat al Ple</li></ul></article><article class="card"><h3>Decisió</h3><ul class="list"><li>Aprovació del contingut</li><li>Remissió al Senat</li><li>Si és proposició: presa en consideració quan correspon</li></ul></article></div><div class="trap"><strong>Recorda.</strong><p>La primera cambra no és només el punt d’inici i pot acabar decidint després del retorn del Senat.</p></div><div class="footer"><span>Tema 5 · Potestat i iniciativa</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Marca la diferència entre dos mesos i vint dies naturals.">
+      <div class="eyebrow">Senat · art. 90 CE</div><h2>Aprovar, esmenar o vetar</h2><div class="cols"><article class="card"><h3>Termini ordinari</h3><div class="figure-box"><div class="figure">2 mesos</div><p>des de la recepció del text</p></div></article><article class="card"><h3>Procediment urgent</h3><div class="figure-box"><div class="figure">20 dies</div><p>naturals</p></div></article></div><div class="big-line">El Govern o el Congrés poden declarar la urgència. El Senat sempre manté la deliberació, però el seu temps es comprimeix.</div><div class="footer"><span>Tema 5 · Potestat i iniciativa</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="La pregunta pot mesurar què passa “immediatament” i què passa “dos mesos després”.">
+      <div class="eyebrow">Veto · art. 90.2 CE</div><h2>El veto del Senat no és definitiu</h2><ol class="steps"><li><p>El Senat veta el text per <b>majoria absoluta</b>.</p></li><li><p>El Congrés pot ratificar-lo amb <b>majoria absoluta</b> immediatament.</p></li><li><p>Després de 2 mesos, el Congrés pot superar el veto per <b>majoria simple</b>.</p></li></ol><div class="footer"><span>Tema 5 · Potestat i iniciativa</span><span class="page"></span></div>
+    </section>
+<section class="slide dark" aria-roledescription="slide" data-notes="És una de les majories més confoses del procediment ordinari.">
+      <div class="eyebrow">Esmenes · art. 90.2 CE</div><h2>Les esmenes tornen al Congrés</h2><div class="cols"><article class="card"><h3>Decideix</h3><p>El Congrés accepta o rebutja cada esmena del Senat.</p></article><article class="card"><h3>Majoria</h3><div class="figure-box"><div class="figure">Simple</div><p>més vots a favor que en contra</p></div></article></div><div class="trap"><strong>No confonguis.</strong><p>El veto exigeix majoria absoluta al Senat; les esmenes es resolen per majoria simple al Congrés.</p></div><div class="footer"><span>Tema 5 · Potestat i iniciativa</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="La vacatio legis de 20 dies prové de l’art. 2.1 del Codi civil.">
+      <div class="eyebrow">Fase integradora · art. 91 CE</div><h2>Del text aprovat a la publicació</h2><ol class="steps"><li><p><b>Sanció reial</b> dins dels 15 dies.</p></li><li><p><b>Promulgació</b> per atorgar existència formal a la llei.</p></li><li><p><b>Publicació immediata</b> al BOE.</p></li><li><p><b>Entrada en vigor:</b> la data fixada per la llei o 20 dies després si no en preveu cap.</p></li></ol><div class="footer"><span>Tema 5 · Potestat i iniciativa</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Afegeix “20 dies naturals” i “30 dies” en una verificació oral per completar el mapa del tema.">
+      <div class="eyebrow">Xifres clau · procediment</div><h2>Quatre nombres, quatre llocs</h2><div class="cards"><article class="card"><h3>500.000</h3><p>Signatures ILP.</p></article><article class="card"><h3>2 mesos</h3><p>Senat en termini general.</p></article><article class="card"><h3>15 dies</h3><p>Sanció reial.</p></article><article class="card"><h3>20 dies</h3><p>Entrada en vigor supletòria des del BOE.</p></article></div><div class="footer"><span>Tema 5 · Potestat i iniciativa</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Per a preguntes llargues, escriu primer les fases i després afegeix terminis i majories.">
+      <div class="eyebrow">Procés complet · art. 89–91 CE</div><h2>Dissenya la resposta per fases</h2><table><thead><tr><th>Fase</th><th>Òrgan</th><th>Decisió o efecte</th></tr></thead><tbody><tr><td>Iniciativa</td><td>Govern o altres legitimats</td><td>Projecte o proposició</td></tr><tr><td>Congrés</td><td>Comissió i Ple</td><td>Aprovació i eventual resposta al Senat</td></tr><tr><td>Senat</td><td>Cambra</td><td>Aprova, esmena o veta</td></tr><tr><td>Congrés</td><td>Ple</td><td>Decisió definitiva</td></tr><tr><td>Rei / BOE</td><td>Corona i Estat</td><td>Sanció, promulgació i publicació</td></tr></tbody></table><div class="footer"><span>Tema 5 · Potestat i iniciativa</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Llegeix l'afirmació, deixa pensar i només després descobreix la correcció.">
+    <div class="eyebrow">Trampes d’examen · correcció raonada</div><h2>Sis afirmacions que cal tombar</h2>
+    <div class="traps"><article class="card"><p><strong>Fals:</strong> «Qualsevol iniciativa del Govern és ja una llei.»</p><p class="small">És només un projecte que inicia el procediment.</p></article><article class="card"><p><strong>Fals:</strong> «L’ILP no té límits materials.»</p><p class="small">No pot afectar llei orgànica, matèria tributària, internacional o prerrogativa de gràcia.</p></article><article class="card"><p><strong>Fals:</strong> «El Senat decideix definitivament la llei.»</p><p class="small">El Congrés pot superar veto o rebutjar esmenes.</p></article><article class="card"><p><strong>Fals:</strong> «El Senat veta per majoria simple.»</p><p class="small">El veto exigeix majoria absoluta.</p></article><article class="card"><p><strong>Fals:</strong> «La sanció reial dura 20 dies.»</p><p class="small">La sanció és en 15 dies; els 20 dies corresponen a la vacatio legis supletòria.</p></article><article class="card"><p><strong>Fals:</strong> «Les esmenes del Senat s’accepten per majoria absoluta.»</p><p class="small">S’accepten o rebutgen per majoria simple al Congrés.</p></article></div><div class="footer"><span>Tema 5 · Potestat i iniciativa</span><span class="page"></span></div>
+  </section>
+<section class="slide" aria-roledescription="slide" data-notes="Cada clic revela una resposta. Són preguntes de repàs creades a partir del material local, no preguntes d'una convocatòria oficial.">
+      <div class="eyebrow">Test ràpid · Repàs del material T05 (1/2)</div><h2>Respondre abans de clicar</h2>
+      <div class="qa"><article class="item"><p class="q"><b>1.</b> Qui exerceix la potestat legislativa de l’Estat?</p><p class="a" data-step>Les Corts Generals. (art. 66.2 CE)</p></article><article class="item"><p class="q"><b>2.</b> Quin tipus d’iniciativa presenta el Govern?</p><p class="a" data-step>Projecte de llei. (art. 88 CE)</p></article><article class="item"><p class="q"><b>3.</b> Quantes signatures necessita una ILP?</p><p class="a" data-step>Com a mínim 500.000 acreditades. (art. 87.3 CE)</p></article><article class="item"><p class="q"><b>4.</b> Quin termini general té el Senat?</p><p class="a" data-step>Dos mesos des de la recepció del text. (art. 90 CE)</p></article></div><div class="footer"><span>Tema 5 · Potestat i iniciativa</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Cada clic revela una resposta. Són preguntes de repàs creades a partir del material local, no preguntes d'una convocatòria oficial.">
+      <div class="eyebrow">Test ràpid · Repàs del material T05 (2/2)</div><h2>Respondre abans de clicar</h2>
+      <div class="qa"><article class="item"><p class="q"><b>5.</b> Com supera el Congrés immediatament un veto?</p><p class="a" data-step>Per majoria absoluta. (art. 90.2 CE)</p></article><article class="item"><p class="q"><b>6.</b> Quina majoria resol les esmenes del Senat?</p><p class="a" data-step>Majoria simple del Congrés. (art. 90.2 CE)</p></article><article class="item"><p class="q"><b>7.</b> En quin termini sanciona el Rei?</p><p class="a" data-step>En 15 dies. (art. 91 CE)</p></article><article class="item"><p class="q"><b>8.</b> Quina és la vacatio legis supletòria?</p><p class="a" data-step>20 dies des de la publicació completa al BOE. (art. 2.1 Codi civil)</p></article></div><div class="footer"><span>Tema 5 · Potestat i iniciativa</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Repàs final. Demana a l'alumnat que recuperi la paraula associada abans de mostrar-la.">
+    <div class="eyebrow">Síntesi · sis parelles de memòria</div><h2>El Tema 5 en trenta segons</h2>
+    <div class="cards"><article class="card"><h3>Potestat</h3><p>aprovar</p></article><article class="card"><h3>Iniciativa</h3><p>impulsar</p></article><article class="card"><h3>ILP</h3><p>500.000 signatures</p></article><article class="card"><h3>Veto</h3><p>absoluta al Senat; simple al Congrés després de 2 mesos</p></article><article class="card"><h3>Sanció</h3><p>15 dies</p></article><article class="card"><h3>Vacatio</h3><p>20 dies</p></article></div><div class="footer"><span>Tema 5 · Potestat i iniciativa</span><span class="page"></span></div>
+  </section>
+<section class="slide" aria-roledescription="slide" data-notes="Remarca que les cites jurídiques s'han de contrastar amb el text consolidat oficial.">
+    <div class="eyebrow">Fonts · rastre de verificació</div><h2>Fonts utilitzades</h2>
+    <ul class="sources list"><li>Constitució espanyola, BOE-A-1978-31229, arts. 66 i 87–91.</li><li>Llei orgànica 3/1984, BOE-A-1984-7248.</li><li>Codi civil, BOE-A-1889-4763, art. 2.1.</li><li>Material docent T05-Apunts-Xavi.md.</li><li>Preguntes de repàs: T05_02_potestat_iniciativa.ask.json.</li></ul><div class="footer"><span>Tema 5 · Potestat i iniciativa</span><span class="page"></span></div>
+  </section></main>
+<aside class="notes" id="notes" aria-live="polite"></aside>
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const notes = document.getElementById('notes');
+  let current = 0;
+  slides.forEach((slide, i) => {
+    slide.setAttribute('aria-label', 'Diapositiva ' + (i + 1) + ' de ' + slides.length);
+    const page = slide.querySelector('.page');
+    if (page) page.textContent = i + 1;
+    slide.querySelectorAll('[data-step]').forEach(el => el.classList.add('hidden'));
+  });
+  function fit() {
+    const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    slides.forEach(s => { s.style.transform = 'scale(' + scale + ')'; });
+  }
+  function show(index) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    notes.textContent = slides[current].dataset.notes || '';
+    history.replaceState(null, '', '#' + (current + 1));
+  }
+  function next() {
+    const pending = slides[current].querySelector('[data-step].hidden');
+    if (pending) pending.classList.remove('hidden');
+    else if (current < slides.length - 1) show(current + 1);
+  }
+  function prev() {
+    const shown = [...slides[current].querySelectorAll('[data-step]:not(.hidden)')].pop();
+    if (shown) shown.classList.add('hidden');
+    else if (current > 0) show(current - 1);
+  }
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key.toLowerCase() === 'n') notes.classList.toggle('visible');
+  });
+  document.addEventListener('click', e => {
+    if (e.target.closest('a, button, .notes')) return;
+    e.clientX > window.innerWidth / 2 ? next() : prev();
+  });
+  let touchX = null;
+  document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) (dx < 0 ? next : prev)();
+    touchX = null;
+  });
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', () => show(parseInt(location.hash.slice(1), 10) - 1 || 0));
+  fit();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+</body>
+</html>

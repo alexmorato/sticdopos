@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Errors T08 i T10: mapa de repàs</title>
+  <style>
+    :root {
+      --navy: #123b5d;
+      --blue: #176b9a;
+      --violet: #6d4ca3;
+      --orange: #cf642b;
+      --green: #267b62;
+      --yellow: #f1b83b;
+      --red: #b43a3f;
+      --ink: #20303c;
+      --muted: #5f6f79;
+      --paper: #fff;
+      --line: #d9e2e8;
+      --wash: #edf2f5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--wash);
+      color: var(--ink);
+      font: 16px/1.48 Arial, Helvetica, sans-serif;
+    }
+    main {
+      width: min(1100px, calc(100% - 24px));
+      margin: 24px auto;
+      background: var(--paper);
+      border: 2px solid var(--navy);
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(18, 59, 93, .14);
+      overflow: hidden;
+    }
+    header {
+      padding: 30px 32px 24px;
+      text-align: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+    }
+    h1 { margin: 0; font-size: clamp(1.65rem, 4vw, 2.55rem); }
+    header p { margin: 8px 0 0; opacity: .92; }
+    .content { padding: 26px; }
+    section { margin: 0 0 24px; }
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      color: var(--navy);
+      font-size: 1.28rem;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 8px;
+    }
+    h2 span {
+      display: inline-grid;
+      place-items: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--blue);
+      font-size: .86rem;
+    }
+    h3 { margin: 0 0 8px; color: var(--navy); font-size: 1.02rem; }
+    p { margin: 0 0 10px; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .metric {
+      padding: 18px 12px;
+      text-align: center;
+      color: #fff;
+      border-radius: 12px;
+      background: var(--navy);
+    }
+    .metric:nth-child(2) { background: var(--blue); }
+    .metric:nth-child(3) { background: var(--green); }
+    .metric strong { display: block; font-size: 2rem; line-height: 1; }
+    .metric small { display: block; margin-top: 7px; }
+    .bars { display: grid; gap: 11px; margin-top: 18px; }
+    .bar-row { display: grid; grid-template-columns: 190px 1fr 70px; gap: 10px; align-items: center; }
+    .track { height: 15px; overflow: hidden; border-radius: 999px; background: #e3e9ed; }
+    .fill { height: 100%; border-radius: 999px; background: var(--blue); }
+    .fill.green { background: var(--green); }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid.three { grid-template-columns: repeat(3, 1fr); }
+    .card {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--blue);
+      border-radius: 12px;
+      background: #fff;
+    }
+    .card.violet { border-top-color: var(--violet); }
+    .card.orange { border-top-color: var(--orange); }
+    .card.green { border-top-color: var(--green); }
+    .card.red { border-top-color: var(--red); }
+    .card.yellow { border-top-color: var(--yellow); }
+    .pill {
+      display: inline-block;
+      margin: 2px 4px 6px 0;
+      padding: 4px 9px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--navy);
+      font-size: .8rem;
+      font-weight: 700;
+    }
+    .pill.green { background: var(--green); }
+    .pill.orange { background: var(--orange); }
+    .big {
+      margin: 10px 0;
+      color: var(--navy);
+      font-size: 1.08rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .flow {
+      display: grid;
+      grid-template-columns: 1fr 30px 1fr 30px 1fr 30px 1fr;
+      align-items: center;
+      gap: 4px;
+      margin: 14px 0;
+    }
+    .step {
+      min-height: 78px;
+      display: grid;
+      place-items: center;
+      padding: 10px;
+      border: 1px solid #bcd2de;
+      border-radius: 10px;
+      text-align: center;
+      background: #f4f9fc;
+      font-weight: 700;
+    }
+    .arrow { text-align: center; color: var(--blue); font-size: 1.5rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .94rem;
+    }
+    th, td { padding: 10px; border: 1px solid var(--line); vertical-align: top; text-align: left; }
+    th { color: #fff; background: var(--navy); }
+    tr:nth-child(even) td { background: #f6f8fa; }
+    .warning {
+      padding: 14px 16px;
+      border-left: 6px solid var(--red);
+      border-radius: 8px;
+      background: #fff1f2;
+    }
+    .formula {
+      padding: 15px;
+      text-align: center;
+      border: 2px dashed var(--orange);
+      border-radius: 12px;
+      background: #fff8f2;
+      font-weight: 700;
+    }
+    ul, ol { margin: 8px 0 0; padding-left: 21px; }
+    li { margin-bottom: 6px; }
+    .memory {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .memory div {
+      padding: 12px;
+      border-radius: 9px;
+      color: #fff;
+      background: var(--navy);
+      font-weight: 700;
+    }
+    footer {
+      padding: 18px 26px;
+      color: var(--muted);
+      text-align: center;
+      border-top: 1px solid var(--line);
+      background: #f8fafb;
+      font-size: .88rem;
+    }
+    @media (max-width: 760px) {
+      main { margin: 0; width: 100%; border-radius: 0; border: 0; }
+      .content { padding: 18px; }
+      .metrics, .grid, .grid.three, .memory { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 1fr 1.5fr 55px; }
+      .flow { grid-template-columns: 1fr; }
+      .arrow { transform: rotate(90deg); }
+      table { display: block; overflow-x: auto; }
+    }
+    @media print {
+      @page { margin: 10mm; }
+      body { background: #fff; font-size: 11pt; }
+      main { width: 100%; margin: 0; border: 1px solid #777; box-shadow: none; }
+      header { color: #000; background: #fff; border-bottom: 2px solid #000; }
+      .card, section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Mapa d'errors dels temes 8 i 10</h1>
+    <p>86 preguntes revisades · 48 del T08 i 38 del T10 · prioritat: vies, competències, institucions i control</p>
+  </header>
+
+  <div class="content">
+    <section>
+      <h2><span>1</span>Radiografia de la mostra</h2>
+      <div class="metrics">
+        <div class="metric"><strong>86</strong><small>preguntes analitzades</small></div>
+        <div class="metric"><strong>48</strong><small>T08 · 55,81 %</small></div>
+        <div class="metric"><strong>38</strong><small>T10 · 44,19 %</small></div>
+      </div>
+      <div class="bars">
+        <div class="bar-row"><strong>T08 · vies i Estatuts</strong><div class="track"><div class="fill" style="width:35.42%"></div></div><b>17</b></div>
+        <div class="bar-row"><strong>T08 · competències</strong><div class="track"><div class="fill" style="width:20.83%"></div></div><b>10</b></div>
+        <div class="bar-row"><strong>T10 · estructura</strong><div class="track"><div class="fill green" style="width:34.21%"></div></div><b>13</b></div>
+        <div class="bar-row"><strong>T10 · llengua i relacions</strong><div class="track"><div class="fill green" style="width:18.42%"></div></div><b>7</b></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span>2</span>Ordre de batalla</h2>
+      <div class="grid three">
+        <div class="card orange">
+          <h3>1. Vies autonòmiques</h3>
+          <p>Separa iniciativa, elaboració, referèndum, aprovació i reforma.</p>
+          <span class="pill orange">17 errors T08</span>
+        </div>
+        <div class="card">
+          <h3>2. Competències</h3>
+          <p>Distingeix matèria, potestat, titular, bases, execució i supletorietat.</p>
+          <span class="pill">10 + 5 errors</span>
+        </div>
+        <div class="card violet">
+          <h3>3. Institucions</h3>
+          <p>Parlament, Presidència, Govern, Tribunals, Sindicatura i Delegació.</p>
+          <span class="pill">11 errors</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span>3</span>Vies d'accés: no les barregis</h2>
+      <table>
+        <thead><tr><th>Element</th><th>Via ordinària</th><th>Via reforçada</th></tr></thead>
+        <tbody>
+          <tr><td>Iniciativa territorial</td><td>Diputacions o òrgans interinsulars i dues terceres parts dels municipis amb majoria del cens</td><td>Tres quarts dels municipis de cada província</td></tr>
+          <tr><td>Ratificació inicial</td><td>No s'hi exigeix referèndum</td><td>Referèndum per província amb majoria absoluta del cens electoral</td></tr>
+          <tr><td>Iniciativa que no prospera</td><td>Es pot reiterar al cap de cinc anys</td><td>Procediment especial propi</td></tr>
+          <tr><td>Elaboració</td><td>Assemblea de diputacions i parlamentaris, amb tramitació davant les Corts</td><td>Projecte de l'assemblea i tràmit constitucional específic</td></tr>
+          <tr><td>Reforma de l'Estatut especial</td><td>Segons el procediment que estableixi l'Estatut</td><td>Procediment estatutari més referèndum per als Estatuts de la via especial</td></tr>
+        </tbody>
+      </table>
+      <p class="big">Ordre mental: <span class="pill">iniciativa</span> → <span class="pill">projecte</span> → <span class="pill green">acord</span> → <span class="pill orange">referèndum, si escau</span> → <span class="pill">llei orgànica</span></p>
+    </section>
+
+    <section>
+      <h2><span>4</span>Competències en tres graons</h2>
+      <div class="grid three">
+        <div class="card orange">
+          <h3>Exclusiva</h3>
+          <p>La Generalitat assumeix íntegrament la potestat legislativa, reglamentària i la funció executiva.</p>
+        </div>
+        <div class="card violet">
+          <h3>Compartida</h3>
+          <p>L'Estat fixa les bases. La Generalitat desplega la legislació, la reglamentació i l'execució dins d'aquest marc.</p>
+        </div>
+        <div class="card">
+          <h3>Executiva</h3>
+          <p>La Generalitat executa la norma estatal i pot fer reglament d'execució i organitzar la seva administració.</p>
+        </div>
+      </div>
+      <div class="formula">Llei marc = normes legislatives autonòmiques dins de bases estatals · Transferència o delegació ≠ exclusivitat automàtica · Dret estatal = sempre supletori</div>
+    </section>
+
+    <section>
+      <h2><span>5</span>Qui fa què?</h2>
+      <div class="flow">
+        <div class="step">President<br><small>dirigeix el Consell</small></div><div class="arrow">→</div>
+        <div class="step">Consell de Govern<br><small>direcció executiva i administrativa</small></div><div class="arrow">→</div>
+        <div class="step">Parlament<br><small>representació i legislació</small></div><div class="arrow">→</div>
+        <div class="step">Sindicatura<br><small>control extern; depèn del Parlament</small></div>
+      </div>
+      <div class="grid">
+        <div class="card violet">
+          <h3>Control jurisdiccional</h3>
+          <p>Actes i reglament de l'Administració autonòmica: jurisdicció contenciosa administrativa.</p>
+        </div>
+        <div class="card red">
+          <h3>Control constitucional</h3>
+          <p>Lleis, conflictes de competència i constitucionalitat: Tribunal Constitucional.</p>
+        </div>
+        <div class="card green">
+          <h3>Control de funcions delegades</h3>
+          <p>El Govern actua amb dictamen previ del Consell d'Estat.</p>
+        </div>
+        <div class="card orange">
+          <h3>Mesures coercitives</h3>
+          <p>Requeriment al president i, si no s'atén, majoria absoluta del Senat.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span>6</span>L'Estatut de Catalunya</h2>
+      <div class="grid">
+        <div class="card green">
+          <h3>Idea institucional</h3>
+          <p>La Generalitat és el sistema institucional de l'autogovern. Els seus poders emanen del poble de Catalunya i s'exerceixen segons la Constitució i l'Estatut.</p>
+        </div>
+        <div class="card green">
+          <h3>Aran</h3>
+          <p>Entitat territorial singular. El poble aranès s'autogoverna mitjançant el Conselh Generau i les institucions pròpies. L'aranès és llengua oficial a l'Aran i és objecte d'ensenyament i protecció especial.</p>
+        </div>
+        <div class="card violet">
+          <h3>Parlament i iniciativa</h3>
+          <p>El Parlament representa el poble i legisla. Les opcions de resposta centrades només en el Govern o en un únic actor acostumen a ser incompletes.</p>
+        </div>
+        <div class="card yellow">
+          <h3>Sentència 31/2010</h3>
+          <p>Va declarar nul íntegrament l'article noranta-set sobre el Consell de Justícia. En altres preceptes va imposar interpretacions, no una anul·lació global.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span>7</span>Xifres que cauen</h2>
+      <div class="grid three">
+        <div class="card yellow"><h3>2/3</h3><p>Municipis via ordinària; iniciativa de reforma del Parlament de Catalunya.</p></div>
+        <div class="card yellow"><h3>3/4</h3><p>Municipis de cada província en la via reforçada.</p></div>
+        <div class="card yellow"><h3>5 anys</h3><p>Reiteració d'una iniciativa ordinària que no prospera.</p></div>
+        <div class="card yellow"><h3>2 mesos</h3><p>Requeriment d'incompetència de la comunitat contra l'Estat.</p></div>
+        <div class="card yellow"><h3>3 dies</h3><p>Recurs previ contra el text estatutari definitiu.</p></div>
+        <div class="card yellow"><h3>9 mesos</h3><p>Termini ampliat de recurs d'inconstitucionalitat, si es compleixen els requisits bilaterals.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span>8</span>Trampes concretes</h2>
+      <div class="grid">
+        <div class="warning"><strong>3/4 no és 2/3.</strong> El canvi defineix via reforçada o ordinària.</div>
+        <div class="warning"><strong>L'autonomia no és sobirania.</strong> El poder autonòmic emana de la Constitució i queda jurídicament limitat.</div>
+        <div class="warning"><strong>President no és Consell.</strong> Un dirigeix; l'altre exerceix la funció executiva i administrativa.</div>
+        <div class="warning"><strong>Competent no vol dir exclusiu.</strong> Potser hi ha bases estatals o només execució.</div>
+        <div class="warning"><strong>Administració no és llei.</strong> El control contenciós i el constitucional tenen objectes diferents.</div>
+        <div class="warning"><strong>Interpretació no és nul·litat.</strong> La sentència pot conformar el sentit sense anul·lar el precepte sencer.</div>
+        <div class="warning"><strong>Parlament no és Govern.</strong> La Sindicatura depèn del Parlament.</div>
+        <div class="warning"><strong>Tribut cedit no és reforma automàtica.</strong> La relació pot canviar mitjançant acord i projecte de llei estatal.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span>9</span>Miniresum per memoritzar</h2>
+      <div class="memory">
+        <div>Autonomia = autogovern constitucional, no sobirania.</div>
+        <div>Ordinària = 2/3. Reforçada = 3/4 + referèndum.</div>
+        <div>Exclusiva = legisla + reglamenta + executa.</div>
+        <div>Compartida = bases estatals + desplegament autonòmic.</div>
+        <div>Administració i reglament = control contenciós.</div>
+        <div>Estatut de Catalunya = norma institucional bàsica.</div>
+        <div>President = direcció política. Parlament = representació i llei.</div>
+        <div>Sindicatura = control extern dependent del Parlament.</div>
+      </div>
+    </section>
+  </div>
+  <footer>Font: errors_T08_T10.json · Les formulacions s'han contrastat i normalitzat per evitar que les simplificacions del banc es converteixin en regles generals.</footer>
+</main>
+</body>
+</html>

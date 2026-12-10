@@ -1,0 +1,26 @@
+{
+	"name": "T10-MADAMES-08. Control, estructura i cronologia",
+	"description": "Preguntes sobre controls, institucions, estructura, aprovació, publicació i vigència de l'Estatut.",
+	"language": "ca",
+	"answer_language": "ca",
+	"settings": {
+		"default_answer_time_seconds": 8,
+		"secs_with_tick": 4,
+		"time_between_questions_seconds": 1,
+		"aleatorio": true,
+		"intro_phrase": "Comencem les preguntes.",
+		"question_prefix": "Pregunta."
+	},
+	"questions": [
+		{"que": "Quina funció principal exerceix el Consell de Garanties Estatutàries?", "ans": "Dictamina sobre l'adequació constitucional i estatutària de les normes en els supòsits legalment previstos.", "secs": 10},
+		{"que": "Davant quin tribunal es poden impugnar actes que vulneren determinats drets estatutaris?", "ans": "Davant el Tribunal Superior de Justícia de Catalunya, segons les lleis.", "secs": 10},
+		{"que": "Quina majoria va obtenir la proposta estatutària al Parlament el trenta de setembre de dos mil cinc?", "ans": "Una majoria de dues terceres parts.", "secs": 8},
+		{"que": "Amb quina norma van aprovar les Corts Generals l'Estatut de dos mil sis?", "ans": "Amb la Llei Orgànica sis de dos mil sis, de dinou de juliol.", "secs": 8},
+		{"que": "Qui va sancionar l'Estatut de dos mil sis?", "ans": "El Rei.", "secs": 5},
+		{"que": "Quin dia es va publicar l'Estatut de dos mil sis?", "ans": "El vint de juliol de dos mil sis.", "secs": 8},
+		{"que": "Quan va entrar en vigor l'Estatut respecte de la publicació?", "ans": "Vint dies després de la publicació.", "secs": 8},
+		{"que": "Quins títols formen la part dogmàtica de l'Estatut?", "ans": "El Títol preliminar i el Títol primer.", "secs": 8},
+		{"que": "On s'ubiquen el poder judicial i les competències?", "ans": "El poder judicial, al Títol tercer. Les competències, al Títol quart.", "secs": 10},
+		{"que": "A què correspon el nom popular d'Estatut de Miravet?", "ans": "A la proposta d'Estatut aprovada pel Parlament de Catalunya el dos mil cinc.", "secs": 10}
+	]
+}

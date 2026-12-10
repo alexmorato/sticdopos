@@ -204,6 +204,10 @@
       transition: all 0.3s;
       cursor: pointer;
     }
+    a.recurso-item {
+      color: inherit;
+      text-decoration: none;
+    }
     .recurso-item:hover {
       border-color: #6ae0a7;
       background: #141a2a;
@@ -214,6 +218,27 @@
       box-shadow: 0 0 20px rgba(42, 235, 173, 0.3);
       animation: pulsoDestacado 2s ease-in-out;
     }
+    .recurso-item.flag-green {
+      border-left: 4px solid #3ecf6b;
+    }
+    .recurso-item.flag-orange {
+      border-left: 4px solid #f5a623;
+    }
+    .recurso-item.flag-red {
+      border-left: 4px solid #e5484d;
+    }
+    .recurso-flag {
+      cursor: pointer;
+      font-size: 1.1rem;
+      line-height: 1;
+      padding: 2px 4px;
+      border-radius: 6px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .recurso-flag:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
     @keyframes pulsoDestacado {
       0%, 100% { box-shadow: 0 0 20px rgba(42, 235, 173, 0.3); }
       50% { box-shadow: 0 0 30px rgba(42, 235, 173, 0.5); }
@@ -222,6 +247,17 @@
       font-size: 0.95rem;
       color: #e7ecff;
       flex: 1;
+    }
+    .recurso-item-static {
+      cursor: default;
+    }
+    .recurso-tag {
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: #2a5f8a;
+      color: #e7ecff;
+      font-size: 0.85rem;
+      font-weight: 600;
     }
     .recurso-btn {
       padding: 6px 16px;
@@ -232,6 +268,14 @@
       font-weight: 600;
       transition: all 0.2s;
       white-space: nowrap;
+    }
+    a.recurso-btn,
+    a.recurso-item > .recurso-btn {
+      display: block;
+      box-sizing: border-box;
+      max-width: 100%;
+      text-align: center;
+      text-decoration: none;
     }
     .btn-slides {
       background: #2a5f8a;
@@ -247,6 +291,13 @@
     .btn-info:hover {
       background: #aa7f3a;
     }
+    .btn-ask {
+      background: #8a2a3a;
+      color: #e7ecff;
+    }
+    .btn-ask:hover {
+      background: #aa3a4a;
+    }
     .btn-apunts {
       background: #5f2a8a;
       color: #e7ecff;
@@ -261,12 +312,32 @@
     .btn-test:hover {
       background: #21c08d;
     }
+    .test-hit-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 8px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: #032217;
+      background: #6ae0a7;
+      font-weight: 700;
+      vertical-align: middle;
+    }
     .btn-url {
       background: #8a2a5f;
       color: #e7ecff;
     }
     .btn-url:hover {
       background: #aa3a7f;
+    }
+    .btn-tts {
+      background: #1f7a5a;
+      color: #e7ecff;
+    }
+    .btn-tts:hover {
+      background: #28916c;
     }
     .btn-youtube {
       background: #c62828;
@@ -299,12 +370,22 @@
         flex-direction: column;
       }
       .recurso-item {
-        flex-direction: column;
-        align-items: flex-start;
+        flex-wrap: wrap;
+        align-items: center;
         gap: 10px;
       }
-      .recurso-btn {
-        width: 100%;
+      .recurso-name {
+        flex: 1 1 100%;
+      }
+      .recurso-flag {
+        order: 2;
+      }
+      .recurso-btn,
+      .recurso-tag {
+        order: 3;
+        flex: 1;
+        width: auto;
+        text-align: center;
       }
     }
 
@@ -658,6 +739,15 @@
 
     // Guardar último recurso clicado
     function guardarUltimoRecursoClicado(tipo, temaId, identificador) {
+      document.querySelectorAll('.recurso-item.destacado').forEach(recurso => {
+        recurso.classList.remove('destacado');
+      });
+      const recursoElement = document.getElementById(`recurso-${tipo}-${temaId}-${identificador}`);
+      if (recursoElement) {
+        recursoElement.classList.add('destacado');
+        recursoElement.tabIndex = -1;
+        recursoElement.focus({ preventScroll: true });
+      }
       const recursoData = {
         tipo: tipo,
         temaId: temaId,
@@ -697,8 +787,13 @@
         const temaId = tema.tema;
         const recursos = {
           slides: [],
+          htmls: [],
           infografies: [],
           apunts: [],
+          tts: [],
+          pdfs: [],
+          infografiesSvg: [],
+          ask: [],
           tests: [],
           urls: []
         };
@@ -724,6 +819,21 @@
             });
           }
 
+          // HTML
+          if (temaData.htmls && temaData.htmls.length > 0) {
+            recursos.htmls = temaData.htmls;
+          }
+
+          // PDFs
+          if (temaData.pdfs && temaData.pdfs.length > 0) {
+            recursos.pdfs = temaData.pdfs;
+          }
+
+          // Infografies SVG
+          if (temaData.infografies_svg && temaData.infografies_svg.length > 0) {
+            recursos.infografiesSvg = temaData.infografies_svg;
+          }
+
           // Infografies (info)
           if (temaData.info && temaData.info.length > 0) {
             temaData.info.forEach((info, idx) => {
@@ -744,13 +854,31 @@
             });
           }
 
+          // Textos TTS (.tts)
+          if (temaData.tts && temaData.tts.length > 0) {
+            temaData.tts.forEach((tts, idx) => {
+              recursos.tts.push({
+                name: `Text TTS ${idx + 1}`,
+                file: tts
+              });
+            });
+          }
+
+          // Ask
+          if (temaData.ask && temaData.ask.length > 0) {
+            recursos.ask = temaData.ask;
+          }
+
           // URLs
           if (temaData.urls && temaData.urls.length > 0) {
             temaData.urls.forEach((urlData) => {
               recursos.urls.push({
                 name: urlData.name || 'Enllaç',
                 url: urlData.url,
-                type: urlData.type || 'web' // Añadir tipo (web, youtube, etc.)
+                type: urlData.type || 'web', // Añadir tipo (web, youtube, etc.)
+                newTab: urlData.newTab === true || urlData.newTab === 'true',
+                origin: urlData.origin || '',
+                notes: urlData.notes || ''
               });
             });
           }
@@ -855,15 +983,25 @@
 
       const totalRecursos = 
         tema.recursos.slides.length + 
+        tema.recursos.htmls.length +
         tema.recursos.infografies.length + 
         tema.recursos.apunts.length + 
+        tema.recursos.tts.length + 
+        tema.recursos.pdfs.length +
+        tema.recursos.infografiesSvg.length +
+        tema.recursos.ask.length +
         tema.recursos.tests.length + 
         tema.recursos.urls.length;
 
       const summary = [];
       if (tema.recursos.slides.length > 0) summary.push(`📊 ${tema.recursos.slides.length} presentació${tema.recursos.slides.length > 1 ? 'ns' : ''}`);
+      if (tema.recursos.htmls.length > 0) summary.push(`🌐 ${tema.recursos.htmls.length} HTML${tema.recursos.htmls.length > 1 ? 's' : ''}`);
       if (tema.recursos.infografies.length > 0) summary.push(`🖼️ ${tema.recursos.infografies.length} infografia${tema.recursos.infografies.length > 1 ? 'es' : ''}`);
       if (tema.recursos.apunts.length > 0) summary.push(`📝 ${tema.recursos.apunts.length} apunt${tema.recursos.apunts.length > 1 ? 's' : ''}`);
+      if (tema.recursos.tts.length > 0) summary.push(`🔊 ${tema.recursos.tts.length} text TTS${tema.recursos.tts.length > 1 ? 'os' : ''}`);
+      if (tema.recursos.pdfs.length > 0) summary.push(`📄 ${tema.recursos.pdfs.length} PDF${tema.recursos.pdfs.length > 1 ? 's' : ''}`);
+      if (tema.recursos.infografiesSvg.length > 0) summary.push(`🖼️ ${tema.recursos.infografiesSvg.length} infografia SVG${tema.recursos.infografiesSvg.length > 1 ? 's' : ''}`);
+      if (tema.recursos.ask.length > 0) summary.push(`❓ ${tema.recursos.ask.length} Ask${tema.recursos.ask.length > 1 ? 's' : ''}`);
       if (tema.recursos.tests.length > 0) summary.push(`✅ ${tema.recursos.tests.length} test${tema.recursos.tests.length > 1 ? 's' : ''}`);
       if (tema.recursos.urls.length > 0) summary.push(`🔗 ${tema.recursos.urls.length} enllaç${tema.recursos.urls.length > 1 ? 'os' : ''}`);
 
@@ -910,14 +1048,60 @@
           <div class="recursos-section">
             <div class="recursos-title">📊 Presentacions</div>
             <div class="recursos-list">
-              ${tema.recursos.slides.map((slide, idx) => `
-                <div class="recurso-item" id="recurso-slides-${tema.tema}-${slide.dir.replace(/[^a-zA-Z0-9]/g, '_')}" onclick='abrirSlides("${tema.tema}", "${slide.dir}", ${JSON.stringify(slide.imgs)})'>
-                  <div class="recurso-name">${slide.dir}</div>
+              ${tema.recursos.slides.map((slide, idx) => {
+                const flagKey = `slides-${tema.tema}-${slide.dir.replace(/[^a-zA-Z0-9]/g, '_')}`;
+                return `
+                <div class="recurso-item ${flagClassFor(obtenerRecursoFlag(flagKey))}" id="recurso-${flagKey}" onclick='abrirSlides("${tema.tema}", "${slide.dir}", ${JSON.stringify(slide.imgs)})'>
+                  <div class="recurso-name">${slide.dir.replace(/^slides\//i, '')}</div>
+                  ${renderFlag(flagKey)}
                   <button class="recurso-btn btn-slides" onclick='event.stopPropagation(); abrirSlides("${tema.tema}", "${slide.dir}", ${JSON.stringify(slide.imgs)})'>
                     👁️ Veure
                   </button>
                 </div>
-              `).join('')}
+              `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // HTML
+      if (tema.recursos.htmls.length > 0) {
+        html += `
+          <div class="recursos-section">
+            <div class="recursos-title">🌐 Recursos HTML</div>
+            <div class="recursos-list">
+              ${tema.recursos.htmls.map((htmlFile, idx) => {
+                const flagKey = `html-${tema.tema}-${idx}`;
+                return `
+                <a class="recurso-item ${flagClassFor(obtenerRecursoFlag(flagKey))}" id="recurso-${flagKey}" onclick="guardarUltimoRecursoClicado('html', ${escaparHtml(JSON.stringify(tema.tema))}, ${idx})" href="iframe_viewer.html?url=${encodeURIComponent(`${rootSinOpos}/${encodeURIComponent(tema.tema)}/htmls/${encodeURIComponent(htmlFile)}`)}&amp;name=${encodeURIComponent(htmlFile)}&amp;type=web&amp;fullscreen=true" rel="noopener noreferrer">
+                  <div class="recurso-name">${escaparHtml(htmlFile)}</div>
+                  ${renderFlag(flagKey)}
+                  <span class="recurso-tag">👀🖼️ Veure HTML</span>
+                </a>
+              `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // PDFs
+      if (tema.recursos.pdfs.length > 0) {
+        html += `
+          <div class="recursos-section">
+            <div class="recursos-title">📄 PDFs</div>
+            <div class="recursos-list">
+              ${tema.recursos.pdfs.map((pdf, idx) => {
+                const flagKey = `pdf-${tema.tema}-${idx}`;
+                return `
+                <a class="recurso-item ${flagClassFor(obtenerRecursoFlag(flagKey))}" id="recurso-${flagKey}" onclick="guardarUltimoRecursoClicado('pdf', ${escaparHtml(JSON.stringify(tema.tema))}, ${idx})" href="${rootSinOpos}/${encodeURIComponent(tema.tema)}/pdfs/${encodeURIComponent(pdf)}" target="_blank" rel="noopener noreferrer">
+                  <div class="recurso-name">${escaparHtml(pdf)}</div>
+                  ${renderFlag(flagKey)}
+                  <span class="recurso-btn btn-info">📄 Obrir PDF</span>
+                </a>
+              `;
+              }).join('')}
             </div>
           </div>
         `;
@@ -929,14 +1113,39 @@
           <div class="recursos-section">
             <div class="recursos-title">🖼️ Infografies</div>
             <div class="recursos-list">
-              ${tema.recursos.infografies.map((info, idx) => `
-                <div class="recurso-item" id="recurso-info-${tema.tema}-${info.file.replace(/[^a-zA-Z0-9]/g, '_')}" onclick="abrirInfografia('${tema.tema}', '${info.file}')">
-                  <div class="recurso-name">${info.file}</div>
+              ${tema.recursos.infografies.map((info, idx) => {
+                const flagKey = `info-${tema.tema}-${info.file.replace(/[^a-zA-Z0-9]/g, '_')}`;
+                return `
+                <div class="recurso-item ${flagClassFor(obtenerRecursoFlag(flagKey))}" id="recurso-${flagKey}" onclick="abrirInfografia('${tema.tema}', '${info.file}')">
+                  <div class="recurso-name">${info.file.replace(/^info\//i, '')}</div>
+                  ${renderFlag(flagKey)}
                   <button class="recurso-btn btn-info" onclick="event.stopPropagation(); abrirInfografia('${tema.tema}', '${info.file}')">
                     👁️ Veure
                   </button>
                 </div>
-              `).join('')}
+              `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // Infografies SVG
+      if (tema.recursos.infografiesSvg.length > 0) {
+        html += `
+          <div class="recursos-section">
+            <div class="recursos-title">🖼️ Infografies SVG</div>
+            <div class="recursos-list">
+              ${tema.recursos.infografiesSvg.map((svgFile, idx) => {
+                const flagKey = `svg-${tema.tema}-${idx}`;
+                return `
+                <a class="recurso-item ${flagClassFor(obtenerRecursoFlag(flagKey))}" id="recurso-${flagKey}" onclick="guardarUltimoRecursoClicado('svg', ${escaparHtml(JSON.stringify(tema.tema))}, ${idx})" href="leerinfografia.html?root=${encodeURIComponent(rootSinOpos)}&amp;tema=${encodeURIComponent(tema.tema)}&amp;fitxer=${encodeURIComponent('svg/' + svgFile)}">
+                  <div class="recurso-name">${escaparHtml(svgFile)}</div>
+                  ${renderFlag(flagKey)}
+                  <span class="recurso-btn btn-info">🖼️ Veure</span>
+                </a>
+              `;
+              }).join('')}
             </div>
           </div>
         `;
@@ -948,14 +1157,62 @@
           <div class="recursos-section">
             <div class="recursos-title">📝 Apunts</div>
             <div class="recursos-list">
-              ${tema.recursos.apunts.map((apunt, idx) => `
-                <div class="recurso-item" id="recurso-apunts-${tema.tema}-${apunt.file.replace(/[^a-zA-Z0-9]/g, '_')}" onclick="abrirApunts('${tema.tema}', '${apunt.file}')">
+              ${tema.recursos.apunts.map((apunt, idx) => {
+                const flagKey = `apunts-${tema.tema}-${apunt.file.replace(/[^a-zA-Z0-9]/g, '_')}`;
+                return `
+                <div class="recurso-item ${flagClassFor(obtenerRecursoFlag(flagKey))}" id="recurso-${flagKey}" onclick="abrirApunts('${tema.tema}', '${apunt.file}')">
                   <div class="recurso-name">${apunt.file}</div>
+                  ${renderFlag(flagKey)}
                   <button class="recurso-btn btn-apunts" onclick="event.stopPropagation(); abrirApunts('${tema.tema}', '${apunt.file}')">
                     📖 Llegir
                   </button>
                 </div>
-              `).join('')}
+              `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // Textos TTS
+      if (tema.recursos.tts.length > 0) {
+        html += `
+          <div class="recursos-section">
+            <div class="recursos-title">🔊 Textos TTS</div>
+            <div class="recursos-list">
+              ${tema.recursos.tts.map((tts, idx) => {
+                const flagKey = `tts-${tema.tema}-${tts.file.replace(/[^a-zA-Z0-9]/g, '_')}`;
+                return `
+                <div class="recurso-item ${flagClassFor(obtenerRecursoFlag(flagKey))}" id="recurso-${flagKey}" onclick="abrirTTS('${tema.tema}', '${tts.file}')">
+                  <div class="recurso-name">${tts.file}</div>
+                  ${renderFlag(flagKey)}
+                  <button class="recurso-btn btn-tts" onclick="event.stopPropagation(); abrirTTS('${tema.tema}', '${tts.file}')">
+                    🔊 Escoltar
+                  </button>
+                </div>
+              `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // Ask files
+      if (tema.recursos.ask.length > 0) {
+        html += `
+          <div class="recursos-section">
+            <div class="recursos-title">❓ Ask</div>
+            <div class="recursos-list">
+              ${tema.recursos.ask.map((askFile, idx) => {
+                const flagKey = `ask-${tema.tema}-${idx}`;
+                return `
+                <a class="recurso-item ${flagClassFor(obtenerRecursoFlag(flagKey))}" id="recurso-${flagKey}" onclick="guardarUltimoRecursoClicado('ask', ${escaparHtml(JSON.stringify(tema.tema))}, ${idx})" href="leer_ask.html?root=${encodeURIComponent(rootSinOpos)}&amp;tema=${encodeURIComponent(tema.tema)}&amp;fitxer=${encodeURIComponent(askFile)}">
+                  <div class="recurso-name">${escaparHtml(askFile)}</div>
+                  ${renderFlag(flagKey)}
+                  <span class="recurso-btn btn-ask">❓ Ask me</span>
+                </a>
+              `;
+              }).join('')}
             </div>
           </div>
         `;
@@ -967,14 +1224,20 @@
           <div class="recursos-section">
             <div class="recursos-title">✅ Tests</div>
             <div class="recursos-list">
-              ${tema.recursos.tests.map((test, idx) => `
-                <div class="recurso-item" id="recurso-test-${tema.tema}-${test.file.replace(/[^a-zA-Z0-9]/g, '_')}" onclick="abrirTest('${tema.tema}', '${test.file}')">
-                  <div class="recurso-name">${test.name}</div>
+              ${tema.recursos.tests.map((test, idx) => {
+                const hits = typeof obtenerHitsTestIniciado === 'function' ? obtenerHitsTestIniciado(test.file) : 0;
+                const hitsHtml = hits > 0 ? `<span class="test-hit-badge">#${hits}</span>` : '';
+                const flagKey = `test-${tema.tema}-${test.file.replace(/[^a-zA-Z0-9]/g, '_')}`;
+                return `
+                <div class="recurso-item ${flagClassFor(obtenerRecursoFlag(flagKey))}" id="recurso-${flagKey}" onclick="abrirTest('${tema.tema}', '${test.file}')">
+                  <div class="recurso-name">${test.name}${hitsHtml}</div>
+                  ${renderFlag(flagKey)}
                   <button class="recurso-btn btn-test" onclick="event.stopPropagation(); abrirTest('${tema.tema}', '${test.file}')">
                     ▶️ Fer test
                   </button>
                 </div>
-              `).join('')}
+              `;
+              }).join('')}
             </div>
           </div>
         `;
@@ -989,11 +1252,17 @@
               ${tema.recursos.urls.map((urlData, idx) => {
                 const icon = urlData.type === 'youtube' ? '🎥' : '🌐';
                 const btnClass = urlData.type === 'youtube' ? 'btn-youtube' : 'btn-url';
+                const newTabIcon = urlData.newTab ? ' ↗️' : '';
+                const safeTemaId = String(tema.tema).replace(/'/g, "\\'");
+                const safeEncodedUrl = encodeURIComponent(urlData.url).replace(/'/g, '%27');
+                const safeEncodedName = encodeURIComponent(urlData.name).replace(/'/g, '%27');
+                const flagKey = `url-${tema.tema}-${idx}`;
                 return `
-                  <div class="recurso-item" id="recurso-url-${tema.tema}-${idx}" onclick="abrirURL('${tema.tema}', '${encodeURIComponent(urlData.url)}', '${encodeURIComponent(urlData.name)}', ${idx})">
+                  <div class="recurso-item ${flagClassFor(obtenerRecursoFlag(flagKey))}" id="recurso-${flagKey}" onclick="abrirURL('${safeTemaId}', '${safeEncodedUrl}', '${safeEncodedName}', ${idx})">
                     <div class="recurso-name">${urlData.name}</div>
-                    <button class="recurso-btn ${btnClass}" onclick="event.stopPropagation(); abrirURL('${tema.tema}', '${encodeURIComponent(urlData.url)}', '${encodeURIComponent(urlData.name)}', ${idx})">
-                      ${icon} ${urlData.type === 'youtube' ? 'Veure' : 'Obrir'}
+                    ${renderFlag(flagKey)}
+                    <button class="recurso-btn ${btnClass}" onclick="event.stopPropagation(); abrirURL('${safeTemaId}', '${safeEncodedUrl}', '${safeEncodedName}', ${idx})">
+                      ${icon} ${urlData.type === 'youtube' ? 'Veure' : 'Obrir'}${newTabIcon}
                     </button>
                   </div>
                 `;
@@ -1008,6 +1277,49 @@
       }
 
       return html;
+    }
+
+    // Banderetes de valoració (verd/taronja/vermell) per recurs
+    const FLAG_EMOJIS = { '': '⚪', green: '🟢', orange: '🟠', red: '🔴' };
+    const FLAG_TITLES = {
+      '': 'Marcar recurs (sense marcar)',
+      green: 'Útil per recordar',
+      orange: 'Està bé',
+      red: 'Dolent'
+    };
+
+    function flagClassFor(estado) {
+      return estado ? `flag-${estado}` : '';
+    }
+
+    function renderFlag(recursoKey) {
+      const estado = obtenerRecursoFlag(recursoKey);
+      const safeKey = escaparHtml(recursoKey);
+      return `<span class="recurso-flag" data-flag-key="${safeKey}" title="${escaparHtml(FLAG_TITLES[estado])}" onclick="event.stopPropagation(); event.preventDefault(); manejarClickFlag(event, '${safeKey}')">${FLAG_EMOJIS[estado]}</span>`;
+    }
+
+    window.manejarClickFlag = function(event, recursoKey) {
+      const nuevoEstado = ciclarRecursoFlag(recursoKey);
+      const flagSpan = event.currentTarget;
+      flagSpan.textContent = FLAG_EMOJIS[nuevoEstado];
+      flagSpan.title = FLAG_TITLES[nuevoEstado];
+
+      const item = flagSpan.closest('.recurso-item');
+      if (item) {
+        item.classList.remove('flag-green', 'flag-orange', 'flag-red');
+        const flagClass = flagClassFor(nuevoEstado);
+        if (flagClass) item.classList.add(flagClass);
+      }
+    };
+
+    function escaparHtml(text) {
+      return String(text).replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[character]);
     }
 
     // Funciones para abrir recursos
@@ -1036,6 +1348,13 @@
       window.open(`leermd.html?root=${encodeURIComponent(root)}&tema=${encodeURIComponent(temaId)}&fitxer=${encodeURIComponent(md)}`, '_self');
     };
 
+    window.abrirTTS = function(temaId, ttsFile) {
+      // Guardar recurso clicado
+      guardarUltimoRecursoClicado('tts', temaId, ttsFile.replace(/[^a-zA-Z0-9]/g, '_'));
+      // Abrir lector TTS
+      window.open(`leertts.html?root=${encodeURIComponent(rootSinOpos)}&tema=${encodeURIComponent(temaId)}&fitxer=${encodeURIComponent(ttsFile)}`, '_self');
+    };
+
     window.abrirTest = function(temaId, testFile) {
       // Guardar recurso clicado
       guardarUltimoRecursoClicado('test', temaId, testFile.replace(/[^a-zA-Z0-9]/g, '_'));
@@ -1044,6 +1363,8 @@
         .then(res => res.json())
         .then(preguntas => {
           if (typeof borrarEstudioEnProgreso === 'function') borrarEstudioEnProgreso();
+          if (typeof registrarInicioTests === 'function') registrarInicioTests([testFile]);
+          localStorage.setItem(LS_KEYS.FITXERS_ESTUDIANT, JSON.stringify([testFile]));
           localStorage.setItem(LS_KEYS.PREGUNTES, JSON.stringify(preguntas));
           window.location.href = 'estudiar.html';
         })
@@ -1064,11 +1385,21 @@
       const temaData = todosLosDatos.find(t => t.tema === temaId);
       const urlData = temaData && temaData.recursos.urls[idx];
       const type = urlData && urlData.type ? urlData.type : 'web';
+      const origin = urlData && urlData.origin ? urlData.origin : '';
+      const notes = urlData && urlData.notes ? urlData.notes : '';
+      const shouldOpenNewTab = Boolean(urlData && urlData.newTab);
+
+      if (shouldOpenNewTab) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+        return;
+      }
       
-      localStorage.setItem('sTICdOpos_iframe_url', url);
-      localStorage.setItem('sTICdOpos_iframe_name', name);
-      localStorage.setItem('sTICdOpos_iframe_tema', temaId);
-      localStorage.setItem('sTICdOpos_iframe_type', type);
+      localStorage.setItem(LS_KEYS.IFRAME_URL, url);
+      localStorage.setItem(LS_KEYS.IFRAME_NAME, name);
+      localStorage.setItem(LS_KEYS.IFRAME_TEMA, temaId);
+      localStorage.setItem(LS_KEYS.IFRAME_TYPE, type);
+      localStorage.setItem(LS_KEYS.IFRAME_ORIGIN, origin);
+      localStorage.setItem(LS_KEYS.IFRAME_NOTES, notes);
       // Abrir página con iframe (la crearemos después)
       window.open('iframe_viewer.html', '_self');
     };

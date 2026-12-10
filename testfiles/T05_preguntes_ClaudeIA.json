@@ -1,0 +1,2172 @@
+[
+  {
+    "guid": "15aa7d30-59fc-4f1e-8049-9073f211cb7b",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 1.1 del Codi civil, les fonts de l'ordenament jurídic espanyol són:",
+    "answerOptions": [
+      {
+        "text": "La llei, la jurisprudència i els principis generals del dret.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La jurisprudència no és font: complementa l'ordenament (art. 1.6 CC)."
+      },
+      {
+        "text": "La Constitució, la llei, el reglament i la doctrina científica.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La doctrina dels autors no és font del dret; l'art. 1.1 CC parla de llei, costum i principis generals."
+      },
+      {
+        "text": "La llei, el costum i els tractats internacionals ratificats.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els tractats s'integren a l'ordenament quan es publiquen (art. 1.5 CC), però no són a la llista de l'art. 1.1."
+      },
+      {
+        "text": "La llei, el costum i els principis generals del dret.",
+        "isCorrect": true,
+        "rationale": "Correcta. És la llista de l'art. 1.1 CC."
+      }
+    ],
+    "hint": "Art. 1.1 CC: tres fonts; la jurisprudència només «complementa»."
+  },
+  {
+    "guid": "c6d4a837-c7fa-4908-8cf8-19e3218cd286",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 1.3 del Codi civil, el costum:",
+    "answerOptions": [
+      {
+        "text": "Preval sobre la llei quan és més antic que aquesta i els tribunals l'han aplicat de manera reiterada i uniforme.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El costum mai no preval sobre la llei: només regeix a falta de llei aplicable (art. 1.3 CC)."
+      },
+      {
+        "text": "S'aplica en defecte de principis generals del dret, als quals complementa amb caràcter informador.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És a l'inrevés: els principis generals s'apliquen en defecte de llei o costum (art. 1.4 CC)."
+      },
+      {
+        "text": "Només regeix a falta de llei aplicable, si no és contrari a la moral o a l'ordre públic i resulta provat.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 1.3 CC: és font supletòria i s'ha de provar."
+      },
+      {
+        "text": "Té la mateixa força que la llei si una ordenança municipal l'incorpora expressament al seu text.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Si una norma escrita el recull, el que s'aplica és aquesta norma; el costum com a tal és font supletòria (art. 1.3 CC)."
+      }
+    ],
+    "hint": "Ordre d'aplicació: llei → costum → principis generals."
+  },
+  {
+    "guid": "cbf85104-79ae-4cad-90dc-60778677e2d2",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 1.6 del Codi civil, la jurisprudència:",
+    "answerOptions": [
+      {
+        "text": "És font del dret al mateix nivell que la llei i per sobre del costum i dels principis generals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No és font del dret (art. 1.1 CC); només complementa l'ordenament."
+      },
+      {
+        "text": "Complementa l'ordenament amb la doctrina de qualsevol tribunal, encara que sigui d'una sola sentència.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Cal doctrina reiterada i del Tribunal Suprem, no de qualsevol tribunal ni d'una sola sentència."
+      },
+      {
+        "text": "Només vincula els jutges quan la dicta el Tribunal Constitucional en un recurs d'empara.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 1.6 CC es refereix al Tribunal Suprem; la vinculació a la doctrina del TC és una altra qüestió (art. 5.1 LOPJ)."
+      },
+      {
+        "text": "Complementa l'ordenament amb la doctrina que estableix de manera reiterada el Tribunal Suprem.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 1.6 CC: doctrina reiterada del TS en interpretar i aplicar la llei, el costum i els principis generals."
+      }
+    ],
+    "hint": "Art. 1.6 CC: «de manera reiterada» i «Tribunal Suprem»."
+  },
+  {
+    "guid": "eeabd9c3-58bd-4a3e-80f9-73720fe3867c",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 1.5 del Codi civil, les normes jurídiques contingudes en els tractats internacionals:",
+    "answerOptions": [
+      {
+        "text": "S'apliquen directament quan, amb la publicació íntegra al BOE, passen a formar part de l'ordenament intern.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 1.5 CC i art. 96.1 CE: la publicació oficial les incorpora a l'ordenament intern."
+      },
+      {
+        "text": "S'apliquen directament des que el Govern les signa, encara que no s'hagin publicat al BOE.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La signatura no basta: cal la publicació íntegra al BOE (art. 1.5 CC)."
+      },
+      {
+        "text": "Només s'apliquen si una llei orgànica posterior en reprodueix el contingut de manera íntegra.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No cal cap llei que les reprodueixi: un cop publicades, s'apliquen directament (art. 96.1 CE)."
+      },
+      {
+        "text": "S'apliquen des que les Corts autoritzen el tractat, tant si s'ha publicat al BOE com si encara no s'ha publicat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'autorització de les Corts (art. 94.1 CE) és prèvia, però l'aplicació depèn de la publicació (art. 1.5 CC)."
+      }
+    ],
+    "hint": "La clau és la publicació íntegra al BOE."
+  },
+  {
+    "guid": "c7520491-8839-414f-bfee-abe6b5156e14",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quin d'aquests principis NO garanteix l'art. 9.3 de la Constitució?",
+    "answerOptions": [
+      {
+        "text": "La irretroactivitat de les disposicions sancionadores no favorables o restrictives de drets.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Sí que la garanteix l'art. 9.3 CE."
+      },
+      {
+        "text": "La interdicció de l'arbitrarietat dels poders públics.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És un dels principis de l'art. 9.3 CE."
+      },
+      {
+        "text": "La irretroactivitat de totes les disposicions, siguin o no favorables.",
+        "isCorrect": true,
+        "rationale": "Correcta. No la garanteix: la CE només prohibeix la retroactivitat de les disposicions sancionadores no favorables o restrictives de drets individuals. La regla general d'irretroactivitat és la de l'art. 2.3 CC, que admet excepcions."
+      },
+      {
+        "text": "La publicitat de les normes i la seguretat jurídica.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Tots dos són principis de l'art. 9.3 CE."
+      }
+    ],
+    "hint": "Art. 9.3 CE: legalitat, jerarquia, publicitat, irretroactivitat (només de la sancionadora desfavorable), seguretat jurídica, responsabilitat i interdicció de l'arbitrarietat."
+  },
+  {
+    "guid": "a883b9d0-68fb-495d-84e1-2e2899e73319",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 24.2 de la Llei 50/1997, del Govern, la jerarquia dels reglaments estatals és:",
+    "answerOptions": [
+      {
+        "text": "1r, els reials decrets del President; 2n, els acordats en Consell de Ministres; 3r, les ordres ministerials.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No hi ha tres graus: els reials decrets del President i els del Consell de Ministres són al mateix nivell."
+      },
+      {
+        "text": "1r, els reials decrets del President i els acordats en Consell de Ministres; 2n, les ordres ministerials.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 24.2 Llei 50/1997: dos graus; els reials decrets del President i els acordats en Consell de Ministres comparteixen el primer."
+      },
+      {
+        "text": "1r, les ordres ministerials que despleguen una llei; 2n, els reials decrets acordats en Consell de Ministres.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les ordres ministerials sempre estan per sota dels reials decrets (art. 24.2 Llei 50/1997)."
+      },
+      {
+        "text": "Tots al mateix nivell, perquè la relació entre reglaments estatals es regeix pel principi de competència.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Entre els reglaments estatals hi ha jerarquia (art. 24.2 Llei 50/1997 i art. 128.3 Llei 39/2015)."
+      }
+    ],
+    "hint": "Només dos graus: reial decret i ordre ministerial."
+  },
+  {
+    "guid": "ed97b602-2bcf-4b92-8f37-3bbb3541b9e0",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Si una llei no diu res sobre la seva entrada en vigor, segons l'art. 2.1 del Codi civil hi entra:",
+    "answerOptions": [
+      {
+        "text": "Als vint dies de la seva publicació completa al BOE.",
+        "isCorrect": true,
+        "rationale": "Correcta. És la vacatio legis supletòria de l'art. 2.1 CC."
+      },
+      {
+        "text": "L'endemà de la seva publicació completa al BOE.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'entrada en vigor l'endemà s'ha de dir expressament; si la llei calla, són vint dies."
+      },
+      {
+        "text": "Als quinze dies de la seva sanció pel Rei.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els quinze dies són el termini perquè el Rei sancioni les lleis (art. 91 CE), no la vacatio legis."
+      },
+      {
+        "text": "Als vint dies de la seva aprovació definitiva per les Corts.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El còmput comença amb la publicació completa al BOE, no amb l'aprovació."
+      }
+    ],
+    "hint": "Vacatio legis supletòria: 20 dies des de la publicació."
+  },
+  {
+    "guid": "d08d7843-d6a6-4b13-9d0f-41ca3b0bf037",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 2.2 del Codi civil, quan es deroga una llei que, al seu torn, n'havia derogat una altra:",
+    "answerOptions": [
+      {
+        "text": "La llei que aquesta havia derogat recupera automàticament la vigència.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 2.2 CC ho exclou expressament."
+      },
+      {
+        "text": "La llei que aquesta havia derogat no recupera la vigència.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 2.2 CC: per la simple derogació d'una llei no recobren vigència les que aquesta havia derogat."
+      },
+      {
+        "text": "La llei anterior recupera la vigència si no és incompatible amb la nova.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No hi ha reviviscència: la llei anterior no torna a estar vigent per la simple derogació."
+      },
+      {
+        "text": "La llei anterior recupera la vigència si ho acorda el Consell de Ministres.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Govern no pot fer reviure una llei derogada; caldria una llei nova que en reproduís el contingut."
+      }
+    ],
+    "hint": "Derogar no fa reviure."
+  },
+  {
+    "guid": "04479dc8-f849-4d62-9f71-031e72f0d391",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 23 de la Llei 50/1997, les normes del Govern que imposen noves obligacions a qui exerceix una activitat econòmica o professional han de preveure que entrin en vigor:",
+    "answerOptions": [
+      {
+        "text": "L'1 de gener o l'1 de juliol següents a la seva publicació.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La data és el 2 de gener, no l'1, i el còmput es fa des de l'aprovació."
+      },
+      {
+        "text": "Als vint dies de la seva publicació completa al BOE, sense excepcions.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els vint dies són la regla supletòria de l'art. 2.1 CC; l'art. 23 Llei 50/1997 en fixa una d'especial."
+      },
+      {
+        "text": "El primer dia del trimestre natural següent a la seva publicació.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La llei no parla de trimestres, sinó de dues dates fixes: 2 de gener i 1 de juliol."
+      },
+      {
+        "text": "El 2 de gener o l'1 de juliol següents a la seva aprovació.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 23 Llei 50/1997, sens perjudici de les excepcions que el mateix article admet."
+      }
+    ],
+    "hint": "Dues dates fixes l'any."
+  },
+  {
+    "guid": "0285a3d2-2386-4f34-9f3b-19972328ad62",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Per autoritzar un tractat pel qual s'atribueix a una organització internacional l'exercici de competències derivades de la Constitució cal, segons l'art. 93 CE:",
+    "answerOptions": [
+      {
+        "text": "Una llei ordinària aprovada per majoria absoluta de cada Cambra.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 93 CE exigeix llei orgànica."
+      },
+      {
+        "text": "Una llei orgànica.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 93 CE."
+      },
+      {
+        "text": "L'autorització prèvia de les Corts per majoria simple.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'autorització prèvia és la via de l'art. 94.1 CE, no la de la cessió de competències."
+      },
+      {
+        "text": "Un acord del Consell de Ministres ratificat pel Rei.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Cal la intervenció de les Corts mitjançant llei orgànica (art. 93 CE)."
+      }
+    ],
+    "hint": "És la via per la qual Espanya va entrar a les Comunitats Europees."
+  },
+  {
+    "guid": "254760a5-2d78-409e-a4ca-224136fc4000",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 94 CE, de la conclusió d'un tractat que no entra en cap dels supòsits de l'apartat 1:",
+    "answerOptions": [
+      {
+        "text": "El Congrés i el Senat en són informats immediatament.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 94.2 CE."
+      },
+      {
+        "text": "El Congrés n'ha de donar l'autorització prèvia per majoria simple.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'autorització prèvia de les Corts és per als tractats de l'art. 94.1, no per a la resta."
+      },
+      {
+        "text": "Les Corts l'han d'autoritzar mitjançant una llei orgànica.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La llei orgànica és per als tractats de l'art. 93 (cessió de l'exercici de competències)."
+      },
+      {
+        "text": "El Consell d'Estat n'ha d'emetre un dictamen previ vinculant.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 94 CE no preveu cap dictamen vinculant del Consell d'Estat."
+      }
+    ],
+    "hint": "Tres graus: llei orgànica (93), autorització (94.1) i informació (94.2)."
+  },
+  {
+    "guid": "968c789e-f64d-4b95-9e0a-450191dff7f5",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 96.1 CE, les disposicions d'un tractat internacional vàlidament celebrat i publicat oficialment:",
+    "answerOptions": [
+      {
+        "text": "Es poden derogar per qualsevol llei posterior de les Corts Generals, com qualsevol altra norma amb rang de llei.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Una llei posterior no els pot derogar: cal seguir el que prevegi el tractat o el dret internacional (art. 96.1 CE)."
+      },
+      {
+        "text": "Es poden suspendre per reial decret llei quan concorri un cas d'extraordinària i urgent necessitat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 96.1 CE no permet suspendre'ls per una norma interna, tampoc per decret llei."
+      },
+      {
+        "text": "Només es poden derogar, modificar o suspendre en la forma que prevegin els tractats o el dret internacional.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 96.1 CE."
+      },
+      {
+        "text": "Es poden modificar per llei orgànica, sense necessitat de denunciar el tractat ni de negociar-lo.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Ni tan sols una llei orgànica els pot modificar unilateralment (art. 96.1 CE); la denúncia segueix l'art. 94 (art. 96.2)."
+      }
+    ],
+    "hint": "Els tractats tenen una resistència passiva reforçada davant la llei."
+  },
+  {
+    "guid": "2504ecc2-b97b-48d9-828c-7a8f3913e9cf",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 288 del Tractat de funcionament de la UE, la directiva:",
+    "answerOptions": [
+      {
+        "text": "És obligatòria en tots els seus elements i directament aplicable a cada Estat membre, sense transposició.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Això descriu el reglament (art. 288 TFUE)."
+      },
+      {
+        "text": "No és vinculant: només conté orientacions que els estats membres poden seguir de manera voluntària.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les no vinculants són les recomanacions i els dictàmens (art. 288 TFUE)."
+      },
+      {
+        "text": "Obliga l'Estat destinatari quant al resultat i deixa a les autoritats nacionals la forma i els mitjans.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 288 TFUE: per això s'ha de transposar al dret intern."
+      },
+      {
+        "text": "Només obliga els particulars als quals va adreçada, però no els estats membres ni les seves autoritats.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La directiva s'adreça als estats membres, que l'han de transposar."
+      }
+    ],
+    "hint": "Reglament = directament aplicable; directiva = resultat i transposició."
+  },
+  {
+    "guid": "c9a963a0-32c3-474d-bda7-02cb62115897",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 134.7 CE, la llei de pressupostos:",
+    "answerOptions": [
+      {
+        "text": "No pot crear tributs, però els pot modificar quan una llei tributària substantiva ho prevegi.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 134.7 CE."
+      },
+      {
+        "text": "Pot crear tributs nous sempre que la seva vigència es limiti a l'exercici pressupostari.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La llei de pressupostos no pot crear tributs en cap cas (art. 134.7 CE)."
+      },
+      {
+        "text": "No pot ni crear ni modificar tributs en cap cas, perquè té un contingut constitucionalment limitat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Sí que els pot modificar quan una llei tributària substantiva ho prevegi (art. 134.7 CE)."
+      },
+      {
+        "text": "Pot crear tributs si ho autoritza prèviament una llei orgànica de finançament de l'Estat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 134.7 CE no preveu aquesta habilitació: la llei de pressupostos no pot crear tributs."
+      }
+    ],
+    "hint": "Crear, no; modificar, només amb una llei tributària que ho prevegi."
+  },
+  {
+    "guid": "316ee5ec-f5ed-412a-a3d4-d64faa8a47e2",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 88 CE, els projectes de llei:",
+    "answerOptions": [
+      {
+        "text": "Els aprova el President del Govern i se sotmeten al Senat perquè els prengui en consideració.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els aprova el Consell de Ministres i es presenten al Congrés (art. 88 CE)."
+      },
+      {
+        "text": "Els presenten els grups parlamentaris i se sotmeten a la Mesa del Congrés amb una memòria econòmica.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els grups parlamentaris presenten proposicions de llei, no projectes (art. 89 CE)."
+      },
+      {
+        "text": "Els aprova el Consell de Ministres i se sotmeten indistintament al Congrés o al Senat, segons la matèria de què es tracti.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 88 CE diu que se sotmeten al Congrés."
+      },
+      {
+        "text": "Els aprova el Consell de Ministres i se sotmeten al Congrés amb una exposició de motius i els antecedents.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 88 CE."
+      }
+    ],
+    "hint": "Projecte = Govern; proposició = Cambres."
+  },
+  {
+    "guid": "c5a775d7-011b-4ab4-a74c-83084b0a3620",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 87.2 CE, les assemblees de les comunitats autònomes poden:",
+    "answerOptions": [
+      {
+        "text": "Presentar directament projectes de llei al Senat, en la seva condició de cambra territorial.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els projectes de llei són del Govern, i les proposicions autonòmiques van a la Mesa del Congrés."
+      },
+      {
+        "text": "Aprovar lleis estatals en les matèries que les Corts els hagin atribuït per una llei marc.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La llei marc (art. 150.1 CE) permet dictar normes legislatives per a la mateixa comunitat, no lleis estatals."
+      },
+      {
+        "text": "Enviar a la Mesa del Senat una proposició de llei, defensada per un màxim de cinc diputats autonòmics.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La proposició es remet a la Mesa del Congrés i la defensen un màxim de tres membres."
+      },
+      {
+        "text": "Demanar al Govern un projecte de llei o enviar a la Mesa del Congrés una proposició de llei.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 87.2 CE."
+      }
+    ],
+    "hint": "Dues vies: demanar al Govern o anar a la Mesa del Congrés."
+  },
+  {
+    "guid": "2abf6e4c-fd55-41ad-b282-bb1354153197",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quan una assemblea autonòmica remet una proposició de llei a la Mesa del Congrés, en pot delegar la defensa davant la Cambra en:",
+    "answerOptions": [
+      {
+        "text": "Un màxim de cinc membres de l'assemblea.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 87.2 CE en fixa un màxim de tres."
+      },
+      {
+        "text": "Un màxim de tres membres de l'assemblea.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 87.2 CE."
+      },
+      {
+        "text": "El president de l'assemblea, de manera exclusiva.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 87.2 CE parla d'un màxim de tres membres, sense reservar-ho al president."
+      },
+      {
+        "text": "Un membre de cada grup parlamentari de l'assemblea.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El límit no depèn dels grups: és un màxim de tres membres (art. 87.2 CE)."
+      }
+    ],
+    "hint": "Art. 87.2 CE: un número petit i concret."
+  },
+  {
+    "guid": "f2c17017-0929-4ed4-a12b-178c141c7516",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 87.3 CE, la iniciativa legislativa popular exigeix:",
+    "answerOptions": [
+      {
+        "text": "Un mínim de 500.000 signatures acreditades.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 87.3 CE."
+      },
+      {
+        "text": "Un mínim de 500.000 signatures de ciutadans empadronats.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La xifra és correcta, però han de signar ciutadans espanyols majors d'edat inscrits al cens electoral (art. 1 LO 3/1984), no simplement empadronats."
+      },
+      {
+        "text": "Un mínim de 750.000 signatures acreditades.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La xifra constitucional és de 500.000 signatures (art. 87.3 CE)."
+      },
+      {
+        "text": "Un mínim d'un milió de signatures acreditades.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La xifra constitucional és de 500.000 signatures (art. 87.3 CE)."
+      }
+    ],
+    "hint": "Mig milió de signatures."
+  },
+  {
+    "guid": "7ce44bde-d77e-4c5f-814c-7f5a13e52a10",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quina d'aquestes matèries pot ser objecte d'una iniciativa legislativa popular?",
+    "answerOptions": [
+      {
+        "text": "El desenvolupament del dret d'associació de l'art. 22 CE.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És matèria de llei orgànica (art. 81.1 CE), exclosa de la ILP (art. 87.3 CE)."
+      },
+      {
+        "text": "La creació d'un impost sobre els envasos de plàstic.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És matèria tributària, exclosa de la ILP (art. 87.3 CE)."
+      },
+      {
+        "text": "La regulació de l'exercici del dret de gràcia.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La prerrogativa de gràcia està exclosa de la ILP (art. 87.3 CE)."
+      },
+      {
+        "text": "La protecció i el benestar dels animals de companyia.",
+        "isCorrect": true,
+        "rationale": "Correcta. No és cap de les matèries excloses per l'art. 87.3 CE ni per l'art. 2 LO 3/1984."
+      }
+    ],
+    "hint": "Exclusions: llei orgànica, tributs, internacional, gràcia (i arts. 131 i 134.1)."
+  },
+  {
+    "guid": "e16b59eb-d420-4458-8e86-8db41bb8b921",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quina d'aquestes matèries exclou de la ILP la LO 3/1984, tot i que l'art. 87.3 CE no l'esmenta?",
+    "answerOptions": [
+      {
+        "text": "Els pressupostos generals de l'Estat (art. 134.1 CE).",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 2 LO 3/1984 hi afegeix les matèries dels arts. 131 i 134.1 CE."
+      },
+      {
+        "text": "Les matèries de caràcter internacional, com ara els tractats.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta exclusió ja la fa la Constitució (art. 87.3 CE)."
+      },
+      {
+        "text": "Les matèries de naturalesa tributària, com ara els impostos.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta exclusió ja la fa la Constitució (art. 87.3 CE)."
+      },
+      {
+        "text": "La prerrogativa de gràcia, que inclou els indults.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta exclusió ja la fa la Constitució (art. 87.3 CE)."
+      }
+    ],
+    "hint": "La LO 3/1984 hi afegeix les matèries d'iniciativa del Govern."
+  },
+  {
+    "guid": "b1e63710-461b-4ea8-ab1c-b4fd03d1acc3",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 7.3 de la LO 3/1984, el termini per lliurar a la Junta Electoral Central les signatures d'una ILP és de:",
+    "answerOptions": [
+      {
+        "text": "Sis mesos, prorrogables tres mesos per causa major apreciada per la Junta Electoral Central.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Sis mesos era el termini anterior a la reforma de la LO 4/2006, i la pròrroga l'aprecia la Mesa del Congrés."
+      },
+      {
+        "text": "Nou mesos improrrogables, comptats des de la publicació de la proposició al BOCG.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El termini es compta des de la notificació de l'admissió i es pot prorrogar tres mesos."
+      },
+      {
+        "text": "Dotze mesos, prorrogables sis mesos més per acord del Ple del Congrés dels Diputats.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El termini és de nou mesos, prorrogables tres per la Mesa del Congrés."
+      },
+      {
+        "text": "Nou mesos, prorrogables tres mesos per causa major apreciada per la Mesa del Congrés.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 7.3 LO 3/1984; si s'esgota sense lliurar-les, la iniciativa caduca."
+      }
+    ],
+    "hint": "9 + 3 mesos; la pròrroga, la Mesa del Congrés."
+  },
+  {
+    "guid": "e525920c-441f-420f-9b9f-2ba7c347cbd0",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 21.5 de la Llei 50/1997, el Govern en funcions:",
+    "answerOptions": [
+      {
+        "text": "Pot presentar projectes de llei a les Corts, però no pot aprovar cap mena de reial decret llei.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És al revés: el que no pot fer és presentar projectes de llei (art. 21.5 Llei 50/1997)."
+      },
+      {
+        "text": "Pot aprovar el projecte de pressupostos, però no el pot presentar a les Corts.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Tampoc no pot aprovar el projecte de llei de pressupostos (art. 21.5 Llei 50/1997)."
+      },
+      {
+        "text": "Només pot presentar projectes de llei si ho autoritza la Diputació Permanent.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Llei 50/1997 no preveu aquesta autorització: la prohibició és absoluta mentre està en funcions."
+      },
+      {
+        "text": "No pot presentar projectes de llei a les Corts ni aprovar el projecte de pressupostos.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 21.5 Llei 50/1997."
+      }
+    ],
+    "hint": "En funcions: ni pressupostos ni projectes de llei."
+  },
+  {
+    "guid": "e095d42c-c3d7-420f-80e8-32b2d62faa1b",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 90.2 CE, el Senat pot oposar el seu veto a un projecte de llei aprovat pel Congrés:",
+    "answerOptions": [
+      {
+        "text": "Per majoria simple, dins dels dos mesos següents a la recepció del text.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La majoria simple és per introduir esmenes; el veto exigeix majoria absoluta."
+      },
+      {
+        "text": "Per majoria absoluta, dins dels dos mesos següents a la recepció del text.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 90.2 CE."
+      },
+      {
+        "text": "Per majoria absoluta, dins dels trenta dies següents a la recepció del text.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El termini ordinari és de dos mesos (vint dies naturals si el projecte és urgent)."
+      },
+      {
+        "text": "Per majoria de tres cinquenes parts, dins del mes següent a la recepció del text.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La majoria és l'absoluta i el termini, de dos mesos (art. 90.2 CE)."
+      }
+    ],
+    "hint": "Veto: majoria absoluta; esmenes: majoria simple."
+  },
+  {
+    "guid": "dcaebe48-97b9-4be8-b1c9-a562e2aa588c",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Després d'un veto del Senat, el Congrés pot ratificar el text inicial:",
+    "answerOptions": [
+      {
+        "text": "Només per majoria de dos terços, en una votació final sobre el conjunt del text vetat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 90.2 CE no exigeix dos terços."
+      },
+      {
+        "text": "Per majoria simple en qualsevol moment, sense haver d'esperar cap termini.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Amb majoria simple cal esperar dos mesos des de la interposició del veto."
+      },
+      {
+        "text": "Per majoria absoluta, o per majoria simple un cop passats dos mesos des del veto.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 90.2 CE."
+      },
+      {
+        "text": "Per majoria absoluta de les Corts reunides en sessió conjunta, sense termini.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El veto l'aixeca el Congrés sol, no les Corts en sessió conjunta."
+      }
+    ],
+    "hint": "Immediatament amb majoria absoluta; passats dos mesos, amb simple."
+  },
+  {
+    "guid": "bf8bbdf4-bfd7-4035-91bc-bc7c51312f1b",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 75 CE, quin d'aquests projectes pot aprovar una comissió legislativa permanent per delegació del Ple?",
+    "answerOptions": [
+      {
+        "text": "Un projecte de llei de bases per a l'elaboració d'un text articulat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les lleis de bases no es poden delegar a les comissions (art. 75.3 CE)."
+      },
+      {
+        "text": "Un projecte de llei ordinària sobre ordenació del transport terrestre.",
+        "isCorrect": true,
+        "rationale": "Correcta. No és cap de les excepcions de l'art. 75.3 CE."
+      },
+      {
+        "text": "El projecte de llei de pressupostos generals de l'Estat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els pressupostos generals de l'Estat són una excepció de l'art. 75.3 CE."
+      },
+      {
+        "text": "Un projecte de llei orgànica de modificació del règim electoral general.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les lleis orgàniques no es poden delegar a les comissions (art. 75.3 CE)."
+      }
+    ],
+    "hint": "Art. 75.3: reforma constitucional, qüestions internacionals, LO, bases i pressupostos, no."
+  },
+  {
+    "guid": "a072c2f8-f453-43d9-8b3e-c2992c38534a",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Si el Govern o el Congrés declaren urgent un projecte de llei, el termini de dos mesos de què disposa el Senat:",
+    "answerOptions": [
+      {
+        "text": "Es redueix a quinze dies hàbils.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 90.3 CE parla de vint dies naturals."
+      },
+      {
+        "text": "Es redueix a un mes natural.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 90.3 CE parla de vint dies naturals."
+      },
+      {
+        "text": "Es redueix a vint dies naturals.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 90.3 CE."
+      },
+      {
+        "text": "Es manté, però el Senat no pot vetar el text.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El termini es redueix i el Senat conserva la facultat de vetar o esmenar."
+      }
+    ],
+    "hint": "Art. 90.3 CE: un termini en dies naturals."
+  },
+  {
+    "guid": "862bb753-9d08-4525-932f-ca5604054145",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 81.2 CE, l'aprovació, la modificació o la derogació de les lleis orgàniques exigeix:",
+    "answerOptions": [
+      {
+        "text": "Majoria absoluta del Congrés i del Senat en una votació final sobre el conjunt.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 81.2 CE només exigeix majoria absoluta al Congrés; al Senat no hi ha majoria especial."
+      },
+      {
+        "text": "Majoria de tres cinquenes parts del Congrés en una votació final sobre el conjunt.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les tres cinquenes parts són la majoria de la reforma constitucional ordinària (art. 167 CE)."
+      },
+      {
+        "text": "Majoria absoluta del Congrés en una votació final sobre el conjunt del projecte.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 81.2 CE."
+      },
+      {
+        "text": "Majoria de dos terços del Congrés en la votació de cadascun dels articles.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La votació és única i final sobre el conjunt, i la majoria és l'absoluta."
+      }
+    ],
+    "hint": "La pregunta més repetida del tema."
+  },
+  {
+    "guid": "49aafa10-5051-4f1a-8097-d3861c85790a",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quina d'aquestes matèries s'ha de regular per llei orgànica?",
+    "answerOptions": [
+      {
+        "text": "El règim electoral general.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 81.1 CE."
+      },
+      {
+        "text": "Les bases del règim jurídic de les administracions públiques.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És competència estatal de l'art. 149.1.18 CE i es regula per llei ordinària (per exemple, la Llei 40/2015)."
+      },
+      {
+        "text": "L'estatut dels funcionaris públics.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 103.3 CE la reserva a la llei, però no a la llei orgànica."
+      },
+      {
+        "text": "L'establiment de tributs estatals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Hi ha reserva de llei ordinària (arts. 31.3 i 133.1 CE)."
+      }
+    ],
+    "hint": "Art. 81.1 CE: drets fonamentals, estatuts, règim electoral general i altres previstes."
+  },
+  {
+    "guid": "f114e55a-8283-40fd-a279-198d1244b929",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quina d'aquestes matèries NO està reservada a llei orgànica per la Constitució?",
+    "answerOptions": [
+      {
+        "text": "La composició i la competència del Consell d'Estat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 107 CE exigeix llei orgànica."
+      },
+      {
+        "text": "La institució del Defensor del Poble.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 54 CE exigeix llei orgànica."
+      },
+      {
+        "text": "L'estatut i les incompatibilitats dels membres del Govern.",
+        "isCorrect": true,
+        "rationale": "Correcta. No ho està: l'art. 98.4 CE remet a «la llei», i la Llei 50/1997 és ordinària."
+      },
+      {
+        "text": "La composició, l'organització i les funcions del Tribunal de Comptes.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 136.4 CE exigeix llei orgànica."
+      }
+    ],
+    "hint": "Busca on la CE diu només «la llei»."
+  },
+  {
+    "guid": "c4e55c4d-b2bc-48d0-94de-4fb314bcba5e",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "El desenvolupament de quin d'aquests drets s'ha de fer per llei orgànica?",
+    "answerOptions": [
+      {
+        "text": "El dret a la propietat privada i a l'herència (art. 33 CE).",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 33 és a la secció 2a: n'hi ha prou amb llei ordinària (art. 53.1 CE)."
+      },
+      {
+        "text": "El dret al treball i a la lliure elecció de professió (art. 35 CE).",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 35 és a la secció 2a: n'hi ha prou amb llei ordinària (art. 53.1 CE)."
+      },
+      {
+        "text": "El dret a la protecció de la salut (art. 43 CE).",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 43 és un principi rector del capítol III, no un dret fonamental de l'art. 81."
+      },
+      {
+        "text": "El dret d'associació (art. 22 CE).",
+        "isCorrect": true,
+        "rationale": "Correcta. És un dret de la secció 1a del capítol II del títol I, que l'art. 81.1 CE reserva a llei orgànica."
+      }
+    ],
+    "hint": "Llei orgànica = secció 1a del capítol II del títol I (arts. 15–29)."
+  },
+  {
+    "guid": "44becd07-f0ec-4777-88bb-bef0b8c40d5c",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons la doctrina del Tribunal Constitucional, la relació entre la llei orgànica i la llei ordinària es regeix pel principi de:",
+    "answerOptions": [
+      {
+        "text": "Competència: cadascuna té reservat el seu propi àmbit material.",
+        "isCorrect": true,
+        "rationale": "Correcta. Des de la STC 5/1981, el TC entén que la relació és de competència (matèries de l'art. 81 CE)."
+      },
+      {
+        "text": "Jerarquia: la llei orgànica té un rang superior a la llei ordinària.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Totes dues tenen rang de llei; no hi ha jerarquia entre elles."
+      },
+      {
+        "text": "Temporalitat: la llei posterior preval sempre sobre l'anterior.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Una llei ordinària posterior no pot modificar una llei orgànica en matèria reservada."
+      },
+      {
+        "text": "Especialitat: la llei ordinària és sempre especial davant l'orgànica.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'especialitat no és el criteri que aplica el TC en aquesta relació."
+      }
+    ],
+    "hint": "Totes dues tenen rang de llei."
+  },
+  {
+    "guid": "e40a24a7-6ee7-4d40-b217-0c4a08c16fe6",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quina d'aquestes vies permet regular una matèria reservada a llei orgànica?",
+    "answerOptions": [
+      {
+        "text": "Un reial decret legislatiu dictat a partir d'una llei de bases de les Corts.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La delegació legislativa no pot afectar matèries de l'art. 81 (art. 82.1 CE)."
+      },
+      {
+        "text": "Una llei aprovada per una comissió legislativa permanent per delegació expressa del Ple.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les lleis orgàniques no es poden delegar a les comissions (art. 75.3 CE)."
+      },
+      {
+        "text": "Una llei de les Corts aprovada per majoria absoluta del Congrés en la votació final.",
+        "isCorrect": true,
+        "rationale": "Correcta. És l'única via (art. 81.2 CE)."
+      },
+      {
+        "text": "Un reial decret llei convalidat pel Congrés dins dels trenta dies següents.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El decret llei no pot afectar els àmbits de l'art. 86.1 CE, que coincideixen en bona part amb la matèria orgànica."
+      }
+    ],
+    "hint": "Quatre vies vedades: delegació, decret llei, ILP i comissions."
+  },
+  {
+    "guid": "dba6a9c0-2993-4660-86fe-d63366c5e587",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 79.2 CE, les lleis ordinàries s'aproven, si no hi ha cap exigència especial:",
+    "answerOptions": [
+      {
+        "text": "Per la majoria absoluta dels membres de cada Cambra.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La majoria absoluta és una majoria especial (per exemple, la del Congrés per a les lleis orgàniques)."
+      },
+      {
+        "text": "Per la majoria dels membres presents del Congrés, sense el Senat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Senat també intervé en el procediment legislatiu ordinari (art. 90 CE)."
+      },
+      {
+        "text": "Per la majoria de tres cinquenes parts del Congrés i absoluta del Senat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta combinació no correspon a la llei ordinària."
+      },
+      {
+        "text": "Per la majoria dels membres presents de cada Cambra.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 79.2 CE, sens perjudici de les majories especials."
+      }
+    ],
+    "hint": "Majoria simple dels presents."
+  },
+  {
+    "guid": "e07347e8-9629-417c-8786-2af2e78a8b93",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 82.2 CE, quan la delegació legislativa té per objecte formar un text articulat, s'atorga mitjançant:",
+    "answerOptions": [
+      {
+        "text": "Una llei ordinària.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La llei ordinària és per refondre diversos textos legals en un de sol (art. 82.2 CE)."
+      },
+      {
+        "text": "Una llei orgànica.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les matèries de llei orgànica no es poden delegar (art. 82.1 CE)."
+      },
+      {
+        "text": "Una llei marc.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La llei marc (art. 150.1 CE) atribueix facultats legislatives a les comunitats autònomes, no al Govern."
+      },
+      {
+        "text": "Una llei de bases.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 82.2 CE."
+      }
+    ],
+    "hint": "Bases → text articulat; ordinària → text refós."
+  },
+  {
+    "guid": "5ac6d80c-276a-4537-acad-a6e0c6d5d77f",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Per autoritzar el Govern a refondre diversos textos legals en un de sol, les Corts han d'aprovar, segons l'art. 82.2 CE:",
+    "answerOptions": [
+      {
+        "text": "Una llei de bases.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La llei de bases és per formar textos articulats (art. 82.2 CE)."
+      },
+      {
+        "text": "Una llei ordinària.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 82.2 CE."
+      },
+      {
+        "text": "Una llei orgànica.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No cal llei orgànica; a més, les matèries de l'art. 81 no es poden delegar."
+      },
+      {
+        "text": "Una llei d'harmonització.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La llei d'harmonització (art. 150.3 CE) no té res a veure amb la delegació legislativa."
+      }
+    ],
+    "hint": "Text refós ← llei ordinària."
+  },
+  {
+    "guid": "5a88bdae-734c-4461-a5cb-3706d0a1476e",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 82.3 CE, la delegació legislativa:",
+    "answerOptions": [
+      {
+        "text": "Es pot entendre concedida de manera implícita quan una llei encarrega al Govern regular una matèria.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 82.3 CE prohibeix entendre-la concedida de manera implícita."
+      },
+      {
+        "text": "S'ha d'atorgar de manera expressa, per a una matèria concreta i amb fixació del termini per exercir-la.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 82.3 CE."
+      },
+      {
+        "text": "Es pot atorgar per temps indeterminat, sempre que la matèria delegada estigui ben delimitada a la llei.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 82.3 CE prohibeix la delegació per temps indeterminat."
+      },
+      {
+        "text": "Es pot subdelegar en un ministre si el Consell de Ministres ho autoritza de manera expressa i motivada.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No es pot subdelegar en autoritats diferents del Govern (art. 82.3 CE)."
+      }
+    ],
+    "hint": "Expressa, matèria concreta i termini."
+  },
+  {
+    "guid": "dd966454-5fb8-410f-a2e1-e4fbc2b4300f",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 82.3 CE, la delegació legislativa s'esgota:",
+    "answerOptions": [
+      {
+        "text": "Quan el Consell de Ministres aprova el text, encara que no s'hagi publicat al BOE.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. S'esgota amb la publicació de la norma, no amb l'aprovació."
+      },
+      {
+        "text": "Quan el Congrés convalida el decret legislatiu dins dels trenta dies següents.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els decrets legislatius no es convaliden; això és propi dels decrets llei (art. 86.2 CE)."
+      },
+      {
+        "text": "Per l'ús que en faci el Govern mitjançant la publicació de la norma corresponent.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 82.3 CE."
+      },
+      {
+        "text": "Al final de la legislatura, tant si el Govern l'ha utilitzada com si no.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 82.3 CE diu que s'esgota per l'ús que en fa el Govern."
+      }
+    ],
+    "hint": "Ús + publicació."
+  },
+  {
+    "guid": "b3658b3c-7410-4a3f-ae67-676ccd806ddc",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 83 CE, una llei de bases:",
+    "answerOptions": [
+      {
+        "text": "Pot autoritzar el Govern a modificar la mateixa llei de bases, si ho justifica.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 83 CE ho prohibeix en tot cas."
+      },
+      {
+        "text": "No pot facultar el Govern per dictar normes amb caràcter retroactiu.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 83 CE."
+      },
+      {
+        "text": "Pot delegar matèries de llei orgànica si s'aprova per majoria absoluta del Congrés.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les matèries de l'art. 81 CE no es poden delegar (art. 82.1 CE)."
+      },
+      {
+        "text": "Pot permetre que el Govern subdelegui en els ministres la redacció del text.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No es pot subdelegar en autoritats diferents del Govern (art. 82.3 CE)."
+      }
+    ],
+    "hint": "Dues prohibicions: autoreformar-se i retroactivitat."
+  },
+  {
+    "guid": "ccb130e9-55be-42e5-8655-7b5081db5947",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 84 CE, si una proposició de llei o una esmena és contrària a una delegació legislativa en vigor:",
+    "answerOptions": [
+      {
+        "text": "El Govern està facultat per oposar-se a la seva tramitació.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 84 CE; en aquest cas es pot presentar una proposició de llei per derogar total o parcialment la llei de delegació."
+      },
+      {
+        "text": "La Mesa del Congrés l'ha d'inadmetre d'ofici, sense més tràmit.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 84 CE faculta el Govern per oposar-s'hi; no preveu cap inadmissió d'ofici."
+      },
+      {
+        "text": "El Senat la pot vetar per majoria simple en el termini de vint dies.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 84 CE no hi dona cap paper al Senat."
+      },
+      {
+        "text": "La delegació queda derogada automàticament quan es presenta.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Per derogar la delegació cal una proposició de llei que ho faci (art. 84 CE)."
+      }
+    ],
+    "hint": "El Govern protegeix la delegació."
+  },
+  {
+    "guid": "183b9e5b-b086-4534-93e3-32a52b3ee1ac",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 21.6 de la Llei 50/1997, quan el Govern de l'Estat està en funcions per la celebració d'eleccions generals, les delegacions legislatives atorgades per les Corts:",
+    "answerOptions": [
+      {
+        "text": "S'exhaureixen, i les noves Corts les han de tornar a atorgar si escau.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. S'exhaureixen a Catalunya (art. 63 EAC); a l'Estat queden en suspens."
+      },
+      {
+        "text": "Queden en suspens durant tot el temps que el Govern estigui en funcions.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 21.6 Llei 50/1997."
+      },
+      {
+        "text": "Es mantenen, i el Govern en funcions les pot exercir amb normalitat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 21.6 Llei 50/1997 les deixa en suspens."
+      },
+      {
+        "text": "Només es poden exercir amb l'autorització prèvia de la Diputació Permanent.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Llei 50/1997 no preveu aquesta autorització."
+      }
+    ],
+    "hint": "Estat: suspensió; Catalunya: s'exhaureix."
+  },
+  {
+    "guid": "329cbf29-ddfb-4581-b453-ea41e1e0ce0d",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Un reial decret legislatiu que excedeix els límits de la delegació:",
+    "answerOptions": [
+      {
+        "text": "Només el pot controlar el Tribunal Constitucional, perquè tot el seu contingut té rang de llei.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. En la part que excedeix la delegació no té rang de llei, i el contenciós també el pot controlar (art. 1.1 LJCA)."
+      },
+      {
+        "text": "L'ha de convalidar el Congrés en trenta dies; si no ho fa, queda derogat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La convalidació és pròpia dels decrets llei (art. 86.2 CE), no dels legislatius."
+      },
+      {
+        "text": "En la part que excedeix, el pot controlar també la jurisdicció contenciosa administrativa.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 82.6 CE i art. 1.1 LJCA: a més del TC, els tribunals contenciosos coneixen dels decrets legislatius que excedeixen la delegació."
+      },
+      {
+        "text": "Només el pot controlar el Consell d'Estat, mitjançant un dictamen vinculant.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Consell d'Estat és un òrgan consultiu; el control és dels tribunals."
+      }
+    ],
+    "hint": "Ultra vires: també hi entra el contenciós."
+  },
+  {
+    "guid": "02dc7b78-ca51-478f-b2a1-abf936eb3d05",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quina d'aquestes matèries pot regular un reial decret llei, si hi ha extraordinària i urgent necessitat?",
+    "answerOptions": [
+      {
+        "text": "Ajuts urgents a empreses afectades per una catàstrofe natural.",
+        "isCorrect": true,
+        "rationale": "Correcta. No és cap dels àmbits vedats per l'art. 86.1 CE."
+      },
+      {
+        "text": "La regulació general del dret fonamental de vaga dels treballadors.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El decret llei no pot afectar els drets del títol I (art. 86.1 CE); a més, és matèria de llei orgànica."
+      },
+      {
+        "text": "El règim electoral general i la convocatòria d'eleccions.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El dret electoral general és un límit de l'art. 86.1 CE."
+      },
+      {
+        "text": "El règim jurídic general de les comunitats autònomes.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El règim de les comunitats autònomes és un límit de l'art. 86.1 CE."
+      }
+    ],
+    "hint": "Art. 86.1 CE: institucions bàsiques, títol I, règim de les CA i dret electoral general, no."
+  },
+  {
+    "guid": "380b18f0-7380-4903-8ee8-d5c4c5f839e8",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 86.2 CE, el reial decret llei s'ha de sotmetre a debat i votació de totalitat al Congrés:",
+    "answerOptions": [
+      {
+        "text": "Dins dels trenta dies següents a la seva publicació al BOE.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El còmput comença amb la promulgació, no amb la publicació."
+      },
+      {
+        "text": "Dins dels quinze dies següents a la seva promulgació.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El termini és de trenta dies (art. 86.2 CE)."
+      },
+      {
+        "text": "Dins dels dos mesos següents a la seva entrada en vigor.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El termini és de trenta dies des de la promulgació (art. 86.2 CE)."
+      },
+      {
+        "text": "Dins dels trenta dies següents a la seva promulgació.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 86.2 CE."
+      }
+    ],
+    "hint": "Promulgació, no publicació."
+  },
+  {
+    "guid": "9f6e11ef-e922-4f47-9488-9e9864bed47a",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Qui es pronuncia sobre la convalidació o la derogació d'un reial decret llei?",
+    "answerOptions": [
+      {
+        "text": "El Congrés dels Diputats.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 86.2 CE."
+      },
+      {
+        "text": "Les Corts Generals en sessió conjunta.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La convalidació és només del Congrés (art. 86.2 CE)."
+      },
+      {
+        "text": "El Congrés i, després, el Senat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Senat no intervé en la convalidació (art. 86.2 CE)."
+      },
+      {
+        "text": "El Senat, com a cambra territorial.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La convalidació és del Congrés (art. 86.2 CE)."
+      }
+    ],
+    "hint": "El Senat no hi intervé."
+  },
+  {
+    "guid": "fc490089-6117-4135-be54-c2c95e92af08",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Si el Govern aprova un reial decret llei quan el Congrés ha estat dissolt, la decisió sobre la convalidació correspon:",
+    "answerOptions": [
+      {
+        "text": "Al nou Congrés que surti de les eleccions, sense termini.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El termini de trenta dies no s'atura: actua la Diputació Permanent (art. 78.2 CE)."
+      },
+      {
+        "text": "A la Diputació Permanent del Congrés.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 78.2 CE."
+      },
+      {
+        "text": "A la Diputació Permanent del Senat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La convalidació és del Congrés; per tant, la fa la seva Diputació Permanent."
+      },
+      {
+        "text": "Al Consell de Ministres, que en dona compte al Rei.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Govern no es pot convalidar les seves pròpies normes."
+      }
+    ],
+    "hint": "Art. 78.2 CE: les diputacions permanents assumeixen les facultats de l'art. 86."
+  },
+  {
+    "guid": "50959e47-2ae2-4687-ab31-1c8a794d8320",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 86.3 CE, durant el termini per convalidar un decret llei, les Corts:",
+    "answerOptions": [
+      {
+        "text": "Hi poden introduir esmenes abans de votar-ne la convalidació.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La convalidació és una votació de totalitat: s'accepta o es rebutja."
+      },
+      {
+        "text": "El poden tramitar com a projecte de llei pel procediment d'urgència.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 86.3 CE."
+      },
+      {
+        "text": "L'han de tramitar sempre com a projecte de llei un cop l'han convalidat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La tramitació com a projecte de llei és potestativa («podran»)."
+      },
+      {
+        "text": "Poden prorrogar trenta dies més el termini per majoria absoluta.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Constitució no preveu cap pròrroga del termini de trenta dies."
+      }
+    ],
+    "hint": "Convalidar = sí o no; per canviar-lo, cal tramitar-lo com a projecte."
+  },
+  {
+    "guid": "c8a76246-0702-46cd-bae2-dedac005c8b8",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Una norma amb rang de llei que aprova el Govern per raons d'extraordinària i urgent necessitat, sense delegació prèvia de les Corts, és:",
+    "answerOptions": [
+      {
+        "text": "Un reial decret legislatiu.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El decret legislatiu neix d'una delegació de les Corts (arts. 82–85 CE)."
+      },
+      {
+        "text": "Un reial decret acordat en Consell de Ministres.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És un reglament, sense rang de llei."
+      },
+      {
+        "text": "Un reial decret llei.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 86.1 CE."
+      },
+      {
+        "text": "Un reial decret del President del Govern.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És un reglament, sense rang de llei."
+      }
+    ],
+    "hint": "Urgència → decret llei; delegació → decret legislatiu."
+  },
+  {
+    "guid": "cada14fd-7e08-4a02-839f-340354f2acb4",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Si el Congrés no convalida un reial decret llei dins del termini de l'art. 86.2 CE:",
+    "answerOptions": [
+      {
+        "text": "És nul de ple dret i s'han de revisar d'ofici tots els actes dictats en aplicació seva.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La CE parla de derogació, no de nul·litat."
+      },
+      {
+        "text": "Es converteix automàticament en projecte de llei i es tramita pel procediment d'urgència.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La tramitació com a projecte de llei és una opció de les Corts (art. 86.3 CE), no un efecte automàtic."
+      },
+      {
+        "text": "Continua vigent fins que el Senat es pronunciï sobre la seva convalidació.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Senat no intervé en la convalidació."
+      },
+      {
+        "text": "Queda derogat, però no s'anul·len els efectes que ha produït mentre ha estat vigent.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 86.2 CE: convalidació o derogació. Segons la doctrina majoritària, la derogació té efectes cap endavant."
+      }
+    ],
+    "hint": "Derogació, no nul·litat."
+  },
+  {
+    "guid": "cbbfdb2b-65ee-413b-86a5-ddd5239ee3f1",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 64.2 de l'Estatut, els decrets llei del Govern de la Generalitat queden derogats si el Parlament no els convalida:",
+    "answerOptions": [
+      {
+        "text": "En el termini improrrogable de trenta dies des de la promulgació.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 64.2 EAC, després d'un debat i una votació de totalitat."
+      },
+      {
+        "text": "En el termini de trenta dies des de la publicació al DOGC, prorrogable.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El termini es compta des de la promulgació i és improrrogable."
+      },
+      {
+        "text": "En el termini de quinze dies des de la promulgació.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El termini és de trenta dies (art. 64.2 EAC)."
+      },
+      {
+        "text": "En el termini de dos mesos des de l'entrada en vigor.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El termini és de trenta dies des de la promulgació (art. 64.2 EAC)."
+      }
+    ],
+    "hint": "A Catalunya, l'Estatut diu «improrrogable»."
+  },
+  {
+    "guid": "4a4ee90c-72ac-4df8-b8c9-b28084ab2b67",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 64.1 de l'Estatut, quina d'aquestes matèries NO pot ser objecte de decret llei del Govern de la Generalitat?",
+    "answerOptions": [
+      {
+        "text": "Mesures urgents en matèria d'habitatge.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No és cap de les matèries excloses per l'art. 64.1 EAC."
+      },
+      {
+        "text": "Mesures urgents de suport a l'activitat econòmica.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No és cap de les matèries excloses per l'art. 64.1 EAC."
+      },
+      {
+        "text": "El pressupost de la Generalitat.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 64.1 EAC exclou la reforma de l'Estatut, les lleis de desenvolupament bàsic, la regulació essencial dels drets estatutaris i el pressupost."
+      },
+      {
+        "text": "L'adaptació urgent de terminis administratius.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No és cap de les matèries excloses per l'art. 64.1 EAC."
+      }
+    ],
+    "hint": "Estatut, lleis de desenvolupament bàsic, drets estatutaris i pressupost."
+  },
+  {
+    "guid": "8301faa5-bece-4840-8049-5905155d9785",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 62.2 de l'Estatut, les lleis de desenvolupament bàsic de l'Estatut requereixen:",
+    "answerOptions": [
+      {
+        "text": "La majoria de dos terços del Ple del Parlament en una votació final sobre el conjunt del text.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els dos terços són la majoria de la reforma de l'Estatut."
+      },
+      {
+        "text": "La majoria absoluta del Ple del Parlament en una votació final sobre el conjunt del text.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 62.2 EAC."
+      },
+      {
+        "text": "La majoria simple del Ple, amb el dictamen favorable previ del Consell de Garanties Estatutàries.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 62.2 EAC exigeix majoria absoluta del Ple."
+      },
+      {
+        "text": "La majoria absoluta de la comissió legislativa competent per raó de la matèria.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No es poden aprovar en comissió: l'art. 62.2 EAC exigeix votació del Ple."
+      }
+    ],
+    "hint": "Equivalent català de la llei orgànica."
+  },
+  {
+    "guid": "9490bbce-1461-4f44-a919-c0d1a5f9eb01",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "A Catalunya, segons l'art. 63 de l'Estatut, si el Govern de la Generalitat resta en funcions, la delegació legislativa atorgada pel Parlament:",
+    "answerOptions": [
+      {
+        "text": "S'exhaureix.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 63 EAC."
+      },
+      {
+        "text": "Queda en suspens fins que es formi el nou Govern.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La suspensió és la regla estatal (art. 21.6 Llei 50/1997); a Catalunya s'exhaureix."
+      },
+      {
+        "text": "Es manté, i el Govern en funcions la pot exercir.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'Estatut preveu que s'exhaureixi."
+      },
+      {
+        "text": "Es transfereix a la Diputació Permanent del Parlament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La delegació legislativa només es pot atorgar al Govern."
+      }
+    ],
+    "hint": "Contrast amb l'Estat (art. 21.6 Llei 50/1997)."
+  },
+  {
+    "guid": "84dc4793-74c3-47de-897b-166310bcd288",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 65 de l'Estatut, qui promulga les lleis del Parlament de Catalunya i en quin termini s'han de publicar al DOGC?",
+    "answerOptions": [
+      {
+        "text": "El Rei, a proposta del president de la Generalitat; en quinze dies des de l'aprovació.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les promulga el president de la Generalitat en nom del Rei."
+      },
+      {
+        "text": "El president de la Generalitat en nom del Rei; en quinze dies des de l'aprovació.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 65 EAC; per a l'entrada en vigor compta la data de publicació al DOGC."
+      },
+      {
+        "text": "El president del Parlament; en el termini d'un mes des de l'aprovació.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les promulga el president de la Generalitat, i el termini és de quinze dies."
+      },
+      {
+        "text": "El president de la Generalitat en nom del Rei; en trenta dies des de l'aprovació.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El termini de publicació és de quinze dies (art. 65 EAC)."
+      }
+    ],
+    "hint": "Promulga el president, en nom del Rei."
+  },
+  {
+    "guid": "d20bf0e0-1ec8-4c42-984e-54e0fd1a60b4",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 150.3 CE, la necessitat de dictar una llei d'harmonització l'han d'apreciar les Corts per:",
+    "answerOptions": [
+      {
+        "text": "Majoria absoluta de cada Cambra.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 150.3 CE."
+      },
+      {
+        "text": "Majoria absoluta del Congrés en una votació final.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta és la majoria de la llei orgànica (art. 81.2 CE)."
+      },
+      {
+        "text": "Majoria de tres cinquenes parts de cada Cambra.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 150.3 CE exigeix majoria absoluta de cada Cambra."
+      },
+      {
+        "text": "Majoria simple del Senat, com a cambra territorial.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 150.3 CE exigeix majoria absoluta de cada Cambra."
+      }
+    ],
+    "hint": "L'única llei de l'art. 150 amb majoria a cada cambra."
+  },
+  {
+    "guid": "9cb56a53-4ec4-45f5-a0f0-f45dc1d8e4f9",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 150.2 CE, l'Estat pot transferir o delegar a les comunitats autònomes facultats de matèries de titularitat estatal mitjançant:",
+    "answerOptions": [
+      {
+        "text": "Una llei marc.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La llei marc (art. 150.1 CE) atribueix la facultat de dictar normes legislatives dins de principis, bases i directrius."
+      },
+      {
+        "text": "Una llei orgànica.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 150.2 CE."
+      },
+      {
+        "text": "Una llei d'harmonització.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La llei d'harmonització (art. 150.3 CE) limita, no transfereix."
+      },
+      {
+        "text": "Un reial decret de traspassos.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els reials decrets de traspàs de serveis no són la via de l'art. 150.2 CE."
+      }
+    ],
+    "hint": "Transferència = orgànica."
+  },
+  {
+    "guid": "0ed4a6a1-dda9-4b9a-a4b0-e65d46748106",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 150.3 CE, les lleis d'harmonització poden establir principis per harmonitzar les disposicions de les comunitats autònomes:",
+    "answerOptions": [
+      {
+        "text": "Fins i tot en matèries de competència autonòmica, quan ho exigeixi l'interès general.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 150.3 CE."
+      },
+      {
+        "text": "Només en matèries de titularitat estatal transferides a les CA per llei orgànica.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 150.3 CE inclou expressament matèries atribuïdes a la competència de les CA."
+      },
+      {
+        "text": "Només respecte dels reglaments autonòmics, però mai de les lleis dels parlaments autonòmics.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 150.3 CE parla de disposicions normatives, incloses les lleis autonòmiques."
+      },
+      {
+        "text": "Només en les matèries que l'art. 149.1 CE atribueix en exclusiva a l'Estat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. En aquestes matèries l'Estat ja regula directament; l'harmonització afecta competències autonòmiques."
+      }
+    ],
+    "hint": "La marc i la de transferència amplien; la d'harmonització limita."
+  },
+  {
+    "guid": "89f76278-8c3d-420f-b7b8-3f7477d81e88",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 128.1 de la Llei 39/2015, l'exercici de la potestat reglamentària correspon:",
+    "answerOptions": [
+      {
+        "text": "Exclusivament al Govern de l'Estat, que la pot delegar en les CA i en els ens locals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les CA i els ens locals en són titulars directes (art. 128.1 Llei 39/2015)."
+      },
+      {
+        "text": "Al Govern de l'Estat i als governs autonòmics, però no a les entitats locals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els òrgans de govern locals també en són titulars (art. 128.1 Llei 39/2015 i art. 4.1.a LBRL)."
+      },
+      {
+        "text": "Al Govern, a les Corts Generals i al Consell d'Estat, d'acord amb les seves lleis.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les Corts tenen la potestat legislativa, i el Consell d'Estat és un òrgan consultiu."
+      },
+      {
+        "text": "Al Govern de l'Estat, als òrgans de govern de les CA i als òrgans de govern locals.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 128.1 Llei 39/2015: les CA d'acord amb els seus estatuts i els ens locals d'acord amb la LBRL."
+      }
+    ],
+    "hint": "Tres nivells de govern."
+  },
+  {
+    "guid": "bdd5a55b-6263-4f1b-95e2-2c46853649a0",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 128.2 de la Llei 39/2015, un reglament NO pot:",
+    "answerOptions": [
+      {
+        "text": "Desplegar una llei que l'habiliti expressament per fer-ho.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És la funció pròpia del reglament executiu."
+      },
+      {
+        "text": "Regular l'organització interna dels serveis administratius.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els reglaments organitzatius són plenament admesos."
+      },
+      {
+        "text": "Tipificar infraccions administratives ni establir sancions.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 128.2 Llei 39/2015, sens perjudici de la seva funció de desplegament o col·laboració amb la llei."
+      },
+      {
+        "text": "Concretar els tràmits d'un procediment previst en una llei.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És col·laboració reglamentària amb la llei, admesa."
+      }
+    ],
+    "hint": "Reserva de llei sancionadora i tributària."
+  },
+  {
+    "guid": "88646bcd-1c9c-4da4-8cf9-9bf255da3ffd",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Una resolució administrativa de caràcter particular que vulnera el que estableix un reglament:",
+    "answerOptions": [
+      {
+        "text": "És nul·la, encara que la dicti un òrgan d'igual o superior jerarquia al que va aprovar el reglament.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 37 Llei 39/2015."
+      },
+      {
+        "text": "És vàlida si la dicta un òrgan de jerarquia superior al que va aprovar el reglament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 37.1 Llei 39/2015 ho prohibeix encara que l'òrgan sigui superior."
+      },
+      {
+        "text": "És anul·lable, però es convalida si ningú no la recorre en el termini d'un mes.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 37.2 Llei 39/2015 la declara nul·la."
+      },
+      {
+        "text": "És vàlida si la dicta el mateix òrgan que va aprovar el reglament, que hi pot fer excepcions puntuals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Ni el mateix òrgan pot excepcionar el reglament en un cas concret (art. 37.1 Llei 39/2015)."
+      }
+    ],
+    "hint": "Inderogabilitat singular dels reglaments."
+  },
+  {
+    "guid": "1e259e83-5112-4523-85c9-57dd339edf15",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 47.2 de la Llei 39/2015, quina d'aquestes disposicions administratives és nul·la de ple dret?",
+    "answerOptions": [
+      {
+        "text": "La que regula una matèria reservada a la llei.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 47.2 Llei 39/2015."
+      },
+      {
+        "text": "La que estableix la retroactivitat de normes sancionadores favorables.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Només és nul·la la retroactivitat de les disposicions sancionadores no favorables o restrictives de drets."
+      },
+      {
+        "text": "La que es publica al diari oficial uns dies després d'aprovar-se.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La publicació és un requisit d'eficàcia (art. 131 Llei 39/2015); el retard no la fa nul·la."
+      },
+      {
+        "text": "La que conté un error material en la numeració dels articles.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els errors materials es poden rectificar en qualsevol moment (art. 109.2 Llei 39/2015)."
+      }
+    ],
+    "hint": "Tres supòsits: rang superior, reserva de llei i retroactivitat desfavorable."
+  },
+  {
+    "guid": "d0e04fa6-e879-4442-9b1e-eb42c70c75b5",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Contra una disposició administrativa de caràcter general:",
+    "answerOptions": [
+      {
+        "text": "Es pot interposar recurs d'alçada davant l'òrgan superior jeràrquic del que la va aprovar.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Contra les disposicions generals no hi ha recurs administratiu (art. 112.3)."
+      },
+      {
+        "text": "Es pot interposar recurs potestatiu de reposició en el termini d'un mes.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Contra les disposicions generals no hi ha recurs administratiu (art. 112.3)."
+      },
+      {
+        "text": "Es pot interposar recurs extraordinari de revisió en el termini de quatre anys.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Contra les disposicions generals no hi ha recurs administratiu (art. 112.3)."
+      },
+      {
+        "text": "No hi ha recurs en via administrativa: s'ha d'anar a la jurisdicció contenciosa.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 112.3 Llei 39/2015."
+      }
+    ],
+    "hint": "Art. 112.3 Llei 39/2015."
+  },
+  {
+    "guid": "ad825d46-ac97-4a49-ad6b-270a1dbad5dd",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Un jutge considera que el reglament que ha d'aplicar en un plet és contrari a la llei. Què ha de fer?",
+    "answerOptions": [
+      {
+        "text": "Plantejar la qüestió d'inconstitucionalitat al TC.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La qüestió d'inconstitucionalitat (art. 163 CE) és per a normes amb rang de llei, no per a reglaments."
+      },
+      {
+        "text": "Aplicar-lo mentre l'Administració no el derogui.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 6 LOPJ obliga a no aplicar-lo."
+      },
+      {
+        "text": "No aplicar-lo, d'acord amb l'art. 6 de la LOPJ.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 6 LOPJ."
+      },
+      {
+        "text": "Demanar un dictamen vinculant al Consell d'Estat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Consell d'Estat és un òrgan consultiu del Govern, no dels jutges."
+      }
+    ],
+    "hint": "Reglament il·legal → no aplicar-lo; llei inconstitucional → TC."
+  },
+  {
+    "guid": "a8a044c1-210d-47b7-b589-0c47f0cd46be",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons la classificació doctrinal, un reglament que regula l'organització interna d'un departament sense desplegar cap llei concreta és:",
+    "answerOptions": [
+      {
+        "text": "Un reglament executiu de desplegament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'executiu desplega una llei concreta."
+      },
+      {
+        "text": "Un reglament de necessitat o d'urgència.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El de necessitat respon a situacions d'emergència."
+      },
+      {
+        "text": "Un reglament independent o organitzatiu.",
+        "isCorrect": true,
+        "rationale": "Correcta. És el que es dicta sense llei prèvia, en l'àmbit intern."
+      },
+      {
+        "text": "Un reglament jurídic o d'efectes ad extra.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El que regula l'organització interna té efectes ad intra."
+      }
+    ],
+    "hint": "Per la relació amb la llei: executius, independents i de necessitat."
+  },
+  {
+    "guid": "21b4c0d0-9810-4f5a-a583-d977352e7323",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quin d'aquests NO és un dels principis de bona regulació de l'art. 129.1 de la Llei 39/2015?",
+    "answerOptions": [
+      {
+        "text": "Proporcionalitat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És un dels principis de l'art. 129.1."
+      },
+      {
+        "text": "Seguretat jurídica.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És un dels principis de l'art. 129.1."
+      },
+      {
+        "text": "Eficiència.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És un dels principis de l'art. 129.1."
+      },
+      {
+        "text": "Oportunitat.",
+        "isCorrect": true,
+        "rationale": "Correcta. No ho és. Els principis són necessitat, eficàcia, proporcionalitat, seguretat jurídica, transparència i eficiència."
+      }
+    ],
+    "hint": "Sis principis: necessitat, eficàcia, proporcionalitat, seguretat jurídica, transparència i eficiència."
+  },
+  {
+    "guid": "aa630d9f-9b47-4ae1-9d31-0ddb7acea420",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 26.6 de la Llei 50/1997, el termini mínim del tràmit d'audiència i informació pública en l'elaboració de normes del Govern de l'Estat és de:",
+    "answerOptions": [
+      {
+        "text": "Vint dies hàbils, reduïble a deu per raons d'urgència degudament motivades.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El termini és de quinze dies hàbils, reduïble a set."
+      },
+      {
+        "text": "Quinze dies hàbils, reduïble a set per raons degudament motivades.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 26.6 Llei 50/1997."
+      },
+      {
+        "text": "Trenta dies naturals, que no es poden reduir en cap cas.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Trenta dies és el mínim d'informació pública de les ordenances locals (art. 49 LBRL)."
+      },
+      {
+        "text": "Deu dies hàbils, ampliable a quinze per raons motivades.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El termini mínim és de quinze dies hàbils, reduïble a set."
+      }
+    ],
+    "hint": "15 hàbils, reduïbles a 7."
+  },
+  {
+    "guid": "7f64862b-3677-4656-9507-e6aa1b9ed71e",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 133.1 de la Llei 39/2015, abans d'elaborar un projecte de reglament s'ha de fer:",
+    "answerOptions": [
+      {
+        "text": "Un dictamen preceptiu del Consell d'Estat sobre l'oportunitat de la norma.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El dictamen del Consell d'Estat, quan és preceptiu, es demana sobre el text ja elaborat."
+      },
+      {
+        "text": "Un tràmit d'audiència als interessats durant un mínim de trenta dies.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'audiència és posterior, sobre el text (art. 133.2), i a l'Estat dura un mínim de quinze dies hàbils."
+      },
+      {
+        "text": "Una informació pública al butlletí oficial durant un mínim de vint dies.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La consulta prèvia es fa al portal web, abans de redactar el text."
+      },
+      {
+        "text": "Una consulta pública a través del portal web de l'Administració competent.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 133.1 Llei 39/2015."
+      }
+    ],
+    "hint": "El primer tràmit és abans de redactar el text."
+  },
+  {
+    "guid": "700650e2-aa7f-44a9-808a-5c377184cb8d",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 6 de la Llei 40/2015, l'incompliment de les instruccions i ordres de servei:",
+    "answerOptions": [
+      {
+        "text": "Determina la nul·litat de ple dret de l'acte, perquè les instruccions tenen naturalesa reglamentària.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les instruccions no són reglaments, i incomplir-les no invalida per si sol l'acte."
+      },
+      {
+        "text": "No afecta per si sol la validesa dels actes, sens perjudici de la responsabilitat disciplinària.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 6.2 Llei 40/2015."
+      },
+      {
+        "text": "Determina l'anul·labilitat de l'acte, que l'òrgan superior pot convalidar en el termini d'un mes.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'incompliment no afecta per si sol la validesa de l'acte."
+      },
+      {
+        "text": "No té cap conseqüència jurídica, ni sobre l'acte ni sobre el funcionari que les ha incomplert.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Pot generar responsabilitat disciplinària (art. 6.2 Llei 40/2015)."
+      }
+    ],
+    "hint": "Les instruccions no són reglaments."
+  },
+  {
+    "guid": "24aabf9d-a710-42df-beba-1dbda334e029",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Segons l'art. 49 de la LBRL, el termini mínim d'informació pública i audiència dels interessats en l'aprovació d'una ordenança local és de:",
+    "answerOptions": [
+      {
+        "text": "Quinze dies hàbils.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El termini mínim és de trenta dies (art. 49.b LBRL)."
+      },
+      {
+        "text": "Trenta dies.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 49.b LBRL."
+      },
+      {
+        "text": "Vint dies naturals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El termini mínim és de trenta dies (art. 49.b LBRL)."
+      },
+      {
+        "text": "Dos mesos.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El termini mínim és de trenta dies (art. 49.b LBRL)."
+      }
+    ],
+    "hint": "Inicial → 30 dies → definitiva."
+  },
+  {
+    "guid": "73f805d2-69f7-4dc7-8763-afe5192cc2f9",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Si durant la informació pública d'una ordenança local no es presenta cap reclamació ni suggeriment:",
+    "answerOptions": [
+      {
+        "text": "Cal repetir la informació pública pel mateix termini.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 49 LBRL no ho preveu."
+      },
+      {
+        "text": "El Ple l'ha d'aprovar en una sessió extraordinària.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No cal cap nou acord: l'aprovació inicial esdevé definitiva."
+      },
+      {
+        "text": "L'acord d'aprovació inicial s'entén definitivament adoptat.",
+        "isCorrect": true,
+        "rationale": "Correcta. Art. 49 LBRL, últim paràgraf."
+      },
+      {
+        "text": "L'alcalde l'aprova per decret i en dona compte al Ple en la sessió següent.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'aprovació de les ordenances és del Ple; sense reclamacions, l'acord inicial esdevé definitiu."
+      }
+    ],
+    "hint": "Sense reclamacions, l'acord inicial esdevé definitiu."
+  },
+  {
+    "guid": "4ad21241-8dc4-451e-be8d-179035a9bcb3",
+    "subjectId": "T05",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "A l'Ajuntament de Barcelona, segons la Carta Municipal, l'aprovació de les ordenances correspon:",
+    "answerOptions": [
+      {
+        "text": "Inicialment a les comissions del Plenari i definitivament al Consell Municipal.",
+        "isCorrect": true,
+        "rationale": "Correcta. És el règim especial de Barcelona (Carta Municipal; vegeu el Tema 11)."
+      },
+      {
+        "text": "Inicialment a la Comissió de Govern i definitivament al Consell Municipal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'aprovació inicial correspon a les comissions del Plenari."
+      },
+      {
+        "text": "Inicialment a l'alcalde i definitivament a les comissions del Plenari.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La definitiva és del Consell Municipal, i la inicial, de les comissions del Plenari."
+      },
+      {
+        "text": "Inicialment al Consell Municipal i definitivament a la Comissió de Govern de l'Ajuntament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. És a l'inrevés: les comissions del Plenari aproven inicialment i el Consell Municipal, definitivament."
+      }
+    ],
+    "hint": "Especialitat de Barcelona respecte de l'art. 49 LBRL."
+  }
+]

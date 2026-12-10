@@ -1,0 +1,26 @@
+{
+	"name": "T10-MADAMES-01. Mapa general",
+	"description": "Repàs oral del mapa, les prioritats i les trampes del banc MADAMES de T10.",
+	"language": "ca",
+	"answer_language": "ca",
+	"settings": {
+		"default_answer_time_seconds": 8,
+		"secs_with_tick": 4,
+		"time_between_questions_seconds": 1,
+		"aleatorio": true,
+		"intro_phrase": "Comencem les preguntes.",
+		"question_prefix": "Pregunta."
+	},
+	"questions": [
+		{"que": "Quantes preguntes conté el banc MADAMES analitzat?", "ans": "Cent vint-i-dues preguntes.", "secs": 8},
+		{"que": "Quina família concentra més preguntes del banc?", "ans": "El Títol preliminar, amb trenta-sis preguntes.", "secs": 8},
+		{"que": "Quants diputats té el Parlament de Catalunya segons la xifra de memòria de la fitxa?", "ans": "Cent trenta-cinc diputats.", "secs": 5},
+		{"que": "Quin és el termini màxim del procediment d'investidura?", "ans": "Dos mesos des de la primera votació d'investidura.", "secs": 8},
+		{"que": "Com es compon la Mesa del Parlament?", "ans": "Per un president, dos vicepresidents i quatre secretaris.", "secs": 8},
+		{"que": "Quants tipus competencials distingeix l'Estatut?", "ans": "Tres: exclusives, compartides i executives.", "secs": 8},
+		{"que": "Quins símbols nacionals reconeix l'Estatut?", "ans": "La bandera, la festa i l'himne.", "secs": 8},
+		{"que": "Quan entra en vigor l'Estatut respecte de la seva publicació?", "ans": "Vint dies després de la publicació.", "secs": 8},
+		{"que": "Què cal distingir abans de respondre una pregunta sobre una funció pública?", "ans": "La categoria jurídica, l'òrgan titular i si la pregunta conté una negació.", "secs": 10},
+		{"que": "Quina és la seqüència mental proposada per evitar trampes?", "ans": "Patró, categoria, article, titular i xifra.", "secs": 8}
+	]
+}

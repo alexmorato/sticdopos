@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Gestio de Session i LocalStorage</title>
+	<style>
+		:root {
+			--bg: #f2efe8;
+			--card: #fffdf7;
+			--ink: #1f2a2e;
+			--muted: #5a676c;
+			--accent: #0f766e;
+			--accent-2: #0b4f4a;
+			--danger: #b42318;
+			--danger-2: #7a271a;
+			--line: #d8d2c6;
+			--ok: #1e7f41;
+			--warn: #915f00;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			min-height: 100vh;
+			font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+			color: var(--ink);
+			background:
+				radial-gradient(circle at 10% 0%, #e5f5f2 0%, transparent 45%),
+				radial-gradient(circle at 90% 100%, #fef0d7 0%, transparent 38%),
+				var(--bg);
+			padding: 20px;
+		}
+
+		.shell {
+			max-width: 1100px;
+			margin: 0 auto;
+			background: var(--card);
+			border: 1px solid var(--line);
+			border-radius: 16px;
+			overflow: hidden;
+			box-shadow: 0 18px 32px rgba(31, 42, 46, 0.08);
+		}
+
+		.header {
+			padding: 18px 20px;
+			background: linear-gradient(120deg, #0f766e, #1f8d84);
+			color: #f7fffd;
+		}
+
+		.header h1 {
+			margin: 0;
+			font-size: 1.45rem;
+			letter-spacing: 0.2px;
+		}
+
+		.header p {
+			margin: 8px 0 0;
+			font-size: 0.95rem;
+			opacity: 0.9;
+		}
+
+		.controls {
+			padding: 16px 20px;
+			border-bottom: 1px solid var(--line);
+			display: grid;
+			grid-template-columns: 1fr auto auto auto auto auto;
+			gap: 10px;
+			align-items: center;
+		}
+
+		.controls input[type="search"] {
+			width: 100%;
+			padding: 10px 12px;
+			border: 1px solid #b8b2a5;
+			border-radius: 10px;
+			font-size: 0.95rem;
+			background: #fff;
+		}
+
+		button {
+			border: 0;
+			border-radius: 10px;
+			padding: 10px 14px;
+			font-weight: 600;
+			cursor: pointer;
+			transition: transform 120ms ease, opacity 120ms ease;
+		}
+
+		button:hover {
+			transform: translateY(-1px);
+			opacity: 0.95;
+		}
+
+		.btn-primary {
+			background: var(--accent);
+			color: #fff;
+		}
+
+		.btn-danger {
+			background: var(--danger);
+			color: #fff;
+		}
+
+		.btn-ghost {
+			background: #ece7dc;
+			color: #223036;
+			border: 1px solid #cfc6b8;
+		}
+
+		.meta {
+			padding: 12px 20px;
+			border-bottom: 1px solid var(--line);
+			color: var(--muted);
+			font-size: 0.9rem;
+			display: flex;
+			flex-wrap: wrap;
+			gap: 16px;
+		}
+
+		.table-wrap {
+			width: 100%;
+			overflow-x: auto;
+		}
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			min-width: 860px;
+		}
+
+		thead th {
+			text-align: left;
+			font-size: 0.86rem;
+			text-transform: uppercase;
+			letter-spacing: 0.4px;
+			color: var(--muted);
+			background: #faf7ef;
+			border-bottom: 1px solid var(--line);
+			padding: 11px 10px;
+		}
+
+		tbody td {
+			border-bottom: 1px solid #ece6d9;
+			padding: 10px;
+			vertical-align: top;
+			font-size: 0.93rem;
+		}
+
+		code {
+			font-family: "Consolas", "Cascadia Code", monospace;
+			font-size: 0.86rem;
+			color: #11343a;
+			background: #e6f3f2;
+			border: 1px solid #cde3e1;
+			border-radius: 6px;
+			padding: 2px 6px;
+			display: inline-block;
+			max-width: 370px;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+
+		.value {
+			max-width: 480px;
+			white-space: pre-wrap;
+			word-break: break-word;
+			color: #2d3b41;
+		}
+
+		.actions {
+			display: flex;
+			gap: 8px;
+			flex-wrap: wrap;
+		}
+
+		.actions button {
+			font-size: 0.8rem;
+			padding: 7px 10px;
+			border-radius: 8px;
+		}
+
+		.status {
+			margin: 12px 20px 18px;
+			padding: 10px 12px;
+			border-radius: 10px;
+			font-size: 0.9rem;
+			border: 1px solid transparent;
+		}
+
+		.status.ok {
+			background: #ecf8f0;
+			color: var(--ok);
+			border-color: #caebd3;
+		}
+
+		.status.warn {
+			background: #fff8eb;
+			color: var(--warn);
+			border-color: #f3dfb7;
+		}
+
+		.status.error {
+			background: #ffefef;
+			color: var(--danger-2);
+			border-color: #f7cccc;
+		}
+
+		.pill {
+			display: inline-block;
+			border: 1px solid #d2e5e2;
+			border-radius: 999px;
+			padding: 2px 9px;
+			color: #11554e;
+			background: #ecf9f7;
+			font-size: 0.79rem;
+			margin-right: 6px;
+		}
+
+		.sync-busy {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			padding: 8px 12px;
+			border-radius: 10px;
+			border: 1px solid #cde3e1;
+			background: #e6f3f2;
+			color: #11453f;
+			font-size: 0.88rem;
+			font-weight: 600;
+		}
+
+		.sync-busy.hidden {
+			display: none;
+		}
+
+		.sync-spinner {
+			width: 16px;
+			height: 16px;
+			border-radius: 50%;
+			border: 2px solid #9ccfca;
+			border-top-color: #0f766e;
+			animation: sync-spin 0.8s linear infinite;
+		}
+
+		@keyframes sync-spin {
+			to {
+				transform: rotate(360deg);
+			}
+		}
+
+		@media (max-width: 920px) {
+			.controls {
+				grid-template-columns: 1fr;
+			}
+		}
+	</style>
+</head>
+<body>
+	<main class="shell">
+		<header class="header">
+			<h1>Gestio de LocalStorage</h1>
+			<p>
+				Vista segura para revisar, copiar y borrar claves utiles. Las claves sensibles
+				(por ejemplo password o token) no se muestran.
+			</p>
+		</header>
+
+		<section class="controls">
+			<input id="searchInput" type="search" placeholder="Filtrar por clave o valor..." />
+			<button id="uploadStudyBtn" class="btn-primary" type="button">⬆️Subir estudio</button>
+			<button id="downloadStudyBtn" class="btn-primary" type="button">Descargar estudio⬇️</button>
+			<button id="refreshBtn" class="btn-primary" type="button">Refrescar</button>
+			<button id="copySelectedBtn" class="btn-ghost" type="button">Copiar seleccion</button>
+			<button id="deleteSelectedBtn" class="btn-danger" type="button">Borrar seleccion</button>
+		</section>
+
+		<section class="meta" id="meta"></section>
+
+		<div id="status" class="status warn" role="status">Carga inicial...</div>
+
+		<section class="meta" style="border-top: 1px solid var(--line);" aria-live="polite">
+			<div id="syncBusy" class="sync-busy hidden">
+				<span class="sync-spinner" aria-hidden="true"></span>
+				<span id="syncBusyText">Sincronitzant...</span>
+			</div>
+		</section>
+
+		<div class="table-wrap">
+			<table>
+				<thead>
+					<tr>
+						<th><input id="selectAll" type="checkbox" aria-label="Seleccionar todo" /></th>
+						<th>Clave</th>
+						<th>Valor (preview)</th>
+						<th>Tamano</th>
+						<th>Acciones</th>
+					</tr>
+				</thead>
+				<tbody id="rows"></tbody>
+			</table>
+		</div>
+	</main>
+	<script src="assets/js/localstorage-utils.js"></script>
+
+	<script>
+		(function () {
+			"use strict";
+			const FIREBASE_SYNC_API_KEY = "AIzaSyBNEaYUKHjSQ_n8nlluwDBSKjcY-a1ieww";
+			const FIREBASE_SYNC_FILE_SUFFIX = "_estudy.json";
+			const searchInput = document.getElementById("searchInput");
+			const uploadStudyBtn = document.getElementById("uploadStudyBtn");
+			const downloadStudyBtn = document.getElementById("downloadStudyBtn");
+			const refreshBtn = document.getElementById("refreshBtn");
+			const copySelectedBtn = document.getElementById("copySelectedBtn");
+			const deleteSelectedBtn = document.getElementById("deleteSelectedBtn");
+			const selectAll = document.getElementById("selectAll");
+			const rowsEl = document.getElementById("rows");
+			const statusEl = document.getElementById("status");
+			const metaEl = document.getElementById("meta");
+			const syncBusyEl = document.getElementById("syncBusy");
+			const syncBusyTextEl = document.getElementById("syncBusyText");
+
+			let visibleEntries = [];
+			let firebaseSyncClient = null;
+
+			function setStatus(message, type) {
+				statusEl.textContent = message;
+				statusEl.className = "status " + type;
+			}
+
+			function setSyncBusy(isBusy, labelText) {
+				if (syncBusyTextEl && labelText) {
+					syncBusyTextEl.textContent = labelText;
+				}
+				if (!syncBusyEl) {
+					return;
+				}
+				syncBusyEl.classList.toggle("hidden", !isBusy);
+			}
+
+			function readEntries() {
+				const all = [];
+				const hidden = [];
+
+				const lsKeysValues =
+					typeof LS_KEYS === "object" && LS_KEYS
+						? Object.values(LS_KEYS)
+						: [];
+				const keysToInspect = Array.from(
+					new Set(lsKeysValues.filter((key) => typeof key === "string" && key.trim() !== ""))
+				);
+
+				for (const key of keysToInspect) {
+					if (typeof isSensitiveLocalStorageKey === "function" && isSensitiveLocalStorageKey(key)) {
+						hidden.push({ key, value: "" });
+						continue;
+					}
+
+					const value = localStorage.getItem(key);
+					if (value === null) {
+						continue;
+					}
+					all.push({ key, value });
+				}
+
+				return { all, hidden };
+			}
+
+			function getStudyKeysToSync() {
+				const lsKeysValues =
+					typeof LS_KEYS === "object" && LS_KEYS
+						? Object.values(LS_KEYS)
+						: [];
+
+				return Array.from(new Set(
+					lsKeysValues.filter((key) => {
+						if (typeof key !== "string" || key.trim() === "") {
+							return false;
+						}
+						if (typeof isSensitiveLocalStorageKey === "function" && isSensitiveLocalStorageKey(key)) {
+							return false;
+						}
+						return true;
+					})
+				));
+			}
+
+			function getStudyFilePath() {
+				const username = localStorage.getItem(LS_KEYS.USER_NAME);
+				if (!username) {
+					throw new Error("No hi ha usuari definit en localStorage");
+				}
+				return "sessions/" + username + FIREBASE_SYNC_FILE_SUFFIX;
+			}
+
+			async function getFirebaseSyncClient() {
+				if (firebaseSyncClient) {
+					return firebaseSyncClient;
+				}
+
+				const siteId = localStorage.getItem(LS_KEYS.FIREBASE_SITE_ID);
+				if (!siteId) {
+					throw new Error("Falta FIREBASE_SITE_ID en localStorage");
+				}
+
+				const appModule = await import("https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js");
+				const storageModule = await import("https://www.gstatic.com/firebasejs/9.22.2/firebase-storage.js");
+
+				const firebaseConfig = {
+					apiKey: FIREBASE_SYNC_API_KEY,
+					authDomain: siteId + ".firebaseapp.com",
+					projectId: siteId,
+					storageBucket: siteId + ".firebasestorage.app"
+				};
+
+				const existingApp = appModule.getApps().find((app) => app.name === "study-sync-app");
+				const app = existingApp || appModule.initializeApp(firebaseConfig, "study-sync-app");
+
+				firebaseSyncClient = {
+					storage: storageModule.getStorage(app),
+					ref: storageModule.ref,
+					uploadBytes: storageModule.uploadBytes,
+					getDownloadURL: storageModule.getDownloadURL
+				};
+
+				return firebaseSyncClient;
+			}
+
+			async function subirEstudioAlServidor() {
+				uploadStudyBtn.disabled = true;
+				downloadStudyBtn.disabled = true;
+				setSyncBusy(true, "Pujant estudi al servidor...");
+
+				try {
+					const keysToSync = getStudyKeysToSync();
+					const values = {};
+
+					for (const key of keysToSync) {
+						const currentValue = localStorage.getItem(key);
+						values[key] = currentValue;
+					}
+
+					const payload = {
+						updatedAt: new Date().toISOString(),
+						username: localStorage.getItem(LS_KEYS.USER_NAME) || "",
+						values
+					};
+
+					const client = await getFirebaseSyncClient();
+					const filePath = getStudyFilePath();
+					const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+
+					await client.uploadBytes(client.ref(client.storage, filePath), blob);
+					setStatus("Estudi pujat correctament al servidor.", "ok");
+				} catch (error) {
+					console.error("Error pujant estudi:", error);
+					setStatus("Error pujant estudi: " + (error && error.message ? error.message : "desconegut"), "error");
+				} finally {
+					setSyncBusy(false);
+					uploadStudyBtn.disabled = false;
+					downloadStudyBtn.disabled = false;
+				}
+			}
+
+			async function descargarEstudioDelServidor() {
+				uploadStudyBtn.disabled = true;
+				downloadStudyBtn.disabled = true;
+				setSyncBusy(true, "Descarregant estudi del servidor...");
+
+				try {
+					const client = await getFirebaseSyncClient();
+					const filePath = getStudyFilePath();
+					const url = await client.getDownloadURL(client.ref(client.storage, filePath));
+					const response = await fetch(url);
+
+					if (!response.ok) {
+						throw new Error("No s'ha pogut descarregar el fitxer");
+					}
+
+					const data = await response.json();
+					const values = data && typeof data === "object" && data.values && typeof data.values === "object"
+						? data.values
+						: data;
+
+					if (!values || typeof values !== "object" || Array.isArray(values)) {
+						throw new Error("Format de fitxer no valid");
+					}
+
+					for (const [key, value] of Object.entries(values)) {
+						if (typeof key !== "string") {
+							continue;
+						}
+						if (typeof isSensitiveLocalStorageKey === "function" && isSensitiveLocalStorageKey(key)) {
+							continue;
+						}
+						if (value === null || typeof value === "undefined") {
+							localStorage.removeItem(key);
+						} else if (typeof value === "string") {
+							localStorage.setItem(key, value);
+						} else {
+							localStorage.setItem(key, JSON.stringify(value));
+						}
+					}
+
+					refreshView();
+					setStatus("Estudi descarregat i aplicat en local.", "ok");
+				} catch (error) {
+					console.error("Error descarregant estudi:", error);
+					setStatus("Error descarregant estudi: " + (error && error.message ? error.message : "desconegut"), "error");
+				} finally {
+					setSyncBusy(false);
+					uploadStudyBtn.disabled = false;
+					downloadStudyBtn.disabled = false;
+				}
+			}
+
+			function formatBytes(bytes) {
+				if (bytes < 1024) {
+					return bytes + " B";
+				}
+				if (bytes < 1024 * 1024) {
+					return (bytes / 1024).toFixed(1) + " KB";
+				}
+				return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+			}
+
+			function escapeHtml(text) {
+				return text
+					.replace(/&/g, "&amp;")
+					.replace(/</g, "&lt;")
+					.replace(/>/g, "&gt;")
+					.replace(/\"/g, "&quot;")
+					.replace(/'/g, "&#039;");
+			}
+
+			function previewValue(value) {
+				const compact = value.replace(/\s+/g, " ").trim();
+				if (compact.length <= 220) {
+					return compact;
+				}
+				return compact.slice(0, 220) + "...";
+			}
+
+			function createRow(entry) {
+				const tr = document.createElement("tr");
+				const bytes = new TextEncoder().encode(entry.value).length;
+
+				tr.innerHTML =
+					"<td><input type=\"checkbox\" data-key=\"" + escapeHtml(entry.key) + "\" /></td>" +
+					"<td><code title=\"" + escapeHtml(entry.key) + "\">" + escapeHtml(entry.key) + "</code></td>" +
+					"<td class=\"value\" title=\"" + escapeHtml(entry.value.slice(0, 1200)) + "\">" + escapeHtml(previewValue(entry.value)) + "</td>" +
+					"<td>" + formatBytes(bytes) + "</td>" +
+					"<td class=\"actions\">" +
+					"  <button class=\"btn-ghost\" type=\"button\" data-copy=\"" + escapeHtml(entry.key) + "\">Copiar</button>" +
+					"  <button class=\"btn-danger\" type=\"button\" data-delete=\"" + escapeHtml(entry.key) + "\">Borrar</button>" +
+					"</td>";
+
+				return tr;
+			}
+
+			function getSelectedKeys() {
+				const checks = rowsEl.querySelectorAll("input[type=checkbox][data-key]:checked");
+				return Array.from(checks).map((check) => check.getAttribute("data-key")).filter(Boolean);
+			}
+
+			async function copyToClipboard(text) {
+				if (navigator.clipboard && navigator.clipboard.writeText) {
+					await navigator.clipboard.writeText(text);
+					return;
+				}
+
+				const temp = document.createElement("textarea");
+				temp.value = text;
+				temp.style.position = "fixed";
+				temp.style.left = "-9999px";
+				document.body.appendChild(temp);
+				temp.select();
+				document.execCommand("copy");
+				document.body.removeChild(temp);
+			}
+
+			function refreshView() {
+				const query = (searchInput.value || "").trim().toLowerCase();
+				const { all, hidden } = readEntries();
+				visibleEntries = all
+					.sort((a, b) => a.key.localeCompare(b.key))
+					.filter((entry) => {
+						if (!query) {
+							return true;
+						}
+						return (
+							entry.key.toLowerCase().includes(query) ||
+							entry.value.toLowerCase().includes(query)
+						);
+					});
+
+				rowsEl.innerHTML = "";
+				for (const entry of visibleEntries) {
+					rowsEl.appendChild(createRow(entry));
+				}
+
+				const totalBytes = visibleEntries.reduce((sum, entry) => {
+					return sum + new TextEncoder().encode(entry.value).length;
+				}, 0);
+
+				metaEl.innerHTML =
+					"<span class=\"pill\">Visibles: " + visibleEntries.length + "</span>" +
+					"<span class=\"pill\">Ocultas (sensibles): " + hidden.length + "</span>" +
+					"<span class=\"pill\">Tamano visible: " + formatBytes(totalBytes) + "</span>";
+
+				if (visibleEntries.length === 0) {
+					setStatus("No hay elementos visibles para el filtro actual.", "warn");
+				} else {
+					setStatus("Listado actualizado.", "ok");
+				}
+
+				selectAll.checked = false;
+			}
+
+			rowsEl.addEventListener("click", async (event) => {
+				const target = event.target;
+				if (!(target instanceof HTMLElement)) {
+					return;
+				}
+
+				const copyKey = target.getAttribute("data-copy");
+				const deleteKey = target.getAttribute("data-delete");
+
+				if (copyKey) {
+					const value = localStorage.getItem(copyKey);
+					if (value === null) {
+						setStatus("La clave ya no existe.", "warn");
+						refreshView();
+						return;
+					}
+					try {
+						await copyToClipboard(value);
+						setStatus("Valor copiado: " + copyKey, "ok");
+					} catch (error) {
+						setStatus("No se pudo copiar al portapapeles.", "error");
+					}
+					return;
+				}
+
+				if (deleteKey) {
+					const confirmed = window.confirm("Quieres borrar la clave '" + deleteKey + "'?");
+					if (!confirmed) {
+						return;
+					}
+					localStorage.removeItem(deleteKey);
+					setStatus("Clave borrada: " + deleteKey, "ok");
+					refreshView();
+				}
+			});
+
+			refreshBtn.addEventListener("click", refreshView);
+			searchInput.addEventListener("input", refreshView);
+
+			selectAll.addEventListener("change", function () {
+				const checks = rowsEl.querySelectorAll("input[type=checkbox][data-key]");
+				for (const check of checks) {
+					check.checked = selectAll.checked;
+				}
+			});
+
+			copySelectedBtn.addEventListener("click", async function () {
+				const keys = getSelectedKeys();
+				if (keys.length === 0) {
+					setStatus("Selecciona al menos una clave para copiar.", "warn");
+					return;
+				}
+
+				const payload = {};
+				for (const key of keys) {
+					payload[key] = localStorage.getItem(key);
+				}
+
+				try {
+					await copyToClipboard(JSON.stringify(payload, null, 2));
+					setStatus("Seleccion copiada en JSON (" + keys.length + ").", "ok");
+				} catch (error) {
+					setStatus("No se pudo copiar la seleccion.", "error");
+				}
+			});
+
+			deleteSelectedBtn.addEventListener("click", function () {
+				const keys = getSelectedKeys();
+				if (keys.length === 0) {
+					setStatus("Selecciona al menos una clave para borrar.", "warn");
+					return;
+				}
+
+				const confirmed = window.confirm(
+					"Se van a borrar " + keys.length + " claves visibles. Continuar?"
+				);
+				if (!confirmed) {
+					return;
+				}
+
+				for (const key of keys) {
+					localStorage.removeItem(key);
+				}
+
+				setStatus("Claves borradas: " + keys.length, "ok");
+				refreshView();
+			});
+
+			window.addEventListener("storage", refreshView);
+
+			uploadStudyBtn.addEventListener("click", function () {
+				subirEstudioAlServidor();
+			});
+
+			downloadStudyBtn.addEventListener("click", function () {
+				const confirmed = window.confirm("Aquesta acció sobrescriurà els valors locals amb els del servidor. Continuar?");
+				if (!confirmed) {
+					return;
+				}
+				descargarEstudioDelServidor();
+			});
+
+			refreshView();
+		})();
+	</script>
+</body>
+</html>

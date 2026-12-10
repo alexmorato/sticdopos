@@ -1,0 +1,26 @@
+{
+	"name": "T08 MADAMES 04. Òrgans autonòmics",
+	"description": "Assemblea, President, Consell de Govern, Tribunal Superior de Justícia i controls",
+	"language": "ca",
+	"answer_language": "ca",
+	"settings": {
+		"default_answer_time_seconds": 8,
+		"secs_with_tick": 4,
+		"time_between_questions_seconds": 1,
+		"aleatorio": true,
+		"intro_phrase": "Comencem les preguntes.",
+		"question_prefix": "Pregunta."
+	},
+	"questions": [
+		{"que": "Quina estructura institucional enumera l'article cent cinquanta-dos punt u?", "ans": "Assemblea Legislativa, Consell de Govern, President i Tribunal Superior de Justícia.", "secs": 10},
+		{"que": "Com són les Assemblees Legislatives autonòmiques?", "ans": "Unicamerals, elegides per sufragi universal i representació proporcional.", "secs": 8},
+		{"que": "Quina és la circumscripció electoral general de les eleccions autonòmiques?", "ans": "La província.", "secs": 6},
+		{"que": "Qui elegeix el President de la comunitat autònoma entre els seus membres?", "ans": "L'Assemblea Legislativa.", "secs": 6},
+		{"que": "Qui nomena el President de la comunitat autònoma?", "ans": "El Rei.", "secs": 6},
+		{"que": "El Consell de Govern sanciona i promulga les lleis autonòmiques?", "ans": "No. Són funcions que corresponen al President en nom del Rei.", "secs": 8},
+		{"que": "El Tribunal Superior de Justícia forma part d'un poder judicial autonòmic separat?", "ans": "No. Integra el poder judicial únic de l'Estat.", "secs": 8},
+		{"que": "Quins quatre controls ordinaris enumera l'article cent cinquanta-tres?", "ans": "Tribunal Constitucional, Govern, jurisdicció contenciosa administrativa i Tribunal de Comptes.", "secs": 12},
+		{"que": "Quina majoria del Senat exigeix l'article cent cinquanta-cinc?", "ans": "La majoria absoluta del Senat.", "secs": 8},
+		{"que": "Quin control s'ha de practicar abans de l'autorització del Senat a l'article cent cinquanta-cinc?", "ans": "El requeriment previ al President de la comunitat autònoma.", "secs": 10}
+	]
+}

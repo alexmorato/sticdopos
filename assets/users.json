@@ -4,67 +4,95 @@
             "guid": "1",
             "name": "amorato",
             "role": ["administrator", "user", "VIP"],
-            "password_hash": "$2a$12$JcCeq/UbvoQerlr2x5Gch.GFwLOTdeWV/L03utiTXl2eQMqnUkwSi"
+            "password_hash": "$2a$12$JcCeq/UbvoQerlr2x5Gch.GFwLOTdeWV/L03utiTXl2eQMqnUkwSi",
+            "cloudLimit": 10,
+            "cloudTestEnabled": true
         },
         {
             "guid": "2",
             "name": "anonim",
             "role": ["user"],
-            "password_hash": "$2a$12$8WYTuk3gXAalfPOk.b4uoe2iKzNiiV81IZ4CWkEwbkQLKN151kce2"
+            "password_hash": "$2a$12$8WYTuk3gXAalfPOk.b4uoe2iKzNiiV81IZ4CWkEwbkQLKN151kce2",
+            "cloudLimit": 10
         },
         {
             "guid": "3",
             "name": "sergio",
             "role": ["user", "VIP"],
-            "password_hash": "$2a$12$eoRemKJoZ/kKGT6TaF4xUeOWrYFZ.qijow/MB5Z52NR8c7Idab1D2"
+            "password_hash": "$2a$12$eoRemKJoZ/kKGT6TaF4xUeOWrYFZ.qijow/MB5Z52NR8c7Idab1D2",
+            "cloudLimit": 10
         },
         {
             "guid": "4",
             "name": "elena",
             "role": ["user", "VIP"],
-            "password_hash": "$2a$12$uZnhEQUu40SwFPedJwt57eXfwGnis2epN31KKiZGPiABscnKJmmBu"
+            "password_hash": "$2a$12$uZnhEQUu40SwFPedJwt57eXfwGnis2epN31KKiZGPiABscnKJmmBu",
+            "cloudLimit": 10
         },
         {
             "guid": "5",
             "name": "tania",
             "role": ["user", "VIP"],
-            "password_hash": "$2a$12$zo4c0Y//y7U.dNUp4q01CuX1RP1n4GfjGA9kjwDFjF68fAQLC0LkO"
+            "password_hash": "$2a$12$zo4c0Y//y7U.dNUp4q01CuX1RP1n4GfjGA9kjwDFjF68fAQLC0LkO",
+            "cloudLimit": 10
         },
         {
             "guid": "6",
             "name": "cristina",
             "role": ["user", "VIP"],
-            "password_hash": "$2a$12$B1tTzeHAV9MVWqsZQkab.u15zCktAWcLjLweqvJO16xBkBzGLdHkO"
+            "password_hash": "$2a$12$B1tTzeHAV9MVWqsZQkab.u15zCktAWcLjLweqvJO16xBkBzGLdHkO",
+            "cloudLimit": 10
         },
         {
             "guid": "7",
             "name": "usertest",
-            "role": ["user", "VIP"],
-            "password_hash": "$2a$12$jsfi46ziKun8.ifBLyALkerTP6MitomR.IOva1f9p6waRmBYfIHka"
+            "role": ["administrator", "user", "VIP"],
+            "password_hash": "$2a$12$jsfi46ziKun8.ifBLyALkerTP6MitomR.IOva1f9p6waRmBYfIHka",
+            "cloudLimit": 10,
+            "cloudTestEnabled": true
         },
         {
             "guid": "8",
             "name": "lara",
             "role": ["user", "VIP"],
-            "password_hash": "$2a$12$ahX1gepjs5sscuTgPE41Cuu91Zf2oWKOF5WhgzauLlRmn0nKD5f/S"
+            "password_hash": "$2a$12$hq0VyvZs.Wq8RUyRSWeEjOwohil3SaEIERP01SI.BJYa9RZ2pZie.",
+            "cloudLimit": 10,
+            "cloudTestEnabled": true
         },
         {
             "guid": "9",
             "name": "ester",
             "role": ["user", "VIP"],
-            "password_hash": "$2a$12$mFjiWi.eNpbI4nuJsOhg..l9ZiUvZ8Uf2rlf7Xiah/km1gttjgdrO"
+            "password_hash": "$2a$12$mFjiWi.eNpbI4nuJsOhg..l9ZiUvZ8Uf2rlf7Xiah/km1gttjgdrO",
+            "cloudLimit": 10
         },
         {
             "guid": "10",
             "name": "matteo",
             "role": ["user", "VIP"],
-            "password_hash": "$2a$12$pqa9TOij3dIqOEr9WtNpHeihm6ZLSGGbgbi/ZJKakeTajsEcP58xe"
+            "password_hash": "$2a$12$l17gHnBJeKnxJ4jXbFWFDOl74XuGdPSEfeLtKR07k0nO2ttz/3uIq",
+            "cloudLimit": 10
         },
         {
             "guid": "11",
             "name": "marc",
             "role": ["user", "VIP"],
-            "password_hash": "$2a$12$WKGQtOiV762C1hbt/YCnb.86VGXqTh492wOlOrW9AGHr8GYnbAkGy"
+            "password_hash": "$2a$12$WKGQtOiV762C1hbt/YCnb.86VGXqTh492wOlOrW9AGHr8GYnbAkGy",
+            "cloudLimit": 10
+        },
+        {
+            "guid": "12",
+            "name": "ona",
+            "role": ["user", "VIP"],
+            "password_hash": "$2a$12$rCvt88tVUTQV.RumusIKBe58i1BTlEVuo9WiNAx/NNwNoYGle.zOq",
+            "cloudLimit": 10
+        },
+        {
+            "guid": "13",
+            "name": "bob",
+            "role": ["user", "VIP"],
+            "password_hash": "$2a$12$/sOZcXIEJ9WYFScWjvoZKennFiOW//B1uicViabY.lr1nd0qADFaO",
+            "cloudLimit": 10
         }
     ]
 }

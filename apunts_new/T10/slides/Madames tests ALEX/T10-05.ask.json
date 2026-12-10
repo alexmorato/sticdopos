@@ -1,0 +1,26 @@
+{
+	"name": "T10-MADAMES-05. Tipologia competencial",
+	"description": "Repàs rigorós dels articles cent deu a cent dotze, la sentència trenta-un de dos mil deu i el dret europeu.",
+	"language": "ca",
+	"answer_language": "ca",
+	"settings": {
+		"default_answer_time_seconds": 8,
+		"secs_with_tick": 4,
+		"time_between_questions_seconds": 1,
+		"aleatorio": true,
+		"intro_phrase": "Comencem les preguntes.",
+		"question_prefix": "Pregunta."
+	},
+	"questions": [
+		{"que": "Quines tres potestats corresponen íntegrament a la Generalitat en una competència exclusiva?", "ans": "La potestat legislativa, la reglamentària i la funció executiva.", "secs": 10},
+		{"que": "Quina peculiaritat del dret català estableix l'article cent deu punt dos en competències exclusives?", "ans": "Que és el dret aplicable al territori amb preferència sobre qualsevol altre, dins el marc constitucional.", "secs": 10},
+		{"que": "Quin article regula les competències compartides?", "ans": "L'article cent onze de l'Estatut.", "secs": 5},
+		{"que": "Com es formula una competència compartida?", "ans": "La Generalitat legisla, reglamenta i executa dins del marc de les bases fixades per l'Estat i conforme a la Constitució.", "secs": 12},
+		{"que": "Quin incís de l'article cent onze va anul·lar la sentència trenta-un de dos mil deu?", "ans": "El que definia i limitava les bases estatals com a principis o mínim comú normatiu amb rang de llei i establia les seves excepcions.", "secs": 12},
+		{"que": "Quines potestats conserva la Generalitat en les competències executives?", "ans": "La potestat reglamentària d'execució i la funció executiva, inclosa l'organització de la seva administració.", "secs": 10},
+		{"que": "Qui conserva la potestat legislativa material en una competència executiva de la Generalitat?", "ans": "L'Estat.", "secs": 5},
+		{"que": "Els articles cent deu a cent dotze reparteixen per si sols totes les matèries?", "ans": "No. Defineixen tipus que han de completar-se amb la Constitució, el títol competencial concret i la jurisprudència.", "secs": 12},
+		{"que": "Quan pot la Generalitat desplegar, aplicar i executar el dret de la Unió Europea?", "ans": "Quan afecta el seu àmbit competencial, en els termes del Títol cinquè.", "secs": 8},
+		{"que": "Quina és la clau per distingir compartida d'executiva?", "ans": "En la compartida la Generalitat legisla dins de bases estatals; en l'executiva no té la potestat legislativa material.", "secs": 12}
+	]
+}

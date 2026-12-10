@@ -1,0 +1,66 @@
+{
+	"name": "T10-OPOS-05. Competències i govern local",
+	"description": "Organització territorial, govern local, autonomia municipal i competències.",
+	"language": "ca",
+	"answer_language": "ca",
+	"settings": {
+		"default_answer_time_seconds": 8,
+		"secs_with_tick": 4,
+		"time_between_questions_seconds": 1,
+		"aleatorio": true,
+		"intro_phrase": "Comencem les preguntes.",
+		"question_prefix": "Pregunta."
+	},
+	"questions": [
+		{
+			"que": "Quins tres elements formen la fórmula territorial bàsica estudiada per a la pregunta d'examen?",
+			"ans": "Municipis, vegueries i comarques.",
+			"secs": 6
+		},
+		{
+			"que": "Quin ens és l'ens local bàsic de l'organització territorial segons l'article vuitanta-sis?",
+			"ans": "El municipi.",
+			"secs": 6
+		},
+		{
+			"que": "Quina capacitat reconeix l'article vuitanta-set al municipi?",
+			"ans": "Plena capacitat d'autoorganització, exercida dins la legalitat aplicable.",
+			"secs": 8
+		},
+		{
+			"que": "Quin límit té l'autonomia municipal a l'hora d'autoorganitzar-se?",
+			"ans": "S'exerceix dins el marc constitucional i legal; no implica sobirania ni llibertat davant la llei.",
+			"secs": 10
+		},
+		{
+			"que": "Quin àmbit s'identifica com a competència pròpia dels governs locals a l'article vuitanta-quatre?",
+			"ans": "L'ordenació i la gestió del seu territori.",
+			"secs": 8
+		},
+		{
+			"que": "A qui representa el Consell de Governs Locals davant les institucions de la Generalitat?",
+			"ans": "Als municipis i a les vegueries.",
+			"secs": 8
+		},
+		{
+			"que": "El Consell de Governs Locals és un òrgan exclusiu de les diputacions o les comarques?",
+			"ans": "No. Representa els municipis i les vegueries.",
+			"secs": 8
+		},
+		{
+			"que": "Quin tipus de competències té la Generalitat en l'apartat primer de l'article cent seixanta sobre règim local?",
+			"ans": "Competència exclusiva.",
+			"secs": 6
+		},
+		{
+			"que": "Quin tipus de competències té la Generalitat en els altres supòsits de l'article cent seixanta sobre règim local?",
+			"ans": "Competències compartides.",
+			"secs": 8
+		},
+		{
+			"que": "Quina és la tipologia general de competències de l'article cent deu?",
+			"ans": "Competències exclusives, compartides i executives.",
+			"secs": 8
+		}
+	]
+}

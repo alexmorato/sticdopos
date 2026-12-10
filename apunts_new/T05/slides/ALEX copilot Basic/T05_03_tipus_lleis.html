@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tipus de lleis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+  :root {
+    --paper: #F6F3EC; --card: #ECE6DA; --line: #D6CCBA;
+    --ink: #1B2A3A; --ink-2: #33404D; --muted: #5E6670;
+    --accent: #B8432F; --accent-dark: #8E3322; --accent-soft: #E58A6F; --cool: #C9D3DD;
+    --serif: "EB Garamond", Georgia, serif; --sans: "Public Sans", Arial, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #111; }
+  body { font-family: var(--sans); color: var(--ink-2); }
+  .deck { position: fixed; inset: 0; display: grid; place-items: center; }
+  .slide {
+    position: absolute; width: 1920px; height: 1080px; background: var(--paper);
+    overflow: hidden; padding: 110px 128px 145px; display: flex; flex-direction: column; gap: 34px;
+    transform-origin: center center; opacity: 0; pointer-events: none; transition: opacity .35s ease;
+  }
+  .slide.active { opacity: 1; pointer-events: auto; }
+  .slide.dark { background: var(--ink); color: var(--cool); }
+  .eyebrow { font-size: 23px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); }
+  .dark .eyebrow { color: var(--accent-soft); }
+  h1, h2 { font-family: var(--serif); color: var(--ink); font-weight: 500; line-height: 1.05; }
+  h1 { font-size: 94px; max-width: 1520px; } h2 { font-size: 58px; max-width: 1580px; }
+  .dark h1, .dark h2 { color: #fff; }
+  h3 { font-family: var(--serif); color: var(--ink); font-size: 36px; line-height: 1.08; font-weight: 600; }
+  p, li, td, th { font-size: 27px; line-height: 1.38; }
+  .subtitle { font-family: var(--serif); font-size: 43px; color: var(--ink-2); max-width: 1450px; }
+  .small { font-size: 23px; color: var(--muted); }
+  strong, .em { color: var(--accent-dark); font-weight: 700; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; flex: 1; min-height: 0; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 24px; flex: 1; min-height: 0; }
+  .card { background: var(--card); border-radius: 6px; padding: 27px 32px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .card h3 { margin-bottom: 2px; }
+  .card p { font-size: 25px; }
+  .trap { border-left: 7px solid var(--accent); background: #fff; padding: 20px 28px; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: baseline; }
+  .trap strong { font-size: 25px; }
+  .trap p { font-size: 24px; }
+  .list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .list li { padding-left: 27px; position: relative; font-size: 24px; }
+  .list li::before { content: ""; position: absolute; left: 0; top: .58em; width: 11px; height: 11px; background: var(--accent); }
+  .steps { counter-reset: s; display: flex; flex-direction: column; gap: 15px; }
+  .steps li { list-style: none; counter-increment: s; display: grid; grid-template-columns: 52px 1fr; gap: 19px; align-items: center; }
+  .steps li::before { content: counter(s); width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: #fff; font: 600 25px/52px var(--sans); text-align: center; }
+  .steps p { font-size: 25px; }
+  .figure-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+  .figure { font-family: var(--serif); font-size: 74px; color: var(--accent); line-height: .95; font-weight: 600; }
+  .figure-box p { font-size: 22px; color: var(--muted); max-width: 520px; }
+  .big-line { font-family: var(--serif); font-size: 38px; line-height: 1.15; color: var(--ink); padding-top: 6px; border-top: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; min-width: 0; }
+  th { background: var(--ink); color: #fff; text-align: left; padding: 13px 17px; font-size: 23px; }
+  td { padding: 11px 17px; border-bottom: 1px solid var(--line); font-size: 23px; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--card); }
+  .qa { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 30px; flex: 1; align-content: start; }
+  .qa .item { background: #fff; border-left: 5px solid var(--accent); padding: 20px 24px; }
+  .qa .q { font-size: 25px; font-weight: 600; color: var(--ink); }
+  .qa .a { font-size: 22px; color: var(--accent-dark); margin-top: 8px; }
+  .traps { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 26px; flex: 1; }
+  .traps .card { padding: 20px 24px; }
+  .traps .card p:first-child { color: var(--ink); font-size: 23px; }
+  .traps .card .small { font-size: 21px; }
+  .sources { max-width: 1450px; }
+  .sources li { font-size: 24px; margin-bottom: 14px; padding-left: 30px; }
+  .cover { justify-content: center; gap: 30px; }
+  .cover .rule { width: 190px; height: 7px; background: var(--accent); }
+  .footer { position: absolute; left: 128px; right: 128px; bottom: 48px; display: flex; justify-content: space-between; font-size: 20px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+  .dark .footer { color: var(--cool); border-color: #4b5965; }
+  [data-step] { transition: opacity .28s ease, transform .28s ease; }
+  [data-step].hidden { opacity: 0; transform: translateY(14px); }
+  .notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 34vh; overflow: auto; background: rgba(27,42,58,.97); color: #fff; padding: 16px 24px; font-size: 16px; line-height: 1.5; display: none; z-index: 10; }
+  .notes.visible { display: block; }
+  .dark .card { background: #263948; }
+  .dark .card h3, .dark .big-line { color: #fff; }
+  .dark strong, .dark .figure { color: var(--accent-soft); }
+  .dark .small, .dark .figure-box p { color: var(--cool); }
+  @media print {
+    @page { size: 1920px 1080px; margin: 0; }
+    html, body { overflow: visible; background: none; }
+    .deck { position: static; display: block; }
+    .slide { position: relative; opacity: 1 !important; transform: none !important; page-break-after: always; break-after: page; }
+    [data-step].hidden { opacity: 1; transform: none; }
+    .notes { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="deck" id="deck"><section class="slide cover" aria-roledescription="slide" data-notes="Objectiu: identificar fonts, òrgans, rangs i procediments del Tema 5.">
+    <div class="eyebrow">Temari comú A1 · Ajuntament de Barcelona · Tema 5 · 03</div>
+    <div class="rule"></div><h1>Tipus de lleis</h1><p class="subtitle">Orgàniques · ordinàries · marc · d’harmonització</p>
+    <p class="small">Constitució espanyola · Sessió d'estudi, desembre de 2026</p>
+  </section>
+<section class="slide" aria-roledescription="slide" data-notes="Presenta la base jurídica abans de desenvolupar els conceptes.">
+    <div class="eyebrow">Classificació de les lleis · Tema 5</div><h2>Marc normatiu de la sessió</h2>
+    <div class="cards"><article class="card"><h3>Art. 79.2 CE</h3><p>Majoria simple com a regla general per als acords de la Cambra.</p></article><article class="card"><h3>Art. 81 CE</h3><p>Reserva material i majoria de llei orgànica.</p></article><article class="card"><h3>Art. 90 CE</h3><p>Tramitació parlamentària i decisió sobre veto i esmenes.</p></article><article class="card"><h3>Art. 150 CE</h3><p>Llei marc, llei de transferència o delegació i llei d’harmonització.</p></article></div>
+    <div class="footer"><span>Tema 5 · Tipus de lleis</span><span class="page"></span></div>
+  </section>
+<section class="slide" aria-roledescription="slide" data-notes="No tots els drets del títol I exigeixen llei orgànica, només els indicats per la reserva constitucional.">
+      <div class="eyebrow">Llei orgànica · art. 81 CE</div><h2>La reserva és material</h2><div class="cards"><article class="card"><h3>Drets fonamentals</h3><p>Desenvolupament de secció 1a del capítol II del títol I.</p></article><article class="card"><h3>Estatuts</h3><p>Aprovació dels estatuts d’autonomia.</p></article><article class="card"><h3>Electoral</h3><p>Règim electoral general.</p></article><article class="card"><h3>Altres</h3><p>Matèries expressament previstes per la Constitució.</p></article></div><div class="footer"><span>Tema 5 · Tipus de lleis</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="La xifra 176 és el llindar numèric de més de la meitat de 350, no una majoria fixa per a altres cambres o contextos.">
+      <div class="eyebrow">Llei orgànica · art. 81.2 CE</div><h2>Aprovar, modificar i derogar</h2><div class="figure-box"><div class="figure">176</div><p>majoria absoluta en un Congrés de 350 membres</p></div><ol class="steps"><li><p>El projecte s’aprova en <b>votació final sobre el conjunt</b>.</p></li><li><p>Cal <b>majoria absoluta del Congrés</b>.</p></li><li><p>La mateixa regla opera per a la modificació o derogació.</p></li></ol><div class="footer"><span>Tema 5 · Tipus de lleis</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Explica que cada tràmit concret pot tenir especialitats, però el contrast d’examen és el general.">
+      <div class="eyebrow">Llei ordinària · arts. 79.2 i 90 CE</div><h2>La llei que regula la resta</h2><div class="cols"><article class="card"><h3>Àmbit</h3><p>Matèries no reservades a llei orgànica.</p></article><article class="card"><h3>Majoria</h3><p><strong>Majoria simple</strong> com a regla general: més vots a favor que en contra.</p></article></div><div class="big-line">Ordinària no significa menys legal: significa <strong>no reservada</strong> a la forma orgànica.</div><div class="footer"><span>Tema 5 · Tipus de lleis</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Subratlla la relació de competència material, no una relació ordinària de jerarquia entre dues lleis.">
+      <div class="eyebrow">Relació · art. 81 CE</div><h2>La llei orgànica no és jeràrquicament superior</h2><div class="cols"><article class="card"><h3>Mateix rang</h3><p>Llei orgànica i ordinària estan immediatament sota la Constitució.</p></article><article class="card"><h3>Diferència</h3><p>Canvia la reserva material i l’aprovació requerida.</p></article></div><div class="trap"><strong>Trampa.</strong><p>No és vàlid resoldre el conflicte “orgànica guanya” pel sol nom. Cal identificar la reserva i la validesa de cada norma.</p></div><div class="footer"><span>Tema 5 · Tipus de lleis</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="No confonguis la comunitat destinatària amb el Govern estatal.">
+      <div class="eyebrow">Llei marc · art. 150.1 CE</div><h2>L’Estat fixa el marc; les CCAA legislen</h2><ol class="steps"><li><p>Les Corts atribueixen facultat a <b>totes o algunes comunitats autònomes</b>.</p></li><li><p>La habilitació recau sobre matèries de <b>competència estatal</b>.</p></li><li><p>L’activitat autonòmica respecta <b>principis, bases i directrius</b>.</p></li><li><p>La llei fixa el control de les Corts, sense perjudici dels tribunals.</p></li></ol><div class="footer"><span>Tema 5 · Tipus de lleis</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Llei marc i llei de bases apareixen sovint com a alternatives enganyoses.">
+      <div class="eyebrow">Llei marc · art. 150.1 CE</div><h2>Què no és una llei marc?</h2><table><thead><tr><th>És...</th><th>No és...</th></tr></thead><tbody><tr><td>Llei estatal que habilita CCAA</td><td>Llei que delega en el Govern</td></tr><tr><td>Marc per a normes legislatives autonòmiques</td><td>Llei de bases per a un text articulat del Govern</td></tr><tr><td>Facultat dins de principis estatals</td><td>Transferència general i definitiva de competència</td></tr></tbody></table><div class="footer"><span>Tema 5 · Tipus de lleis</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="No és un poder general del legislador estatal: la necessitat exigeix apreciació i justificació.">
+      <div class="eyebrow">Harmonització · art. 150.3 CE</div><h2>Només quan l’interès general ho exigeix</h2><div class="cols"><article class="card"><h3>Finalitat</h3><p>Fixar els principis necessaris per harmonitzar disposicions normatives de les comunitats autònomes.</p></article><article class="card"><h3>Pressupòsit</h3><div class="figure-box"><div class="figure">Interès general</div><p>ha de justificar la necessitat</p></div></article></div><div class="big-line">Pot operar fins i tot sobre <strong>matèries de competència autonòmica</strong>.</div><div class="footer"><span>Tema 5 · Tipus de lleis</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="La llei d’harmonització té una particularitat procedimental pròpia, però no forma part de les matèries de l’art. 81.">
+      <div class="eyebrow">Harmonització · art. 150.3 CE</div><h2>Dues cambres, dues majories absolutes</h2><div class="cols"><article class="card"><h3>Congrés</h3><div class="figure-box"><div class="figure">Absoluta</div><p>majoria per apreciar la necessitat</p></div></article><article class="card"><h3>Senat</h3><div class="figure-box"><div class="figure">Absoluta</div><p>majoria per apreciar la necessitat</p></div></article></div><div class="trap"><strong>Important.</strong><p>La majoria reforçada no converteix la llei d’harmonització en una llei orgànica.</p></div><div class="footer"><span>Tema 5 · Tipus de lleis</span><span class="page"></span></div>
+    </section>
+<section class="slide dark" aria-roledescription="slide" data-notes="El mapa dels tres apartats permet evitar confusions entre habilitar, transferir i harmonitzar.">
+      <div class="eyebrow">Art. 150 CE · contrast</div><h2>Tres instruments, tres efectes</h2><table><thead><tr><th>Instrument</th><th>Destinatari</th><th>Efecte</th></tr></thead><tbody><tr><td>150.1 Llei marc</td><td>Comunitats autònomes</td><td>Facultat de dictar normes legislatives</td></tr><tr><td>150.2 Llei orgànica</td><td>Comunitat o comunitats</td><td>Transferència o delegació de competències</td></tr><tr><td>150.3 Llei d’harmonització</td><td>Normes autonòmiques</td><td>Principis necessaris per harmonitzar</td></tr></tbody></table><div class="footer"><span>Tema 5 · Tipus de lleis</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Pregunta “qui” i “quines cambres”, no només el nom de la majoria.">
+      <div class="eyebrow">Majories · art. 81 i 150.3 CE</div><h2>No totes les “majories absolutes” són iguals</h2><div class="cols"><article class="card"><h3>Llei orgànica</h3><p><strong>Congrés:</strong> majoria absoluta del total en la votació final.</p></article><article class="card"><h3>Llei d’harmonització</h3><p><strong>Congrés i Senat:</strong> majoria absoluta de cadascuna per apreciar la necessitat.</p></article></div><div class="footer"><span>Tema 5 · Tipus de lleis</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Aquesta taula és un resum operatiu per respondre alternatives.">
+      <div class="eyebrow">Fitxa d’examen · tipus de lleis</div><h2>Mira la matèria, l’òrgan i la majoria</h2><table><thead><tr><th>Si la pregunta diu…</th><th>Pensa en…</th><th>Verifica…</th></tr></thead><tbody><tr><td>Estatut, drets de la secció 1a o electoral general</td><td>Llei orgànica</td><td>Majoria absoluta del Congrés</td></tr><tr><td>Regulació no reservada</td><td>Llei ordinària</td><td>Majoria simple habitual</td></tr><tr><td>CCAA legislen en matèria estatal</td><td>Llei marc</td><td>Principis, bases i directrius</td></tr><tr><td>Interès general i normes autonòmiques</td><td>Harmonització</td><td>Majoria absoluta en les dues cambres</td></tr></tbody></table><div class="footer"><span>Tema 5 · Tipus de lleis</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Utilitza els números com a ancoratges de memòria.">
+      <div class="eyebrow">Memòria · articles clau</div><h2>Quatre xifres per localitzar la resposta</h2><div class="cards"><article class="card"><h3>81</h3><p>Llei orgànica.</p></article><article class="card"><h3>150.1</h3><p>Llei marc.</p></article><article class="card"><h3>150.2</h3><p>Transferència o delegació.</p></article><article class="card"><h3>150.3</h3><p>Harmonització.</p></article></div><div class="big-line">81 = reserva · 150 = relacions de l’Estat amb les comunitats autònomes</div><div class="footer"><span>Tema 5 · Tipus de lleis</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Llegeix l'afirmació, deixa pensar i només després descobreix la correcció.">
+    <div class="eyebrow">Trampes d’examen · correcció raonada</div><h2>Sis afirmacions que cal tombar</h2>
+    <div class="traps"><article class="card"><p><strong>Fals:</strong> «Llei orgànica = superior a llei ordinària.»</p><p class="small">Les dues tenen rang de llei; difereix la reserva i la majoria.</p></article><article class="card"><p><strong>Fals:</strong> «Tots els drets del títol I exigeixen llei orgànica.»</p><p class="small">La reserva s’aplica als drets de la secció 1a del capítol II.</p></article><article class="card"><p><strong>Fals:</strong> «La majoria absoluta de l’orgànica és de les dues cambres.»</p><p class="small">La decisió final exigeix majoria absoluta del Congrés.</p></article><article class="card"><p><strong>Fals:</strong> «La llei marc habilita el Govern.»</p><p class="small">Habilita comunitats autònomes; la llei de bases habilita el Govern.</p></article><article class="card"><p><strong>Fals:</strong> «L’interès general és el requisit de la llei marc.»</p><p class="small">És el requisit específic de la llei d’harmonització.</p></article><article class="card"><p><strong>Fals:</strong> «Una llei d’harmonització és llei orgànica per la seva majoria.»</p><p class="small">Són figures diferents; la majoria reforçada aprecia la necessitat.</p></article></div><div class="footer"><span>Tema 5 · Tipus de lleis</span><span class="page"></span></div>
+  </section>
+<section class="slide" aria-roledescription="slide" data-notes="Cada clic revela una resposta. Són preguntes de repàs creades a partir del material local, no preguntes d'una convocatòria oficial.">
+      <div class="eyebrow">Test ràpid · Repàs del material T05 (1/2)</div><h2>Respondre abans de clicar</h2>
+      <div class="qa"><article class="item"><p class="q"><b>1.</b> Quin article regula la llei orgànica?</p><p class="a" data-step>L’art. 81 CE.</p></article><article class="item"><p class="q"><b>2.</b> Quines matèries electorals reserven llei orgànica?</p><p class="a" data-step>El règim electoral general. (art. 81.1 CE)</p></article><article class="item"><p class="q"><b>3.</b> Quina majoria aprova una llei ordinària, com a regla?</p><p class="a" data-step>Majoria simple. (art. 79.2 CE)</p></article><article class="item"><p class="q"><b>4.</b> Quina norma habilita les CCAA per legislar en matèria estatal?</p><p class="a" data-step>La llei marc. (art. 150.1 CE)</p></article></div><div class="footer"><span>Tema 5 · Tipus de lleis</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Cada clic revela una resposta. Són preguntes de repàs creades a partir del material local, no preguntes d'una convocatòria oficial.">
+      <div class="eyebrow">Test ràpid · Repàs del material T05 (2/2)</div><h2>Respondre abans de clicar</h2>
+      <div class="qa"><article class="item"><p class="q"><b>5.</b> Quin límit guia l’activitat autoritzada per llei marc?</p><p class="a" data-step>Principis, bases i directrius fixats per la llei.</p></article><article class="item"><p class="q"><b>6.</b> Què és imprescindible per harmonitzar?</p><p class="a" data-step>Que l’interès general ho exigeixi. (art. 150.3 CE)</p></article><article class="item"><p class="q"><b>7.</b> Quines cambres aprecien la necessitat d’harmonitzar?</p><p class="a" data-step>Congrés i Senat, per majoria absoluta de cadascun.</p></article><article class="item"><p class="q"><b>8.</b> Llei de bases i llei marc són iguals?</p><p class="a" data-step>No: habiliten el Govern i les CCAA respectivament.</p></article></div><div class="footer"><span>Tema 5 · Tipus de lleis</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Repàs final. Demana a l'alumnat que recuperi la paraula associada abans de mostrar-la.">
+    <div class="eyebrow">Síntesi · sis parelles de memòria</div><h2>El Tema 5 en trenta segons</h2>
+    <div class="cards"><article class="card"><h3>81</h3><p>llei orgànica</p></article><article class="card"><h3>Orgànica</h3><p>reserva + absoluta del Congrés</p></article><article class="card"><h3>Ordinària</h3><p>regla general + simple</p></article><article class="card"><h3>150.1</h3><p>llei marc</p></article><article class="card"><h3>150.3</h3><p>harmonització</p></article><article class="card"><h3>Jerarquia</h3><p>orgànica i ordinària són del mateix rang</p></article></div><div class="footer"><span>Tema 5 · Tipus de lleis</span><span class="page"></span></div>
+  </section>
+<section class="slide" aria-roledescription="slide" data-notes="Remarca que les cites jurídiques s'han de contrastar amb el text consolidat oficial.">
+    <div class="eyebrow">Fonts · rastre de verificació</div><h2>Fonts utilitzades</h2>
+    <ul class="sources list"><li>Constitució espanyola, BOE-A-1978-31229, arts. 79.2, 81, 90 i 150.</li><li>Material docent T05-Apunts-Xavi.md.</li><li>Material docent T05-EMMA_2026-04-30.md.</li><li>Preguntes de repàs: T05_03_tipus_lleis.ask.json.</li></ul><div class="footer"><span>Tema 5 · Tipus de lleis</span><span class="page"></span></div>
+  </section></main>
+<aside class="notes" id="notes" aria-live="polite"></aside>
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const notes = document.getElementById('notes');
+  let current = 0;
+  slides.forEach((slide, i) => {
+    slide.setAttribute('aria-label', 'Diapositiva ' + (i + 1) + ' de ' + slides.length);
+    const page = slide.querySelector('.page');
+    if (page) page.textContent = i + 1;
+    slide.querySelectorAll('[data-step]').forEach(el => el.classList.add('hidden'));
+  });
+  function fit() {
+    const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    slides.forEach(s => { s.style.transform = 'scale(' + scale + ')'; });
+  }
+  function show(index) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    notes.textContent = slides[current].dataset.notes || '';
+    history.replaceState(null, '', '#' + (current + 1));
+  }
+  function next() {
+    const pending = slides[current].querySelector('[data-step].hidden');
+    if (pending) pending.classList.remove('hidden');
+    else if (current < slides.length - 1) show(current + 1);
+  }
+  function prev() {
+    const shown = [...slides[current].querySelectorAll('[data-step]:not(.hidden)')].pop();
+    if (shown) shown.classList.add('hidden');
+    else if (current > 0) show(current - 1);
+  }
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key.toLowerCase() === 'n') notes.classList.toggle('visible');
+  });
+  document.addEventListener('click', e => {
+    if (e.target.closest('a, button, .notes')) return;
+    e.clientX > window.innerWidth / 2 ? next() : prev();
+  });
+  let touchX = null;
+  document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) (dx < 0 ? next : prev)();
+    touchX = null;
+  });
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', () => show(parseInt(location.hash.slice(1), 10) - 1 || 0));
+  fit();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+</body>
+</html>

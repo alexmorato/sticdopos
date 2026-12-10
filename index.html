@@ -85,6 +85,27 @@
       .menu-btn { font-size: 1.3rem; padding: 6px; }
     }
 
+    /* Animación de pulso/latido para resaltar botones */
+    @keyframes pulse-highlight {
+      0% {
+        box-shadow: 0 0 0 0 rgba(106, 224, 167, 0.7);
+        background: #1b223a;
+      }
+      50% {
+        box-shadow: 0 0 20px 10px rgba(106, 224, 167, 0.4);
+        background: #2a5f4a;
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(106, 224, 167, 0.7);
+        background: #1b223a;
+      }
+    }
+
+    .menu-btn.pulse-animation {
+      animation: pulse-highlight 1s ease-in-out 4;
+      border-color: #6ae0a7;
+    }
+
   </style>
 </head>
 <body>
@@ -98,25 +119,37 @@
   <div class="container">
     <div class="menu-grid">
       <button class="menu-btn" data-require-login="true" onclick="window.location.href='init.html'">
-        📚 Escull tema
+        ✅ Escull Test
       </button>
       <button id="continuaEstudi" class="menu-btn" disabled onclick="continuaEstudi()">
-        🔄 Continua estudi
+        📈 Continua Test
+      </button>
+      <button class="menu-btn" data-require-login="true" data-require-VIP="true" onclick="window.location.href='leerrecursos.html'">
+        📓💡Apunts 
+      </button>
+      <button id="continuaYoutubeBtn" data-require-VIP="true" class="menu-btn" disabled onclick="continuaYoutube()">
+        ▶️ Continua YouTube
+      </button>
+      <button id="continuaDiaposBtn" data-require-VIP="true" class="menu-btn" disabled onclick="continuaDiapos()">
+        🖼️ Continua diapos
+      </button>
+      <button id="continuaApuntesBtn" data-require-VIP="true" class="menu-btn" disabled onclick="continuaApuntes()">
+        📝 Continua apunts
       </button>
       <button class="menu-btn"  onclick="window.location.href='cargarManual.html'">
         ✂️ Estudiar CopyPaste
       </button>
       <button class="menu-btn" onclick="window.location.href='historialErrors.html'">
-        📋 Historial d'errors
+        🚨 Historial d'errors
       </button>
-      <button class="menu-btn" data-require-login="true" data-require-VIP="true" onclick="window.location.href='leerrecursos.html'">
-        💡🆕 Apunts Disponibles 🆕 
-      </button>
-      <button class="menu-btn" data-require-VIP="true" onclick="window.location.href='sync.html'">
+      <button class="menu-btn" data-require-VIP="true" onclick="window.location.href='sync_historial.html'">
         💾 Sincronitzar Historial
       </button>
-      <button class="menu-btn" onclick="window.location.href='test_ultimos_updates.html'">
+      <button class="menu-btn" onclick="window.location.href='last_test.html'">
         🗓️ Últims tests afegits
+      </button>
+      <button class="menu-btn" onclick="window.location.href='pined.html'">
+        📌 Accesos directes
       </button>
       <button class="menu-btn" onclick="window.location.href='generarJsonTest.html'">
         ⚗️ Generar JSON
@@ -133,8 +166,14 @@
       <button class="menu-btn" data-require-login="true" onclick="window.location.href='extractor_daypo.html'">
         👽 Daypo Extractor
       </button>
+      <button class="menu-btn" data-require-login="true" onclick="window.location.href='extractor_madames.html'">
+        🧠 MADAMES Extractor
+      </button>
       <button class="menu-btn" id="countdownBtn" onclick="window.location.href='countdown.html'">
         ⏳ Dies fins examen
+      </button>
+      <button class="menu-btn" data-require-login="true" onclick="window.open('sync_sessio.html', '_blank', 'noopener,noreferrer')">
+        ⚙️ Gestió de sessió
       </button>
       <button class="menu-btn" onclick="logout()">
         🙋🏻‍♂️ Tornar al login
@@ -173,6 +212,12 @@
         welcomeMessage.style.display = 'none';
       }
       
+      //Event per registrar visita a la home
+      const homeEvent = { event: 'home_view' };
+      homeEvent.home_user_id = !username ? 'no_login' : username;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(homeEvent);
+
       // Verificar rol VIP del usuario
       let isVIP = false;
       let isUser = false;
@@ -216,12 +261,109 @@
 
     document.addEventListener('DOMContentLoaded', function() {
       const continuaEstudiBtn = document.getElementById('continuaEstudi');
+      const continuaYoutubeBtn = document.getElementById('continuaYoutubeBtn');
+      const continuaDiaposBtn = document.getElementById('continuaDiaposBtn');
+      const continuaApuntesBtn = document.getElementById('continuaApuntesBtn');
       
-      // Verificar si existe el item en localStorage
+      // Verificar si existe el item en localStorage para continuar estudio
       if (!localStorage.getItem(LS_KEYS.ESTUDIO_WIP)) {
         continuaEstudiBtn.disabled = true;
       } else {
         continuaEstudiBtn.disabled = false;
+      }
+
+      // Verificar si existe estudio YouTube pausado
+      const datosYouTube = localStorage.getItem(LS_KEYS.YOUTUBE_PAUSADO);
+      if (datosYouTube) {
+        continuaYoutubeBtn.disabled = false;
+        try {
+          const datos = JSON.parse(datosYouTube);
+          const tiempo = datos.tiempoFormateado || '';
+          const nombre = datos.name || 'Video';
+          // Mostrar info en el botón
+          continuaYoutubeBtn.innerHTML = `▶️ Continua YouTube (${tiempo})`;
+          continuaYoutubeBtn.title = `${nombre} - ${tiempo}`;
+        } catch (e) {
+          console.error('Error parsing YouTube data:', e);
+        }
+      } else {
+        continuaYoutubeBtn.disabled = true;
+      }
+
+      // Verificar si existen diapos pausadas
+      const datosDiapos = localStorage.getItem(LS_KEYS.DIAPOS_PAUSADO);
+      if (datosDiapos) {
+        continuaDiaposBtn.disabled = false;
+        try {
+          const datos = JSON.parse(datosDiapos);
+          const slide = datos.slideNumber || 1;
+          const total = datos.totalSlides || '?';
+          const dirName = datos.dir || 'diapos';
+          // Mostrar info en el botón
+          continuaDiaposBtn.innerHTML = `🖼️ Continua diapos (${slide}/${total})`;
+          continuaDiaposBtn.title = `${dirName} - Slide ${slide} de ${total}`;
+        } catch (e) {
+          console.error('Error parsing diapos data:', e);
+        }
+      } else {
+        continuaDiaposBtn.disabled = true;
+      }
+
+      // Verificar si existen apuntes MD pausados
+      const datosMd = localStorage.getItem(LS_KEYS.MD_PAUSADO);
+      if (datosMd) {
+        continuaApuntesBtn.disabled = false;
+        try {
+          const datos = JSON.parse(datosMd);
+          const fileName = datos.fileName || 'Apunts';
+          // Mostrar info en el botón
+          continuaApuntesBtn.innerHTML = `📝 Continua apunts`;
+          continuaApuntesBtn.title = fileName;
+        } catch (e) {
+          console.error('Error parsing MD data:', e);
+        }
+      } else {
+        continuaApuntesBtn.disabled = true;
+      }
+
+      // Verificar si hay que resaltar algún botón (desde pausar YouTube/diapos/apuntes)
+      const urlParams = new URLSearchParams(window.location.search);
+      const highlight = urlParams.get('highlight');
+      if (highlight === 'youtube' && !continuaYoutubeBtn.disabled) {
+        continuaYoutubeBtn.classList.add('pulse-animation');
+        // Quitar animación después de 4 segundos
+        setTimeout(() => {
+          continuaYoutubeBtn.classList.remove('pulse-animation');
+        }, 4000);
+        // Limpiar URL sin recargar
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+      if (highlight === 'apuntes' && !continuaApuntesBtn.disabled) {
+        continuaApuntesBtn.classList.add('pulse-animation');
+        // Quitar animación después de 4 segundos
+        setTimeout(() => {
+          continuaApuntesBtn.classList.remove('pulse-animation');
+        }, 4000);
+        // Limpiar URL sin recargar
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+      if (highlight === 'diapos' && !continuaDiaposBtn.disabled) {
+        continuaDiaposBtn.classList.add('pulse-animation');
+        // Quitar animación después de 4 segundos
+        setTimeout(() => {
+          continuaDiaposBtn.classList.remove('pulse-animation');
+        }, 4000);
+        // Limpiar URL sin recargar
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+      if (highlight === 'test' && !continuaEstudiBtn.disabled) {
+        continuaEstudiBtn.classList.add('pulse-animation');
+        // Quitar animación después de 4 segundos
+        setTimeout(() => {
+          continuaEstudiBtn.classList.remove('pulse-animation');
+        }, 4000);
+        // Limpiar URL sin recargar
+        window.history.replaceState({}, document.title, window.location.pathname);
       }
     });
 
@@ -256,6 +398,60 @@
     function continuaEstudi() {
       localStorage.setItem(LS_KEYS.ESTUDIO_WIP_CONTINUE, 'true');
       window.location.href = 'estudiar.html';
+    }
+    // Continuar estudio de YouTube pausado
+    function continuaYoutube() {
+      const datosYouTube = localStorage.getItem(LS_KEYS.YOUTUBE_PAUSADO);
+      if (datosYouTube) {
+        try {
+          const datos = JSON.parse(datosYouTube);
+          // Establecer datos para iframe_viewer
+          localStorage.setItem(LS_KEYS.IFRAME_URL, datos.url);
+          localStorage.setItem(LS_KEYS.IFRAME_NAME, datos.name || 'Video YouTube');
+          localStorage.setItem(LS_KEYS.IFRAME_TEMA, datos.tema || '');
+          localStorage.setItem(LS_KEYS.IFRAME_TYPE, 'youtube');
+          // Flag para indicar que debe continuar desde tiempo guardado
+          localStorage.setItem(LS_KEYS.YOUTUBE_CONTINUE, 'true');
+          window.location.href = 'iframe_viewer.html';
+        } catch (e) {
+          console.error('Error al continuar YouTube:', e);
+          alert('Error al carregar les dades del vídeo guardat.');
+        }
+      }
+    }
+
+    // Continuar diapos pausadas
+    function continuaDiapos() {
+      const datosDiapos = localStorage.getItem(LS_KEYS.DIAPOS_PAUSADO);
+      if (datosDiapos) {
+        try {
+          const datos = JSON.parse(datosDiapos);
+          // Flag para indicar que debe continuar
+          localStorage.setItem(LS_KEYS.DIAPOS_CONTINUE, 'true');
+          // Navegar usando la URL guardada
+          window.location.href = datos.urlCompleta;
+        } catch (e) {
+          console.error('Error al continuar diapos:', e);
+          alert('Error al carregar les dades de les diapos guardades.');
+        }
+      }
+    }
+
+    // Continuar apuntes MD pausados
+    function continuaApuntes() {
+      const datosMd = localStorage.getItem(LS_KEYS.MD_PAUSADO);
+      if (datosMd) {
+        try {
+          const datos = JSON.parse(datosMd);
+          // Flag para indicar que debe continuar
+          localStorage.setItem(LS_KEYS.MD_CONTINUE, 'true');
+          // Navegar usando la URL guardada
+          window.location.href = datos.urlCompleta;
+        } catch (e) {
+          console.error('Error al continuar apuntes:', e);
+          alert('Error al carregar les dades dels apunts guardats.');
+        }
+      }
     }
 
     // Borrar el último error del historial

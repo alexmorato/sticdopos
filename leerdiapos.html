@@ -10,7 +10,15 @@
   <!-- End Google Tag Manager -->
 
   <meta charset="UTF-8">
-  <title>Presentación por imágenes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SLIDES</title>
+  <link rel="icon" type="image/png" sizes="16x16" href="images/icons/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/icons/favicon-32x32.png">
+  <link rel="icon" href="images/icons/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icons/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="images/icons/android-chrome-512x512.png">
+
   <style>
     * {
       margin: 0;
@@ -25,16 +33,394 @@
       padding-top: 20px;
     }
 
+    #slidesContainer {
+      --side-padding: max(0px, calc((100% - 1200px) / 2));
+      padding: 0 var(--side-padding);
+    }
+
+    .slide-index {
+      margin: 20px auto 10px;
+      padding: 18px;
+      background: #fff;
+      border: 2px solid #2878bd;
+      border-radius: 12px;
+      color: #172033;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    }
+
+    .slide-index summary {
+      cursor: pointer;
+      color: #12355b;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .slide-index-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 9px;
+      margin-top: 14px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .slide-index-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: #e9f5ff;
+      color: #12355b;
+      text-decoration: none;
+      font-weight: 650;
+    }
+
+    .slide-index-link:hover,
+    .slide-index-link:focus-visible {
+      background: #d6edff;
+      outline: 2px solid #2878bd;
+      outline-offset: 1px;
+    }
+
+    .slide-index-number {
+      flex: 0 0 auto;
+      min-width: 28px;
+      color: #0f766e;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .slide-index-type {
+      margin-left: auto;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #fff;
+      color: #667085;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .slide-index-type.type-html {
+      background: #fff4d5;
+      color: #8a5600;
+    }
+
+    .slide-index-type.type-md {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .slide-index-type.type-tts {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .slide-index-type.type-ask {
+      background: #f3e8ff;
+      color: #6b21a8;
+    }
+
+    .slide-index-type.type-image {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .slide-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slide-heading-type {
+      display: inline-flex;
+      align-items: center;
+      margin: 0;
+      padding: 3px 7px;
+      font-size: 0.72rem;
+      line-height: 1;
+    }
+
     .slide {
-      max-width: 1200px;
       margin: 40px auto;
       box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      scroll-margin-top: 80px;
+    }
+
+    .slide.index-highlight {
+      outline: 4px solid #f5c542;
+      outline-offset: -4px;
+    }
+
+    .slide.index-highlight .slide-heading {
+      background: #f5c542;
+      color: #172033;
     }
 
     .slide img {
       width: 100%;
       display: block;
       border-radius: 8px;
+    }
+
+    .slide iframe {
+      width: 100%;
+      display: block;
+      border-radius: 8px;
+      border: none;
+      min-height: 600px;
+    }
+
+    .slide-content {
+      width: 100%;
+      min-height: 600px;
+      background: #fff;
+      color: #172033;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .markdown-slide {
+      padding: 32px;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .markdown-slide h1,
+    .markdown-slide h2,
+    .markdown-slide h3,
+    .markdown-slide h4 {
+      color: #12355b;
+      line-height: 1.25;
+      margin: 1.1em 0 0.55em;
+    }
+
+    .markdown-slide h1:first-child,
+    .markdown-slide h2:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-slide p,
+    .markdown-slide ul,
+    .markdown-slide ol,
+    .markdown-slide blockquote,
+    .markdown-slide pre,
+    .markdown-slide table {
+      margin: 0 0 1em;
+    }
+
+    .markdown-slide ul,
+    .markdown-slide ol {
+      padding-left: 1.5em;
+    }
+
+    .markdown-slide blockquote {
+      padding: 0.8em 1em;
+      border-left: 5px solid #2878bd;
+      background: #e9f5ff;
+    }
+
+    .markdown-slide pre {
+      overflow-x: auto;
+      padding: 1em;
+      border-radius: 6px;
+      background: #101828;
+      color: #f8fafc;
+    }
+
+    .markdown-slide code {
+      padding: 0.1em 0.3em;
+      border-radius: 4px;
+      background: #eef2f6;
+    }
+
+    .markdown-slide pre code {
+      padding: 0;
+      background: transparent;
+    }
+
+    .markdown-slide table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .markdown-slide th,
+    .markdown-slide td {
+      padding: 0.65em;
+      border: 1px solid #cad3df;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .markdown-slide th {
+      background: #dfeefd;
+    }
+
+    .markdown-slide img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+
+    .tts-slide {
+      padding: 24px;
+    }
+
+    .tts-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 14px;
+      background: #fff;
+    }
+
+    .tts-toolbar button {
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 7px;
+      background: #12355b;
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+    }
+
+    .tts-toolbar button:hover,
+    .tts-toolbar a:hover {
+      background: #2878bd;
+    }
+
+    .tts-toolbar a {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 7px;
+      background: #0f766e;
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .tts-toolbar button:disabled {
+      cursor: default;
+      opacity: 0.45;
+    }
+
+    .tts-toolbar button.tts-stop {
+      background: #b42318;
+    }
+
+    .tts-text {
+      max-height: 490px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      padding: 20px;
+      border: 1px solid #d5dfeb;
+      border-radius: 8px;
+      background: #f8fbff;
+      color: #172033;
+      font: 1.05rem/1.7 system-ui, sans-serif;
+      scrollbar-gutter: stable;
+    }
+
+    .ask-slide {
+      padding: 24px;
+    }
+
+    .ask-header {
+      padding-bottom: 18px;
+      border-bottom: 1px solid #d5dfeb;
+    }
+
+    .ask-header h2 {
+      margin: 0 0 6px;
+      color: #12355b;
+    }
+
+    .ask-description {
+      margin: 0;
+      color: #667085;
+    }
+
+    .ask-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+    }
+
+    .ask-actions button,
+    .ask-question button {
+      padding: 9px 13px;
+      border: 0;
+      border-radius: 7px;
+      background: #12355b;
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+    }
+
+    .ask-actions button:disabled,
+    .ask-question button:disabled {
+      cursor: default;
+      opacity: 0.45;
+    }
+
+    .ask-actions button:hover,
+    .ask-question button:hover {
+      background: #2878bd;
+    }
+
+    .ask-question {
+      margin: 14px 0;
+      padding: 18px;
+      border: 1px solid #d5dfeb;
+      border-left: 5px solid #2878bd;
+      border-radius: 9px;
+      background: #f8fbff;
+    }
+
+    .ask-question h3 {
+      margin: 0 0 12px;
+      color: #12355b;
+    }
+
+    .ask-answer {
+      margin-top: 12px;
+      padding: 13px;
+      border-radius: 7px;
+      background: #eafff3;
+      color: #14532d;
+      white-space: pre-wrap;
+    }
+
+    .ask-answer[hidden] {
+      display: none;
+    }
+
+    .ask-question-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .slide-error,
+    .slide-loading {
+      padding: 40px;
+      color: #667085;
+      text-align: center;
+    }
+
+    .slide-error {
+      color: #b42318;
     }
 
     /* Botón hamburguesa */
@@ -56,6 +442,32 @@
       z-index: 1000;
       transition: all 0.3s;
       box-shadow: 0 4px 12px rgba(42, 235, 173, 0.3);
+    }
+
+    .back-to-top-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 50px;
+      height: 50px;
+      border: 0;
+      border-radius: 8px;
+      background: #2aebad;
+      color: #032217;
+      box-shadow: 0 4px 12px rgba(42, 235, 173, 0.35);
+      cursor: pointer;
+      font-size: 1.45rem;
+      font-weight: 900;
+      z-index: 1000;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .back-to-top-btn:hover,
+    .back-to-top-btn:focus-visible {
+      background: #21c08d;
+      transform: translateY(-2px);
+      outline: 2px solid #fff;
+      outline-offset: 2px;
     }
 
     .menu-btn:hover {
@@ -162,6 +574,78 @@
       transform: translateY(-1px);
     }
 
+    .padding-controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    .padding-controls button {
+      width: 50%;
+      height: 44px;
+      padding: 0;
+      font-size: 1.5rem;
+    }
+
+    .padding-controls button:disabled {
+      opacity: 0.4;
+      cursor: default;
+      transform: none;
+    }
+
+    .btn-pausar-diapos {
+      width: 100%;
+      padding: 12px;
+      background: #e63946;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      transition: all 0.2s;
+    }
+
+    .btn-pausar-diapos:hover {
+      background: #ff5566;
+      transform: translateY(-1px);
+    }
+
+    /* Indicador de continuar */
+    .continue-indicator {
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #e63946;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(230, 57, 70, 0.4);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .continue-indicator::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 10px solid #e63946;
+    }
+
+    .continue-indicator .fecha {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
     /* Label del directorio */
     .info-label {
       position: fixed;
@@ -176,21 +660,81 @@
       font-weight: 600;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
       opacity: 0.9;
+      cursor: pointer;
     }
 
-    /* Contador de diapositivas */
-    .slide-counter {
+    .slide-heading {
+      min-height: 48px;
+      padding: 13px 120px 13px 16px;
+      border-radius: 8px 8px 0 0;
+      background: #12355b;
+      color: #fff;
+      font-size: 0.98rem;
+      font-weight: 750;
+      line-height: 1.35;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    .html-open-btn {
       position: absolute;
-      top: 10px;
-      right: 10px;
-      background: #2aebad;
-      color: #032217;
-      padding: 6px 14px;
+      top: 8px;
+      right: 12px;
+      z-index: 11;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 10px;
+      border: 0;
       border-radius: 6px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      box-shadow: 0 2px 6px rgba(42, 235, 173, 0.4);
-      z-index: 10;
+      background: #12355b;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      font: 700 0.82rem/1 system-ui, sans-serif;
+      text-decoration: none;
+    }
+
+    .html-open-btn:hover,
+    .html-open-btn:focus-visible {
+      background: #2878bd;
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+
+    .slide-collapse-btn {
+      position: absolute;
+      top: 8px;
+      right: 94px;
+      z-index: 11;
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: #12355b;
+      color: #fff;
+      cursor: pointer;
+      font: 700 1rem/1 system-ui, sans-serif;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .slide-collapse-btn:hover,
+    .slide-collapse-btn:focus-visible {
+      background: #2878bd;
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+
+    .slide.collapsed {
+      margin-bottom: 18px;
+    }
+
+    .slide.collapsed > :not(.slide-heading):not(.slide-collapse-btn):not(.html-open-btn) {
+      display: none !important;
     }
 
     @media (max-width: 768px) {
@@ -211,6 +755,27 @@
         min-width: 150px;
       }
     }
+
+    @media (max-width: 399px) {
+      .slide-heading-details {
+        display: none;
+      }
+
+      .slide-heading-type {
+        display: inline-flex;
+      }
+
+      .slide-heading {
+        padding-left: 12px;
+      }
+
+      .back-to-top-btn {
+        right: 15px;
+        bottom: 15px;
+        width: 45px;
+        height: 45px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -226,6 +791,9 @@
     <span></span>
   </button>
 
+  <button class="back-to-top-btn" id="backToTopBtn" type="button"
+    title="Anar a l'inici" aria-label="Anar a l'inici de la presentació">↑</button>
+
   <!-- Menú desplegable -->
   <div class="menu-panel" id="menuPanel">
     <button class="menu-close-btn" id="menuCloseBtn">
@@ -234,11 +802,20 @@
     <button class="btn-fullscreen" id="fullscreenBtn">
       ⛶ Pantalla completa
     </button>
+    <div class="padding-controls" role="group" aria-label="Marges laterals">
+      <button class="btn-tornar" id="decreasePaddingBtn" type="button"
+        title="Reduir marges laterals" aria-label="Reduir marges laterals">+</button>
+      <button class="btn-tornar" id="increasePaddingBtn" type="button"
+        title="Augmentar marges laterals" aria-label="Augmentar marges laterals">-</button>
+    </div>
     <button class="btn-tornar" id="tornarBtn">
       ⬅️ Tornar
     </button>
     <button class="btn-tornar" id="menuIndexBtn">
       👨‍💻 Menu
+    </button>
+    <button class="btn-pausar-diapos" id="pausarDiaposBtn">
+      ⏸️ Pausar diapos
     </button>
   </div>
 
@@ -247,8 +824,11 @@
     <!-- Se rellena con JavaScript -->
   </div>
 
+  <nav id="slideIndex" class="slide-index" aria-label="Índex de diapositives" hidden></nav>
   <div id="slidesContainer"></div>
 
+  <script src="assets/js/localstorage-utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script>
     // Leer parámetros de la URL
     const urlParams = new URLSearchParams(window.location.search);
@@ -260,49 +840,725 @@
     // Parsear lista de imágenes
     const imgs = imgsParam.split(',').filter(img => img.trim() !== '');
 
+    // Restaurar padding desde localStorage
+    let lateralPadding = parseFloat(localStorage.getItem(LS_KEYS.DIAPOS_PADDING)) || 2;
+    document.getElementById('slidesContainer').style.setProperty('--side-padding', `${lateralPadding}%`);
+    document.getElementById('slideIndex').style.marginLeft = `${lateralPadding}%`;
+    document.getElementById('slideIndex').style.marginRight = `${lateralPadding}%`;
+
+    // Verificar si hay datos de continuar diapos
+    const continueDiapos = localStorage.getItem(LS_KEYS.DIAPOS_CONTINUE);
+    let slideInicioContinuar = null;
+    let fechaPausado = null;
+    if (continueDiapos === 'true') {
+      const datosGuardados = localStorage.getItem(LS_KEYS.DIAPOS_PAUSADO);
+      if (datosGuardados) {
+        const datos = JSON.parse(datosGuardados);
+        slideInicioContinuar = datos.slideIndex;
+        fechaPausado = datos.fechaPausado;
+      }
+      // Limpiar flag de continuar
+      localStorage.removeItem(LS_KEYS.DIAPOS_CONTINUE);
+    }
+
     // Generar dinámicamente los slides
     const container = document.getElementById('slidesContainer');
+    const slideIndexElement = document.getElementById('slideIndex');
     
     if (imgs.length === 0) {
       container.innerHTML = '<div style="text-align:center;padding:40px;color:#666;">No hi ha imatges disponibles</div>';
     } else {
+      renderSlideIndex(imgs);
       imgs.forEach((img, index) => {
         const slideDiv = document.createElement('div');
         slideDiv.className = 'slide';
         slideDiv.style.position = 'relative';
+        slideDiv.dataset.index = index;
+        slideDiv.id = `slide-${index + 1}`;
         
-        // Contador de diapositiva (1 de N)
-        const counterDiv = document.createElement('div');
-        counterDiv.className = 'slide-counter';
-        counterDiv.textContent = `${index + 1} de ${imgs.length}`;
+        // Si es la diapositiva donde se pausó, añadir indicador
+        if (slideInicioContinuar !== null && index === slideInicioContinuar) {
+          const indicatorDiv = document.createElement('div');
+          indicatorDiv.className = 'continue-indicator';
+          indicatorDiv.innerHTML = `
+            <span>▼ Continuar diapos</span>
+            <span class="fecha">${fechaPausado ? new Date(fechaPausado).toLocaleDateString('ca-ES', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : ''}</span>
+          `;
+          slideDiv.appendChild(indicatorDiv);
+        }
         
-        const imgElement = document.createElement('img');
-        // Construir ruta: root/tema/dir/imagen
-        imgElement.src = `${root}/${tema}/${dir}/${img.trim()}`;
-        imgElement.alt = `Diapositiva ${index + 1}`;
-        imgElement.loading = 'lazy';
+        // Determinar el tipus de recurs.
+        const fileName = img.trim();
+        const lowerFileName = fileName.toLowerCase();
+        const extension = lowerFileName.endsWith('.ask.json')
+          ? 'ask'
+          : lowerFileName.split('.').pop();
+        const resourceUrl = `${root}/${tema}/${dir}/${fileName}`;
+        const presentation = slideTypePresentation(slideType(fileName));
+        const heading = document.createElement('div');
+        heading.className = 'slide-heading';
+        heading.innerHTML = `
+          <span class="slide-heading-position">${index + 1} de ${imgs.length}</span>
+          <span class="slide-index-type slide-heading-type ${presentation.className}">${presentation.icon} ${presentation.label}</span>
+          <span class="slide-heading-details"> - ${escapeHtml(formatSlideName(fileName))}</span>
+        `;
+        slideDiv.appendChild(heading);
+        const collapseButton = document.createElement('button');
+        collapseButton.type = 'button';
+        collapseButton.className = 'slide-collapse-btn';
+        collapseButton.textContent = '🔼';
+        collapseButton.title = 'Col·lapsar element';
+        collapseButton.setAttribute('aria-expanded', 'true');
+        collapseButton.setAttribute('aria-label', `Col·lapsar ${formatSlideName(fileName)}`);
+        collapseButton.addEventListener('click', () => {
+          const collapsed = slideDiv.classList.toggle('collapsed');
+          collapseButton.textContent = collapsed ? '🔽' : '🔼';
+          collapseButton.title = collapsed ? 'Desplegar element' : 'Col·lapsar element';
+          collapseButton.setAttribute('aria-expanded', String(!collapsed));
+          collapseButton.setAttribute(
+            'aria-label',
+            `${collapsed ? 'Desplegar' : 'Col·lapsar'} ${formatSlideName(fileName)}`
+          );
+        });
+        slideDiv.appendChild(collapseButton);
         
-        slideDiv.appendChild(counterDiv);
-        slideDiv.appendChild(imgElement);
+        if (extension === 'html') {
+          // Crear iframe para HTML
+          const iframeElement = document.createElement('iframe');
+          iframeElement.src = resourceUrl;
+          iframeElement.title = `Diapositiva ${index + 1}`;
+          iframeElement.sandbox.add('allow-same-origin', 'allow-scripts', 'allow-forms');
+          const openHtmlButton = document.createElement('a');
+          openHtmlButton.className = 'html-open-btn';
+          openHtmlButton.href = resourceUrl;
+          openHtmlButton.target = '_blank';
+          openHtmlButton.rel = 'noopener noreferrer';
+          openHtmlButton.textContent = '↗ Obrir';
+          openHtmlButton.setAttribute('aria-label', `Obrir ${fileName} en una pestanya nova`);
+          
+          slideDiv.appendChild(openHtmlButton);
+          slideDiv.appendChild(iframeElement);
+        } else if (extension === 'md') {
+          const openMdButton = document.createElement('a');
+          openMdButton.className = 'html-open-btn';
+          const markdownReaderParams = new URLSearchParams({
+            root,
+            tema,
+            fitxer: `${dir}/${fileName}`
+          });
+          openMdButton.href = `leermd.html?${markdownReaderParams.toString()}`;
+          openMdButton.target = '_blank';
+          openMdButton.rel = 'noopener noreferrer';
+          openMdButton.textContent = '↗ Obrir';
+          openMdButton.setAttribute('aria-label', `Obrir ${fileName} amb el lector Markdown en una pestanya nova`);
+          slideDiv.appendChild(openMdButton);
+          renderMarkdownSlide(slideDiv, resourceUrl);
+        } else if (extension === 'tts') {
+          const openTtsButton = document.createElement('a');
+          openTtsButton.className = 'html-open-btn';
+          const readerParams = new URLSearchParams({
+            root,
+            tema,
+            fitxer: `${dir}/${fileName}`
+          });
+          openTtsButton.href = `leertts.html?${readerParams.toString()}`;
+          openTtsButton.target = '_blank';
+          openTtsButton.rel = 'noopener noreferrer';
+          openTtsButton.textContent = '↗ Obrir';
+          openTtsButton.setAttribute('aria-label', `Obrir ${fileName} amb el lector TTS en una pestanya nova`);
+          slideDiv.appendChild(openTtsButton);
+          renderTtsSlide(slideDiv, resourceUrl, fileName);
+        } else if (extension === 'ask') {
+          const openAskButton = document.createElement('a');
+          openAskButton.className = 'html-open-btn';
+          const askReaderParams = new URLSearchParams({
+            root,
+            tema,
+            fitxer: `${dir}/${fileName}`
+          });
+          openAskButton.href = `leer_ask.html?${askReaderParams.toString()}`;
+          openAskButton.target = '_blank';
+          openAskButton.rel = 'noopener noreferrer';
+          openAskButton.textContent = '↗ Obrir';
+          openAskButton.setAttribute('aria-label', `Obrir ${fileName} amb el lector ASK en una pestanya nova`);
+          slideDiv.appendChild(openAskButton);
+          renderAskSlide(slideDiv, resourceUrl);
+        } else {
+          // Crear img para imágenes
+          const imgElement = document.createElement('img');
+          imgElement.src = resourceUrl;
+          imgElement.alt = `Diapositiva ${index + 1}`;
+          imgElement.loading = 'lazy';
+
+          const openImageButton = document.createElement('a');
+          openImageButton.className = 'html-open-btn';
+          const imageReaderParams = new URLSearchParams({
+            root,
+            tema,
+            fitxer: `${dir}/${fileName}`
+          });
+          openImageButton.href = `leerinfografia.html?${imageReaderParams.toString()}`;
+          openImageButton.target = '_blank';
+          openImageButton.rel = 'noopener noreferrer';
+          openImageButton.textContent = '↗ Obrir';
+          openImageButton.setAttribute('aria-label', `Obrir ${fileName} amb el visor d'infografies en una pestanya nova`);
+
+          slideDiv.appendChild(openImageButton);
+          slideDiv.appendChild(imgElement);
+        }
+        
         container.appendChild(slideDiv);
       });
+
+      // Si hay continuar, hacer scroll a la diapositiva
+      if (slideInicioContinuar !== null) {
+        setTimeout(() => {
+          const targetSlide = container.querySelector(`[data-index="${slideInicioContinuar}"]`);
+          if (targetSlide) {
+            targetSlide.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }, 300);
+      }
+    }
+
+    function formatSlideName(fileName) {
+      const lowerName = fileName.toLowerCase();
+      let name = fileName;
+      if (lowerName.endsWith('.ask.json')) {
+        name = fileName.slice(0, -'.ask.json'.length);
+      } else {
+        const extensionIndex = name.lastIndexOf('.');
+        if (extensionIndex > 0) name = name.slice(0, extensionIndex);
+      }
+      return name.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function slideType(fileName) {
+      const lowerName = fileName.toLowerCase();
+      if (lowerName.endsWith('.ask.json')) return 'ask';
+      const extensionIndex = lowerName.lastIndexOf('.');
+      return extensionIndex >= 0 ? lowerName.slice(extensionIndex + 1) : '';
+    }
+
+    function slideTypePresentation(type) {
+      const types = {
+        html: { icon: '🌐', label: 'HTML', className: 'type-html' },
+        md: { icon: '📝', label: 'MD', className: 'type-md' },
+        tts: { icon: '🔊', label: 'TTS', className: 'type-tts' },
+        ask: { icon: '❓', label: 'ASK', className: 'type-ask' },
+        jpg: { icon: '🖼️', label: 'Img', className: 'type-image' },
+        jpeg: { icon: '🖼️', label: 'Img', className: 'type-image' },
+        png: { icon: '🖼️', label: 'Img', className: 'type-image' }
+      };
+      return types[type] || { icon: '📄', label: type || 'Fitxer', className: '' };
+    }
+
+    function renderSlideIndex(files) {
+      const list = files.map((fileName, index) => {
+        const name = formatSlideName(fileName);
+        const type = slideType(fileName);
+        const presentation = slideTypePresentation(type);
+        return `
+          <li>
+            <a class="slide-index-link" href="#slide-${index + 1}">
+              <span class="slide-index-number">${index + 1}</span>
+              <span aria-hidden="true">${presentation.icon}</span>
+              <span>${escapeHtml(name)}</span>
+              <span class="slide-index-type ${presentation.className}">${escapeHtml(presentation.label)}</span>
+            </a>
+          </li>
+        `;
+      }).join('');
+
+      slideIndexElement.hidden = false;
+      slideIndexElement.innerHTML = `
+        <details open>
+          <summary>Índex de la presentació · ${files.length} elements</summary>
+          <ol class="slide-index-list">${list}</ol>
+        </details>
+      `;
+
+      slideIndexElement.addEventListener('click', event => {
+        const link = event.target.closest('.slide-index-link');
+        if (!link) return;
+        event.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          const previousTarget = container.querySelector('.slide.index-highlight');
+          if (previousTarget) previousTarget.classList.remove('index-highlight');
+          target.classList.add('index-highlight');
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+
+    function getSafeResourceUrl(url) {
+      const resolved = new URL(url, window.location.href);
+      return resolved.href;
+    }
+
+    function escapeHtml(text) {
+      return String(text).replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[character]);
+    }
+
+    function fallbackMarkdownParser(markdown) {
+      const escaped = escapeHtml(markdown);
+      const lines = escaped.split(/\r?\n/);
+      let html = '';
+      let listType = null;
+
+      const closeList = () => {
+        if (listType) {
+          html += `</${listType}>`;
+          listType = null;
+        }
+      };
+
+      lines.forEach(line => {
+        const unordered = line.match(/^\s*[-*+]\s+(.*)$/);
+        const ordered = line.match(/^\s*\d+\.\s+(.*)$/);
+        const heading = line.match(/^(#{1,6})\s+(.*)$/);
+
+        if (heading) {
+          closeList();
+          html += `<h${heading[1].length}>${heading[2]}</h${heading[1].length}>`;
+        } else if (unordered || ordered) {
+          const nextType = unordered ? 'ul' : 'ol';
+          if (listType !== nextType) {
+            closeList();
+            listType = nextType;
+            html += `<${listType}>`;
+          }
+          html += `<li>${(unordered || ordered)[1]}</li>`;
+        } else if (line.trim() === '') {
+          closeList();
+        } else {
+          closeList();
+          html += `<p>${line}</p>`;
+        }
+      });
+
+      closeList();
+      return html;
+    }
+
+    function sanitizeMarkdownHtml(html, resourceUrl) {
+      const parsedDocument = new DOMParser().parseFromString(html, 'text/html');
+      const wrapper = parsedDocument.body;
+
+      wrapper.querySelectorAll('script, iframe, object, embed, form, style').forEach(node => node.remove());
+      wrapper.querySelectorAll('*').forEach(element => {
+        Array.from(element.attributes).forEach(attribute => {
+          const name = attribute.name.toLowerCase();
+          const value = attribute.value.trim();
+          if (name.startsWith('on') || (name === 'style' && /url\s*\(/i.test(value))) {
+            element.removeAttribute(attribute.name);
+          }
+        });
+      });
+
+      const baseUrl = new URL(resourceUrl, window.location.href);
+      wrapper.querySelectorAll('img[src]').forEach(image => {
+        const src = image.getAttribute('src');
+        if (src && !/^(?:[a-z]+:|\/\/|#)/i.test(src)) {
+          image.src = new URL(src, baseUrl).href;
+        }
+      });
+      wrapper.querySelectorAll('a[href]').forEach(link => {
+        const href = link.getAttribute('href');
+        if (/^(?:javascript|data|vbscript):/i.test(href)) {
+          link.removeAttribute('href');
+          return;
+        }
+        if (href && !/^(?:[a-z]+:|\/\/|#)/i.test(href)) {
+          link.href = new URL(href, baseUrl).href;
+        }
+        if (/^https?:/i.test(link.href)) {
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+        }
+      });
+
+      return wrapper.innerHTML;
+    }
+
+    async function renderMarkdownSlide(slide, resourceUrl) {
+      const content = document.createElement('article');
+      content.className = 'slide-content markdown-slide';
+      content.innerHTML = '<div class="slide-loading">Carregant Markdown...</div>';
+      slide.appendChild(content);
+
+      try {
+        const response = await fetch(resourceUrl);
+        if (!response.ok) {
+          throw new Error(`No s'ha pogut carregar el fitxer (${response.status}).`);
+        }
+
+        const markdown = await response.text();
+        const html = window.marked
+          ? window.marked.parse(markdown, { gfm: true, breaks: false })
+          : fallbackMarkdownParser(markdown);
+        content.innerHTML = sanitizeMarkdownHtml(html, getSafeResourceUrl(resourceUrl));
+      } catch (error) {
+        content.innerHTML = `<div class="slide-error">Error carregant Markdown.<br>${escapeHtml(error.message)}</div>`;
+      }
+    }
+
+    function splitSpeechText(text) {
+      const paragraphs = text.split(/\n\s*\n/).map(part => part.trim()).filter(Boolean);
+      const chunks = [];
+
+      paragraphs.forEach(paragraph => {
+        if (paragraph.length <= 700) {
+          chunks.push(paragraph);
+          return;
+        }
+        const sentences = paragraph.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [paragraph];
+        let buffer = '';
+        sentences.forEach(sentence => {
+          if ((buffer + ' ' + sentence).trim().length > 700 && buffer) {
+            chunks.push(buffer.trim());
+            buffer = sentence.trim();
+          } else {
+            buffer = (buffer + ' ' + sentence).trim();
+          }
+        });
+        if (buffer) chunks.push(buffer);
+      });
+
+      return chunks;
+    }
+
+    function validateAskData(data) {
+      if (!data || typeof data !== 'object' || Array.isArray(data)) {
+        throw new Error('El fitxer ASK no conté un objecte vàlid.');
+      }
+      if (!Array.isArray(data.questions) || data.questions.length === 0) {
+        throw new Error('El fitxer ASK no conté preguntes.');
+      }
+      data.questions.forEach((question, index) => {
+        if (!question || typeof question.que !== 'string' || !question.que.trim()
+          || typeof question.ans !== 'string' || !question.ans.trim()) {
+          throw new Error(`La pregunta ${index + 1} no té text o resposta vàlids.`);
+        }
+      });
+      return data;
+    }
+
+    function shuffledCopy(items) {
+      const copy = [...items];
+      for (let index = copy.length - 1; index > 0; index -= 1) {
+        const randomIndex = Math.floor(Math.random() * (index + 1));
+        [copy[index], copy[randomIndex]] = [copy[randomIndex], copy[index]];
+      }
+      return copy;
+    }
+
+    async function renderAskSlide(slide, resourceUrl) {
+      const content = document.createElement('section');
+      content.className = 'slide-content ask-slide';
+      content.innerHTML = '<div class="slide-loading">Carregant preguntes...</div>';
+      slide.appendChild(content);
+
+      try {
+        const response = await fetch(resourceUrl);
+        if (!response.ok) {
+          throw new Error(`No s'ha pogut carregar el fitxer (${response.status}).`);
+        }
+
+        const data = validateAskData(await response.json());
+        let currentQuestions = [...data.questions];
+
+        const renderQuestions = () => {
+          content.innerHTML = `
+            <header class="ask-header">
+              <h2>${escapeHtml(data.name || 'Preguntes')}</h2>
+              <p class="ask-description">${escapeHtml(data.description || `${currentQuestions.length} preguntes`)}</p>
+            </header>
+            <div class="ask-actions">
+              <button type="button" class="ask-show-all">Mostrar respostes</button>
+              <button type="button" class="ask-shuffle">Barrejar preguntes</button>
+            </div>
+            <div class="ask-questions"></div>
+          `;
+
+          const questionsContainer = content.querySelector('.ask-questions');
+          currentQuestions.forEach((question, index) => {
+            const card = document.createElement('article');
+            card.className = 'ask-question';
+            card.innerHTML = `
+              <h3>${index + 1}. ${escapeHtml(question.que)}</h3>
+              <div class="ask-question-buttons">
+                <button type="button" class="ask-reveal">Mostrar resposta</button>
+              </div>
+              <div class="ask-answer" hidden>${escapeHtml(question.ans)}</div>
+            `;
+            const answer = card.querySelector('.ask-answer');
+            const reveal = card.querySelector('.ask-reveal');
+            reveal.addEventListener('click', () => {
+              answer.hidden = !answer.hidden;
+              reveal.textContent = answer.hidden ? 'Mostrar resposta' : 'Amagar resposta';
+            });
+            questionsContainer.appendChild(card);
+          });
+
+          content.querySelector('.ask-show-all').addEventListener('click', () => {
+            const answers = content.querySelectorAll('.ask-answer');
+            const shouldShow = Array.from(answers).some(answer => answer.hidden);
+            answers.forEach(answer => {
+              answer.hidden = !shouldShow;
+            });
+            content.querySelectorAll('.ask-reveal').forEach(button => {
+              button.textContent = shouldShow ? 'Amagar resposta' : 'Mostrar resposta';
+            });
+            content.querySelector('.ask-show-all').textContent =
+              shouldShow ? 'Amagar respostes' : 'Mostrar respostes';
+          });
+          content.querySelector('.ask-shuffle').addEventListener('click', () => {
+            currentQuestions = shuffledCopy(data.questions);
+            renderQuestions();
+          });
+        };
+
+        renderQuestions();
+      } catch (error) {
+        content.innerHTML = `<div class="slide-error">Error carregant ASK.<br>${escapeHtml(error.message)}</div>`;
+      }
+    }
+
+    async function renderTtsSlide(slide, resourceUrl, fileName) {
+      const content = document.createElement('section');
+      content.className = 'slide-content tts-slide';
+      content.innerHTML = '<div class="slide-loading">Carregant text per a veu...</div>';
+      slide.appendChild(content);
+
+      try {
+        const response = await fetch(resourceUrl);
+        if (!response.ok) {
+          throw new Error(`No s'ha pogut carregar el fitxer (${response.status}).`);
+        }
+
+        const text = await response.text();
+        const controlsId = `tts-controls-${slide.dataset.index}`;
+        const textId = `tts-text-${slide.dataset.index}`;
+        content.innerHTML = `
+          <div class="tts-toolbar" id="${controlsId}">
+            <button type="button" class="tts-play">🔊 Reproduir</button>
+            <button type="button" class="tts-pause" disabled>Pausar</button>
+            <button type="button" class="tts-stop" disabled>Aturar</button>
+            <button type="button" class="tts-copy">📋 Copiar text</button>
+            <a href="https://www.text-to-speech.online/" target="_blank"
+              rel="noopener noreferrer" aria-label="Obrir TTS Online">🔊 TTS Online</a>
+          </div>
+          <div class="tts-text" id="${textId}">${escapeHtml(text)}</div>
+        `;
+
+        configureSpeechControls(content, text, fileName);
+      } catch (error) {
+        content.innerHTML = `<div class="slide-error">Error carregant el TTS.<br>${escapeHtml(error.message)}</div>`;
+      }
+    }
+
+    function configureSpeechControls(content, text, fileName) {
+      const playButton = content.querySelector('.tts-play');
+      const pauseButton = content.querySelector('.tts-pause');
+      const stopButton = content.querySelector('.tts-stop');
+      const copyButton = content.querySelector('.tts-copy');
+      const chunks = splitSpeechText(text);
+      let chunkIndex = 0;
+      let active = false;
+
+      copyButton.addEventListener('click', async () => {
+        const originalText = copyButton.textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          copyButton.textContent = '✓ Copiat';
+        } catch {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          textarea.remove();
+          copyButton.textContent = '✓ Copiat';
+        }
+        window.setTimeout(() => {
+          copyButton.textContent = originalText;
+        }, 1500);
+      });
+
+      if (!('speechSynthesis' in window) || chunks.length === 0) {
+        playButton.disabled = true;
+        playButton.textContent = chunks.length === 0 ? 'Text buit' : 'Veu no disponible';
+        return;
+      }
+
+      const selectCatalanVoice = () => {
+        const voices = window.speechSynthesis.getVoices();
+        return voices.find(voice => /^ca(?:[-_]|$)/i.test(voice.lang))
+          || voices.find(voice => /^es(?:[-_]|$)/i.test(voice.lang))
+          || null;
+      };
+
+      const updateButtons = () => {
+        playButton.disabled = active && !window.speechSynthesis.paused;
+        pauseButton.disabled = !active;
+        stopButton.disabled = !active;
+        pauseButton.textContent = window.speechSynthesis.paused ? 'Reprendre' : 'Pausar';
+      };
+
+      const finish = () => {
+        active = false;
+        chunkIndex = 0;
+        updateButtons();
+      };
+
+      const speakNext = () => {
+        if (!active || chunkIndex >= chunks.length) {
+          finish();
+          return;
+        }
+
+        const utterance = new SpeechSynthesisUtterance(chunks[chunkIndex]);
+        const voice = selectCatalanVoice();
+        utterance.lang = voice ? voice.lang : 'ca-ES';
+        if (voice) utterance.voice = voice;
+        utterance.rate = 0.95;
+        utterance.pitch = 1;
+        utterance.onend = () => {
+          chunkIndex += 1;
+          speakNext();
+        };
+        utterance.onerror = event => {
+          if (event.error !== 'canceled' && event.error !== 'interrupted') {
+            console.error(`Error de veu a ${fileName}:`, event);
+          }
+          finish();
+        };
+        window.speechSynthesis.speak(utterance);
+      };
+
+      playButton.addEventListener('click', () => {
+        window.speechSynthesis.cancel();
+        active = true;
+        chunkIndex = 0;
+        speakNext();
+        updateButtons();
+      });
+
+      pauseButton.addEventListener('click', () => {
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        } else {
+          window.speechSynthesis.pause();
+        }
+        updateButtons();
+      });
+
+      stopButton.addEventListener('click', () => {
+        active = false;
+        window.speechSynthesis.cancel();
+        finish();
+      });
+
+      window.addEventListener('beforeunload', () => window.speechSynthesis.cancel(), { once: true });
+      updateButtons();
     }
 
     // Actualizar label con el nombre del directorio
     const infoLabel = document.getElementById('infoLabel');
     infoLabel.textContent = dir || 'slides';
+    makeDismissible(infoLabel);
+
+    function makeDismissible(element) {
+      element.setAttribute('role', 'button');
+      element.tabIndex = 0;
+      element.title = 'Clica per amagar';
+
+      const dismiss = () => element.remove();
+      element.addEventListener('click', dismiss);
+      element.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          dismiss();
+        }
+      });
+    }
 
     // Referencias a elementos del menú
     const menuBtn = document.getElementById('menuBtn');
+    const backToTopBtn = document.getElementById('backToTopBtn');
     const menuPanel = document.getElementById('menuPanel');
     const menuCloseBtn = document.getElementById('menuCloseBtn');
     const fullscreenBtn = document.getElementById('fullscreenBtn');
     const tornarBtn = document.getElementById('tornarBtn');
     const menuIndexBtn = document.getElementById('menuIndexBtn');
+    const pausarDiaposBtn = document.getElementById('pausarDiaposBtn');
+
+    const decreasePaddingBtn = document.getElementById('decreasePaddingBtn');
+    const increasePaddingBtn = document.getElementById('increasePaddingBtn');
+
+    // Actualizar estado de botones
+    function updatePaddingButtons() {
+      decreasePaddingBtn.disabled = lateralPadding === 0;
+      increasePaddingBtn.disabled = lateralPadding === 40;
+    }
+
+    function adjustPadding(change) {
+      lateralPadding = Math.min(40, Math.max(0, lateralPadding + change));
+      container.style.setProperty('--side-padding', `${lateralPadding}%`);
+      slideIndexElement.style.marginLeft = `${lateralPadding}%`;
+      slideIndexElement.style.marginRight = `${lateralPadding}%`;
+      // Guardar en localStorage
+      localStorage.setItem(LS_KEYS.DIAPOS_PADDING, lateralPadding.toString());
+      updatePaddingButtons();
+    }
+
+    // Inicializar estado de botones
+    updatePaddingButtons();
+
+    decreasePaddingBtn.addEventListener('click', () => adjustPadding(-2));
+    increasePaddingBtn.addEventListener('click', () => adjustPadding(2));
+
+    // Función para obtener la diapositiva más visible
+    function getVisibleSlideIndex() {
+      const slides = container.querySelectorAll('.slide');
+      let maxVisibleIndex = 0;
+      let maxVisibleArea = 0;
+
+      slides.forEach((slide, index) => {
+        const rect = slide.getBoundingClientRect();
+        const viewportHeight = window.innerHeight;
+        
+        // Calcular cuánto del slide es visible
+        const visibleTop = Math.max(0, rect.top);
+        const visibleBottom = Math.min(viewportHeight, rect.bottom);
+        const visibleArea = Math.max(0, visibleBottom - visibleTop);
+        
+        if (visibleArea > maxVisibleArea) {
+          maxVisibleArea = visibleArea;
+          maxVisibleIndex = index;
+        }
+      });
+
+      return maxVisibleIndex;
+    }
 
     // Toggle menú
     menuBtn.addEventListener('click', () => {
       menuPanel.classList.toggle('visible');
+    });
+
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     // Cerrar menú
@@ -369,6 +1625,30 @@
     // Botón menu principal
     menuIndexBtn.addEventListener('click', () => {
       window.location.href = 'index.html';
+    });
+
+    // Botón pausar diapos
+    pausarDiaposBtn.addEventListener('click', () => {
+      const slideIndex = getVisibleSlideIndex();
+      
+      // Guardar datos en localStorage
+      const datosDiapos = {
+        root: root,
+        dir: dir,
+        tema: tema,
+        imgs: imgsParam,
+        slideIndex: slideIndex,
+        slideNumber: slideIndex + 1,
+        totalSlides: imgs.length,
+        fechaPausado: new Date().toISOString(),
+        urlCompleta: window.location.href
+      };
+      localStorage.setItem(LS_KEYS.DIAPOS_PAUSADO, JSON.stringify(datosDiapos));
+      
+      // Cerrar menú y mostrar confirmación
+      menuPanel.classList.remove('visible');
+      alert(`Diapos pausades a la ${slideIndex + 1} de ${imgs.length}. Pots continuar des del menú principal.`);
+      window.location.href = 'index.html?highlight=diapos';
     });
 
   </script>

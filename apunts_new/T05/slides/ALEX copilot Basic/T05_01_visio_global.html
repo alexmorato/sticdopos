@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les fonts del dret públic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+  :root {
+    --paper: #F6F3EC; --card: #ECE6DA; --line: #D6CCBA;
+    --ink: #1B2A3A; --ink-2: #33404D; --muted: #5E6670;
+    --accent: #B8432F; --accent-dark: #8E3322; --accent-soft: #E58A6F; --cool: #C9D3DD;
+    --serif: "EB Garamond", Georgia, serif; --sans: "Public Sans", Arial, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #111; }
+  body { font-family: var(--sans); color: var(--ink-2); }
+  .deck { position: fixed; inset: 0; display: grid; place-items: center; }
+  .slide {
+    position: absolute; width: 1920px; height: 1080px; background: var(--paper);
+    overflow: hidden; padding: 110px 128px 145px; display: flex; flex-direction: column; gap: 34px;
+    transform-origin: center center; opacity: 0; pointer-events: none; transition: opacity .35s ease;
+  }
+  .slide.active { opacity: 1; pointer-events: auto; }
+  .slide.dark { background: var(--ink); color: var(--cool); }
+  .eyebrow { font-size: 23px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); }
+  .dark .eyebrow { color: var(--accent-soft); }
+  h1, h2 { font-family: var(--serif); color: var(--ink); font-weight: 500; line-height: 1.05; }
+  h1 { font-size: 94px; max-width: 1520px; } h2 { font-size: 58px; max-width: 1580px; }
+  .dark h1, .dark h2 { color: #fff; }
+  h3 { font-family: var(--serif); color: var(--ink); font-size: 36px; line-height: 1.08; font-weight: 600; }
+  p, li, td, th { font-size: 27px; line-height: 1.38; }
+  .subtitle { font-family: var(--serif); font-size: 43px; color: var(--ink-2); max-width: 1450px; }
+  .small { font-size: 23px; color: var(--muted); }
+  strong, .em { color: var(--accent-dark); font-weight: 700; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; flex: 1; min-height: 0; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 24px; flex: 1; min-height: 0; }
+  .card { background: var(--card); border-radius: 6px; padding: 27px 32px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .card h3 { margin-bottom: 2px; }
+  .card p { font-size: 25px; }
+  .trap { border-left: 7px solid var(--accent); background: #fff; padding: 20px 28px; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: baseline; }
+  .trap strong { font-size: 25px; }
+  .trap p { font-size: 24px; }
+  .list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .list li { padding-left: 27px; position: relative; font-size: 24px; }
+  .list li::before { content: ""; position: absolute; left: 0; top: .58em; width: 11px; height: 11px; background: var(--accent); }
+  .steps { counter-reset: s; display: flex; flex-direction: column; gap: 15px; }
+  .steps li { list-style: none; counter-increment: s; display: grid; grid-template-columns: 52px 1fr; gap: 19px; align-items: center; }
+  .steps li::before { content: counter(s); width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: #fff; font: 600 25px/52px var(--sans); text-align: center; }
+  .steps p { font-size: 25px; }
+  .figure-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+  .figure { font-family: var(--serif); font-size: 74px; color: var(--accent); line-height: .95; font-weight: 600; }
+  .figure-box p { font-size: 22px; color: var(--muted); max-width: 520px; }
+  .big-line { font-family: var(--serif); font-size: 38px; line-height: 1.15; color: var(--ink); padding-top: 6px; border-top: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; min-width: 0; }
+  th { background: var(--ink); color: #fff; text-align: left; padding: 13px 17px; font-size: 23px; }
+  td { padding: 11px 17px; border-bottom: 1px solid var(--line); font-size: 23px; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--card); }
+  .qa { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 30px; flex: 1; align-content: start; }
+  .qa .item { background: #fff; border-left: 5px solid var(--accent); padding: 20px 24px; }
+  .qa .q { font-size: 25px; font-weight: 600; color: var(--ink); }
+  .qa .a { font-size: 22px; color: var(--accent-dark); margin-top: 8px; }
+  .traps { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 26px; flex: 1; }
+  .traps .card { padding: 20px 24px; }
+  .traps .card p:first-child { color: var(--ink); font-size: 23px; }
+  .traps .card .small { font-size: 21px; }
+  .sources { max-width: 1450px; }
+  .sources li { font-size: 24px; margin-bottom: 14px; padding-left: 30px; }
+  .cover { justify-content: center; gap: 30px; }
+  .cover .rule { width: 190px; height: 7px; background: var(--accent); }
+  .footer { position: absolute; left: 128px; right: 128px; bottom: 48px; display: flex; justify-content: space-between; font-size: 20px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+  .dark .footer { color: var(--cool); border-color: #4b5965; }
+  [data-step] { transition: opacity .28s ease, transform .28s ease; }
+  [data-step].hidden { opacity: 0; transform: translateY(14px); }
+  .notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 34vh; overflow: auto; background: rgba(27,42,58,.97); color: #fff; padding: 16px 24px; font-size: 16px; line-height: 1.5; display: none; z-index: 10; }
+  .notes.visible { display: block; }
+  .dark .card { background: #263948; }
+  .dark .card h3, .dark .big-line { color: #fff; }
+  .dark strong, .dark .figure { color: var(--accent-soft); }
+  .dark .small, .dark .figure-box p { color: var(--cool); }
+  @media print {
+    @page { size: 1920px 1080px; margin: 0; }
+    html, body { overflow: visible; background: none; }
+    .deck { position: static; display: block; }
+    .slide { position: relative; opacity: 1 !important; transform: none !important; page-break-after: always; break-after: page; }
+    [data-step].hidden { opacity: 1; transform: none; }
+    .notes { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="deck" id="deck"><section class="slide cover" aria-roledescription="slide" data-notes="Objectiu: identificar fonts, òrgans, rangs i procediments del Tema 5.">
+    <div class="eyebrow">Temari comú A1 · Ajuntament de Barcelona · Tema 5 · 01</div>
+    <div class="rule"></div><h1>Les fonts del dret públic</h1><p class="subtitle">Mapa de normes, òrgans i conceptes clau</p>
+    <p class="small">CE · Codi civil · Llei 50/1997 · Llei 39/2015 · Sessió d'estudi, desembre de 2026</p>
+  </section>
+<section class="slide" aria-roledescription="slide" data-notes="Presenta la base jurídica abans de desenvolupar els conceptes.">
+    <div class="eyebrow">Panorama · Tema 5</div><h2>Marc normatiu de la sessió</h2>
+    <div class="cards"><article class="card"><h3>Constitució</h3><p>Norma suprema. Arts. 9.1, 9.3, 53, 66, 81–86, 97 i 103 CE.</p></article><article class="card"><h3>Lleis estatals</h3><p>Lleis orgàniques, ordinàries, marc, d’harmonització i lleis autonòmiques.</p></article><article class="card"><h3>Normes amb rang de llei</h3><p>Decrets legislatius: delegació. Decrets llei: extraordinària i urgent necessitat.</p></article><article class="card"><h3>Reglaments</h3><p>Disposicions generals subordinades a la CE i a la llei. Arts. 97 i 103 CE.</p></article></div>
+    <div class="footer"><span>Tema 5 · Visió global</span><span class="page"></span></div>
+  </section>
+<section class="slide" aria-roledescription="slide" data-notes="Subratlla que “font” pot descriure la forma jurídica o el factor que influeix en la creació de la norma.">
+      <div class="eyebrow">Concepte · art. 1 Codi civil</div><h2>Què són les fonts del dret?</h2><div class="cols"><article class="card"><h3>Fonts formals</h3><p>Formes de producció i manifestació del dret: llei, reglament, costum i principis generals.</p></article><article class="card"><h3>Fonts materials</h3><p>Factors socials, polítics, econòmics i culturals que influeixen en la creació d’una norma.</p></article></div><div class="trap"><strong>Clau.</strong><p>Una font formal és aplicable com a norma o regle de complement; una font material explica d’on neix la regulació.</p></div><div class="footer"><span>Tema 5 · Visió global</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Evita presentar la jurisprudència com una llei. La seva funció és complementària i interpretativa.">
+      <div class="eyebrow">Sistema jurídic · art. 1 Codi civil</div><h2>La pluralitat no és desordre</h2><div class="cards"><article class="card"><h3>Llei</h3><p>Font principal: normes escrites de rang legal i reglamentari.</p></article><article class="card"><h3>Costum</h3><p>Només regeix en defecte de llei aplicable i exigeix prova (arts. 1.3 CC).</p></article><article class="card"><h3>Principis generals</h3><p>S’apliquen si no hi ha llei ni costum, sense perdre la funció informadora (art. 1.4 CC).</p></article><article class="card"><h3>Jurisprudència</h3><p>Complementa l’ordenament amb la doctrina reiterada del Tribunal Suprem (art. 1.6 CC).</p></article></div><div class="footer"><span>Tema 5 · Visió global</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Dibuixa l’esquema vertical i explica alhora que la relació entre Estats i comunitats no és purament jeràrquica.">
+      <div class="eyebrow">Jerarquia · art. 9.3 CE</div><h2>La jerarquia ordena de dalt a baix</h2><ol class="steps"><li><p><b>Constitució:</b> norma suprema de l’ordenament intern.</p></li><li><p><b>Lleis i normes amb rang de llei:</b> desenvolupen l’ordenament constitucional.</p></li><li><p><b>Reglaments:</b> subordinats a la Constitució i a la llei.</p></li><li><p><b>Actes administratius:</b> decisions aplicatives, no una categoria normativa general.</p></li></ol><div class="trap"><strong>Excepció mental important.</strong><p>Llei estatal i llei autonòmica es distribueixen sobretot per competència, no per una superioritat general.</p></div><div class="footer"><span>Tema 5 · Visió global</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="És una distinció freqüent en tests: una norma pot tenir rang alt però emanar d’un òrgan incompetent.">
+      <div class="eyebrow">Competència · Títol VIII CE</div><h2>Rang i competència responen a preguntes diferents</h2><div class="cols"><article class="card"><h3>Jerarquia</h3><p>Una norma inferior no pot contradir la superior. Si hi ha antinomia, preval la de rang més alt.</p></article><article class="card"><h3>Competència</h3><p>Cada poder públic només pot regular les matèries que li atribueix l’ordenament.</p></article></div><div class="big-line">La norma correcta ha de tenir <strong>rang suficient</strong> i <strong>competència material</strong>.</div><div class="footer"><span>Tema 5 · Visió global</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Dóna exemples de regalment en sanitat, trànsit o funció pública només quan el guió ho permeti.">
+      <div class="eyebrow">Reserva de llei · Constitució</div><h2>Hi ha matèries que el reglament no pot ocupar</h2><div class="cards"><article class="card"><h3>Reserva absoluta</h3><p>La Constitució o una llei exigeix regulació formal per la llei.</p></article><article class="card"><h3>Reserva relativament formal</h3><p>La llei fixa la regulació bàsica i permet el desenvolupament reglamentari.</p></article><article class="card"><h3>Col·laboració</h3><p>El reglament executa o completa la llei dins del marc que aquesta permet.</p></article><article class="card"><h3>Límit</h3><p>El reglament no pot innovar el contingut essencial reservat al legislador.</p></article></div><div class="footer"><span>Tema 5 · Visió global</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Fes que l’alumnat repeteixi la parella verb–concepte: aprovar, impulsar, delegar i reglamentar.">
+      <div class="eyebrow">Potestats · art. 66.2 CE</div><h2>Aprovar, impulsar i delegar no són sinònims</h2><div class="cards"><article class="card"><h3>Potestat legislativa</h3><p><strong>Aprovar</strong> lleis. Estat: Corts Generals.</p></article><article class="card"><h3>Iniciativa legislativa</h3><p><strong>Impulsar</strong> la tramitació d’una llei. Art. 87 CE.</p></article><article class="card"><h3>Delegació legislativa</h3><p>Les Corts autoritzen expressament el Govern (arts. 82–85 CE).</p></article><article class="card"><h3>Potestat reglamentària</h3><p>El Govern exerceix la funció executiva i la potestat reglamentària (art. 97 CE).</p></article></div><div class="footer"><span>Tema 5 · Visió global</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Subratlla que llei orgànica i llei ordinària tenen mateix rang; canvien la matèria reservada i l’aprovació.">
+      <div class="eyebrow">Tipus de llei · arts. 81 i 150 CE</div><h2>Identifica la llei pel que regula</h2><table><thead><tr><th>Figura</th><th>Funció</th><th>Clau</th></tr></thead><tbody><tr><td>Orgànica</td><td>Matèries reservades</td><td>Majoria absoluta del Congrés</td></tr><tr><td>Ordinària</td><td>Resta de matèries</td><td>Majoria simple, com a regla</td></tr><tr><td>Marc</td><td>Habilita CCAA en matèria estatal</td><td>Principis, bases i directrius</td></tr><tr><td>Harmonització</td><td>Armonitza normes autonòmiques</td><td>Interès general</td></tr></tbody></table><div class="footer"><span>Tema 5 · Visió global</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Pregunta sempre: ha existit habilitació parlamentària prèvia o una necessitat urgent?">
+      <div class="eyebrow">Normes amb rang de llei · arts. 85–86 CE</div><h2>Delegació o urgència?</h2><div class="cols"><article class="card"><h3>Decret legislatiu</h3><div class="figure-box"><div class="figure">Delegació</div><p>Les Corts autoritzen el Govern</p></div><ul class="list"><li>Llei de bases → text articulat</li><li>Llei d’autorització → text refós</li><li>Rang de llei</li></ul></article><article class="card"><h3>Decret llei</h3><div class="figure-box"><div class="figure">Urgència</div><p>Extraordinària i urgent necessitat</p></div><ul class="list"><li>L’aprova el Govern</li><li>Congrés: 30 dies</li><li>Matèries excloses per l’art. 86 CE</li></ul></article></div><div class="footer"><span>Tema 5 · Visió global</span><span class="page"></span></div>
+    </section>
+<section class="slide dark" aria-roledescription="slide" data-notes="Aclara que tant un reglament com una norma amb rang de llei poden rebre formalment el nom de decret.">
+      <div class="eyebrow">Reglament · arts. 97 i 106 CE</div><h2>El reglament és norma, però no té rang de llei</h2><div class="cols"><article class="card"><h3>Potestat reglamentària</h3><p>Correspon al Govern en l’àmbit estatal, sense perjudici de les atribucions autonòmiques i locals.</p></article><article class="card"><h3>Control</h3><p>Està sotmès a la Constitució, a la llei, a la jerarquia normativa i al control judicial.</p></article></div><div class="trap"><strong>Recorda.</strong><p>El nom “reial decret” no decideix el rang. Cal mirar-ne el contingut, el fonament i la forma d’aprovació.</p></div><div class="footer"><span>Tema 5 · Visió global</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Transforma qualsevol pregunta del test en aquesta seqüència de contrast.">
+      <div class="eyebrow">Secuència · font i rang</div><h2>Llegeix la norma en sis preguntes</h2><ol class="steps"><li><p>Qui n’és l’autor?</p></li><li><p>Quina competència material té?</p></li><li><p>Quin rang ostenta?</p></li><li><p>Quin fonament constitucional o legal invoca?</p></li><li><p>Quin procediment d’aprovació segueix?</p></li><li><p>Qui la controla?</p></li></ol><div class="footer"><span>Tema 5 · Visió global</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="És un mapa de decisió didàctic, no una classificació automàtica: sempre cal comprovar la base jurídica exacta.">
+      <div class="eyebrow">Exemple mental · ratlla de decisió</div><h2>Classifica abans de respondre</h2><div class="cards"><article class="card"><h3>Urgència?</h3><p>Sí → possible decret llei. No → segueix el qüestionari.</p></article><article class="card"><h3>Delegació?</h3><p>Sí → possible decret legislatiu. Verifica la llei de delegació.</p></article><article class="card"><h3>Regulació legal?</h3><p>Desenvolupa una llei → reglament executiu possible.</p></article><article class="card"><h3>Matèria reservada?</h3><p>Si és així, cal llei i no pot regular-se només per reglament.</p></article></div><div class="footer"><span>Tema 5 · Visió global</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Tanca el bloc amb sis parelles curtes que serveixen per revisar abans d’un examen.">
+      <div class="eyebrow">Repàs · una idea per nom</div><h2>Què cal memoritzar sense confondre</h2><table><thead><tr><th>Nom</th><th>Idea clau</th></tr></thead><tbody><tr><td>Llei orgànica</td><td>reserva material + majoria absoluta del Congrés</td></tr><tr><td>Decret legislatiu</td><td>delegació parlamentària prèvia</td></tr><tr><td>Decret llei</td><td>urgència + control del Congrés en 30 dies</td></tr><tr><td>Reglament</td><td>potestat reglamentària + sense rang de llei</td></tr><tr><td>Llei marc</td><td>habilita comunitats autònomes, no el Govern</td></tr><tr><td>Llei d’harmonització</td><td>interès general + majoria en les dues cambres</td></tr></tbody></table><div class="footer"><span>Tema 5 · Visió global</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Llegeix l'afirmació, deixa pensar i només després descobreix la correcció.">
+    <div class="eyebrow">Trampes d’examen · correcció raonada</div><h2>Sis afirmacions que cal tombar</h2>
+    <div class="traps"><article class="card"><p><strong>Fals:</strong> «La Constitució és l’única font del dret.»</p><p class="small">L’ordenament integra lleis, reglaments, Dret de la UE, tractats i altres regles de complement.</p></article><article class="card"><p><strong>Fals:</strong> «La llei orgànica és superior a l’ordinària.»</p><p class="small">No hi ha una superioritat general; la reserva és material.</p></article><article class="card"><p><strong>Fals:</strong> «Amb iniciativa ja s’aprova la llei.»</p><p class="small">La iniciativa impulsa; la potestat legislativa aprova.</p></article><article class="card"><p><strong>Fals:</strong> «Tot decret té rang de llei.»</p><p class="small">No: el decret reglamentari no té rang de llei.</p></article><article class="card"><p><strong>Fals:</strong> «El decret legislatiu neix de la urgència.»</p><p class="small">Neix d’una delegació prèvia; la urgència correspon al decret llei.</p></article><article class="card"><p><strong>Fals:</strong> «Convalidar converteix el decret llei en llei parlamentària.»</p><p class="small">No. La conversió exigeix tramitar-lo expressament com a projecte de llei.</p></article></div><div class="footer"><span>Tema 5 · Visió global</span><span class="page"></span></div>
+  </section>
+<section class="slide" aria-roledescription="slide" data-notes="Cada clic revela una resposta. Són preguntes de repàs creades a partir del material local, no preguntes d'una convocatòria oficial.">
+      <div class="eyebrow">Test ràpid · Repàs del material T05 (1/2)</div><h2>Respondre abans de clicar</h2>
+      <div class="qa"><article class="item"><p class="q"><b>1.</b> Què diferencia la potestat de la iniciativa legislativa?</p><p class="a" data-step>Potestat = aprovar lleis; iniciativa = impulsar-ne l’elaboració. (art. 66.2 i 87 CE)</p></article><article class="item"><p class="q"><b>2.</b> Quin és el resultat d’una delegació legislativa?</p><p class="a" data-step>Un decret legislatiu. (art. 85 CE)</p></article><article class="item"><p class="q"><b>3.</b> Quin pressupòsit exigeix el decret llei?</p><p class="a" data-step>Extraordinària i urgent necessitat. (art. 86.1 CE)</p></article><article class="item"><p class="q"><b>4.</b> Té rang de llei tot reglament?</p><p class="a" data-step>No. El reglament està subordinat a la llei. (art. 97 CE)</p></article></div><div class="footer"><span>Tema 5 · Visió global</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Cada clic revela una resposta. Són preguntes de repàs creades a partir del material local, no preguntes d'una convocatòria oficial.">
+      <div class="eyebrow">Test ràpid · Repàs del material T05 (2/2)</div><h2>Respondre abans de clicar</h2>
+      <div class="qa"><article class="item"><p class="q"><b>5.</b> Llei orgànica i ordinària tenen rang diferent?</p><p class="a" data-step>No, la diferència és material i de majoria d’aprovació. (art. 81 CE)</p></article><article class="item"><p class="q"><b>6.</b> Qui convalida o deroga un decret llei?</p><p class="a" data-step>El Congrés dels Diputats, en 30 dies. (art. 86.2 CE)</p></article><article class="item"><p class="q"><b>7.</b> Quina funció té la llei marc?</p><p class="a" data-step>Habilita CCAA per legislar dins de principis, bases i directrius estatals. (art. 150.1 CE)</p></article><article class="item"><p class="q"><b>8.</b> Quina regla aplica la vacatio legis supletòria?</p><p class="a" data-step>20 dies des de la publicació completa al BOE. (art. 2.1 Codi civil)</p></article></div><div class="footer"><span>Tema 5 · Visió global</span><span class="page"></span></div>
+    </section>
+<section class="slide" aria-roledescription="slide" data-notes="Repàs final. Demana a l'alumnat que recuperi la paraula associada abans de mostrar-la.">
+    <div class="eyebrow">Síntesi · sis parelles de memòria</div><h2>El Tema 5 en trenta segons</h2>
+    <div class="cards"><article class="card"><h3>Constitució</h3><p>norma suprema</p></article><article class="card"><h3>Llei</h3><p>rang legal</p></article><article class="card"><h3>Decret legislatiu</h3><p>delegació</p></article><article class="card"><h3>Decret llei</h3><p>urgència</p></article><article class="card"><h3>Reglament</h3><p>desplegament de la llei</p></article><article class="card"><h3>Control</h3><p>la norma inferior no pot contradic la superior</p></article></div><div class="footer"><span>Tema 5 · Visió global</span><span class="page"></span></div>
+  </section>
+<section class="slide" aria-roledescription="slide" data-notes="Remarca que les cites jurídiques s'han de contrastar amb el text consolidat oficial.">
+    <div class="eyebrow">Fonts · rastre de verificació</div><h2>Fonts utilitzades</h2>
+    <ul class="sources list"><li>Constitució espanyola, BOE-A-1978-31229.</li><li>Codi civil, BOE-A-1889-4763, art. 1 i art. 2.1.</li><li>Material docent T05-Apunts-Xavi.md.</li><li>Material docent T05-EMMA_2026-04-30.md.</li><li>Preguntes de repàs: T05_01_visio_global.ask.json.</li></ul><div class="footer"><span>Tema 5 · Visió global</span><span class="page"></span></div>
+  </section></main>
+<aside class="notes" id="notes" aria-live="polite"></aside>
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const notes = document.getElementById('notes');
+  let current = 0;
+  slides.forEach((slide, i) => {
+    slide.setAttribute('aria-label', 'Diapositiva ' + (i + 1) + ' de ' + slides.length);
+    const page = slide.querySelector('.page');
+    if (page) page.textContent = i + 1;
+    slide.querySelectorAll('[data-step]').forEach(el => el.classList.add('hidden'));
+  });
+  function fit() {
+    const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    slides.forEach(s => { s.style.transform = 'scale(' + scale + ')'; });
+  }
+  function show(index) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    notes.textContent = slides[current].dataset.notes || '';
+    history.replaceState(null, '', '#' + (current + 1));
+  }
+  function next() {
+    const pending = slides[current].querySelector('[data-step].hidden');
+    if (pending) pending.classList.remove('hidden');
+    else if (current < slides.length - 1) show(current + 1);
+  }
+  function prev() {
+    const shown = [...slides[current].querySelectorAll('[data-step]:not(.hidden)')].pop();
+    if (shown) shown.classList.add('hidden');
+    else if (current > 0) show(current - 1);
+  }
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key.toLowerCase() === 'n') notes.classList.toggle('visible');
+  });
+  document.addEventListener('click', e => {
+    if (e.target.closest('a, button, .notes')) return;
+    e.clientX > window.innerWidth / 2 ? next() : prev();
+  });
+  let touchX = null;
+  document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) (dx < 0 ? next : prev)();
+    touchX = null;
+  });
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', () => show(parseInt(location.hash.slice(1), 10) - 1 || 0));
+  fit();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+</body>
+</html>

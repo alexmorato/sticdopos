@@ -36,6 +36,25 @@
       flex-direction: column;
     }
 
+    body.fullscreen-mode .info-label {
+      display: none;
+    }
+
+    body.fullscreen-mode .iframe-container {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      padding: 0;
+      z-index: 1;
+    }
+
+    body.fullscreen-mode .iframe-container iframe {
+      border: 0;
+      border-radius: 0;
+    }
+
     /* Botón hamburguesa */
     .menu-btn {
       position: fixed;
@@ -197,6 +216,66 @@
       transform: translateY(-1px);
     }
 
+    .btn-pausar-youtube {
+      width: 100%;
+      padding: 12px;
+      background: #e63946;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      transition: all 0.2s;
+      display: none;
+    }
+
+    .btn-pausar-youtube:hover {
+      background: #ff5566;
+      transform: translateY(-1px);
+    }
+
+    .btn-pausar-youtube.visible {
+      display: block;
+    }
+
+    .btn-notes,
+    .btn-origin {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #e7ecff;
+      transition: all 0.2s;
+      display: none;
+    }
+
+    .btn-notes {
+      background: #1f6f8a;
+    }
+
+    .btn-notes:hover {
+      background: #2a88aa;
+      transform: translateY(-1px);
+    }
+
+    .btn-origin {
+      background: #7a5b1c;
+    }
+
+    .btn-origin:hover {
+      background: #9a7424;
+      transform: translateY(-1px);
+    }
+
+    .btn-notes.visible,
+    .btn-origin.visible {
+      display: block;
+    }
+
     /* Label del nombre */
     .info-label {
       position: fixed;
@@ -284,6 +363,86 @@
       max-width: 600px;
     }
 
+    .notes-modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(5, 9, 20, 0.82);
+      z-index: 1400;
+      padding: 20px;
+    }
+
+    .notes-modal.visible {
+      display: flex;
+    }
+
+    .notes-modal-card {
+      width: min(760px, 100%);
+      max-height: 80vh;
+      background: #141a2a;
+      border: 2px solid #27304a;
+      border-radius: 12px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .notes-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid #27304a;
+    }
+
+    .notes-modal-title {
+      color: #6ae0a7;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .notes-modal-close {
+      background: #27304a;
+      color: #e7ecff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .notes-modal-close:hover {
+      background: #3a4a6a;
+    }
+
+    .notes-modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      line-height: 1.6;
+      color: #d8def2;
+    }
+
+    .note-time-link {
+      display: inline-block;
+      margin: 0 2px;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1px solid #2aebad;
+      background: #123c2f;
+      color: #9ff3d3;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .note-time-link:hover {
+      background: #1a5643;
+    }
+
     @media (max-width: 768px) {
       .menu-btn {
         width: 45px;
@@ -349,6 +508,15 @@
     <button class="btn-tornar" id="menuIndexBtn">
       👨‍💻 Menu
     </button>
+    <button class="btn-pausar-youtube" id="pausarYoutubeBtn">
+      ⏸️ Pausar estudi YouTube
+    </button>
+    <button class="btn-notes" id="notesBtn">
+      📝 Anotacions
+    </button>
+    <button class="btn-origin" id="originBtn">
+      🔎 Origen
+    </button>
   </div>
 
   <!-- Label fijo arriba a la izquierda con el nombre -->
@@ -364,15 +532,30 @@
     </div>
   </div>
 
+  <div class="notes-modal" id="notesModal" aria-hidden="true">
+    <div class="notes-modal-card" role="dialog" aria-modal="true" aria-labelledby="notesModalTitle">
+      <div class="notes-modal-header">
+        <div class="notes-modal-title" id="notesModalTitle">📝 Anotacions</div>
+        <button class="notes-modal-close" id="notesCloseBtn">Tancar</button>
+      </div>
+      <div class="notes-modal-body" id="notesModalBody"></div>
+    </div>
+  </div>
+
   <!-- YouTube IFrame Player API -->
   <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="assets/js/localstorage-utils.js"></script>
 
   <script>
-    // Obtener datos desde localStorage
-    const url = localStorage.getItem('sTICdOpos_iframe_url');
-    const name = localStorage.getItem('sTICdOpos_iframe_name');
-    const tema = localStorage.getItem('sTICdOpos_iframe_tema');
-    const type = localStorage.getItem('sTICdOpos_iframe_type') || 'web';
+    // Los parámetros permiten abrir recursos directamente en este visor.
+    const viewerParams = new URLSearchParams(window.location.search);
+    const url = viewerParams.get('url') || localStorage.getItem(LS_KEYS.IFRAME_URL);
+    const name = viewerParams.get('name') || localStorage.getItem(LS_KEYS.IFRAME_NAME);
+    const tema = localStorage.getItem(LS_KEYS.IFRAME_TEMA);
+    const type = viewerParams.get('type') ||
+      (viewerParams.has('url') ? 'web' : localStorage.getItem(LS_KEYS.IFRAME_TYPE) || 'web');
+    const originUrl = localStorage.getItem(LS_KEYS.IFRAME_ORIGIN) || '';
+    const notesText = localStorage.getItem(LS_KEYS.IFRAME_NOTES) || '';
 
     const infoLabel = document.getElementById('infoLabel');
     const iframeContainer = document.getElementById('iframeContainer');
@@ -384,8 +567,32 @@
     const fullscreenBtn = document.getElementById('fullscreenBtn');
     const tornarBtn = document.getElementById('tornarBtn');
     const menuIndexBtn = document.getElementById('menuIndexBtn');
+    const pausarYoutubeBtn = document.getElementById('pausarYoutubeBtn');
+    const notesBtn = document.getElementById('notesBtn');
+    const originBtn = document.getElementById('originBtn');
+    const notesModal = document.getElementById('notesModal');
+    const notesModalBody = document.getElementById('notesModalBody');
+    const notesCloseBtn = document.getElementById('notesCloseBtn');
+
+    if (viewerParams.get('fullscreen') === 'true') {
+      document.body.classList.add('fullscreen-mode');
+    }
 
     let youtubePlayer = null;
+    let esVideoYouTube = false;
+
+    // Verificar si hay datos de continuar estudio YouTube
+    const continueYoutube = localStorage.getItem(LS_KEYS.YOUTUBE_CONTINUE);
+    let tiempoInicio = null;
+    if (continueYoutube === 'true') {
+      const datosGuardados = localStorage.getItem(LS_KEYS.YOUTUBE_PAUSADO);
+      if (datosGuardados) {
+        const datos = JSON.parse(datosGuardados);
+        tiempoInicio = datos.segundos;
+      }
+      // Limpiar flag de continuar
+      localStorage.removeItem(LS_KEYS.YOUTUBE_CONTINUE);
+    }
 
     // Actualizar label con el nombre
     infoLabel.textContent = name || 'Recurs web';
@@ -409,6 +616,69 @@
       return null;
     }
 
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/\"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function parseTimestampToSeconds(timestampText) {
+      const clean = String(timestampText || '').trim();
+      const match = clean.match(/^T:(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/i);
+      if (!match) return null;
+
+      const hours = parseInt(match[1] || '0', 10);
+      const minutes = parseInt(match[2] || '0', 10);
+      const seconds = parseInt(match[3] || '0', 10);
+      const total = hours * 3600 + minutes * 60 + seconds;
+      return Number.isFinite(total) && total >= 0 ? total : null;
+    }
+
+    function notesToHtml(text) {
+      const escaped = escapeHtml(text).replace(/\r?\n/g, '<br>');
+      return escaped.replace(/T:(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?/gi, (fullMatch) => {
+        const seconds = parseTimestampToSeconds(fullMatch);
+        if (seconds === null) return fullMatch;
+        return `<a href="#" class="note-time-link" data-seconds="${seconds}">${fullMatch}</a>`;
+      });
+    }
+
+    function closeNotesModal() {
+      notesModal.classList.remove('visible');
+      notesModal.setAttribute('aria-hidden', 'true');
+    }
+
+    function showNotesModal() {
+      notesModalBody.innerHTML = notesToHtml(notesText || '');
+      notesModal.classList.add('visible');
+      notesModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function seekYouTubeFromNotes(seconds) {
+      if (!esVideoYouTube || !youtubePlayer || typeof youtubePlayer.seekTo !== 'function') {
+        return;
+      }
+      youtubePlayer.seekTo(seconds, true);
+      youtubePlayer.playVideo();
+    }
+
+    function setupNotesAndOriginButtons() {
+      if (notesText && notesText.trim()) {
+        notesBtn.classList.add('visible');
+      } else {
+        notesBtn.classList.remove('visible');
+      }
+
+      if (originUrl && originUrl.trim()) {
+        originBtn.classList.add('visible');
+      } else {
+        originBtn.classList.remove('visible');
+      }
+    }
+
     // Crear y cargar iframe (normal o YouTube)
     function cargarIframe() {
       if (!url) {
@@ -423,8 +693,12 @@
 
       // Detectar si es YouTube automáticamente o por tipo
       if (type === 'youtube' || esYouTube(url)) {
+        esVideoYouTube = true;
+        pausarYoutubeBtn.classList.add('visible');
         cargarYouTubePlayer();
       } else {
+        esVideoYouTube = false;
+        pausarYoutubeBtn.classList.remove('visible');
         cargarIframeNormal();
       }
     }
@@ -518,6 +792,12 @@
 
     // Cuando el reproductor está listo
     function onPlayerReady(event) {
+      // Si hay tiempo de inicio guardado, hacer seek
+      if (tiempoInicio !== null && tiempoInicio > 0) {
+        youtubePlayer.seekTo(tiempoInicio, true);
+        youtubePlayer.playVideo();
+      }
+
       // Configurar botones de velocidad
       const speedBtns = document.querySelectorAll('.speed-btn');
       speedBtns.forEach(btn => {
@@ -599,6 +879,18 @@
       menuPanel.classList.remove('visible');
     });
 
+    notesBtn.addEventListener('click', () => {
+      menuPanel.classList.remove('visible');
+      showNotesModal();
+    });
+
+    originBtn.addEventListener('click', () => {
+      if (originUrl && originUrl.trim()) {
+        window.open(originUrl, '_blank', 'noopener,noreferrer');
+      }
+      menuPanel.classList.remove('visible');
+    });
+
     // Botón fullscreen
     fullscreenBtn.addEventListener('click', () => {
       if (!document.fullscreenElement) {
@@ -633,6 +925,62 @@
       window.location.href = 'index.html';
     });
 
+    notesCloseBtn.addEventListener('click', () => {
+      closeNotesModal();
+    });
+
+    notesModal.addEventListener('click', (event) => {
+      if (event.target === notesModal) {
+        closeNotesModal();
+      }
+    });
+
+    notesModalBody.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLElement)) return;
+      if (!target.classList.contains('note-time-link')) return;
+
+      event.preventDefault();
+      const seconds = Number(target.dataset.seconds || '');
+      closeNotesModal();
+      if (Number.isFinite(seconds)) {
+        seekYouTubeFromNotes(seconds);
+      }
+    });
+
+    // Botón pausar estudio YouTube
+    pausarYoutubeBtn.addEventListener('click', () => {
+      if (youtubePlayer && esVideoYouTube) {
+        // Pausar el video
+        youtubePlayer.pauseVideo();
+        
+        // Obtener tiempo actual en segundos
+        const tiempoActual = youtubePlayer.getCurrentTime();
+        const minutos = Math.floor(tiempoActual / 60);
+        const segundos = Math.floor(tiempoActual % 60);
+        
+        // Guardar datos en localStorage
+        const datosYouTube = {
+          url: url,
+          name: name,
+          tema: tema,
+          segundos: tiempoActual,
+          tiempoFormateado: `${minutos}:${segundos.toString().padStart(2, '0')}`,
+          fechaPausado: new Date().toISOString()
+        };
+        localStorage.setItem(LS_KEYS.YOUTUBE_PAUSADO, JSON.stringify(datosYouTube));
+        
+        // Cerrar menú
+        menuPanel.classList.remove('visible');
+        
+        // Esperar a que el video se pause antes de mostrar alert y redirigir
+        setTimeout(() => {
+          alert(`Estudi pausat a ${datosYouTube.tiempoFormateado}. Pots continuar des del menú principal.`);
+          window.location.href = 'index.html?highlight=youtube';
+        }, 100);
+      }
+    });
+
     // Capturar tecla Backspace para volver atrás
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Backspace') {
@@ -648,6 +996,8 @@
     function tiraPaAtras() {
         window.location.href = 'leerrecursos.html';
     }
+
+    setupNotesAndOriginButtons();
 
     // Cargar iframe al iniciar
     cargarIframe();
