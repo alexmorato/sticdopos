@@ -24,8 +24,19 @@
       color: #9fb0ff;
       margin-bottom: 7px;
     }
-    body { font-family: system-ui, sans-serif; background: #0b1020; color: #e7ecff; margin: 0; padding: 10px; }
-    .container { max-width: 800px; margin: 0 auto; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0b1020;
+      color: #e7ecff;
+      margin: 0;
+      padding: 10px 0;
+    }
+    .container {
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 var(--study-side-padding, 2%);
+      box-sizing: border-box;
+    }
     .header {
       text-align: center;
       color: #6ae0a7;
@@ -60,7 +71,7 @@
       margin-bottom: 15px;
     }
     .question-text {
-      font-size: 1.1rem;
+      font-size: var(--question-answer-font-size, 1.1rem);
       line-height: 1.5;
       margin-bottom: 25px;
       color: #e7ecff;
@@ -103,7 +114,7 @@
       transition: all 0.2s ease;
       display: flex;
       align-items: center;
-      font-size: 1.1rem;
+      font-size: var(--question-answer-font-size, 1.1rem);
     }
     .answer-option:hover {
       border-color: #6ae0a7;
@@ -472,6 +483,55 @@
       transform: translateY(-1px);
     }
 
+    .menu-separator {
+      height: 1px;
+      background: #27304a;
+      margin: 5px 0;
+    }
+
+    .font-size-controls {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .btn-font {
+      flex: 1;
+      padding: 12px;
+      background: #27304a;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #e7ecff;
+      transition: all 0.2s;
+    }
+
+    .btn-font:hover {
+      background: #3a4a6a;
+      transform: translateY(-1px);
+    }
+
+    .padding-controls {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .padding-controls button {
+      flex: 1;
+      height: 44px;
+      padding: 0;
+      font-size: 1.5rem;
+    }
+
+    .padding-controls button:disabled {
+      opacity: 0.4;
+      cursor: default;
+      transform: none;
+    }
+
     /* Modal de previsualització del resultat */
     #resultPreviewModal {
       display: none;
@@ -643,6 +703,17 @@
     <button class="btn-menu-historial" id="menuHistorialBtn">
       📋 Historial
     </button>
+    <div class="menu-separator"></div>
+    <div class="font-size-controls">
+      <button class="btn-font" id="btnFontDecrease" type="button" aria-label="Disminuir la mida de la lletra">A-</button>
+      <button class="btn-font" id="btnFontIncrease" type="button" aria-label="Augmentar la mida de la lletra">A+</button>
+    </div>
+    <div class="padding-controls" role="group" aria-label="Marges laterals">
+      <button class="btn-menu-tornar" id="increasePaddingBtn" type="button"
+        title="Augmentar marges laterals" aria-label="Augmentar marges laterals">⛶-</button>
+      <button class="btn-menu-tornar" id="decreasePaddingBtn" type="button"
+        title="Reduir marges laterals" aria-label="Reduir marges laterals">⛶+</button>
+    </div>
     <button class="btn-fullscreen" id="shareTestMenuBtn" type="button" hidden>
       🔗 Compartir test
     </button>
@@ -739,6 +810,31 @@
     const menuTornarBtn = document.getElementById('menuTornarBtn');
     const menuIndexBtn = document.getElementById('menuIndexBtn');
     const menuHistorialBtn = document.getElementById('menuHistorialBtn');
+    const btnFontDecrease = document.getElementById('btnFontDecrease');
+    const btnFontIncrease = document.getElementById('btnFontIncrease');
+    const questionContainer = document.getElementById('questionContainer');
+    const studyContainer = document.querySelector('.container');
+    let questionAnswerFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.1;
+    const minQuestionAnswerFontSize = 10;
+    const maxQuestionAnswerFontSize = 30;
+    const decreasePaddingBtn = document.getElementById('decreasePaddingBtn');
+    const increasePaddingBtn = document.getElementById('increasePaddingBtn');
+    const storedSidePadding = parseFloat(localStorage.getItem(LS_KEYS.ESTUDIAR_PADDING));
+    let lateralPadding = Number.isFinite(storedSidePadding)
+      ? Math.min(40, Math.max(0, storedSidePadding))
+      : 2;
+
+    function updatePadding() {
+      studyContainer.style.setProperty('--study-side-padding', `${lateralPadding}%`);
+      decreasePaddingBtn.disabled = lateralPadding === 0;
+      increasePaddingBtn.disabled = lateralPadding === 40;
+    }
+
+    function adjustPadding(change) {
+      lateralPadding = Math.min(40, Math.max(0, lateralPadding + change));
+      updatePadding();
+      localStorage.setItem(LS_KEYS.ESTUDIAR_PADDING, lateralPadding.toString());
+    }
 
     // Toggle menú
     menuBtn.addEventListener('click', () => {
@@ -820,6 +916,20 @@
     menuHistorialBtn.addEventListener('click', () => {
       window.location.href = 'historialErrors.html';
     });
+
+    function changeQuestionAnswerFontSize(amount) {
+      questionAnswerFontSize = Math.min(
+        maxQuestionAnswerFontSize,
+        Math.max(minQuestionAnswerFontSize, questionAnswerFontSize + amount)
+      );
+      questionContainer.style.setProperty('--question-answer-font-size', `${questionAnswerFontSize}px`);
+    }
+
+    btnFontDecrease.addEventListener('click', () => changeQuestionAnswerFontSize(-2));
+    btnFontIncrease.addEventListener('click', () => changeQuestionAnswerFontSize(2));
+    decreasePaddingBtn.addEventListener('click', () => adjustPadding(-2));
+    increasePaddingBtn.addEventListener('click', () => adjustPadding(2));
+    updatePadding();
 
     // Fullscreen toggle al clicar el header
     document.addEventListener('DOMContentLoaded', function() {

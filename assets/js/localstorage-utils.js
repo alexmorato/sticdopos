@@ -49,6 +49,7 @@ const LS_KEYS = {
   CONVERTER_TEMA_UI: 'sTICdOpos_converterTemaUI',
   CONVERTER_DIFFICULTY_UI: 'sTICdOpos_converterDifficultyUI',
   INFOGRAFIA_PADDING: 'sTICdOpos_infografiaPadding',
+  ESTUDIAR_PADDING: 'sTICdOpos_estudiarPadding',
   DIAPOS_PADDING: 'sTICdOpos_diaposPadding',
   RECURSOS_FLAGS: 'sTICdOpos_recursosFlags'
 };
