@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T11_03_organs_govern</title>
+
+<style>
+:root{
+  --navy:#102C4E;
+  --burgundy:#8C1538;
+  --teal:#005A51;
+  --light:#F8FAFC;
+  --border:#D5DCE5;
+  --text:#1E293B;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html,
+body{
+  margin:0;
+  padding:0;
+  background:#eef2f7;
+  font-family:"Segoe UI", Arial, sans-serif;
+  color:var(--text);
+  line-height:1.35;
+}
+
+.infografia{
+  width:210mm;
+  min-height:297mm;
+  margin:20px auto;
+  background:white;
+  padding:10mm;
+}
+
+.header{
+  background:linear-gradient(135deg,var(--navy),#1f4e79);
+  border-radius:14px;
+  color:white;
+  text-align:center;
+  padding:16px;
+  margin-bottom:12px;
+}
+
+.header .tema{
+  font-size:16px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+.header h1{
+  margin:10px 0;
+  background:var(--burgundy);
+  padding:10px;
+  border-radius:10px;
+  font-size:30px;
+  text-transform:uppercase;
+}
+
+.header .sub{
+  font-size:19px;
+  font-weight:600;
+}
+
+.marc{
+  border:2px solid var(--teal);
+  border-radius:12px;
+  overflow:hidden;
+  margin-bottom:12px;
+}
+
+.titol{
+  background:var(--teal);
+  color:white;
+  padding:10px 14px;
+  font-size:20px;
+  font-weight:700;
+}
+
+.contingut{
+  padding:14px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-bottom:12px;
+}
+
+.targeta{
+  border-radius:12px;
+  overflow:hidden;
+  border:2px solid var(--border);
+  background:white;
+}
+
+.targeta.blau .titol{
+  background:var(--navy);
+}
+
+.targeta.granat .titol{
+  background:var(--burgundy);
+}
+
+.targeta .contingut{
+  min-height:195px;
+}
+
+ul{
+  margin:0;
+  padding-left:20px;
+}
+
+li{
+  margin-bottom:8px;
+}
+
+.resum{
+  border:2px solid var(--navy);
+  border-radius:12px;
+  overflow:hidden;
+  margin-bottom:12px;
+}
+
+.resum .titol{
+  background:var(--navy);
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th{
+  background:var(--navy);
+  color:white;
+  padding:8px;
+  text-align:left;
+}
+
+td{
+  padding:8px;
+  border:1px solid #d9d9d9;
+}
+
+.trampes{
+  border:2px solid var(--teal);
+  border-radius:12px;
+  overflow:hidden;
+  margin-bottom:12px;
+}
+
+.memoria{
+  background:#faf5f7;
+  border-left:8px solid var(--burgundy);
+  padding:14px;
+  border-radius:8px;
+}
+
+.memoria h3{
+  margin:0 0 8px 0;
+  color:var(--burgundy);
+}
+
+.memoria p{
+  margin:0;
+  font-weight:600;
+}
+
+.peu{
+  margin-top:12px;
+  font-size:12px;
+  color:#666;
+  border-top:1px solid #ddd;
+  padding-top:8px;
+}
+
+@media print {
+
+  @page{
+    size:A4 portrait;
+    margin:0;
+  }
+
+  html,
+  body{
+    background:white;
+  }
+
+  .infografia{
+    width:210mm;
+    min-height:297mm;
+    margin:0;
+  }
+
+  .targeta,
+  .trampes,
+  .resum,
+  .marc{
+    break-inside:avoid;
+  }
+
+  .header,
+  .titol,
+  th{
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+}
+
+@media screen and (max-width:1000px){
+
+  .infografia{
+    width:100%;
+    min-height:auto;
+  }
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="infografia">
+
+  <div class="header">
+    <div class="tema">OPOSICIONS · TEMA 11</div>
+    <h1>LA CARTA MUNICIPAL DE BARCELONA</h1>
+    <div class="sub">Infografia 3 de 5 · Òrgans de govern</div>
+  </div>
+
+  <section class="marc">
+    <div class="titol">MARC JURÍDIC</div>
+
+    <div class="contingut">
+      <strong>Llei 22/1998, de 30 de desembre</strong> · Organització municipal
+    </div>
+  </section>
+
+  <section class="grid">
+
+    <article class="targeta granat">
+      <div class="titol">01 · ALCALDIA</div>
+
+      <div class="contingut">
+        <ul>
+          <li>L'alcalde o alcaldessa representa l'Ajuntament.</li>
+          <li>Dirigeix el govern municipal.</li>
+          <li>Dirigeix l'administració municipal.</li>
+          <li>Nomena i separa les tinències d'alcaldia.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="targeta blau">
+      <div class="titol">02 · CONSELL MUNICIPAL</div>
+
+      <div class="contingut">
+        <ul>
+          <li>És el Ple de l'Ajuntament.</li>
+          <li>Integrat pels regidors i regidores.</li>
+          <li>Aprova ordenances municipals.</li>
+          <li>Aprova el pressupost municipal.</li>
+          <li>Controla i fiscalitza els òrgans de govern.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="targeta blau">
+      <div class="titol">03 · COMISSIÓ DE GOVERN</div>
+
+      <div class="contingut">
+        <ul>
+          <li>Òrgan col·legiat amb funcions executives.</li>
+          <li>Presidida per l'alcalde o alcaldessa.</li>
+          <li>Els membres són nomenats per l'alcaldia.</li>
+          <li>Exerceix competències pròpies i delegades.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="targeta granat">
+      <div class="titol">04 · TINÈNCIES D'ALCALDIA</div>
+
+      <div class="contingut">
+        <ul>
+          <li>Són nomenades per l'alcalde o alcaldessa.</li>
+          <li>Assisteixen l'alcaldia.</li>
+          <li>La substitueixen en cas de vacant.</li>
+          <li>També la substitueixen en cas d'absència o malaltia.</li>
+          <li>La substitució segueix l'ordre de nomenament.</li>
+        </ul>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="resum">
+
+    <div class="titol">RESUM DE FUNCIONS</div>
+
+    <div class="contingut">
+
+      <table>
+        <thead>
+          <tr>
+            <th>Òrgan</th>
+            <th>Funció principal</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>Alcaldia</td>
+            <td>Direcció política i administrativa.</td>
+          </tr>
+
+          <tr>
+            <td>Consell Municipal</td>
+            <td>Aprovar i controlar.</td>
+          </tr>
+
+          <tr>
+            <td>Comissió de Govern</td>
+            <td>Executar i gestionar.</td>
+          </tr>
+
+          <tr>
+            <td>Tinències d'alcaldia</td>
+            <td>Substitució de l'alcaldia.</td>
+          </tr>
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+  <section class="trampes">
+
+    <div class="titol">TRAMPES DE TEST</div>
+
+    <div class="contingut">
+
+      <ul>
+        <li><strong>Consell Municipal = Ple.</strong></li>
+
+        <li><strong>Consell de Ciutat ≠ Consell Municipal.</strong> El primer és participatiu i consultiu.</li>
+
+        <li>El Ple aprova pressupostos i ordenances.</li>
+
+        <li>La Comissió de Govern exerceix funcions executives.</li>
+
+        <li>Les tinències d'alcaldia les nomena l'alcaldia, no el Ple.</li>
+      </ul>
+
+    </div>
+
+  </section>
+
+  <section class="memoria">
+
+    <h3>CLAUS DE MEMORITZACIÓ</h3>
+
+    <p>
+      Alcaldia dirigeix · Ple aprova i controla ·
+      Comissió de Govern executa ·
+      Tinències d'alcaldia substitueixen.
+    </p>
+
+  </section>
+
+  <div class="peu">
+    Tema 11 · Carta Municipal de Barcelona · T11_03_organs_govern
+  </div>
+
+</div>
+
+</body>
+</html>

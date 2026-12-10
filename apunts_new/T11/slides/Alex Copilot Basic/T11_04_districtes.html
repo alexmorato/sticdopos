@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T11_04_districtes</title>
+
+<style>
+:root{
+  --navy:#102C4E;
+  --burgundy:#8C1538;
+  --teal:#005A51;
+  --light:#F8FAFC;
+  --border:#D5DCE5;
+  --text:#1E293B;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html,
+body{
+  margin:0;
+  padding:0;
+  background:#EEF2F6;
+  font-family:"Segoe UI", Arial, sans-serif;
+  color:var(--text);
+  line-height:1.35;
+}
+
+.infografia{
+  width:210mm;
+  min-height:297mm;
+  margin:20px auto;
+  background:#ffffff;
+  padding:10mm;
+}
+
+.header{
+  background:linear-gradient(135deg,var(--navy),#1d4e7e);
+  color:white;
+  text-align:center;
+  border-radius:14px;
+  padding:16px;
+  margin-bottom:12px;
+}
+
+.header .tema{
+  font-size:16px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+.header h1{
+  margin:10px 0;
+  background:var(--burgundy);
+  border-radius:10px;
+  padding:10px;
+  font-size:30px;
+}
+
+.header .sub{
+  font-size:18px;
+  font-weight:600;
+}
+
+.marc-general{
+  border:2px solid var(--teal);
+  border-radius:12px;
+  overflow:hidden;
+  margin-bottom:12px;
+}
+
+.titol{
+  padding:10px 14px;
+  color:white;
+  font-size:20px;
+  font-weight:700;
+}
+
+.marc-general .titol{
+  background:var(--teal);
+}
+
+.contingut{
+  padding:14px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-bottom:12px;
+}
+
+.targeta{
+  border:2px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  background:white;
+}
+
+.targeta.blau .titol{
+  background:var(--navy);
+}
+
+.targeta.granat .titol{
+  background:var(--burgundy);
+}
+
+.targeta .contingut{
+  min-height:210px;
+}
+
+ul{
+  margin:0;
+  padding-left:20px;
+}
+
+li{
+  margin-bottom:8px;
+}
+
+.districtes{
+  columns:2;
+  column-gap:30px;
+}
+
+.resum{
+  border:2px solid var(--navy);
+  border-radius:12px;
+  overflow:hidden;
+  margin-bottom:12px;
+}
+
+.resum .titol{
+  background:var(--navy);
+}
+
+.resum-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.resum-item{
+  background:#f8fafc;
+  border-left:4px solid var(--navy);
+  padding:10px;
+  border-radius:6px;
+}
+
+.trampes{
+  border:2px solid var(--teal);
+  border-radius:12px;
+  overflow:hidden;
+  margin-bottom:12px;
+}
+
+.trampes .titol{
+  background:var(--teal);
+}
+
+.memoria{
+  border-left:8px solid var(--burgundy);
+  background:#faf5f7;
+  padding:14px;
+  border-radius:8px;
+}
+
+.memoria h3{
+  margin:0 0 8px 0;
+  color:var(--burgundy);
+}
+
+.memoria p{
+  margin:0;
+  font-weight:600;
+}
+
+.peu{
+  margin-top:12px;
+  font-size:12px;
+  color:#666;
+  border-top:1px solid #ddd;
+  padding-top:8px;
+}
+
+@media print{
+
+  @page{
+    size:A4 portrait;
+    margin:0;
+  }
+
+  html,
+  body{
+    background:white;
+  }
+
+  .infografia{
+    width:210mm;
+    min-height:297mm;
+    margin:0;
+    padding:10mm;
+  }
+
+  .targeta,
+  .resum,
+  .trampes,
+  .marc-general{
+    break-inside:avoid;
+  }
+
+  .header,
+  .titol{
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+}
+
+@media screen and (max-width:1000px){
+
+  .infografia{
+    width:100%;
+    min-height:auto;
+  }
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .districtes{
+    columns:1;
+  }
+
+  .resum-grid{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="infografia">
+
+  <div class="header">
+    <div class="tema">OPOSICIONS · TEMA 11</div>
+
+    <h1>LA CARTA MUNICIPAL DE BARCELONA</h1>
+
+    <div class="sub">
+      Infografia 4 de 5 · Districtes i descentralització
+    </div>
+  </div>
+
+  <section class="marc-general">
+
+    <div class="titol">
+      MARC GENERAL
+    </div>
+
+    <div class="contingut">
+      La Carta Municipal aposta per la descentralització territorial mitjançant els districtes.
+      <br><br>
+      <strong>Objectiu:</strong> apropar l'administració als ciutadans i millorar la gestió dels serveis municipals.
+    </div>
+
+  </section>
+
+  <section class="grid">
+
+    <article class="targeta granat">
+
+      <div class="titol">
+        01 · QUÈ ÉS UN DISTRICTE?
+      </div>
+
+      <div class="contingut">
+        <ul>
+          <li>Divisió territorial del municipi.</li>
+          <li>Instrument de descentralització administrativa.</li>
+          <li>No té personalitat municipal pròpia.</li>
+          <li>Forma part de l'Ajuntament de Barcelona.</li>
+        </ul>
+      </div>
+
+    </article>
+
+    <article class="targeta blau">
+
+      <div class="titol">
+        02 · FINALITAT
+      </div>
+
+      <div class="contingut">
+        <ul>
+          <li>Apropar els serveis públics a la ciutadania.</li>
+          <li>Facilitar la participació ciutadana.</li>
+          <li>Millorar la gestió municipal.</li>
+          <li>Adaptar els serveis a les necessitats de cada territori.</li>
+        </ul>
+      </div>
+
+    </article>
+
+    <article class="targeta blau">
+
+      <div class="titol">
+        03 · ELS 10 DISTRICTES
+      </div>
+
+      <div class="contingut">
+
+        <ol class="districtes">
+          <li>Ciutat Vella</li>
+          <li>Eixample</li>
+          <li>Sants-Montjuïc</li>
+          <li>Les Corts</li>
+          <li>Sarrià-Sant Gervasi</li>
+          <li>Gràcia</li>
+          <li>Horta-Guinardó</li>
+          <li>Nou Barris</li>
+          <li>Sant Andreu</li>
+          <li>Sant Martí</li>
+        </ol>
+
+      </div>
+
+    </article>
+
+    <article class="targeta granat">
+
+      <div class="titol">
+        04 · ÒRGANS DE DISTRICTE
+      </div>
+
+      <div class="contingut">
+        <ul>
+          <li>Consell de Districte.</li>
+          <li>Presidència del Districte.</li>
+          <li>Estructures de participació ciutadana.</li>
+          <li>Exercici de competències desconcentrades o delegades.</li>
+        </ul>
+      </div>
+
+    </article>
+
+  </section>
+
+  <section class="resum">
+
+    <div class="titol">
+      RESUM D'EXAMEN
+    </div>
+
+    <div class="contingut">
+
+      <div class="resum-grid">
+
+        <div class="resum-item">
+          <strong>Districte</strong><br>
+          Divisió territorial.
+        </div>
+
+        <div class="resum-item">
+          <strong>No és</strong><br>
+          Un municipi independent.
+        </div>
+
+        <div class="resum-item">
+          <strong>Funció principal</strong><br>
+          Descentralització.
+        </div>
+
+        <div class="resum-item">
+          <strong>Barcelona</strong><br>
+          10 districtes.
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="trampes">
+
+    <div class="titol">
+      TRAMPES DE TEST
+    </div>
+
+    <div class="contingut">
+
+      <ul>
+        <li>Els districtes no són municipis independents.</li>
+
+        <li>Els districtes no tenen autonomia municipal pròpia.</li>
+
+        <li>La descentralització no implica independència.</li>
+
+        <li>Barcelona continua essent un únic municipi.</li>
+
+        <li>El Consell de Districte no és el Consell Municipal.</li>
+      </ul>
+
+    </div>
+
+  </section>
+
+  <section class="memoria">
+
+    <h3>CLAUS DE MEMORITZACIÓ</h3>
+
+    <p>
+      10 districtes · Descentralització · Proximitat ·
+      Participació ciutadana · Divisió territorial
+    </p>
+
+  </section>
+
+  <div class="peu">
+    Tema 11 · Carta Municipal de Barcelona · T11_04_districtes
+  </div>
+
+</div>
+
+</body>
+</html>

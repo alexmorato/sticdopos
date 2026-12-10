@@ -1,0 +1,116 @@
+{
+  "name": "T11-04. Normativa municipal",
+  "description": "Repàs dels instruments normatius municipals, la iniciativa per promoure'ls i el règim bàsic de les sancions.",
+  "language": "ca",
+  "answer_language": "ca",
+  "settings": {
+    "default_answer_time_seconds": 8,
+    "secs_with_tick": 4,
+    "time_between_questions_seconds": 1,
+    "aleatorio": true,
+    "intro_phrase": "Comencem les preguntes.",
+    "question_prefix": "Pregunta."
+  },
+  "questions": [
+    {
+      "que": "Quin òrgan aprova principalment els reglaments municipals i quin àmbit regulen?",
+      "ans": "El Consell Municipal; regulen principalment l'organització municipal.",
+      "secs": 8
+    },
+    {
+      "que": "Quin òrgan aprova les ordenances municipals i quines matèries poden ordenar?",
+      "ans": "El Consell Municipal; poden ordenar matèries socials, urbanístiques i tributàries.",
+      "secs": 8
+    },
+    {
+      "que": "Quin òrgan dicta decrets per ordenar el funcionament de l'Administració, les obres i els serveis dins del seu àmbit?",
+      "ans": "La Comissió de Govern.",
+      "secs": 6
+    },
+    {
+      "que": "En quin àmbit dicta decrets l'Alcalde o Alcaldessa?",
+      "ans": "En les seves competències pròpies, per organitzar o ordenar en execució de reglaments i ordenances.",
+      "secs": 10
+    },
+    {
+      "que": "En quines situacions pot dictar un ban l'Alcalde o Alcaldessa?",
+      "ans": "En circumstàncies excepcionals, en casos d'urgència o davant esdeveniments d'especial rellevància.",
+      "secs": 8
+    },
+    {
+      "que": "Quina diferència principal hi ha entre un ban i un decret de l'Alcaldia?",
+      "ans": "El ban té supòsits específics d'excepcionalitat, urgència o rellevància especial; el decret s'emet en l'àmbit de les competències pròpies de l'Alcaldia.",
+      "secs": 10
+    },
+    {
+      "que": "Quins actors poden iniciar reglaments i ordenances com a regla general?",
+      "ans": "L'Alcaldia, les comissions del Plenari dins les seves competències, la Comissió de Govern, els regidors, els Consells de Districte, els consells sectorials i la iniciativa ciutadana amb els requisits legals.",
+      "secs": 12
+    },
+    {
+      "que": "Qui té iniciativa exclusiva per aprovar el Reglament orgànic municipal i les ordenances fiscals i de preus públics?",
+      "ans": "L'Alcaldia, la Comissió de Govern i els regidors.",
+      "secs": 8
+    },
+    {
+      "que": "La iniciativa general per a reglaments i ordenances és igual que la iniciativa per a les ordenances fiscals?",
+      "ans": "No. Per al Reglament orgànic municipal i les ordenances fiscals i de preus públics, la iniciativa es reserva exclusivament a l'Alcaldia, la Comissió de Govern i els regidors.",
+      "secs": 10
+    },
+    {
+      "que": "Quin percentatge mínim de la població empadronada pot impulsar una disposició municipal general per iniciativa ciutadana?",
+      "ans": "L'u per cent de les persones empadronades majors de setze anys.",
+      "secs": 8
+    },
+    {
+      "que": "Quina via territorial alternativa permet impulsar una disposició municipal general per iniciativa ciutadana?",
+      "ans": "Més del tres per cent de les persones empadronades majors de setze anys en un mínim de tres districtes.",
+      "secs": 10
+    },
+    {
+      "que": "Quin requisit d'edat s'aplica a la població que es compta per als llindars de la iniciativa ciutadana normativa?",
+      "ans": "Es compten les persones empadronades majors de setze anys.",
+      "secs": 6
+    },
+    {
+      "que": "La iniciativa ciutadana per a una disposició general serveix per demanar una activitat municipal concreta?",
+      "ans": "No. La disposició general i la petició d'una activitat municipal d'interès públic són iniciatives diferents.",
+      "secs": 8
+    },
+    {
+      "que": "Què han de precisar les ordenances sobre les obligacions que poden ser sancionades?",
+      "ans": "Han de tipificar exactament les obligacions sancionables.",
+      "secs": 6
+    },
+    {
+      "que": "A quines matèries s'han de limitar les infraccions que estableix una ordenança?",
+      "ans": "A matèries de competència municipal.",
+      "secs": 5
+    },
+    {
+      "que": "Quines categories d'infraccions municipals pot establir una ordenança?",
+      "ans": "Lleus, greus i molt greus.",
+      "secs": 5
+    },
+    {
+      "que": "Quina sanció econòmica pot imposar una ordenança municipal?",
+      "ans": "Una multa municipal.",
+      "secs": 5
+    },
+    {
+      "que": "En quines condicions es pot substituir una multa municipal per treballs per a la comunitat?",
+      "ans": "Si l'ordenança ho preveu i es compleix la normativa; si manca aquesta previsió, cal el consentiment previ de la persona afectada.",
+      "secs": 10
+    },
+    {
+      "que": "Quan s'ha de donar compte al Plenari d'un ban municipal?",
+      "ans": "Al primer Plenari que se celebri després de dictar-lo.",
+      "secs": 6
+    },
+    {
+      "que": "Com identifiques si una disposició és un decret de la Comissió de Govern o un decret de l'Alcaldia?",
+      "ans": "Pel seu autor i l'àmbit competencial: el dicta la Comissió de Govern o l'Alcaldia, respectivament, dins les seves competències.",
+      "secs": 10
+    }
+  ]
+}

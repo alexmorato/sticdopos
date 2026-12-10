@@ -27,7 +27,7 @@ Si no s'indica altra cosa:
 
 - idioma: `ca`;
 - idioma de resposta: `ca`;
-- nombre de preguntes: 10;
+- nombre de preguntes: 20;
 - temps per defecte: 8 segons;
 - tics durant els últims 4 segons;
 - pausa entre preguntes: 1 segon;

@@ -16,6 +16,8 @@ La INFOGRAFIA 1 ha de ser sempre una visió global del tema.
 
 La INFOGRAFIA 1 ha de resumir els conceptes principals, la terminologia bàsica, l'estructura general i les idees més preguntades a l'examen.
 
+La INFOGRAFIA 1 ha de contenir el maxim d'informació per poder repasar tot el tema d'un cop d'ull.
+
 Les infografies posteriors han d'aprofundir en els blocs específics.
 
 Cada infografia ha de tractar un únic bloc conceptual coherent.
@@ -72,6 +74,8 @@ No generis encara:
 
 la imatge,
 
+el .html
+
 el .md,
 
 el .tts,
@@ -109,6 +113,8 @@ Infografia X
 Títol curt
 
 Infografia X → imatge per imprimir en dinA4 vertical.
+
+Infografia X → .html
 
 Infografia X → .md
 
