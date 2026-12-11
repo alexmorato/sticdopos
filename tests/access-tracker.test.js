@@ -30,6 +30,7 @@ function createBrowser(
     }
   }
   const window = {
+    location: { search: '' },
     setTimeout: callback => { hourCallback = callback; },
     setInterval: () => {},
     addEventListener: () => {}
@@ -44,6 +45,7 @@ function createBrowser(
     navigator: navigatorData,
     Date: Clock,
     Uint8Array,
+    URLSearchParams,
     window,
     document: { addEventListener: () => {} },
     console,
@@ -59,6 +61,7 @@ function createBrowser(
   return {
     localStorage,
     requests,
+    setSearch: search => { window.location.search = search; },
     records: () => JSON.parse(values.get('accessos')),
     load: async () => {
       vm.runInNewContext(source, context);
@@ -196,4 +199,29 @@ test('identifica Edge mòbil sense confondre’l amb Chrome', async () => {
   assert.equal(resum.idioma, 'es-ES');
   assert.equal(resum.totalErrors, 0);
   assert.equal(resum.totalRespostes, 0);
+});
+
+test('trackertest envia immediatament els pendents, inclosa l’hora actual', async () => {
+  const browser = createBrowser();
+  browser.setSearch('?trackertest');
+  browser.localStorage.setItem('accessos', JSON.stringify([
+    { id: 'antic', nom: 'usuari', dia: '2026-12-10', hora: '10', accessos: 1, enviat: false }
+  ]));
+  await browser.load();
+
+  assert.equal(browser.requests.length, 2);
+  assert.equal(browser.requests[0].id, 'antic');
+  assert.equal(browser.requests[1].nom, 'no_login');
+  assert.equal(browser.requests[1].accessos, 1);
+  assert.deepEqual(browser.records(), []);
+});
+
+test('trackertest conserva els registres si l’enviament falla', async () => {
+  const browser = createBrowser(async () => ({ ok: false, status: 500 }));
+  browser.setSearch('?trackertest');
+  await browser.load();
+
+  assert.equal(browser.requests.length, 1);
+  assert.equal(browser.records().length, 1);
+  assert.equal(browser.records()[0].enviat, false);
 });

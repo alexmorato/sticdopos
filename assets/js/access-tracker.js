@@ -3,6 +3,7 @@
 
   const RETRY_INTERVAL_MS = 5 * 60 * 1000;
   const sendingIds = new Set();
+  const forceSendOnLoad = new URLSearchParams(window.location.search).has('trackertest');
   let endpoint = '';
 
   function getLocalDateParts(date) {
@@ -205,13 +206,13 @@
     }
   }
 
-  async function sendCompletedRecords() {
+  async function sendCompletedRecords(includeCurrent = false) {
     if (!endpoint) return;
 
     const { dia, hora } = getLocalDateParts(new Date());
     const pending = readRecords().filter(record =>
       !record.enviat &&
-      (record.dia !== dia || record.hora !== hora)
+      (includeCurrent || record.dia !== dia || record.hora !== hora)
     );
 
     await Promise.all(pending.map(sendRecord));
@@ -243,7 +244,7 @@
         return;
       }
 
-      await sendCompletedRecords();
+      await sendCompletedRecords(forceSendOnLoad);
     } catch (error) {
       console.error('No s\'ha pogut configurar l\'enviament d\'accessos:', error);
     }
@@ -253,8 +254,8 @@
   loadEndpoint();
   scheduleNextHour();
 
-  window.setInterval(sendCompletedRecords, RETRY_INTERVAL_MS);
-  window.addEventListener('online', sendCompletedRecords);
+  window.setInterval(() => sendCompletedRecords(), RETRY_INTERVAL_MS);
+  window.addEventListener('online', () => sendCompletedRecords());
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden) sendCompletedRecords();
   });
