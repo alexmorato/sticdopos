@@ -84,16 +84,15 @@
       records.push(current);
     }
 
-    writeRecords(records);
+    writeRecords(records.filter(record => !record.enviat));
   }
 
-  function markAsSent(id, accessos) {
+  function removeSentRecord(id, accessos) {
     const records = readRecords();
     const record = records.find(item => item.id === id);
     if (!record || record.accessos !== accessos) return;
 
-    record.enviat = true;
-    writeRecords(records);
+    writeRecords(records.filter(item => item.id !== id));
   }
 
   async function sendRecord(record) {
@@ -127,7 +126,7 @@
         throw new Error(result.error || 'Google Sheets no ha confirmat l\'enviament.');
       }
 
-      markAsSent(record.id, record.accessos);
+      removeSentRecord(record.id, record.accessos);
     } catch (error) {
       console.error(`No s'ha pogut enviar el registre ${record.id}:`, error);
     } finally {
