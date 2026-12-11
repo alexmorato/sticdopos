@@ -1,4 +1,12 @@
+/**
+ * @OnlyCurrentDoc
+ */
 const SHEET_NAME = 'Accessos';
+const HEADERS = [
+  'ID', 'Nom', 'Dia', 'Hora', 'Accessos', 'Rebut al núvol',
+  'Preguntes amb errors', 'Total errors', 'Preguntes respostes', 'Total respostes',
+  'Idioma', 'Navegador', 'Dispositiu'
+];
 
 function doPost(event) {
   try {
@@ -20,13 +28,21 @@ function doPost(event) {
         }
       }
 
+      const resum = record.resum || {};
       const data = [
         record.id,
         record.nom,
         record.dia,
         record.hora,
         Number(record.accessos),
-        new Date()
+        new Date(),
+        resum.preguntesErrors ?? '',
+        resum.totalErrors ?? '',
+        resum.preguntesRespostes ?? '',
+        resum.totalRespostes ?? '',
+        resum.idioma ?? '',
+        resum.navegador ?? '',
+        resum.dispositiu ?? ''
       ];
 
       if (row === -1) {
@@ -56,9 +72,12 @@ function getOrCreateSheet() {
     sheet = spreadsheet.insertSheet(SHEET_NAME);
   }
 
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(['ID', 'Nom', 'Dia', 'Hora', 'Accessos', 'Rebut al núvol']);
+  const headerRange = sheet.getRange(1, 1, 1, HEADERS.length);
+  const existing = headerRange.getValues()[0];
+  if (existing.some((value, index) => value !== '' && value !== HEADERS[index])) {
+    throw new Error('El full Accessos ja té capçaleres incompatibles.');
   }
+  headerRange.setValues([HEADERS]);
 
   return sheet;
 }
@@ -77,6 +96,23 @@ function validateRecord(record) {
 
   if (Number(record.accessos) < 1) {
     throw new Error('El nombre d\'accessos ha de ser positiu.');
+  }
+
+  if (record.resum != null) {
+    if (typeof record.resum !== 'object' || Array.isArray(record.resum)) {
+      throw new Error('Resum d\'accés no vàlid.');
+    }
+    for (const key of ['preguntesErrors', 'totalErrors', 'preguntesRespostes', 'totalRespostes']) {
+      const value = record.resum[key];
+      if (value != null && (!Number.isFinite(value) || value < 0)) {
+        throw new Error(`Valor no vàlid: ${key}`);
+      }
+    }
+    for (const key of ['idioma', 'navegador', 'dispositiu']) {
+      if (record.resum[key] != null && typeof record.resum[key] !== 'string') {
+        throw new Error(`Valor no vàlid: ${key}`);
+      }
+    }
   }
 }
 

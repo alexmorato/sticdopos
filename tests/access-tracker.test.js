@@ -7,7 +7,13 @@ const { webcrypto } = require('node:crypto');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'assets', 'js', 'access-tracker.js'), 'utf8');
 
-function createBrowser(send = async () => ({ ok: true, json: async () => ({ ok: true }) })) {
+function createBrowser(
+  send = async () => ({ ok: true, json: async () => ({ ok: true }) }),
+  navigatorData = {
+    language: 'ca-ES',
+    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36'
+  }
+) {
   const values = new Map();
   const requests = [];
   let now = new Date(2026, 11, 11, 10, 30).getTime();
@@ -29,9 +35,13 @@ function createBrowser(send = async () => ({ ok: true, json: async () => ({ ok: 
     addEventListener: () => {}
   };
   const context = {
-    LS_KEYS: { USER_NAME: 'user', ACCESSOS: 'accessos' },
+    LS_KEYS: {
+      USER_NAME: 'user', ACCESSOS: 'accessos',
+      HISTORIAL_FALLOS: 'fallos', HISTORIAL_CONTESTADES: 'contestades'
+    },
     localStorage,
     crypto: webcrypto,
+    navigator: navigatorData,
     Date: Clock,
     Uint8Array,
     window,
@@ -127,4 +137,63 @@ test('conserva el registre si el servei no confirma l’enviament', async () => 
 
   assert.equal(browser.records().length, 1);
   assert.equal(browser.records()[0].enviat, false);
+});
+
+test('guarda i envia l’últim resum local de cada hora', async () => {
+  const browser = createBrowser();
+  browser.localStorage.setItem('fallos', JSON.stringify([{ count: 2 }, { count: 3 }]));
+  browser.localStorage.setItem('contestades', JSON.stringify({ a: 4, b: 2, c: 1 }));
+  await browser.load();
+  browser.localStorage.setItem('fallos', JSON.stringify([{ count: 4 }]));
+  browser.localStorage.setItem('contestades', JSON.stringify({ a: 5, b: 2 }));
+  await browser.load();
+
+  const expected = {
+    preguntesErrors: 1, totalErrors: 4, preguntesRespostes: 2, totalRespostes: 7,
+    idioma: 'ca-ES', navegador: 'Chrome 131', dispositiu: 'Ordinador'
+  };
+  assert.deepEqual(browser.records()[0].resum, expected);
+  await browser.nextHour();
+  assert.deepEqual(browser.requests[0].resum, expected);
+});
+
+test('no inventa totals quan l’historial és invàlid', async () => {
+  const browser = createBrowser();
+  browser.localStorage.setItem('fallos', '{');
+  browser.localStorage.setItem('contestades', JSON.stringify({ a: 3 }));
+  await browser.load();
+
+  const resum = browser.records()[0].resum;
+  assert.equal(resum.preguntesErrors, null);
+  assert.equal(resum.totalErrors, null);
+  assert.equal(resum.preguntesRespostes, 1);
+  assert.equal(resum.totalRespostes, 3);
+});
+
+test('envia els registres antics sense atribuir-los el resum actual', async () => {
+  const browser = createBrowser();
+  browser.localStorage.setItem('accessos', JSON.stringify([
+    { id: 'antic', nom: 'usuari', dia: '2026-12-10', hora: '10', accessos: 1, enviat: false }
+  ]));
+  browser.localStorage.setItem('contestades', JSON.stringify({ a: 3 }));
+  await browser.load();
+
+  assert.equal(browser.requests[0].id, 'antic');
+  assert.equal('resum' in browser.requests[0], false);
+  assert.equal(browser.records()[0].resum.totalRespostes, 3);
+});
+
+test('identifica Edge mòbil sense confondre’l amb Chrome', async () => {
+  const browser = createBrowser(undefined, {
+    language: 'es-ES',
+    userAgent: 'Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36 EdgA/131.0.0.0'
+  });
+  await browser.load();
+  const resum = browser.records()[0].resum;
+
+  assert.equal(resum.navegador, 'Edge 131');
+  assert.equal(resum.dispositiu, 'Mòbil');
+  assert.equal(resum.idioma, 'es-ES');
+  assert.equal(resum.totalErrors, 0);
+  assert.equal(resum.totalRespostes, 0);
 });

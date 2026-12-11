@@ -24,6 +24,75 @@
     return Array.from(bytes, value => value.toString(16).padStart(2, '0')).join('');
   }
 
+  function getHistorySummary(key, isErrors) {
+    try {
+      const raw = localStorage.getItem(key);
+      const data = raw === null ? (isErrors ? [] : {}) : JSON.parse(raw);
+      if (isErrors ? !Array.isArray(data) : !data || typeof data !== 'object' || Array.isArray(data)) {
+        throw new Error('Format d’historial no vàlid');
+      }
+
+      const counts = isErrors
+        ? data.map(item => {
+          if (!item || typeof item !== 'object') throw new Error('Pregunta no vàlida');
+          return item.count == null ? 0 : item.count;
+        })
+        : Object.values(data);
+      if (counts.some(count => typeof count !== 'number' || !Number.isFinite(count) || count < 0)) {
+        throw new Error('Comptador d’historial no vàlid');
+      }
+
+      return { preguntes: counts.length, total: counts.reduce((sum, count) => sum + count, 0) };
+    } catch (error) {
+      console.error(`No s'ha pogut llegir l'historial ${key}:`, error);
+      return { preguntes: null, total: null };
+    }
+  }
+
+  function getBrowserInfo() {
+    const userAgent = navigator.userAgent || '';
+    const browsers = [
+      ['Edge', /Edg(?:A|iOS)?\/([\d.]+)/],
+      ['Opera', /(?:OPR|OPT)\/([\d.]+)/],
+      ['Samsung Internet', /SamsungBrowser\/([\d.]+)/],
+      ['Firefox', /(?:Firefox|FxiOS)\/([\d.]+)/],
+      ['Chrome', /(?:Chrome|CriOS)\/([\d.]+)/],
+      ['Safari', /Version\/([\d.]+).*Safari/]
+    ];
+    let navegador = 'Desconegut';
+    for (const [name, pattern] of browsers) {
+      const match = userAgent.match(pattern);
+      if (match) {
+        navegador = `${name} ${match[1].split('.')[0]}`;
+        break;
+      }
+    }
+
+    let dispositiu = 'Desconegut';
+    if (/iPad|Tablet|Android(?!.*Mobile)/i.test(userAgent) ||
+        (/Macintosh/i.test(userAgent) && navigator.maxTouchPoints > 1)) {
+      dispositiu = 'Tauleta';
+    } else if (/Mobi|iPhone|iPod/i.test(userAgent)) {
+      dispositiu = 'Mòbil';
+    } else if (/Windows|Macintosh|Linux|CrOS/i.test(userAgent)) {
+      dispositiu = 'Ordinador';
+    }
+
+    return { idioma: navigator.language || '', navegador, dispositiu };
+  }
+
+  function getSnapshot() {
+    const errors = getHistorySummary(LS_KEYS.HISTORIAL_FALLOS, true);
+    const respostes = getHistorySummary(LS_KEYS.HISTORIAL_CONTESTADES, false);
+    return {
+      preguntesErrors: errors.preguntes,
+      totalErrors: errors.total,
+      preguntesRespostes: respostes.preguntes,
+      totalRespostes: respostes.total,
+      ...getBrowserInfo()
+    };
+  }
+
   function readRecords() {
     const raw = localStorage.getItem(LS_KEYS.ACCESSOS);
     if (!raw) return [];
@@ -84,6 +153,7 @@
       records.push(current);
     }
 
+    current.resum = getSnapshot();
     writeRecords(records.filter(record => !record.enviat));
   }
 
@@ -113,7 +183,8 @@
           nom: record.nom,
           dia: record.dia,
           hora: record.hora,
-          accessos: record.accessos
+          accessos: record.accessos,
+          resum: record.resum
         })
       });
 
