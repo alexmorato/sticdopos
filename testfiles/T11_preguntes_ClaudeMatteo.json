@@ -1,0 +1,1862 @@
+[
+  {
+    "guid": "cf3b134b-8e94-4c4a-8e80-1d7fb145e3f2",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 1 de la Carta municipal, el règim especial de Barcelona està integrat per:",
+    "answerOptions": [
+      {
+        "text": "La Carta, la legislació específica sobre Barcelona i les disposicions municipals dictades en exercici de la potestat normativa pròpia.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 1 CMB integra el règim especial per la Carta, la legislació específica i les disposicions emanades de l'Ajuntament en exercici de la seva potestat normativa."
+      },
+      {
+        "text": "Només la legislació estatal 1/2006, que substitueix íntegrament la Carta. D'acord amb la interpretació habitual d'aquest precepte de la Carta. Aquesta és la lectura que se'n fa normalment en la pràctica municipal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Llei 1/2006 complementa el règim especial en allò de competència estatal, però no substitueix la Carta."
+      },
+      {
+        "text": "L'Estatut d'autonomia de 2006, que deroga la Carta municipal de 1998.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'Estatut de 2006 no deroga la Carta; totes dues normes coexisteixen dins el règim especial."
+      },
+      {
+        "text": "Únicament la Carta municipal, sense cap altra norma complementària.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 1 integra el règim especial amb més d'una font normativa."
+      }
+    ],
+    "hint": "Tres fonts, no una de sola."
+  },
+  {
+    "guid": "0f7d85cb-24eb-411d-9ce3-623ec0374db6",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina llei estatal complementa el règim especial de Barcelona regulant els aspectes que requereixen rang de llei estatal?",
+    "answerOptions": [
+      {
+        "text": "Llei 8/1987, municipal i de règim local de Catalunya.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Llei 8/1987 és la llei catalana de règim local que va preveure la Comissió Mixta."
+      },
+      {
+        "text": "Llei 1/2006, de 13 de març.",
+        "isCorrect": true,
+        "rationale": "Correcta. La Llei estatal 1/2006, de 13 de març, regula el règim especial del municipi de Barcelona en els aspectes de competència estatal."
+      },
+      {
+        "text": "Llei 57/2003, de mesures per a la modernització del govern local.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Llei 57/2003 regula els municipis de gran població en general, no específicament el règim especial barceloní."
+      },
+      {
+        "text": "Llei 7/1985, reguladora de les bases del règim local.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La LBRL és la legislació bàsica general de règim local, no la norma estatal del règim especial de Barcelona."
+      }
+    ],
+    "hint": "Llei estatal, del 2006, companya de la Carta."
+  },
+  {
+    "guid": "68c19895-e327-4adb-ab01-2ac769b2cc1d",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Com es pot alterar el terme municipal de Barcelona, segons l'art. 1 de la Carta?",
+    "answerOptions": [
+      {
+        "text": "Per acord del Plenari del Consell Municipal, per majoria absoluta.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Un acord plenari no té rang de llei; l'alteració del terme exigeix llei del Parlament."
+      },
+      {
+        "text": "Per decret del Govern de la Generalitat, amb audiència prèvia de l'Ajuntament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 1 no atribueix aquesta facultat al Govern de la Generalitat per decret."
+      },
+      {
+        "text": "Únicament per llei del Parlament de Catalunya, a iniciativa de l'Ajuntament de Barcelona.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 1 CMB reserva al Parlament de Catalunya, mitjançant llei i a iniciativa de l'Ajuntament, l'alteració del terme municipal de Barcelona."
+      },
+      {
+        "text": "Per conveni entre l'Ajuntament i els municipis limítrofs, ratificat pel Consell Comarcal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els consells comarcals no intervenen en l'alteració del terme municipal de Barcelona."
+      }
+    ],
+    "hint": "Només llei, i amb iniciativa municipal."
+  },
+  {
+    "guid": "90724e0e-c870-41b1-879d-547c3b03e508",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 4 de la Carta, quina és la llengua pròpia de l'Ajuntament de Barcelona?",
+    "answerOptions": [
+      {
+        "text": "Totes dues llengües en règim de cooficialitat estricta sense preferència.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'article no estableix una cooficialitat sense preferència: el català és la llengua pròpia."
+      },
+      {
+        "text": "El català exclusivament, sense previsió per al castellà ni per a minories lingüístiques.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'article garanteix expressament l'ús del castellà i l'atenció a les minories lingüístiques."
+      },
+      {
+        "text": "El castellà, amb foment del català en les relacions internacionals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 4 declara el català, no el castellà, com a llengua pròpia de l'Ajuntament."
+      },
+      {
+        "text": "El català, garantint l'ús del castellà dins el marc constitucional i estatutari.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 4 CMB declara el català llengua pròpia, garanteix l'ús del castellà dins el marc constitucional i estatutari i preveu l'atenció a les minories lingüístiques."
+      }
+    ],
+    "hint": "Pròpia una, garantida l'altra."
+  },
+  {
+    "guid": "825f1551-4d35-4ec1-ae34-52b48e052abd",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin caràcter atribueix l'art. 5 de la Carta a aquesta norma respecte de l'ordenament jurídic del govern local de Barcelona?",
+    "answerOptions": [
+      {
+        "text": "El de norma bàsica del dret propi del govern local de la ciutat.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 5 CMB configura la Carta com la norma bàsica de l'ordenament jurídic propi del govern local de Barcelona."
+      },
+      {
+        "text": "El de llei orgànica d'aplicació directa a totes les administracions locals catalanes.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Carta no té naturalesa de llei orgànica ni s'aplica a la resta de municipis catalans."
+      },
+      {
+        "text": "El de conveni administratiu entre la Generalitat i l'Ajuntament sense valor normatiu general.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Carta és una llei, no un simple conveni administratiu."
+      },
+      {
+        "text": "El de simple reglament orgànic municipal, subordinat a la LBRL.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Carta no és un reglament municipal, sinó una llei del Parlament amb rang superior."
+      }
+    ],
+    "hint": "Bàsica, però només per a Barcelona."
+  },
+  {
+    "guid": "44a98b95-7712-4514-a99a-ec362d970a39",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 7 de la Carta, qui pot recórrer directament davant el Tribunal Constitucional contra lleis estatals o autonòmiques que vulnerin l'autonomia local de Barcelona?",
+    "answerOptions": [
+      {
+        "text": "El Defensor del Poble, a instància de l'Ajuntament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Defensor del Poble té legitimació pròpia general, però l'art. 7 CMB atribueix la facultat directament a l'Ajuntament."
+      },
+      {
+        "text": "L'Ajuntament de Barcelona.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 7 CMB reconeix a l'Ajuntament de Barcelona legitimació pròpia per recórrer al Tribunal Constitucional en defensa de la seva autonomia local."
+      },
+      {
+        "text": "Exclusivament la Sindicatura de Greuges de Barcelona.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Sindicatura de Greuges defensa drets i llibertats dels ciutadans, no té aquesta legitimació processal."
+      },
+      {
+        "text": "Qualsevol ciutadà empadronat a Barcelona, de manera individual.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La legitimació de l'art. 7 és de l'Ajuntament com a institució, no de ciutadans individuals."
+      }
+    ],
+    "hint": "Legitimació pròpia de l'ens local."
+  },
+  {
+    "guid": "3eb06a85-afed-43db-a984-1107da42e3ff",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Qui va proposar l'aprovació de la Carta municipal de Barcelona de 1998?",
+    "answerOptions": [
+      {
+        "text": "Directament el Ple del Congrés dels Diputats, sense intervenció autonòmica.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Congrés dels Diputats no aprova la Carta: és una llei del Parlament de Catalunya."
+      },
+      {
+        "text": "El Govern de l'Estat, a iniciativa del Ministeri d'Administracions Públiques.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La proposta no va provenir del Govern de l'Estat, sinó d'un òrgan mixt autonòmic-local."
+      },
+      {
+        "text": "Una Comissió Mixta Generalitat de Catalunya–Ajuntament de Barcelona.",
+        "isCorrect": true,
+        "rationale": "Correcta. La Carta es va aprovar a proposta d'una Comissió Mixta Generalitat–Ajuntament de Barcelona, prevista a la disposició transitòria primera de la Llei 8/1987."
+      },
+      {
+        "text": "El Síndic de Greuges de Catalunya, a petició del Parlament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Síndic de Greuges de Catalunya no va intervenir en el procés d'aprovació de la Carta."
+      }
+    ],
+    "hint": "Un òrgan mixt, no un sol ens."
+  },
+  {
+    "guid": "7afee45e-04da-4573-9e90-2858453f5764",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Com s'ha de revisar en el futur la Carta municipal, segons la seva disposició addicional segona?",
+    "answerOptions": [
+      {
+        "text": "Per un simple acord del Plenari del Consell Municipal per majoria absoluta. Tal com es desprèn de la sistemàtica general de la Carta municipal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Un acord plenari municipal no té rang de llei ni substitueix el procediment agreujat de reforma."
+      },
+      {
+        "text": "Per decret legislatiu del Govern de la Generalitat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Carta no preveu la via del decret legislatiu per a la seva revisió."
+      },
+      {
+        "text": "Per referèndum ciutadà vinculant convocat per l'Ajuntament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Carta no exigeix cap referèndum ciutadà per a la seva reforma."
+      },
+      {
+        "text": "Pel mateix sistema d'aprovació original: Comissió Mixta i llei del Parlament de Catalunya.",
+        "isCorrect": true,
+        "rationale": "Correcta. La disposició addicional segona remet al mateix sistema previst a la disposició transitòria primera, apartat 2, de la Llei 8/1987: Comissió Mixta i llei del Parlament."
+      }
+    ],
+    "hint": "Mateix camí d'anada que de tornada."
+  },
+  {
+    "guid": "415f731e-aaa6-4025-a6fe-3cfa0a2ec652",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin òrgan va aprovar definitivament la Carta municipal com a llei, el 1998?",
+    "answerOptions": [
+      {
+        "text": "El Parlament de Catalunya.",
+        "isCorrect": true,
+        "rationale": "Correcta. La Carta municipal de Barcelona és la Llei 22/1998, de 30 de desembre, aprovada pel Parlament de Catalunya."
+      },
+      {
+        "text": "Les Corts Generals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les Corts Generals aproven la llei estatal complementària (1/2006), no la Carta pròpiament dita."
+      },
+      {
+        "text": "El Ple de l'Ajuntament de Barcelona.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Ple municipal va participar en la Comissió Mixta, però l'aprovació formal com a llei correspon al Parlament."
+      },
+      {
+        "text": "El Govern de la Generalitat, per decret.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Carta té rang de llei; un decret del Govern no basta."
+      }
+    ],
+    "hint": "És una llei del Parlament, no un decret."
+  },
+  {
+    "guid": "2067932a-ba57-4090-a4bb-46799372e2b7",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "La disposició transitòria primera de quina llei va preveure la Comissió Mixta que va donar lloc a la Carta municipal?",
+    "answerOptions": [
+      {
+        "text": "Llei 7/1985, reguladora de les bases del règim local.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La LBRL és estatal i no preveu aquesta Comissió Mixta catalana."
+      },
+      {
+        "text": "Llei 8/1987, municipal i de règim local de Catalunya.",
+        "isCorrect": true,
+        "rationale": "Correcta. La disposició transitòria primera de la Llei 8/1987, municipal i de règim local de Catalunya, va preveure la Comissió Mixta que va elaborar la proposta de Carta."
+      },
+      {
+        "text": "Llei 22/1998, de la Carta municipal de Barcelona.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La pròpia Llei 22/1998 és el resultat del procés, no la norma que el va preveure."
+      },
+      {
+        "text": "Llei 1/2006, del règim especial del municipi de Barcelona.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Llei 1/2006 és posterior i estatal; no va preveure la Comissió Mixta de 1987."
+      }
+    ],
+    "hint": "Una llei anterior a la pròpia Carta."
+  },
+  {
+    "guid": "fe5857ca-d392-4daf-aae2-b15f43f4a1b5",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin és el nombre total d'articles de la Carta municipal de Barcelona?",
+    "answerOptions": [
+      {
+        "text": "104 articles.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. 104 és l'article final del títol VI, no el total de la Carta."
+      },
+      {
+        "text": "123 articles.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Carta no té 123 articles."
+      },
+      {
+        "text": "143 articles.",
+        "isCorrect": true,
+        "rationale": "Correcta. La Carta consta de 143 articles, repartits entre el títol preliminar i nou títols."
+      },
+      {
+        "text": "165 articles.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. 165 excedeix el total real d'articles."
+      }
+    ],
+    "hint": "Coincideix amb el número de l'últim article, el de la Sindicatura."
+  },
+  {
+    "guid": "42e55ee5-06fa-4759-a203-8760dc2e7ac9",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "A banda del títol preliminar, en quants títols s'estructura la Carta municipal?",
+    "answerOptions": [
+      {
+        "text": "Deu títols.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No hi ha un títol X a la Carta."
+      },
+      {
+        "text": "Set títols.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La xifra és superior: hi ha títols fins al IX."
+      },
+      {
+        "text": "Vuit títols.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Vuit títols no inclou el IX (Sindicatura de Greuges), afegit el 2014."
+      },
+      {
+        "text": "Nou títols.",
+        "isCorrect": true,
+        "rationale": "Correcta. A banda del títol preliminar, la Carta té nou títols (I a IX), els dos darrers afegits per reformes posteriors."
+      }
+    ],
+    "hint": "Els dos últims es van afegir per reformes posteriors a 1998."
+  },
+  {
+    "guid": "4adaac75-6327-418a-9e84-75a4028a29d8",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quantes disposicions transitòries té la Carta municipal de Barcelona?",
+    "answerOptions": [
+      {
+        "text": "Tres.",
+        "isCorrect": true,
+        "rationale": "Correcta. La Carta té tres disposicions transitòries (primera, segona i tercera), a més de dues addicionals i una de final."
+      },
+      {
+        "text": "Quatre.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No arriben a quatre."
+      },
+      {
+        "text": "Una.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. N'hi ha més d'una."
+      },
+      {
+        "text": "Dues.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Dues és el nombre de disposicions addicionals, no transitòries."
+      }
+    ],
+    "hint": "No confonguis transitòries amb addicionals (que en són dues)."
+  },
+  {
+    "guid": "39f8d4eb-3f0b-492f-af72-dff1112884e3",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin títol de la Carta regula la potestat normativa municipal?",
+    "answerOptions": [
+      {
+        "text": "El títol II. Segons el criteri que sol seguir-se en la pràctica administrativa habitual.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El títol II regula els districtes."
+      },
+      {
+        "text": "El títol III.",
+        "isCorrect": true,
+        "rationale": "Correcta. El títol III (art. 26 a 29) regula la potestat normativa municipal: reglaments, ordenances, decrets i bans."
+      },
+      {
+        "text": "El títol IV.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El títol IV regula la participació ciutadana i els drets dels veïns."
+      },
+      {
+        "text": "El títol I.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El títol I regula l'organització del govern municipal."
+      }
+    ],
+    "hint": "El tercer, entre govern i participació."
+  },
+  {
+    "guid": "9487fac3-d29b-4d78-b827-fba1b288e273",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin títol de la Carta regula específicament els districtes?",
+    "answerOptions": [
+      {
+        "text": "El títol VI.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El títol VI regula les competències municipals materials."
+      },
+      {
+        "text": "El títol I.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El títol I regula l'organització del govern municipal (Consell, alcalde, Comissió de Govern)."
+      },
+      {
+        "text": "El títol II.",
+        "isCorrect": true,
+        "rationale": "Correcta. El títol II (art. 20 a 25) regula els districtes com a òrgans de descentralització territorial."
+      },
+      {
+        "text": "El títol V.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El títol V regula l'organització municipal executiva i el personal."
+      }
+    ],
+    "hint": "Just després del govern municipal."
+  },
+  {
+    "guid": "81c7e71c-ee7d-4277-943a-d6c320e16438",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 2 de la Carta, quina activitat ha de promoure l'Ajuntament de Barcelona?",
+    "answerOptions": [
+      {
+        "text": "La cessió de competències urbanístiques a la Generalitat de Catalunya.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'article no tracta de cessió de competències urbanístiques."
+      },
+      {
+        "text": "La creació d'una moneda local pròpia per a l'activitat econòmica municipal. D'acord amb la interpretació habitual d'aquest precepte de la Carta.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Carta no preveu cap moneda local pròpia."
+      },
+      {
+        "text": "La fusió administrativa amb els municipis de l'àrea metropolitana.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 2 no preveu cap fusió administrativa amb altres municipis."
+      },
+      {
+        "text": "Activitats d'interès comú amb altres ciutats i institucions europees o internacionals, i acollir-ne les seus.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 2 CMB preveu que l'Ajuntament promogui activitats d'interès comú amb altres ciutats i administracions, i que la ciutat aculli seus d'organismes europeus o internacionals."
+      }
+    ],
+    "hint": "Cooperació exterior, no cessió de competències."
+  },
+  {
+    "guid": "59e1fdbd-cce9-495f-b54f-95af223ea5b8",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin títol històric conserva Barcelona, segons l'art. 3 de la Carta?",
+    "answerOptions": [
+      {
+        "text": "El de Ciutat Comtal.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 3 CMB preveu que Barcelona conservi els seus títols històrics, com el de Ciutat Comtal."
+      },
+      {
+        "text": "El de Vila Reial.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. «Vila Reial» no és el títol històric que esmenta l'art. 3 de la Carta."
+      },
+      {
+        "text": "El de Ciutat Franca.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. «Ciutat Franca» no és el títol que recull aquest article."
+      },
+      {
+        "text": "El de Cap i Casal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. «Cap i Casal» es refereix tradicionalment a la capitalitat, no és el títol que cita literalment l'art. 3."
+      }
+    ],
+    "hint": "Un títol vinculat als comtes de Barcelona."
+  },
+  {
+    "guid": "c76175fe-5b6f-47bf-9560-63803c561ed7",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Com es garanteix l'ús del castellà a l'Ajuntament de Barcelona, segons l'art. 4 de la Carta?",
+    "answerOptions": [
+      {
+        "text": "Només en les comunicacions amb l'Administració de l'Estat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La garantia no es limita a les comunicacions amb l'Estat."
+      },
+      {
+        "text": "Dins el marc constitucional i estatutari, atenent també les minories lingüístiques.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 4 CMB garanteix l'ús del castellà dins el marc constitucional i estatutari, i preveu l'atenció a les minories lingüístiques."
+      },
+      {
+        "text": "Únicament a petició expressa i individual de cada ciutadà interessat. Aquesta és la lectura que se'n fa normalment en la pràctica municipal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Carta no condiciona la garantia a una petició individual prèvia."
+      },
+      {
+        "text": "No es garanteix: el català és l'única llengua d'ús a l'Ajuntament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'article garanteix expressament l'ús del castellà, tot i declarar el català llengua pròpia."
+      }
+    ],
+    "hint": "Pròpia una llengua, garantida l'altra."
+  },
+  {
+    "guid": "834a5b79-ce91-4a8e-a884-09d2af68195d",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 6 de la Carta, a qui correspon el desplegament reglamentari de la Carta en matèria d'organització, obres, activitats i serveis?",
+    "answerOptions": [
+      {
+        "text": "A la Comissió Mixta Generalitat-Ajuntament, amb caràcter permanent.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Comissió Mixta va intervenir en l'elaboració, no té funcions permanents de desplegament reglamentari."
+      },
+      {
+        "text": "Al Parlament de Catalunya, mitjançant llei de desplegament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El desplegament reglamentari no correspon al Parlament, que ja ha aprovat la Carta com a llei."
+      },
+      {
+        "text": "A l'Ajuntament de Barcelona.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 6 CMB atribueix a l'Ajuntament el desplegament reglamentari de la Carta en l'organització, les obres, les activitats i els serveis municipals."
+      },
+      {
+        "text": "Al Govern de la Generalitat, per decret.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Govern de la Generalitat no desplega la Carta per decret, llevat del que preveu la disposició final."
+      }
+    ],
+    "hint": "Qui aplica la Carta dia a dia la desplega."
+  },
+  {
+    "guid": "cf26fe28-4246-480e-b15d-838bc16c9336",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina relació estableix l'art. 5 de la Carta entre aquesta i la legislació general de règim local?",
+    "answerOptions": [
+      {
+        "text": "La Carta i la legislació general de règim local s'apliquen simultàniament sense cap criteri de prelació. Tal com es desprèn de la sistemàtica general de la Carta municipal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Hi ha un criteri clar: la Carta preval, i la legislació general actua supletòriament."
+      },
+      {
+        "text": "La legislació general de règim local només s'aplica si ho autoritza expressament el Plenari municipal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'aplicació supletòria no depèn d'una autorització prèvia del Plenari."
+      },
+      {
+        "text": "La legislació general de règim local deroga automàticament la Carta en cas de contradicció.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Carta, com a norma bàsica pròpia, no queda derogada per la legislació general; més aviat aquesta ha de tenir-la en compte."
+      },
+      {
+        "text": "En allò no previst per la Carta, s'apliquen supletòriament les normes generals de règim local i les sectorials corresponents.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 5 CMB preveu que, en allò que la Carta no reguli, s'apliquin supletòriament la legislació general de règim local i la sectorial corresponent."
+      }
+    ],
+    "hint": "Supletorietat, no derogació."
+  },
+  {
+    "guid": "cac8c929-92c4-4105-8c15-7837a75441b8",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quins són els òrgans de govern municipal que enumera l'art. 9 de la Carta?",
+    "answerOptions": [
+      {
+        "text": "Consell Municipal, alcalde, Comissió de Govern, presidents i regidors de districte, consells de districte.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 9 CMB enumera com a òrgans de govern el Consell Municipal, l'alcalde, la Comissió de Govern, els presidents i regidors de districte i els consells de districte."
+      },
+      {
+        "text": "Consell Municipal, alcalde, Junta de Govern Local i Sindicatura de Greuges.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Sindicatura de Greuges és un òrgan especialitzat del títol IX, no un òrgan de govern de l'art. 9."
+      },
+      {
+        "text": "Alcalde, Comissió de Govern, Consell Econòmic i Social i Junta Arbitral de Consum. Segons el criteri que sol seguir-se en la pràctica administrativa habitual.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El CES i la Junta Arbitral de Consum són òrgans especialitzats, no de govern municipal en sentit estricte."
+      },
+      {
+        "text": "Consell Municipal, Delegat del Govern i consells sectorials.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Delegat del Govern és un òrgan estatal, no municipal."
+      }
+    ],
+    "hint": "Cinc tipus d'òrgans, cap d'ells estatal."
+  },
+  {
+    "guid": "827f9f9a-b549-4e42-adff-83619f10fe26",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina majoria exigeix l'art. 11.3 de la Carta per aprovar el Reglament orgànic del Consell Municipal?",
+    "answerOptions": [
+      {
+        "text": "Majoria simple dels presents.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La majoria simple no basta per a aquests acords, que la Carta reserva a decisions més qualificades."
+      },
+      {
+        "text": "Majoria absoluta del nombre legal de membres.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 11.3 CMB exigeix majoria absoluta per a determinats acords, com l'aprovació del Reglament orgànic, l'alienació de béns o la creació de mancomunitats."
+      },
+      {
+        "text": "Dos terços del nombre legal de membres. D'acord amb la interpretació habitual d'aquest precepte de la Carta.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els dos terços són el quòrum per elegir la Sindicatura de Greuges (art. 143), no per al Reglament orgànic."
+      },
+      {
+        "text": "Unanimitat de tots els regidors.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Carta no exigeix unanimitat per aprovar el Reglament orgànic."
+      }
+    ],
+    "hint": "La mateixa majoria que per alienar béns."
+  },
+  {
+    "guid": "d05b9bfb-39ab-41ea-9f6c-792688baa511",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina comissió del Consell Municipal és obligatòria segons l'art. 12 de la Carta?",
+    "answerOptions": [
+      {
+        "text": "La Comissió de Participació Ciutadana. Aquesta és la lectura que se'n fa normalment en la pràctica municipal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Carta no obliga a constituir una comissió específica de participació ciutadana."
+      },
+      {
+        "text": "La Comissió d'Urbanisme.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 12 no imposa amb caràcter obligatori una comissió d'urbanisme."
+      },
+      {
+        "text": "La Comissió d'Hisenda, Pressupostos i Comptes.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 12 CMB estableix com a obligatòria la Comissió d'Hisenda, Pressupostos i Comptes."
+      },
+      {
+        "text": "La Comissió de Seguretat Ciutadana.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La comissió de seguretat ciutadana no és la que la Carta imposa com a obligatòria."
+      }
+    ],
+    "hint": "Vinculada als diners municipals."
+  },
+  {
+    "guid": "5a43c983-33d3-4db5-b29b-01705b1c7a0f",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Qui nomena els tinents d'alcalde, segons l'art. 14 de la Carta?",
+    "answerOptions": [
+      {
+        "text": "La Comissió de Govern, per votació interna.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Comissió de Govern no nomena els tinents d'alcalde."
+      },
+      {
+        "text": "El Govern de la Generalitat, a proposta de l'alcalde.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Generalitat no intervé en aquest nomenament, intern de l'Ajuntament."
+      },
+      {
+        "text": "El Plenari del Consell Municipal, per majoria absoluta.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El nomenament no és una facultat plenària, sinó personal de l'alcalde."
+      },
+      {
+        "text": "L'alcalde, entre els regidors.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 14 CMB estableix que els tinents d'alcalde són nomenats per l'alcalde entre els regidors, i el substitueixen en cas d'absència o malaltia."
+      }
+    ],
+    "hint": "Una facultat personal de l'alcalde."
+  },
+  {
+    "guid": "e6c34827-889a-41c5-a8ea-545294b9274b",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Qui forma part de la Comissió de Govern, segons l'art. 15 de la Carta?",
+    "answerOptions": [
+      {
+        "text": "L'alcalde, els tinents d'alcalde i els regidors que nomeni l'alcalde.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 15 CMB estableix que la Comissió de Govern està formada per l'alcalde, els tinents d'alcalde i els regidors que nomeni l'alcalde; els regidors de districte hi poden formar part."
+      },
+      {
+        "text": "Tots els regidors del Consell Municipal, sense excepció.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Comissió de Govern no inclou tots els regidors: és un òrgan més reduït i executiu."
+      },
+      {
+        "text": "L'alcalde i els presidents de totes les comissions del Plenari.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els presidents de comissions del Plenari no formen part automàticament de la Comissió de Govern."
+      },
+      {
+        "text": "Els portaveus de tots els grups municipals representats al Consell. Tal com es desprèn de la sistemàtica general de la Carta municipal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Junta de Portaveus és un òrgan diferent, de funcionament del Consell Municipal (art. 18)."
+      }
+    ],
+    "hint": "Un òrgan executiu reduït, de confiança de l'alcalde."
+  },
+  {
+    "guid": "226ad245-d346-4613-b013-6b4a30c13364",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina atribució té la Comissió de Govern en matèria pressupostària, segons l'art. 16 de la Carta?",
+    "answerOptions": [
+      {
+        "text": "Aprovar definitivament els pressupostos municipals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'aprovació definitiva dels pressupostos correspon al Consell Municipal (Plenari), no a la Comissió de Govern."
+      },
+      {
+        "text": "Proposar els pressupostos i els plans, entre altres atribucions d'iniciativa normativa i de gestió.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 16 CMB atribueix a la Comissió de Govern, entre altres funcions, la iniciativa normativa i la proposta de pressupostos i plans."
+      },
+      {
+        "text": "Fiscalitzar a posteriori l'execució pressupostària, en substitució del Tribunal de Comptes.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La fiscalització pressupostària no substitueix les funcions del Tribunal de Comptes ni és una atribució d'aquest article."
+      },
+      {
+        "text": "Recaptar directament els tributs municipals, en substitució de l'òrgan de gestió tributària. Segons el criteri que sol seguir-se en la pràctica administrativa habitual.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La recaptació tributària no és una funció que l'art. 16 atribueixi a la Comissió de Govern."
+      }
+    ],
+    "hint": "Proposa, no aprova definitivament."
+  },
+  {
+    "guid": "fe642947-7488-4506-9cf3-06569413861a",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 21 de la Carta, quin percentatge mínim dels recursos ordinaris municipals ha de ser gestionat pels districtes?",
+    "answerOptions": [
+      {
+        "text": "El 25%.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El 25% no és la xifra que recull l'article."
+      },
+      {
+        "text": "El 10%.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El percentatge mínim és superior al 10%."
+      },
+      {
+        "text": "El 15%.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 21 CMB garanteix que, com a mínim, el 15% dels recursos ordinaris municipals el gestionin els districtes."
+      },
+      {
+        "text": "El 20%.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El 20% excedeix el mínim fixat per la Carta."
+      }
+    ],
+    "hint": "Una xifra per retenir de memòria."
+  },
+  {
+    "guid": "178d6606-7cec-4ab9-9b6e-6022d4e22e96",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Qui decideix l'establiment, el nombre i els límits dels districtes de Barcelona, segons l'art. 21?",
+    "answerOptions": [
+      {
+        "text": "Cada districte, de manera autònoma.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els districtes no tenen potestat per autodeterminar els seus propis límits."
+      },
+      {
+        "text": "El Parlament de Catalunya, mitjançant llei.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No cal una llei del Parlament per fixar la divisió en districtes; és una decisió municipal."
+      },
+      {
+        "text": "El Govern de la Generalitat, per decret.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Generalitat no decideix la divisió interna en districtes de Barcelona."
+      },
+      {
+        "text": "El Consell Municipal.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 21 CMB atribueix al Consell Municipal la decisió sobre l'establiment, el nombre, els límits i les funcions dels districtes."
+      }
+    ],
+    "hint": "Una decisió interna del mateix Ajuntament."
+  },
+  {
+    "guid": "34d2b53d-3c6a-4f1e-bbc5-4ff85790aa10",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Qui nomena el president del Consell de Districte, segons l'art. 22 de la Carta?",
+    "answerOptions": [
+      {
+        "text": "L'alcalde, entre els regidors, a proposta del Consell de Districte.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 22 CMB estableix que l'alcalde nomena i separa el president del Consell de Districte entre els regidors, a proposta del mateix Consell de Districte."
+      },
+      {
+        "text": "El Plenari del Consell Municipal, per majoria absoluta.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El nomenament no correspon al Plenari del Consell Municipal."
+      },
+      {
+        "text": "La Generalitat de Catalunya, a proposta de l'Ajuntament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Generalitat no intervé en el nomenament dels presidents de districte."
+      },
+      {
+        "text": "El mateix Consell de Districte, per votació dels seus membres. D'acord amb la interpretació habitual d'aquest precepte de la Carta.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Consell de Districte proposa, però no nomena directament el seu president."
+      }
+    ],
+    "hint": "Proposa un òrgan, nomena un altre."
+  },
+  {
+    "guid": "f6a33c00-a712-4d2b-aa09-9ee97e4879b2",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Davant de qui es pot recórrer contra els actes definitius dels òrgans col·legiats de districte, segons l'art. 25?",
+    "answerOptions": [
+      {
+        "text": "Davant el Consell Econòmic i Social de Barcelona.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El CES és un òrgan consultiu, no resol recursos administratius."
+      },
+      {
+        "text": "Davant l'alcalde.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 25 CMB preveu el recurs davant l'alcalde contra els actes definitius dels òrgans de districte, o els que causin indefensió."
+      },
+      {
+        "text": "Davant el Tribunal Superior de Justícia de Catalunya, directament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La via administrativa prèvia és davant l'alcalde; el TSJC intervindria, si escau, en una fase judicial posterior."
+      },
+      {
+        "text": "Davant la Sindicatura de Greuges de Barcelona, amb caràcter vinculant.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Sindicatura supervisa l'actuació administrativa però no resol recursos amb efectes vinculants d'anul·lació."
+      }
+    ],
+    "hint": "La mateixa autoritat executiva municipal."
+  },
+  {
+    "guid": "29a6ac7d-9f6b-48f1-9741-c5a9a5928c6e",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quins principis regeixen l'organització dels districtes, segons l'art. 20 de la Carta?",
+    "answerOptions": [
+      {
+        "text": "Autonomia plena i independència pressupostària respecte de l'Ajuntament central.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els districtes no tenen autonomia pressupostària plena: depenen del pressupost municipal, amb un mínim garantit del 15%."
+      },
+      {
+        "text": "Competència exclusiva i excloent sobre totes les matèries del títol VI.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els districtes no tenen competència exclusiva sobre les matèries del títol VI, que corresponen a l'Ajuntament en conjunt."
+      },
+      {
+        "text": "Unitat de govern, eficàcia, coordinació i solidaritat.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 20 CMB configura els districtes com a òrgans per descentralitzar i desconcentrar la gestió, regits pels principis d'unitat de govern, eficàcia, coordinació i solidaritat."
+      },
+      {
+        "text": "Jerarquia estricta i subordinació plena al Consell Municipal, sense marge de gestió pròpia.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els districtes tenen marge de gestió i de proposta pròpia, no és una subordinació sense matisos."
+      }
+    ],
+    "hint": "Descentralització dins la unitat municipal."
+  },
+  {
+    "guid": "18a69573-9de2-4db4-8b38-8d714ce889a4",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin percentatge mínim d'empadronats majors de setze anys cal per exercir la iniciativa ciutadana normativa general, segons l'art. 28?",
+    "answerOptions": [
+      {
+        "text": "El 2%.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El 2% no és el llindar que fixa l'article per a la via general."
+      },
+      {
+        "text": "El 5%.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El 5% no correspon a cap dels dos llindars de l'art. 28."
+      },
+      {
+        "text": "El 0,5%.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El percentatge general és superior al 0,5%."
+      },
+      {
+        "text": "L'1%.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 28 CMB exigeix un mínim de l'1% dels empadronats majors de setze anys per a la iniciativa ciutadana normativa general."
+      }
+    ],
+    "hint": "Dos llindars diferents: general i per districtes."
+  },
+  {
+    "guid": "84d7e49f-3e25-4aa0-b589-65fe6c97be79",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Alternativament a l'1% general, quin percentatge en almenys tres districtes permet exercir la iniciativa ciutadana normativa, segons l'art. 28?",
+    "answerOptions": [
+      {
+        "text": "Més del 3%.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 28 CMB permet també exercir la iniciativa ciutadana amb més del 3% dels empadronats en almenys tres districtes."
+      },
+      {
+        "text": "Més del 5%.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El 5% no és el percentatge fixat per aquesta via alternativa."
+      },
+      {
+        "text": "Més del 10%.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El 10% excedeix el llindar previst per l'article."
+      },
+      {
+        "text": "Més del 2%.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El llindar alternatiu per districtes és superior al 2%."
+      }
+    ],
+    "hint": "Un percentatge més alt que l'1% general, però localitzat."
+  },
+  {
+    "guid": "4edb41a2-5e8c-4e11-bf15-f52c71feb45f",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "En quines categories classifica l'art. 29 de la Carta les infraccions tipificades per les ordenances municipals?",
+    "answerOptions": [
+      {
+        "text": "Lleus i greus, únicament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 29 preveu una tercera categoria, més enllà de lleus i greus."
+      },
+      {
+        "text": "Lleus, greus i molt greus.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 29 CMB classifica les infraccions en lleus, greus i molt greus, dins les competències municipals."
+      },
+      {
+        "text": "Administratives i penals, segons la gravetat del fet.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les ordenances municipals no tipifiquen infraccions penals, reservades a la llei penal estatal."
+      },
+      {
+        "text": "Simples i qualificades, amb règim sancionador diferenciat per matèries.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Carta no empra la terminologia «simples i qualificades» per a aquesta classificació."
+      }
+    ],
+    "hint": "Tres graus d'infracció, com en altres normes sancionadores."
+  },
+  {
+    "guid": "b339a8f9-012d-4dc4-93a5-7c4cf6a4ccdf",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina forma normativa preveu l'art. 26 de la Carta per a situacions excepcionals o d'urgència, que s'han de comunicar al Plenari?",
+    "answerOptions": [
+      {
+        "text": "Els reglaments.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els reglaments són la norma general aprovada pel Consell Municipal, no la figura d'urgència."
+      },
+      {
+        "text": "Les ordenances.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les ordenances tenen valor reglamentari general, no estan pensades per a situacions d'urgència puntual."
+      },
+      {
+        "text": "Els bans.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 26 CMB preveu els bans per a situacions excepcionals o d'urgència, que s'han de comunicar al Plenari."
+      },
+      {
+        "text": "Els decrets de la Comissió de Govern.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els decrets de la Comissió de Govern són una altra de les formes normatives, diferent dels bans d'urgència."
+      }
+    ],
+    "hint": "La figura més antiga i puntual de les cinc."
+  },
+  {
+    "guid": "66e1215d-58b5-4b05-a436-0d10b92942b9",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Qui pot iniciar l'aprovació del Reglament orgànic i de les ordenances fiscals i de preus públics, segons l'art. 27 de la Carta?",
+    "answerOptions": [
+      {
+        "text": "Únicament els consells de districte afectats per la matèria fiscal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els consells de districte no tenen aquesta iniciativa restringida sobre matèria fiscal general."
+      },
+      {
+        "text": "Qualsevol ciutadà, mitjançant iniciativa popular, sense més requisits.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Per a aquestes matèries concretes, la iniciativa ciutadana general no és suficient: l'art. 27 la restringeix a determinats òrgans."
+      },
+      {
+        "text": "Els consells sectorials, amb caràcter exclusiu.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els consells sectorials no tenen la iniciativa exclusiva per a aquestes normes."
+      },
+      {
+        "text": "L'alcalde, la Comissió de Govern i els regidors.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 27 CMB reserva la iniciativa del Reglament orgànic i de les ordenances fiscals i de preus públics a l'alcalde, la Comissió de Govern i els regidors."
+      }
+    ],
+    "hint": "Una iniciativa més restringida que la general de l'art. 27.1."
+  },
+  {
+    "guid": "632cd596-4a5f-4d50-8d0e-fbfa7e345e3b",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Què poden substituir, en determinats casos, les multes imposades per infraccions d'ordenances municipals, segons l'art. 29?",
+    "answerOptions": [
+      {
+        "text": "Treballs en benefici de la comunitat.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 29 CMB preveu que, en alguns casos, la multa es pugui substituir per treballs en benefici de la comunitat."
+      },
+      {
+        "text": "Una amonestació verbal sense efectes registrals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'amonestació verbal no és la figura substitutòria que preveu l'article."
+      },
+      {
+        "text": "La suspensió temporal de drets de participació ciutadana.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Carta no preveu la suspensió de drets de participació com a sanció substitutòria."
+      },
+      {
+        "text": "El pagament ajornat sense interessos.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 29 no es refereix a l'ajornament del pagament com a figura substitutòria."
+      }
+    ],
+    "hint": "Una alternativa de caràcter comunitari a la multa."
+  },
+  {
+    "guid": "41ec2078-3b9f-43dd-b0be-8ffaf59c2d31",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'art. 39 de la Carta, abans de quina data s'han de publicar cada any els indicadors de gestió municipal?",
+    "answerOptions": [
+      {
+        "text": "Abans del 31 de gener.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El termini no és el 31 de gener."
+      },
+      {
+        "text": "Abans del 30 de març.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 39 CMB preveu que els indicadors de gestió municipal es publiquin cada any abans del 30 de març."
+      },
+      {
+        "text": "Abans del 30 de juny.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El 30 de juny no és la data que fixa l'article."
+      },
+      {
+        "text": "Abans del 31 de desembre.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El 31 de desembre tancaria l'exercici, no és el termini de publicació dels indicadors."
+      }
+    ],
+    "hint": "Primer trimestre de l'any."
+  },
+  {
+    "guid": "e86afcef-038e-48da-a728-2ac88b2cf452",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin dret reconeix l'art. 38 de la Carta, fins i tot a les persones que es troben a la ciutat sense ser-hi residents?",
+    "answerOptions": [
+      {
+        "text": "El dret a rebre un habitatge municipal de protecció oficial. Aquesta és la lectura que se'n fa normalment en la pràctica municipal. Tal com es desprèn de la sistemàtica general de la Carta municipal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'habitatge de protecció oficial es regeix pel títol VI (habitatge), no per l'art. 38."
+      },
+      {
+        "text": "El dret a vot a les eleccions municipals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El dret de sufragi es regeix per la legislació electoral general, no és l'objecte de l'art. 38."
+      },
+      {
+        "text": "El dret a la no discriminació per raons de raça, religió, gènere, discapacitat, entre d'altres.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 38 CMB vetlla perquè no hi hagi discriminació negativa per raó de raça, religió, color, ascendència, edat, gènere, sexe, discapacitat o lloc de naixement, també respecte de qui no resideix a la ciutat."
+      },
+      {
+        "text": "El dret a l'empadronament immediat sense requisits.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'empadronament es regeix per normativa pròpia, no és l'objecte d'aquest article de no discriminació."
+      }
+    ],
+    "hint": "S'estén fins i tot als no residents."
+  },
+  {
+    "guid": "139a47a4-1504-4875-9ab4-fe3df6a045e9",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin institut de participació permet als ciutadans proposar que l'Ajuntament sotmeti una qüestió a votació popular?",
+    "answerOptions": [
+      {
+        "text": "El Fitxer d'entitats.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Fitxer d'entitats és un registre, no un mecanisme de votació."
+      },
+      {
+        "text": "El Consell de Ciutat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Consell de Ciutat és un òrgan consultiu de participació, no una votació popular."
+      },
+      {
+        "text": "L'audiència pública.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'audiència pública és un acte d'informació i debat, no una votació."
+      },
+      {
+        "text": "La consulta.",
+        "isCorrect": true,
+        "rationale": "Correcta. La consulta és l'institut de participació previst al capítol II del títol IV per sotmetre qüestions a votació popular."
+      }
+    ],
+    "hint": "El mecanisme que implica votar."
+  },
+  {
+    "guid": "4482178a-3bca-489d-9037-35fc4ec5fbe7",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quines dades ambientals tenen dret a conèixer els ciutadans, segons l'art. 42 de la Carta?",
+    "answerOptions": [
+      {
+        "text": "Les relatives a l'aire, el sòl, l'aigua i el soroll.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 42 CMB reconeix el dret a conèixer les dades ambientals del municipi relatives a l'aire, el sòl, l'aigua i el soroll."
+      },
+      {
+        "text": "Únicament les dades de consum energètic municipal. Segons el criteri que sol seguir-se en la pràctica administrativa habitual.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El consum energètic no és l'objecte específic d'aquest article."
+      },
+      {
+        "text": "Exclusivament les dades de gestió de residus.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La gestió de residus no és l'àmbit concret que esmenta l'art. 42."
+      },
+      {
+        "text": "Només les dades de contaminació acústica.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'article no es limita al soroll: inclou altres vectors ambientals."
+      }
+    ],
+    "hint": "Quatre vectors ambientals clàssics."
+  },
+  {
+    "guid": "c0292090-1ad6-4e2b-8143-ec5ad9ad37fd",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Com es protegeixen els veïns de Barcelona davant les companyies de serveis públics, segons l'art. 43 de la Carta?",
+    "answerOptions": [
+      {
+        "text": "Mitjançant la Sindicatura de Greuges de l'Estat, única competent en la matèria.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La institució competent en aquest àmbit és la pròpia Junta Arbitral de Consum municipal, no una Sindicatura estatal."
+      },
+      {
+        "text": "Mitjançant el procediment arbitral municipal regulat a l'art. 141.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 43 CMB remet al procediment arbitral municipal de l'art. 141 (Junta Arbitral de Consum) com a via de protecció dels veïns davant les empreses de serveis."
+      },
+      {
+        "text": "Mitjançant un recurs directe davant el Tribunal Superior de Justícia de Catalunya, sense tràmit previ.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Carta no exigeix acudir directament al TSJC sense cap via prèvia municipal."
+      },
+      {
+        "text": "Mitjançant la intervenció directa de la Generalitat de Catalunya en el contracte de subministrament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Generalitat no intervé directament en els contractes de subministrament dels veïns."
+      }
+    ],
+    "hint": "Remet a un altre article de la mateixa Carta."
+  },
+  {
+    "guid": "28f12659-6e01-48a1-99bf-f2801f4807cf",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quins principis han de regir la selecció del personal municipal, segons l'art. 51 de la Carta?",
+    "answerOptions": [
+      {
+        "text": "Discrecionalitat plena de cada àrea municipal. D'acord amb la interpretació habitual d'aquest precepte de la Carta.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La selecció no queda a la discrecionalitat de cada àrea: s'ha de subjectar als principis generals de l'art. 51."
+      },
+      {
+        "text": "Antiguitat i confiança política.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'antiguitat i la confiança política no són els principis que fixa l'art. 51 per a la selecció general."
+      },
+      {
+        "text": "Igualtat, mèrit i capacitat, amb imparcialitat.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 51 CMB estableix que la selecció de personal es regeix pels principis d'igualtat, mèrit i capacitat, amb imparcialitat."
+      },
+      {
+        "text": "Proporcionalitat territorial entre districtes.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Carta no imposa un criteri de proporcionalitat territorial per districtes en la selecció de personal."
+      }
+    ],
+    "hint": "Els mateixos principis constitucionals de la funció pública."
+  },
+  {
+    "guid": "32c2e375-50d5-47dc-86bb-f146cee4c9a4",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quines classes de personal distingeix l'art. 52 de la Carta?",
+    "answerOptions": [
+      {
+        "text": "Únicament funcionaris de carrera i personal laboral fix.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La classificació no es limita a dues categories: inclou també personal eventual i directiu."
+      },
+      {
+        "text": "Personal polític i personal tècnic, sense cap altra categoria.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Carta no empra la distinció «personal polític / personal tècnic» en aquest article."
+      },
+      {
+        "text": "Funcionaris autonòmics i funcionaris estatals en comissió de serveis. Aquesta és la lectura que se'n fa normalment en la pràctica municipal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'art. 52 no distingeix per origen autonòmic o estatal, sinó per la naturalesa del vincle."
+      },
+      {
+        "text": "Funcionaris de carrera i interins, personal laboral, personal eventual i personal directiu.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 52 CMB classifica el personal en funcionaris de carrera i interins, personal laboral, personal eventual (de confiança o assessorament) i personal directiu o d'alta direcció."
+      }
+    ],
+    "hint": "Quatre classes, no només dues."
+  },
+  {
+    "guid": "1c27e4a7-c429-4b28-86f8-1d999a58b29b",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "On s'han de publicar les convocatòries de selecció de personal, segons l'art. 54 de la Carta?",
+    "answerOptions": [
+      {
+        "text": "Al BOP, al DOGC i al BOE, mentre que la Gaseta Municipal substitueix altres publicacions.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 54 CMB preveu la publicació de les convocatòries al BOP, al DOGC i al BOE, mentre que la Gaseta Municipal en substitueix altres publicacions."
+      },
+      {
+        "text": "Únicament al Diari Oficial de la Unió Europea.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El DOUE no és el diari de publicació que exigeix aquest article per a convocatòries ordinàries de l'Ajuntament."
+      },
+      {
+        "text": "Al Butlletí de la Diputació de Barcelona, amb caràcter únic i excloent. Tal com es desprèn de la sistemàtica general de la Carta municipal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'article no limita la publicació al Butlletí de la Diputació, sinó als diaris oficials esmentats."
+      },
+      {
+        "text": "Només al web municipal, amb caràcter exclusiu.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La publicació exclusivament al web no satisfaria les exigències de l'art. 54."
+      }
+    ],
+    "hint": "Tres diaris oficials i la Gaseta pròpia."
+  },
+  {
+    "guid": "3fa50ee2-d6d8-4255-bfbc-0df3cce6329b",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina llei va reformar l'art. 45 de la Carta sobre les formes de gestió dels serveis municipals?",
+    "answerOptions": [
+      {
+        "text": "La Llei 18/2014.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Llei 18/2014 va afegir el títol IX (Sindicatura) i la Gaseta Municipal, no l'art. 45."
+      },
+      {
+        "text": "La Llei 3/2025.",
+        "isCorrect": true,
+        "rationale": "Correcta. La Llei 3/2025, de 18 de març, va reescriure l'art. 45 per unificar en un sol precepte la gestió directa i la indirecta dels serveis municipals."
+      },
+      {
+        "text": "La Llei 11/2006.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Llei 11/2006 va introduir ajustos puntuals anteriors, no la reforma de l'art. 45 sobre formes de gestió."
+      },
+      {
+        "text": "La Llei 7/2010.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Llei 7/2010 va afegir el títol VIII (Consell Econòmic i Social), no va reformar l'art. 45."
+      }
+    ],
+    "hint": "La reforma més recent de la Carta."
+  },
+  {
+    "guid": "ff9875fd-73ff-463a-a10f-839ce9f54f0d",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina novetat va introduir la Llei 3/2025 a l'art. 54 de la Carta, en matèria de personal?",
+    "answerOptions": [
+      {
+        "text": "La creació d'un cos únic de funcionaris per a tots els ens locals catalans. Segons el criteri que sol seguir-se en la pràctica administrativa habitual.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Llei 3/2025 no crea cap cos únic de funcionaris per a tots els ens locals catalans."
+      },
+      {
+        "text": "L'obligació de reservar un terç de les places a promoció interna.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La reserva d'un terç a promoció interna no és la novetat introduïda per la Llei 3/2025."
+      },
+      {
+        "text": "L'obligació de regular per reglament la carrera horitzontal del personal municipal.",
+        "isCorrect": true,
+        "rationale": "Correcta. La Llei 3/2025 va afegir un apartat 5 a l'art. 54 que obliga a regular per reglament la carrera horitzontal, és a dir, la progressió per trams sense canviar de lloc de treball."
+      },
+      {
+        "text": "La supressió de la publicació de convocatòries al BOP i al DOGC.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La reforma no suprimeix la publicació de convocatòries en els diaris oficials habituals."
+      }
+    ],
+    "hint": "Progressió sense canviar de lloc de treball."
+  },
+  {
+    "guid": "418de1ea-4147-4f6d-bc05-269230bdc320",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin capítol del títol VI de la Carta regula l'urbanisme?",
+    "answerOptions": [
+      {
+        "text": "El capítol V.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El capítol V regula els serveis i les infraestructures estratègiques."
+      },
+      {
+        "text": "El capítol IX.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El capítol IX regula el medi ambient, la salut pública, el consum i la sanitat."
+      },
+      {
+        "text": "El capítol I.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El capítol I conté les normes generals del títol (cooperació, consorcis, coordinació)."
+      },
+      {
+        "text": "El capítol II.",
+        "isCorrect": true,
+        "rationale": "Correcta. El capítol II del títol VI (art. 64 a 84) regula l'urbanisme, el bloc més extens de competències materials."
+      }
+    ],
+    "hint": "El capítol més extens, just després de les normes generals."
+  },
+  {
+    "guid": "a5e1756a-8e09-4ad1-93d9-67e33ae62206",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin capítol del títol VI regula la mobilitat?",
+    "answerOptions": [
+      {
+        "text": "El capítol VII.",
+        "isCorrect": true,
+        "rationale": "Correcta. El capítol VII del títol VI regula la mobilitat (art. 93 a 100)."
+      },
+      {
+        "text": "El capítol X.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El capítol X regula els serveis socials."
+      },
+      {
+        "text": "El capítol III.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El capítol III regula l'habitatge."
+      },
+      {
+        "text": "El capítol VI.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El capítol VI regula els transports urbans de viatgers, matèria propera però diferenciada."
+      }
+    ],
+    "hint": "Just després dels transports urbans de viatgers."
+  },
+  {
+    "guid": "e4696831-915b-4ab5-a026-f9f6ebb8f68b",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin capítol del títol VI regula la seguretat ciutadana?",
+    "answerOptions": [
+      {
+        "text": "El capítol XV.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El capítol XV regula l'educació."
+      },
+      {
+        "text": "El capítol XVI.",
+        "isCorrect": true,
+        "rationale": "Correcta. El capítol XVI del títol VI (art. 128 a 135) regula la seguretat ciutadana."
+      },
+      {
+        "text": "El capítol XVII.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El capítol XVII regula la protecció civil, immediatament posterior a la seguretat ciutadana."
+      },
+      {
+        "text": "El capítol XIV.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El capítol XIV regula els esports."
+      }
+    ],
+    "hint": "Just abans de la protecció civil."
+  },
+  {
+    "guid": "e86014ad-505c-4ef0-a3da-b7fa4fdc358c",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin és el contingut del capítol I del títol VI de la Carta, titulat «Normes generals»?",
+    "answerOptions": [
+      {
+        "text": "La composició i les funcions del Consell Econòmic i Social.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Consell Econòmic i Social es regula al títol VIII, no al títol VI."
+      },
+      {
+        "text": "La regulació íntegra de l'urbanisme i l'habitatge municipal. D'acord amb la interpretació habitual d'aquest precepte de la Carta.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'urbanisme i l'habitatge es regulen en capítols específics posteriors (II i III)."
+      },
+      {
+        "text": "La cooperació, els consorcis legals i la coordinació competencial.",
+        "isCorrect": true,
+        "rationale": "Correcta. El capítol I del títol VI (art. 58 a 63) conté les normes generals sobre cooperació, consorcis legals i coordinació en l'exercici de les competències municipals."
+      },
+      {
+        "text": "El règim complet del personal al servei de l'Ajuntament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El règim de personal es regula al títol V, no al capítol I del títol VI."
+      }
+    ],
+    "hint": "Principis generals abans d'entrar en matèries concretes."
+  },
+  {
+    "guid": "ea55c287-c8ae-419e-b10a-9966bafdc1d4",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina llei va crear el Consell Econòmic i Social de Barcelona com a títol VIII de la Carta?",
+    "answerOptions": [
+      {
+        "text": "La Llei 18/2014.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Llei 18/2014 va crear el títol IX (Sindicatura de Greuges), no el VIII."
+      },
+      {
+        "text": "La Llei 3/2025.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Llei 3/2025 va reformar la gestió d'entitats instrumentals, no va crear el CES."
+      },
+      {
+        "text": "La Llei 11/2006.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Llei 11/2006 va introduir ajustos puntuals anteriors a aquesta creació."
+      },
+      {
+        "text": "La Llei 7/2010.",
+        "isCorrect": true,
+        "rationale": "Correcta. La Llei 7/2010, de 21 d'abril, va afegir el títol VIII de la Carta, relatiu al Consell Econòmic i Social de Barcelona (art. 142)."
+      }
+    ],
+    "hint": "El títol VIII, el penúltim."
+  },
+  {
+    "guid": "1fc56f13-9c9b-49c8-8325-bdfb7ba485d0",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina llei va crear la Sindicatura de Greuges de Barcelona com a títol IX de la Carta?",
+    "answerOptions": [
+      {
+        "text": "La Llei 18/2014.",
+        "isCorrect": true,
+        "rationale": "Correcta. La Llei 18/2014, de 23 de desembre, va afegir el títol IX de la Carta, relatiu a la Sindicatura de Greuges de Barcelona (art. 143)."
+      },
+      {
+        "text": "La Llei 1/2006.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Llei 1/2006 és la llei estatal del règim especial, no va crear la Sindicatura."
+      },
+      {
+        "text": "La Llei 22/1998.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Llei 22/1998 és el text original de la Carta, anterior a la creació d'aquest títol."
+      },
+      {
+        "text": "La Llei 7/2010.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Llei 7/2010 va crear el títol VIII (CES), no el IX."
+      }
+    ],
+    "hint": "El títol IX, l'últim i més recent dels nou."
+  },
+  {
+    "guid": "fbd01430-26c3-4d9c-932f-c40d4c9f691c",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Com s'elegeix la persona titular de la Sindicatura de Greuges de Barcelona, segons l'art. 143?",
+    "answerOptions": [
+      {
+        "text": "Pel Plenari, a proposta de l'alcalde, per majoria simple dels presents.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La majoria simple no és suficient per a l'elecció d'aquest càrrec."
+      },
+      {
+        "text": "Pel Plenari, a proposta de l'alcalde, per dos terços dels presents que representin com a mínim la majoria absoluta dels membres.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 143 CMB preveu que la persona titular de la Sindicatura és elegida pel Plenari, a proposta de l'alcalde, amb una majoria de dos terços dels presents que representi, com a mínim, la majoria absoluta dels membres."
+      },
+      {
+        "text": "Directament pels ciutadans, en un procés electoral específic.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'elecció no és directa per la ciutadania, sinó pel Plenari municipal."
+      },
+      {
+        "text": "Pel Govern de la Generalitat, a proposta del Síndic de Greuges de Catalunya. Aquesta és la lectura que se'n fa normalment en la pràctica municipal. Tal com es desprèn de la sistemàtica general de la Carta municipal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Ni el Govern de la Generalitat ni el Síndic de Greuges de Catalunya intervenen en aquesta elecció municipal."
+      }
+    ],
+    "hint": "Una doble exigència: fracció dels presents i majoria absoluta dels membres."
+  },
+  {
+    "guid": "c775dcad-be0f-44c3-96f8-a874e4a69d27",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina és la funció principal de la Junta Arbitral de Consum de Barcelona, segons l'art. 141 de la Carta?",
+    "answerOptions": [
+      {
+        "text": "Defensar els drets fonamentals i les llibertats públiques dels ciutadans de Barcelona.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta és la funció de la Sindicatura de Greuges (art. 143)."
+      },
+      {
+        "text": "Supervisar l'activitat de l'Administració municipal i presentar un informe anual al Plenari. Segons el criteri que sol seguir-se en la pràctica administrativa habitual.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La supervisió de l'Administració i l'informe anual al Plenari corresponen a la Sindicatura de Greuges, no a la Junta Arbitral de Consum."
+      },
+      {
+        "text": "Administrar el sistema arbitral de consum, actuant amb independència i resolent d'ofici les reclamacions.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 141 CMB atribueix a la Junta Arbitral de Consum l'administració del sistema arbitral de consum, actuant amb independència i objectivitat i resolent d'ofici les reclamacions."
+      },
+      {
+        "text": "Elaborar informes preceptius sobre el pressupost municipal i les ordenances fiscals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta és una funció del Consell Econòmic i Social (art. 142), no de la Junta Arbitral de Consum."
+      }
+    ],
+    "hint": "Consum i arbitratge, no defensa de drets fonamentals."
+  },
+  {
+    "guid": "7a747edd-eee4-4f66-9c96-c74712839181",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Davant de quin òrgan presenta la Sindicatura de Greuges de Barcelona el seu informe anual, segons l'art. 143?",
+    "answerOptions": [
+      {
+        "text": "Davant el Parlament de Catalunya.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Parlament de Catalunya no és el destinatari d'aquest informe anual municipal."
+      },
+      {
+        "text": "Davant el Consell Econòmic i Social de Barcelona.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El CES és un altre òrgan consultiu municipal, no el destinatari de l'informe de la Sindicatura."
+      },
+      {
+        "text": "Davant el Govern de la Generalitat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'informe anual no es presenta al Govern autonòmic, sinó a un òrgan municipal."
+      },
+      {
+        "text": "Davant el Plenari del Consell Municipal.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'art. 143 CMB estableix que la Sindicatura presenta un informe anual al Plenari del Consell Municipal."
+      }
+    ],
+    "hint": "L'òrgan de màxima representació política municipal."
+  },
+  {
+    "guid": "fd2e8695-6004-418a-acb3-505a1f977bde",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina llei va introduir la Gaseta Municipal de Barcelona com a diari oficial de l'Ajuntament?",
+    "answerOptions": [
+      {
+        "text": "La Llei 18/2014.",
+        "isCorrect": true,
+        "rationale": "Correcta. La Llei 18/2014 va incorporar la disposició addicional primera, que crea la Gaseta Municipal de Barcelona com a diari oficial de l'Ajuntament."
+      },
+      {
+        "text": "La Llei 3/2025.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Llei 3/2025 és posterior i reforma la gestió d'entitats instrumentals, no crea la Gaseta Municipal."
+      },
+      {
+        "text": "La Llei 11/2006.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Llei 11/2006 és anterior i no crea la Gaseta Municipal."
+      },
+      {
+        "text": "La Llei 7/2010.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Llei 7/2010 va crear el títol VIII (CES), no la Gaseta Municipal."
+      }
+    ],
+    "hint": "La mateixa llei que va crear la Sindicatura."
+  },
+  {
+    "guid": "aa416a8c-34eb-4a01-9ed7-bf001c771dac",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quins articles de la Carta va reformar principalment la Llei 3/2025?",
+    "answerOptions": [
+      {
+        "text": "Els articles del títol preliminar (1 a 7).",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El títol preliminar no va ser objecte de la reforma de 2025."
+      },
+      {
+        "text": "Els articles 45, 47, 48, 49 i 54, relatius a la gestió d'entitats instrumentals i al personal.",
+        "isCorrect": true,
+        "rationale": "Correcta. La Llei 3/2025 va reformar els articles 45, 47, 48 i 49 (formes de gestió, entitats instrumentals, control i iniciativa econòmica) i va afegir un apartat a l'art. 54 (carrera horitzontal)."
+      },
+      {
+        "text": "Els articles 141, 142 i 143, relatius als òrgans especialitzats.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els articles dels títols VII a IX no van ser objecte d'aquesta reforma concreta."
+      },
+      {
+        "text": "Els articles 8 a 19, relatius a l'organització del govern municipal. D'acord amb la interpretació habitual d'aquest precepte de la Carta.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els articles sobre l'organització del govern municipal no es van veure afectats per la Llei 3/2025."
+      }
+    ],
+    "hint": "Gestió d'entitats i personal, no òrgans de govern."
+  },
+  {
+    "guid": "7a4bf93e-7042-4010-bc79-aaf2bcfe86d4",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina va ser la primera llei que va modificar la Carta municipal després de la seva aprovació el 1998?",
+    "answerOptions": [
+      {
+        "text": "La Llei 18/2014, de 23 de desembre.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Llei 18/2014 és la tercera modificació cronològicament."
+      },
+      {
+        "text": "La Llei 3/2025, de 18 de març.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Llei 3/2025 és la reforma més recent, no la primera."
+      },
+      {
+        "text": "La Llei 11/2006, de 19 de juliol.",
+        "isCorrect": true,
+        "rationale": "Correcta. La Llei 11/2006, de 19 de juliol, va ser la primera a introduir modificacions puntuals a la Carta municipal de 1998."
+      },
+      {
+        "text": "La Llei 7/2010, de 21 d'abril.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Llei 7/2010 és la segona modificació, posterior a la de 2006."
+      }
+    ],
+    "hint": "Vuit anys després de la Carta original."
+  },
+  {
+    "guid": "7b1a01b1-411d-4d9f-a77e-304715dafac5",
+    "subjectId": "T11",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina disposició de la Carta preveu que, si la legislació electoral regula l'elecció directa del síndic o síndica de greuges, la proposta de l'alcalde hagi de recaure en la persona elegida?",
+    "answerOptions": [
+      {
+        "text": "La disposició final.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La disposició final autoritza el desplegament reglamentari pel Govern de la Generalitat, no tracta de l'elecció del síndic."
+      },
+      {
+        "text": "La disposició addicional primera. Aquesta és la lectura que se'n fa normalment en la pràctica municipal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La disposició addicional primera regula la Gaseta Municipal, no l'elecció del síndic."
+      },
+      {
+        "text": "La disposició addicional segona.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La disposició addicional segona regula el procediment de revisió de la Carta."
+      },
+      {
+        "text": "La disposició transitòria tercera.",
+        "isCorrect": true,
+        "rationale": "Correcta. La disposició transitòria tercera, incorporada per la Llei 18/2014, preveu aquest escenari d'elecció directa futura del síndic o síndica de greuges."
+      }
+    ],
+    "hint": "Una previsió de futur, incorporada el 2014."
+  }
+]
