@@ -191,7 +191,9 @@
   </div>
   <script src="assets/js/toast.js"></script>
   <script src="assets/js/localstorage-utils.js"></script>
-  <script src="assets/js/access-tracker.js"></script>
+  <script>
+    document.write('<script src="assets/js/access-tracker.js?v=' + Date.now() + '"><\/script>');
+  </script>
   <script>
     // Función para capitalizar primera letra
     function capitalizeFirstLetter(string) {
