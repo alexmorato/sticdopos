@@ -155,17 +155,32 @@
       min-height: 44px;
       font-size: 1.7rem;
     }
-    #examCountdownTitle { color: #9fb0ff; font-size: clamp(1.2rem, 3vw, 2rem); }
+    #examCountdownBrand {
+      color: #6ae0a7;
+      font-size: clamp(1.1rem, min(4vw, 6dvh), 2.2rem);
+      font-weight: bold;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    #examCountdownTitle {
+      color: #9fb0ff;
+      font-size: clamp(1rem, min(3vw, 5dvh), 2rem);
+      line-height: 1.2;
+      margin: 0 0 8px;
+    }
     #examCountdownDays {
       color: #6ae0a7;
-      font-size: clamp(3rem, 12vw, 8rem);
+      font-size: clamp(2.5rem, min(12vw, 22dvh), 8rem);
       font-weight: bold;
+      line-height: 1.2;
       animation: exam-days-heartbeat 2.4s ease-in-out infinite;
     }
-    #examCountdownTime { font-size: clamp(1rem, 3vw, 1.5rem); }
+    #examCountdownTime { font-size: clamp(1rem, min(3vw, 5dvh), 1.5rem); }
     #examCountdownMessage {
       max-width: 700px;
-      font-size: clamp(1.2rem, 3vw, 2rem);
+      font-size: clamp(1rem, min(3vw, 5dvh), 2rem);
+      line-height: 1.3;
+      margin: 12px 0 0;
       transition: opacity 650ms ease;
     }
     #examCountdownMessage.is-fading { opacity: 0; }
@@ -196,6 +211,7 @@
   </div>
   <dialog id="examCountdownDialog" aria-labelledby="examCountdownTitle">
     <button id="examCountdownClose" type="button" aria-label="Tancar el compte enrere">×</button>
+    <div id="examCountdownBrand">👨‍💻 sTIC d'Opos ☕</div>
     <h2 id="examCountdownTitle">Temps fins a l'examen</h2>
     <div id="examCountdownDays"></div>
     <div id="examCountdownTime"></div>
@@ -497,6 +513,7 @@
             title = title.replace(cfg.headerTitleSectionText, section);
           }
           document.getElementById('headerTitle').textContent = title;
+          document.getElementById('examCountdownBrand').textContent = title;
         }
         examCountdown = createExamCountdown(cfg);
         document.getElementById('countdownBtn').disabled = !examCountdown;
