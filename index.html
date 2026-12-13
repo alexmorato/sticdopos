@@ -106,6 +106,81 @@
       border-color: #6ae0a7;
     }
 
+    .welcome-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    #welcomeMessage { color: #6ae0a7; font-size: 1.4rem; }
+    #examCountdown { color: #9fb0ff; font-size: 1rem; }
+    #examCountdownDialog {
+      position: fixed;
+      inset: 0;
+      box-sizing: border-box;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 60px 24px 24px;
+      border: 0;
+      background: #0b1020;
+      color: #e7ecff;
+      text-align: center;
+      overflow: auto;
+    }
+    #examCountdownDialog[open] {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      justify-content: safe center;
+      animation: exam-popup-enter 950ms ease-out;
+    }
+    @keyframes exam-popup-enter {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    #examCountdownDialog::backdrop { background: rgba(0, 0, 0, 0.8); }
+    #examCountdownClose {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      min-width: 44px;
+      min-height: 44px;
+      font-size: 1.7rem;
+    }
+    #examCountdownTitle { color: #9fb0ff; font-size: clamp(1.2rem, 3vw, 2rem); }
+    #examCountdownDays {
+      color: #6ae0a7;
+      font-size: clamp(3rem, 12vw, 8rem);
+      font-weight: bold;
+      animation: exam-days-heartbeat 2.4s ease-in-out infinite;
+    }
+    #examCountdownTime { font-size: clamp(1rem, 3vw, 1.5rem); }
+    #examCountdownMessage {
+      max-width: 700px;
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      transition: opacity 650ms ease;
+    }
+    #examCountdownMessage.is-fading { opacity: 0; }
+    @keyframes exam-days-heartbeat {
+      0%, 35%, 100% { transform: scale(1); }
+      8% { transform: scale(1.08); }
+      17% { transform: scale(1); }
+      24% { transform: scale(1.04); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #examCountdownDialog[open], #examCountdownDays { animation: none; }
+      #examCountdownMessage { transition: none; }
+      #examCountdownMessage.is-fading { opacity: 1; }
+    }
+
   </style>
 </head>
 <body>
@@ -115,7 +190,17 @@
   <!-- End Google Tag Manager (noscript) -->
  
   <h1 id="headerTitle">☕ Estic d'opos - Menú ☕</h1>
-  <div id="welcomeMessage" style="text-align: center; color: #6ae0a7; font-size: 1.4rem; margin-bottom: 10px; display: none;"></div>
+  <div class="welcome-row">
+    <div id="welcomeMessage" style="display: none;"></div>
+    <span id="examCountdown"></span>
+  </div>
+  <dialog id="examCountdownDialog" aria-labelledby="examCountdownTitle">
+    <button id="examCountdownClose" type="button" aria-label="Tancar el compte enrere">×</button>
+    <h2 id="examCountdownTitle">Temps fins a l'examen</h2>
+    <div id="examCountdownDays"></div>
+    <div id="examCountdownTime"></div>
+    <p id="examCountdownMessage"></p>
+  </dialog>
   <div class="container">
     <div class="menu-grid">
       <button class="menu-btn" data-require-login="true" onclick="window.location.href='init.html'">
@@ -191,7 +276,19 @@
   </div>
   <script src="assets/js/toast.js"></script>
   <script src="assets/js/localstorage-utils.js"></script>
+  <script src="assets/js/exam-countdown.js"></script>
   <script>
+    const forceExamPopup = new URLSearchParams(window.location.search).has('examPopup');
+    let examCountdown = null;
+    let registeredUsername = null;
+    let loginChecked = false;
+
+    function showExamPopupIfReady() {
+      if (examCountdown && loginChecked) {
+        examCountdown.showIfNeeded(registeredUsername, forceExamPopup);
+      }
+    }
+
     document.write('<script src="assets/js/access-tracker.js?v=' + Date.now() + '"><\/script>');
   </script>
   <script>
@@ -224,10 +321,12 @@
       // Verificar rol VIP del usuario
       let isVIP = false;
       let isUser = false;
+      let isRegistered = false;
       if (username) {
         try {
           const usersData = await fetch('assets/users.json').then(r => r.json());
           const user = usersData.users.find(u => u.name === username);
+          isRegistered = Boolean(user) && username.trim().toLowerCase() !== 'anonim';
           if (user && Array.isArray(user.role)) {
             if (user.role.includes('VIP')) {
               isVIP = true;
@@ -256,11 +355,16 @@
           button.style.display = 'none';
         });
       }
-      
+
+      return isRegistered ? username : null;
     }
 
     // Ejecutar al cargar la página
-    document.addEventListener('DOMContentLoaded', toggleButtonsByLogin);
+    document.addEventListener('DOMContentLoaded', async function() {
+      registeredUsername = await toggleButtonsByLogin();
+      loginChecked = true;
+      showExamPopupIfReady();
+    });
 
     document.addEventListener('DOMContentLoaded', function() {
       const continuaEstudiBtn = document.getElementById('continuaEstudi');
@@ -373,7 +477,10 @@
 
     // Cargar headerTitle dinámicamente desde config.json
     fetch('assets/config.json')
-      .then(r => r.json())
+      .then(r => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
       .then(cfg => {
         if (cfg.headerTitle) {
           let title = cfg.headerTitle;
@@ -387,7 +494,10 @@
           }
           document.getElementById('headerTitle').textContent = title;
         }
-      });
+        examCountdown = createExamCountdown(cfg);
+        showExamPopupIfReady();
+      })
+      .catch(error => console.error('Error carregant la configuració:', error));
 
     document.getElementById('testToastBtn').onclick = function() {
       if (window.toast && toast.showToast) {

@@ -37,6 +37,7 @@ const LS_KEYS = {
   DIAPOS_PAUSADO: 'sTICdOpos_diaposPausado',
   DIAPOS_CONTINUE: 'sTICdOpos_diaposContinue',
   ACCESSOS: 'sTICdOpos_accessos',
+  EXAM_POPUP_DATE: 'sTICdOpos_examPopupDate',
   MD_PAUSADO: 'sTICdOpos_mdPausado',
   MD_CONTINUE: 'sTICdOpos_mdContinue',
   TTS_RATE: 'sTICdOpos_tts_rate',
