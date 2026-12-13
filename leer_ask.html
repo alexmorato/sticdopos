@@ -534,6 +534,7 @@
 		let timerLabel = '';
 		let timerCallback = null;
 		let tickAudioContext = null;
+		let restartTimeout = null;
 		let lastTickSecond = null;
 		let wakeLockSentinel = null;
 		let speechToken = 0;
@@ -924,7 +925,8 @@
 			if (tickAudioContext.state !== 'running') {
 				try {
 					await tickAudioContext.resume();
-				} catch {
+				} catch (error) {
+					console.warn('No s’ha pogut activar l’àudio:', error);
 					return;
 				}
 			}
@@ -951,6 +953,52 @@
 			} catch (error) {
 				console.error('No s’ha pogut reproduir el tick:', error);
 			}
+		}
+
+		function playCompletionAlert() {
+			const notes = [
+				{ frequency: 392, start: 0, duration: 0.13 },
+				{ frequency: 523.25, start: 0.16, duration: 0.13 },
+				{ frequency: 659.25, start: 0.32, duration: 0.3 },
+				{ frequency: 392, start: 0.72, duration: 0.13 },
+				{ frequency: 523.25, start: 0.88, duration: 0.13 },
+				{ frequency: 783.99, start: 1.04, duration: 0.6 }
+			];
+			const lastNote = notes[notes.length - 1];
+			const durationMs = Math.ceil((lastNote.start + lastNote.duration) * 1000);
+			if (!tickAudioContext || tickAudioContext.state !== 'running') {
+				console.warn('No es pot reproduir l’avís de finalització: àudio no disponible.');
+				return durationMs;
+			}
+			try {
+				const start = tickAudioContext.currentTime;
+				notes.forEach((note) => {
+					const oscillator = tickAudioContext.createOscillator();
+					const gain = tickAudioContext.createGain();
+					const toneStart = start + note.start;
+					oscillator.type = 'sine';
+					oscillator.frequency.value = note.frequency;
+					gain.gain.setValueAtTime(0.0001, toneStart);
+					gain.gain.exponentialRampToValueAtTime(0.18, toneStart + 0.01);
+					gain.gain.exponentialRampToValueAtTime(0.0001, toneStart + note.duration);
+					oscillator.connect(gain);
+					gain.connect(tickAudioContext.destination);
+					oscillator.onended = () => {
+						gain.disconnect();
+						oscillator.disconnect();
+					};
+					oscillator.start(toneStart);
+					oscillator.stop(toneStart + note.duration);
+				});
+			} catch (error) {
+				console.error('No s’ha pogut reproduir l’avís de finalització:', error);
+			}
+			return durationMs;
+		}
+
+		function clearRestartTimeout() {
+			if (restartTimeout !== null) clearTimeout(restartTimeout);
+			restartTimeout = null;
 		}
 
 		function clearTimer() {
@@ -1036,6 +1084,9 @@
 			updateProgress();
 			elements.timer.textContent = '...';
 			elements.phase.textContent = 'Escolta la pregunta';
+			elements.timerFill.style.width = '0';
+			elements.timerPanel.classList.remove('urgent');
+			elements.timerHint.textContent = 'Escoltant la pregunta';
 			const prefix = gameData.settings?.question_prefix;
 			speak([prefix, question.que].filter(Boolean).join(' '), () => {
 				if (phase !== 'reading-question' || paused) return;
@@ -1088,10 +1139,26 @@
 			elements.start.hidden = false;
 			elements.pause.disabled = true;
 			elements.next.disabled = true;
+			const alertDuration = playCompletionAlert();
+			if (readPreferences().repeatQuestions !== false) {
+				elements.timerHint.textContent = 'Tornant a començar...';
+				restartTimeout = setTimeout(() => {
+					restartTimeout = null;
+					if (phase !== 'finished') return;
+					if (document.hidden) {
+						resetSession();
+						showError('Repetició en pausa. Prem “Començar” quan vulguis reprendre-la.');
+						return;
+					}
+					questionIndex = 0;
+					prepareQuestion();
+				}, alertDuration + 150);
+			}
 		}
 
 		async function startSession() {
 			if (!gameData || phase === 'starting') return;
+			clearRestartTimeout();
 			phase = 'starting';
 			requestScreenWakeLock();
 			await enableTickAudio();
@@ -1116,6 +1183,7 @@
 
 		function togglePause() {
 			if (['loading', 'ready', 'finished', 'error'].includes(phase)) return;
+			enableTickAudio();
 			if (!paused) {
 				paused = true;
 				releaseScreenWakeLock();
@@ -1147,6 +1215,7 @@
 
 		function skipQuestion() {
 			if (['loading', 'ready', 'finished', 'error', 'starting'].includes(phase)) return;
+			enableTickAudio();
 			const skippedPhase = phase;
 			clearTimer();
 			timerCallback = null;
@@ -1175,6 +1244,7 @@
 		}
 
 		function resetSession() {
+			clearRestartTimeout();
 			clearTimer();
 			timerCallback = null;
 			stopSpeech();
@@ -1202,6 +1272,7 @@
 		}
 
 		function openAdmin() {
+			clearRestartTimeout();
 			releaseScreenWakeLock();
 			const language = encodeURIComponent(gameData?.language || '');
 			const active = !['loading', 'ready', 'finished', 'error'].includes(phase);
@@ -1325,6 +1396,7 @@
 			}
 		});
 		window.addEventListener('beforeunload', () => {
+			clearRestartTimeout();
 			clearTimer();
 			stopSpeech();
 			releaseScreenWakeLock();

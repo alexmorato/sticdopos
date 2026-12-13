@@ -239,7 +239,7 @@
       <button class="menu-btn" onclick="window.location.href='generarJsonTest.html'">
         ⚗️ Generar JSON
       </button>
-      <button class="menu-btn" data-require-login="true" onclick="window.location.href='quick_converter.html'">
+      <button class="menu-btn" onclick="window.location.href='quick_converter.html'">
         🚅 Quick Converter
       </button>
       <button class="menu-btn" data-require-VIP="true" onclick="window.location.href='wheel.html'">
@@ -254,8 +254,8 @@
       <button class="menu-btn" data-require-login="true" onclick="window.location.href='extractor_madames.html'">
         🧠 MADAMES Extractor
       </button>
-      <button class="menu-btn" id="countdownBtn" onclick="window.location.href='countdown.html'">
-        ⏳ Dies fins examen
+      <button class="menu-btn" id="countdownBtn" type="button" disabled>
+        ⏳ Dies fins l'examen
       </button>
       <button class="menu-btn" data-require-login="true" onclick="window.open('sync_sessio.html', '_blank', 'noopener,noreferrer')">
         ⚙️ Gestió de sessió
@@ -288,6 +288,10 @@
         examCountdown.showIfNeeded(registeredUsername, forceExamPopup);
       }
     }
+
+    document.getElementById('countdownBtn').addEventListener('click', function() {
+      if (examCountdown) examCountdown.showIfNeeded(registeredUsername, true);
+    });
 
     document.write('<script src="assets/js/access-tracker.js?v=' + Date.now() + '"><\/script>');
   </script>
@@ -495,6 +499,7 @@
           document.getElementById('headerTitle').textContent = title;
         }
         examCountdown = createExamCountdown(cfg);
+        document.getElementById('countdownBtn').disabled = !examCountdown;
         showExamPopupIfReady();
       })
       .catch(error => console.error('Error carregant la configuració:', error));

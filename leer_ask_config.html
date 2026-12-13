@@ -124,6 +124,12 @@
       </div>
     </section>
 
+    <section class="panel" aria-labelledby="playbackTitle">
+      <h2 id="playbackTitle">Reproducció</h2>
+      <label><input id="repeatQuestions" type="checkbox" checked> Tornar a començar les preguntes en acabar</label>
+      <p class="hint">En completar totes les preguntes sonarà un avís.</p>
+    </section>
+
     <section class="panel" aria-labelledby="manualTitle">
       <h2 id="manualTitle">JSON manual</h2>
       <p class="hint">Pega un JSON o selecciona un archivo. El contenido validado sustituye temporalmente el JSON del enlace durante esta sesión.</p>
@@ -166,6 +172,7 @@
       ttsTestStatus: document.getElementById('ttsTestStatus'),
       answerSeconds: document.getElementById('answerSeconds'),
       betweenSeconds: document.getElementById('betweenSeconds'),
+      repeatQuestions: document.getElementById('repeatQuestions'),
       manualText: document.getElementById('manualJsonText'),
       loadPastedJson: document.getElementById('loadPastedJsonBtn'),
       file: document.getElementById('jsonFile'),
@@ -274,6 +281,7 @@
       controls.pitch.value = saved.pitch ?? '1';
       controls.answerSeconds.value = saved.defaultAnswerSeconds ?? '';
       controls.betweenSeconds.value = saved.betweenQuestionsSeconds ?? '';
+      controls.repeatQuestions.checked = saved.repeatQuestions !== false;
       controls.manualText.value = sessionStorage.getItem(MANUAL_JSON_KEY) || '';
       updateRangeLabels();
       populateVoices();
@@ -299,7 +307,8 @@
         rate: Number(controls.rate.value),
         pitch: Number(controls.pitch.value),
         defaultAnswerSeconds: answerValue ? Number(answerValue) : '',
-        betweenQuestionsSeconds: betweenValue ? Number(betweenValue) : ''
+        betweenQuestionsSeconds: betweenValue ? Number(betweenValue) : '',
+        repeatQuestions: controls.repeatQuestions.checked
       };
       try {
         localStorage.setItem(PREFS_KEY, JSON.stringify(next));
@@ -400,6 +409,7 @@
       controls.pitch.value = '1';
       controls.answerSeconds.value = '';
       controls.betweenSeconds.value = '';
+      controls.repeatQuestions.checked = true;
       populateVoices();
       updateRangeLabels();
       setStatus('Preferències restaurades. Les veus i l’idioma es tornaran a detectar.', false);
@@ -413,6 +423,7 @@
     controls.voice.addEventListener('change', () => saveSettings(false));
     controls.answerSeconds.addEventListener('change', () => saveSettings(false));
     controls.betweenSeconds.addEventListener('change', () => saveSettings(false));
+    controls.repeatQuestions.addEventListener('change', () => saveSettings(false));
     controls.loadPastedJson.addEventListener('click', () => {
       const raw = controls.manualText.value.trim();
       if (!raw) {
