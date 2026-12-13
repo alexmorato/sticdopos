@@ -5,7 +5,7 @@ const SHEET_NAME = 'Accessos';
 const HEADERS = [
   'ID', 'Nom', 'Dia', 'Hora', 'Accessos', 'Rebut al núvol',
   'Preguntes amb errors', 'Total errors', 'Preguntes respostes', 'Total respostes',
-  'Idioma', 'Navegador', 'Dispositiu'
+  'Idioma', 'Navegador', 'Dispositiu', 'Estat'
 ];
 
 function doPost(event) {
@@ -28,6 +28,18 @@ function doPost(event) {
         }
       }
 
+      let fase = record.fase || 'final';
+      if (row !== -1) {
+        const previous = values[row - 1];
+        const previousCount = Number(previous[4]);
+        const previousPhase = previous[13] || 'final';
+        if (Number(record.accessos) < previousCount ||
+            (Number(record.accessos) === previousCount && previousPhase === 'final' && fase === 'inicial')) {
+          return jsonResponse({ ok: true, id: record.id });
+        }
+        if (previousPhase === 'final') fase = 'final';
+      }
+
       const resum = record.resum || {};
       const data = [
         record.id,
@@ -42,7 +54,8 @@ function doPost(event) {
         resum.totalRespostes ?? '',
         resum.idioma ?? '',
         resum.navegador ?? '',
-        resum.dispositiu ?? ''
+        resum.dispositiu ?? '',
+        fase
       ];
 
       if (row === -1) {
@@ -96,6 +109,10 @@ function validateRecord(record) {
 
   if (Number(record.accessos) < 1) {
     throw new Error('El nombre d\'accessos ha de ser positiu.');
+  }
+
+  if (record.fase != null && record.fase !== 'inicial' && record.fase !== 'final') {
+    throw new Error('Fase d\'accés no vàlida.');
   }
 
   if (record.resum != null) {

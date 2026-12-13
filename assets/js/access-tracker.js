@@ -154,7 +154,7 @@
       records.push(current);
     }
 
-    current.resum = getSnapshot();
+    delete current.resum;
     writeRecords(records.filter(record => !record.enviat));
   }
 
@@ -166,10 +166,25 @@
     writeRecords(records.filter(item => item.id !== id));
   }
 
-  async function sendRecord(record) {
+  function markInitialSent(id) {
+    const records = readRecords();
+    const record = records.find(item => item.id === id);
+    if (!record) return;
+
+    record.inicialEnviat = true;
+    writeRecords(records);
+  }
+
+  function isCurrentHour(record) {
+    const { dia, hora } = getLocalDateParts(new Date());
+    return record.dia === dia && record.hora === hora;
+  }
+
+  async function sendRecord(record, fase) {
     if (!endpoint || sendingIds.has(record.id)) return;
 
     sendingIds.add(record.id);
+    let recheckCompleted = false;
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
@@ -185,7 +200,8 @@
           dia: record.dia,
           hora: record.hora,
           accessos: record.accessos,
-          resum: record.resum
+          fase,
+          resum: getSnapshot()
         })
       });
 
@@ -198,24 +214,28 @@
         throw new Error(result.error || 'Google Sheets no ha confirmat l\'enviament.');
       }
 
-      removeSentRecord(record.id, record.accessos);
+      if (fase === 'inicial') {
+        markInitialSent(record.id);
+        recheckCompleted = !isCurrentHour(record);
+      } else {
+        removeSentRecord(record.id, record.accessos);
+      }
     } catch (error) {
       console.error(`No s'ha pogut enviar el registre ${record.id}:`, error);
     } finally {
       sendingIds.delete(record.id);
     }
+    if (recheckCompleted) await sendPendingRecords();
   }
 
-  async function sendCompletedRecords(includeCurrent = false) {
+  async function sendPendingRecords(forceCurrent = false) {
     if (!endpoint) return;
 
-    const { dia, hora } = getLocalDateParts(new Date());
-    const pending = readRecords().filter(record =>
-      !record.enviat &&
-      (includeCurrent || record.dia !== dia || record.hora !== hora)
-    );
-
-    await Promise.all(pending.map(sendRecord));
+    const pending = readRecords().filter(record => !record.enviat);
+    await Promise.all(pending.map(record => {
+      if (!isCurrentHour(record)) return sendRecord(record, 'final');
+      if (forceCurrent || !record.inicialEnviat) return sendRecord(record, 'inicial');
+    }));
   }
 
   function scheduleNextHour() {
@@ -225,7 +245,7 @@
     const delay = Math.max(1000, nextHour.getTime() - now.getTime());
 
     window.setTimeout(async function () {
-      await sendCompletedRecords();
+      await sendPendingRecords();
       scheduleNextHour();
     }, delay);
   }
@@ -244,7 +264,7 @@
         return;
       }
 
-      await sendCompletedRecords(forceSendOnLoad);
+      await sendPendingRecords(forceSendOnLoad);
     } catch (error) {
       console.error('No s\'ha pogut configurar l\'enviament d\'accessos:', error);
     }
@@ -254,9 +274,9 @@
   loadEndpoint();
   scheduleNextHour();
 
-  window.setInterval(() => sendCompletedRecords(), RETRY_INTERVAL_MS);
-  window.addEventListener('online', () => sendCompletedRecords());
+  window.setInterval(() => sendPendingRecords(), RETRY_INTERVAL_MS);
+  window.addEventListener('online', () => sendPendingRecords());
   document.addEventListener('visibilitychange', function () {
-    if (!document.hidden) sendCompletedRecords();
+    if (!document.hidden) sendPendingRecords();
   });
 })();

@@ -18,6 +18,7 @@ function createBrowser(
   const requests = [];
   let now = new Date(2026, 11, 11, 10, 30).getTime();
   let hourCallback;
+  let retryCallback;
 
   const localStorage = {
     getItem: key => values.has(key) ? values.get(key) : null,
@@ -32,7 +33,7 @@ function createBrowser(
   const window = {
     location: { search: '' },
     setTimeout: callback => { hourCallback = callback; },
-    setInterval: () => {},
+    setInterval: callback => { retryCallback = callback; },
     addEventListener: () => {}
   };
   const context = {
@@ -62,6 +63,7 @@ function createBrowser(
     localStorage,
     requests,
     setSearch: search => { window.location.search = search; },
+    setTime: (hour, minute = 0) => { now = new Date(2026, 11, 11, hour, minute).getTime(); },
     records: () => JSON.parse(values.get('accessos')),
     load: async () => {
       vm.runInNewContext(source, context);
@@ -70,11 +72,15 @@ function createBrowser(
     nextHour: async () => {
       now = new Date(2026, 11, 11, 11, 0).getTime();
       await hourCallback();
+    },
+    retry: async () => {
+      retryCallback();
+      await new Promise(resolve => setImmediate(resolve));
     }
   };
 }
 
-test('compta i envia els accessos sense sessió i anònims quan acaba l’hora', async () => {
+test('envia el primer accés i actualitza el total quan acaba l’hora', async () => {
   const browser = createBrowser();
   await browser.load();
   await browser.load();
@@ -85,13 +91,18 @@ test('compta i envia els accessos sense sessió i anònims quan acaba l’hora',
     { nom: 'no_login', accessos: 2, enviat: false },
     { nom: 'anonim', accessos: 1, enviat: false }
   ]);
-  assert.equal(browser.requests.length, 0);
+  assert.deepEqual(browser.requests.map(({ nom, accessos, fase }) => ({ nom, accessos, fase })), [
+    { nom: 'no_login', accessos: 1, fase: 'inicial' },
+    { nom: 'anonim', accessos: 1, fase: 'inicial' }
+  ]);
 
   await browser.nextHour();
-  assert.deepEqual(browser.requests.map(({ nom, accessos }) => ({ nom, accessos })), [
-    { nom: 'no_login', accessos: 2 },
-    { nom: 'anonim', accessos: 1 }
+  assert.deepEqual(browser.requests.slice(2).map(({ nom, accessos, fase }) => ({ nom, accessos, fase })), [
+    { nom: 'no_login', accessos: 2, fase: 'final' },
+    { nom: 'anonim', accessos: 1, fase: 'final' }
   ]);
+  assert.equal(browser.requests[0].id, browser.requests[2].id);
+  assert.equal(browser.requests[1].id, browser.requests[3].id);
   assert.deepEqual(browser.records(), []);
 });
 
@@ -119,7 +130,12 @@ test('elimina els registres ja enviats i conserva els pendents en carregar', asy
 
 test('conserva un registre que ha canviat mentre s’estava enviant', async () => {
   let confirm;
-  const browser = createBrowser(() => new Promise(resolve => { confirm = resolve; }));
+  let attempts = 0;
+  const browser = createBrowser(() => {
+    attempts += 1;
+    if (attempts === 1) return Promise.resolve({ ok: true, json: async () => ({ ok: true }) });
+    return new Promise(resolve => { confirm = resolve; });
+  });
   await browser.load();
 
   const sending = browser.nextHour();
@@ -142,22 +158,21 @@ test('conserva el registre si el servei no confirma l’enviament', async () => 
   assert.equal(browser.records()[0].enviat, false);
 });
 
-test('guarda i envia l’últim resum local de cada hora', async () => {
+test('recull el resum en enviar, no en registrar l’accés', async () => {
   const browser = createBrowser();
   browser.localStorage.setItem('fallos', JSON.stringify([{ count: 2 }, { count: 3 }]));
   browser.localStorage.setItem('contestades', JSON.stringify({ a: 4, b: 2, c: 1 }));
   await browser.load();
+  assert.equal('resum' in browser.records()[0], false);
   browser.localStorage.setItem('fallos', JSON.stringify([{ count: 4 }]));
   browser.localStorage.setItem('contestades', JSON.stringify({ a: 5, b: 2 }));
-  await browser.load();
 
   const expected = {
     preguntesErrors: 1, totalErrors: 4, preguntesRespostes: 2, totalRespostes: 7,
     idioma: 'ca-ES', navegador: 'Chrome 131', dispositiu: 'Ordinador'
   };
-  assert.deepEqual(browser.records()[0].resum, expected);
   await browser.nextHour();
-  assert.deepEqual(browser.requests[0].resum, expected);
+  assert.deepEqual(browser.requests[1].resum, expected);
 });
 
 test('no inventa totals quan l’historial és invàlid', async () => {
@@ -165,25 +180,27 @@ test('no inventa totals quan l’historial és invàlid', async () => {
   browser.localStorage.setItem('fallos', '{');
   browser.localStorage.setItem('contestades', JSON.stringify({ a: 3 }));
   await browser.load();
+  await browser.nextHour();
 
-  const resum = browser.records()[0].resum;
+  const resum = browser.requests[0].resum;
   assert.equal(resum.preguntesErrors, null);
   assert.equal(resum.totalErrors, null);
   assert.equal(resum.preguntesRespostes, 1);
   assert.equal(resum.totalRespostes, 3);
 });
 
-test('envia els registres antics sense atribuir-los el resum actual', async () => {
+test('envia els registres antics amb el resum actual', async () => {
   const browser = createBrowser();
   browser.localStorage.setItem('accessos', JSON.stringify([
-    { id: 'antic', nom: 'usuari', dia: '2026-12-10', hora: '10', accessos: 1, enviat: false }
+    { id: 'antic', nom: 'usuari', dia: '2026-12-10', hora: '10', accessos: 1, enviat: false,
+      resum: { totalRespostes: 1 } }
   ]));
   browser.localStorage.setItem('contestades', JSON.stringify({ a: 3 }));
   await browser.load();
 
   assert.equal(browser.requests[0].id, 'antic');
-  assert.equal('resum' in browser.requests[0], false);
-  assert.equal(browser.records()[0].resum.totalRespostes, 3);
+  assert.equal(browser.requests[0].resum.totalRespostes, 3);
+  assert.equal('resum' in browser.records()[0], false);
 });
 
 test('identifica Edge mòbil sense confondre’l amb Chrome', async () => {
@@ -192,7 +209,8 @@ test('identifica Edge mòbil sense confondre’l amb Chrome', async () => {
     userAgent: 'Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36 EdgA/131.0.0.0'
   });
   await browser.load();
-  const resum = browser.records()[0].resum;
+  await browser.nextHour();
+  const resum = browser.requests[0].resum;
 
   assert.equal(resum.navegador, 'Edge 131');
   assert.equal(resum.dispositiu, 'Mòbil');
@@ -213,7 +231,8 @@ test('trackertest envia immediatament els pendents, inclosa l’hora actual', as
   assert.equal(browser.requests[0].id, 'antic');
   assert.equal(browser.requests[1].nom, 'no_login');
   assert.equal(browser.requests[1].accessos, 1);
-  assert.deepEqual(browser.records(), []);
+  assert.equal(browser.records().length, 1);
+  assert.equal(browser.records()[0].inicialEnviat, true);
 });
 
 test('trackertest conserva els registres si l’enviament falla', async () => {
@@ -224,4 +243,88 @@ test('trackertest conserva els registres si l’enviament falla', async () => {
   assert.equal(browser.requests.length, 1);
   assert.equal(browser.records().length, 1);
   assert.equal(browser.records()[0].enviat, false);
+});
+
+test('un reintent recull de nou les dades locals actuals', async () => {
+  let attempts = 0;
+  const browser = createBrowser(async () => {
+    attempts += 1;
+    return attempts === 1
+      ? { ok: false, status: 500 }
+      : { ok: true, json: async () => ({ ok: true }) };
+  });
+  browser.localStorage.setItem('contestades', JSON.stringify({ a: 1 }));
+  await browser.load();
+  browser.localStorage.setItem('contestades', JSON.stringify({ a: 3 }));
+  await browser.nextHour();
+
+  assert.equal(browser.requests[0].resum.totalRespostes, 1);
+  assert.equal(browser.requests[1].resum.totalRespostes, 3);
+  assert.deepEqual(browser.records(), []);
+});
+
+test('una visita a la nova hora tanca l’anterior i envia el nou primer accés', async () => {
+  const browser = createBrowser();
+  await browser.load();
+  await browser.load();
+  browser.setTime(11, 5);
+  await browser.load();
+
+  assert.deepEqual(browser.requests.map(({ hora, accessos, fase }) => ({ hora, accessos, fase })), [
+    { hora: '10', accessos: 1, fase: 'inicial' },
+    { hora: '10', accessos: 2, fase: 'final' },
+    { hora: '11', accessos: 1, fase: 'inicial' }
+  ]);
+  assert.equal(browser.requests[0].id, browser.requests[1].id);
+  assert.notEqual(browser.requests[1].id, browser.requests[2].id);
+});
+
+test('si el primer enviament acaba després del canvi d’hora, envia també el final', async () => {
+  let confirm;
+  let attempts = 0;
+  const browser = createBrowser(() => {
+    attempts += 1;
+    if (attempts === 1) return new Promise(resolve => { confirm = resolve; });
+    return Promise.resolve({ ok: true, json: async () => ({ ok: true }) });
+  });
+  await browser.load();
+  await browser.nextHour();
+  assert.equal(browser.requests.length, 1);
+
+  confirm({ ok: true, json: async () => ({ ok: true }) });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(browser.requests.map(record => record.fase), ['inicial', 'final']);
+  assert.equal(browser.requests[0].id, browser.requests[1].id);
+  assert.deepEqual(browser.records(), []);
+});
+
+test('reintenta el primer enviament fallit durant la mateixa hora', async () => {
+  let attempts = 0;
+  const browser = createBrowser(async () => {
+    attempts += 1;
+    return attempts === 1
+      ? { ok: false, status: 500 }
+      : { ok: true, json: async () => ({ ok: true }) };
+  });
+  await browser.load();
+  await browser.retry();
+  await browser.load();
+
+  assert.deepEqual(browser.requests.map(record => record.fase), ['inicial', 'inicial']);
+  assert.equal(browser.requests[0].id, browser.requests[1].id);
+  assert.equal(browser.records()[0].accessos, 2);
+  assert.equal(browser.records()[0].inicialEnviat, true);
+});
+
+test('trackertest torna a enviar el registre actual sense eliminar-lo', async () => {
+  const browser = createBrowser();
+  await browser.load();
+  browser.setSearch('?trackertest');
+  await browser.load();
+
+  assert.equal(browser.requests.length, 2);
+  assert.equal(browser.requests[1].id, browser.requests[0].id);
+  assert.equal(browser.requests[1].accessos, 2);
+  assert.equal(browser.requests[1].fase, 'inicial');
+  assert.equal(browser.records()[0].inicialEnviat, true);
 });
