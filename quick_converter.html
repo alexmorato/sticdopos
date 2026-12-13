@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ca">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JSON Test Converter - Generador de preguntas de examen</title>
+  <title>Convertidor de tests JSON - Generador de preguntes d'examen</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { height: 100%; background: linear-gradient(135deg, #0f1419 0%, #1a1f2e 100%); color: #e7ecff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; }
@@ -155,25 +155,25 @@
     <button class="menu-close-btn" id="menuCloseBtn">☰ Tancar</button>
     <button class="btn-fullscreen" id="fullscreenBtn">⛶ Pantalla completa</button>
     <button class="btn-menu-tornar" id="menuTornarBtn">⬅️ Tornar</button>
-    <button class="btn-menu-index" id="menuIndexBtn">👨‍💻 Menu</button>
-    <button class="btn-menu-legend" id="menuLegendBtn">📖 Leyenda JSON</button>
+    <button class="btn-menu-index" id="menuIndexBtn">👨‍💻 Menú</button>
+    <button class="btn-menu-legend" id="menuLegendBtn">📖 Llegenda JSON</button>
   </div>
 
   <div class="container">
     <header>
-      <h1>📋 JSON Test Converter</h1>
-      <p class="subtitle">Convierte preguntas simples a formato de examen profesional</p>
+      <h1>📋 Convertidor de tests JSON</h1>
+      <p class="subtitle">Converteix preguntes senzilles a format d'examen professional</p>
     </header>
 
     <div class="info-banner">
-      <h3>🔄 Convertidor profesional de preguntas</h3>
-      <p>Convierte preguntas simples a formato profesional para examen. También puedes generar un prompt personalizado para que una IA cree las preguntas por ti.</p>
+      <h3>🔄 Convertidor professional de preguntes</h3>
+      <p>Converteix preguntes senzilles a format professional d'examen. També pots generar un prompt personalitzat perquè una IA creï les preguntes per tu.</p>
     </div>
 
     <div class="grid">
       <!-- Panel de entrada -->
       <div class="panel">
-        <div class="panel-title">📝 Entrada - JSON Simple</div>
+        <div class="panel-title">📝 Entrada - JSON senzill</div>
         
         <div class="input-group">
           <label for="temaSelect"><strong>Tema:</strong></label>
@@ -181,29 +181,29 @@
         </div>
 
         <div class="input-group">
-          <label for="difficultySelect"><strong>Dificultad:</strong></label>
+          <label for="difficultySelect"><strong>Dificultat:</strong></label>
           <select id="difficultySelect"></select>
         </div>
 
-        <label for="inputJson"><strong>Pega aquí el JSON:</strong></label>
-        <textarea id="inputJson" placeholder="[&#10;  {&#10;    &quot;question&quot;: &quot;¿Pregunta?&quot;,&#10;    &quot;options_good&quot;: [&quot;Respuesta correcta&quot;],&#10;    &quot;options_bad&quot;: [&quot;Incorrecta&quot;],&#10;    &quot;explanation&quot;: &quot;Explicación&quot;&#10;  }&#10;]"></textarea>
+        <label for="inputJson"><strong>Enganxa aquí el JSON:</strong></label>
+        <textarea id="inputJson" placeholder="[&#10;  {&#10;    &quot;question&quot;: &quot;Pregunta?&quot;,&#10;    &quot;options_good&quot;: [&quot;Resposta correcta&quot;],&#10;    &quot;options_bad&quot;: [&quot;Incorrecta&quot;],&#10;    &quot;explanation&quot;: &quot;Explicació&quot;&#10;  }&#10;]"></textarea>
 
         <div class="btn-group">
-          <button class="btn btn-secondary" id="pasteBtn">📋 Pegar del portapapeles</button>
-          <button class="btn btn-secondary" id="helpBtn">❓ Formato esperado</button>
+          <button class="btn btn-secondary" id="pasteBtn">📋 Enganxar del porta-retalls</button>
+          <button class="btn btn-secondary" id="helpBtn">❓ Format esperat</button>
         </div>
 
         <div class="btn-group">
           <button class="btn btn-primary" id="convertBtn">🔄 Convertir</button>
-          <button class="btn btn-primary" id="convertAndStudyBtn">🔥 Convertir y Estudiar</button>
+          <button class="btn btn-primary" id="convertAndStudyBtn">🔥 Convertir i estudiar</button>
         </div>
 
         <div class="btn-group">
-          <button class="btn btn-ai" id="generatePromptBtn" style="width: 100%;">🤖 Generar Prompt para IA</button>
+          <button class="btn btn-ai" id="generatePromptBtn" style="width: 100%;">🤖 Generar prompt per a IA</button>
         </div>
 
         <div class="btn-group">
-          <button class="btn btn-secondary" id="clearBtn">🗑️ Limpiar</button>
+          <button class="btn btn-secondary" id="clearBtn">🗑️ Netejar</button>
         </div>
 
         <div id="msgBox"></div>
@@ -211,19 +211,19 @@
 
       <!-- Panel de salida -->
       <div class="panel">
-        <div class="panel-title">✅ Salida - JSON Profesional</div>
+        <div class="panel-title">✅ Sortida - JSON professional</div>
         
-        <label for="outputJson"><strong>JSON convertido:</strong></label>
-        <textarea id="outputJson" readonly placeholder="Aquí aparecerá el JSON convertido..."></textarea>
+        <label for="outputJson"><strong>JSON convertit:</strong></label>
+        <textarea id="outputJson" readonly placeholder="Aquí apareixerà el JSON convertit..."></textarea>
 
         <div class="btn-group">
           <button class="btn btn-secondary" id="copyBtn" disabled>📋 Copiar JSON</button>
-          <button class="btn btn-ai" id="copyPromptBtn" disabled>🤖 Copiar Prompt IA</button>
+          <button class="btn btn-ai" id="copyPromptBtn" disabled>🤖 Copiar prompt per a IA</button>
         </div>
 
         <div class="btn-group">
-          <button class="btn btn-secondary" id="estudiarBtn" disabled>👨‍💻 Estudiar rápido</button>
-          <button class="btn btn-secondary" id="downloadBtn" disabled>📥 Descargar JSON</button>
+          <button class="btn btn-secondary" id="estudiarBtn" disabled>👨‍💻 Estudiar ràpidament</button>
+          <button class="btn btn-secondary" id="downloadBtn" disabled>📥 Descarregar JSON</button>
         </div>
       </div>
     </div>
@@ -232,51 +232,51 @@
   <!-- Modal de ayuda -->
   <div class="modal" id="helpModal">
     <div class="modal-content">
-      <h2 class="modal-title">📖 Formato esperado del JSON</h2>
+      <h2 class="modal-title">📖 Format esperat del JSON</h2>
       <button class="modal-close" id="helpModalClose">&times;</button>
 
       <div class="help-section">
         <h3>Estructura general</h3>
-        <p>El JSON debe ser un <strong>array de objetos</strong> con la siguiente estructura:</p>
+        <p>El JSON ha de ser un <strong>array d'objectes</strong> amb l'estructura següent:</p>
       </div>
 
       <div class="code-block"><code>{
-  "question": "Texto de la pregunta",
-  "options_good": ["Respuesta correcta"],
+  "question": "Text de la pregunta",
+  "options_good": ["Resposta correcta"],
   "options_bad": [
-    "Respuesta incorrecta 1",
-    "Respuesta incorrecta 2",
-    "Respuesta incorrecta 3"
+    "Resposta incorrecta 1",
+    "Resposta incorrecta 2",
+    "Resposta incorrecta 3"
   ],
-  "explanation": "Texto de la explicación (opcional)"
+  "explanation": "Text de l'explicació (opcional)"
 }</code></div>
 
       <div class="help-section">
-        <h3>Campos requeridos</h3>
+        <h3>Camps requerits</h3>
         <ul>
-          <li><strong>question</strong>: Texto de la pregunta</li>
-          <li><strong>options_good</strong>: Array de respuestas correctas (generalmente una)</li>
-          <li><strong>options_bad</strong>: Array de respuestas incorrectas</li>
-          <li><strong>explanation</strong>: (Opcional) Explicación o pista. Si hay una sola respuesta correcta, se usa como rationale; si hay varias correctas, se conserva como campo independiente</li>
+          <li><strong>question</strong>: Text de la pregunta</li>
+          <li><strong>options_good</strong>: Array de respostes correctes (generalment una)</li>
+          <li><strong>options_bad</strong>: Array de respostes incorrectes</li>
+          <li><strong>explanation</strong>: (Opcional) Explicació o pista. Si hi ha una sola resposta correcta, s'utilitza com a rationale; si n'hi ha diverses, es conserva com a camp independent</li>
         </ul>
       </div>
 
       <div class="help-section">
-        <h3>Ejemplo completo</h3>
+        <h3>Exemple complet</h3>
       </div>
 
       <div class="code-block"><code>[
   {
-    "question": "¿Qué modelo usa píxeles o celdas?",
-    "options_good": ["Ráster"],
-    "options_bad": ["Vectorial", "Topológico", "Matricial"],
-    "explanation": "Malla de celdas con valores (ej: orfotos)"
+    "question": "Quin model utilitza píxels o cel·les?",
+    "options_good": ["Ràster"],
+    "options_bad": ["Vectorial", "Topològic", "Matricial"],
+    "explanation": "Malla de cel·les amb valors (p. ex., ortofotos)"
   }
 ]</code></div>
 
       <div class="btn-group">
         <button class="btn btn-secondary" id="copyJsonStructureBtn">📋 Copiar estructura JSON</button>
-        <button class="btn btn-primary" id="closeHelpBtn">Entendido</button>
+        <button class="btn btn-primary" id="closeHelpBtn">Entesos</button>
       </div>
     </div>
   </div>
@@ -284,24 +284,24 @@
   <!-- Modal para generar prompt de IA -->
   <div class="modal" id="promptModal">
     <div class="modal-content" style="max-width: 700px;">
-      <h2 class="modal-title">🤖 Generador de Prompt para IA</h2>
+      <h2 class="modal-title">🤖 Generador de prompts per a IA</h2>
       <button class="modal-close" id="promptModalClose">&times;</button>
 
       <div class="help-section">
-        <h3>Pega el contenido</h3>
-        <p>Pegua aquí tus apuntes, conceptos o textos. La IA generará preguntas de test profesionales siguiendo las reglas de oposición.</p>
+        <h3>Enganxa el contingut</h3>
+        <p>Enganxa aquí els teus apunts, conceptes o textos. La IA generarà preguntes de test professionals seguint les regles de les oposicions.</p>
       </div>
 
-      <label for="promptInputContent"><strong>Contenido:</strong></label>
-      <textarea id="promptInputContent" placeholder="Pega aquí el contenido que quieres convertir en preguntas de test..." style="width: 100%; min-height: 250px; background: rgba(20, 26, 42, 0.8); color: #e7ecff; border: 1.5px solid rgba(39, 48, 74, 0.8); border-radius: 8px; padding: 12px 15px; font-family: 'Monaco', 'Menlo', monospace; margin-bottom: 15px; resize: vertical;"></textarea>
+      <label for="promptInputContent"><strong>Contingut:</strong></label>
+      <textarea id="promptInputContent" placeholder="Enganxa aquí el contingut que vols convertir en preguntes de test..." style="width: 100%; min-height: 250px; background: rgba(20, 26, 42, 0.8); color: #e7ecff; border: 1.5px solid rgba(39, 48, 74, 0.8); border-radius: 8px; padding: 12px 15px; font-family: 'Monaco', 'Menlo', monospace; margin-bottom: 15px; resize: vertical;"></textarea>
 
       <div class="btn-group">
-        <button class="btn btn-secondary" id="promptPasteBtn">📋 Pegar portapapeles</button>
-        <button class="btn btn-secondary" id="promptHelpBtn">❓ Ver reglas</button>
+        <button class="btn btn-secondary" id="promptPasteBtn">📋 Enganxar del porta-retalls</button>
+        <button class="btn btn-secondary" id="promptHelpBtn">❓ Veure les regles</button>
       </div>
 
       <div class="btn-group">
-        <button class="btn btn-primary" id="promptGenerateBtn" style="width: 100%;">🚀 Generar Prompt</button>
+        <button class="btn btn-primary" id="promptGenerateBtn" style="width: 100%;">🚀 Generar prompt</button>
       </div>
 
       <div id="promptMsgBox"></div>
@@ -311,19 +311,19 @@
   <!-- Modal para ver el prompt generado -->
   <div class="modal" id="promptResultModal">
     <div class="modal-content" style="max-width: 800px;">
-      <h2 class="modal-title">✅ Prompt Generado</h2>
+      <h2 class="modal-title">✅ Prompt generat</h2>
       <button class="modal-close" id="promptResultModalClose">&times;</button>
 
-      <label for="promptResultText"><strong>Prompt para copiar a la IA:</strong></label>
+      <label for="promptResultText"><strong>Prompt per copiar a la IA:</strong></label>
       <textarea id="promptResultText" readonly style="width: 100%; min-height: 350px; background: rgba(20, 26, 42, 0.8); color: #a0d995; border: 1.5px solid rgba(39, 48, 74, 0.8); border-radius: 8px; padding: 12px 15px; font-family: 'Monaco', 'Menlo', monospace; margin-bottom: 15px; resize: vertical;"></textarea>
 
       <div class="btn-group">
-        <button class="btn btn-secondary" id="promptResultCopyBtn">📋 Copiar Prompt</button>
-        <button class="btn btn-secondary" id="promptResultDownloadBtn">📥 Descargar .txt</button>
+        <button class="btn btn-secondary" id="promptResultCopyBtn">📋 Copiar prompt</button>
+        <button class="btn btn-secondary" id="promptResultDownloadBtn">📥 Descarregar .txt</button>
       </div>
 
       <div class="btn-group">
-        <button class="btn btn-primary" id="promptResultCloseBtn" style="width: 100%;">Cerrar</button>
+        <button class="btn btn-primary" id="promptResultCloseBtn" style="width: 100%;">Tancar</button>
       </div>
 
       <div id="promptResultMsgBox"></div>
@@ -333,45 +333,45 @@
   <!-- Modal para ver reglas de generación -->
   <div class="modal" id="promptRulesModal">
     <div class="modal-content">
-      <h2 class="modal-title">📋 Reglas de Generación de Preguntas</h2>
+      <h2 class="modal-title">📋 Regles de generació de preguntes</h2>
       <button class="modal-close" id="promptRulesModalClose">&times;</button>
 
       <div class="help-section">
-        <h3>Criterios principales</h3>
+        <h3>Criteris principals</h3>
         <ul>
-          <li><strong>Dificultad:</strong> 40% fáciles, 40% medias, 20% difíciles</li>
-          <li><strong>Calidad:</strong> Conceptos importantes y frecuentemente evaluables</li>
-          <li><strong>Respuestas:</strong> Una correcta, tres incorrectas plausibles y similares</li>
-          <li><strong>Lenguaje:</strong> Claro, preciso, sin ambigüedades</li>
-          <li><strong>Sin duplicados:</strong> Evitar preguntas repetidas</li>
-          <li><strong>Enfoque especial:</strong> 50% sobre aspectos que suelen generar errores</li>
+          <li><strong>Dificultat:</strong> 40% fàcils, 40% mitjanes, 20% difícils</li>
+          <li><strong>Qualitat:</strong> Conceptes importants i sovint avaluables</li>
+          <li><strong>Respostes:</strong> Una de correcta, tres d'incorrectes plausibles i semblants</li>
+          <li><strong>Llenguatge:</strong> Clar, precís, sense ambigüitats</li>
+          <li><strong>Sense duplicats:</strong> Evitar preguntes repetides</li>
+          <li><strong>Enfocament especial:</strong> 50% sobre aspectes que solen generar errors</li>
         </ul>
       </div>
 
       <div class="help-section">
-        <h3>Aspectos que suelen generar errores</h3>
+        <h3>Aspectes que solen generar errors</h3>
         <ul>
-          <li>Excepciones y límites</li>
-          <li>Requisitos y incompatibilidades</li>
-          <li>Plazos y mayorías necesarias</li>
-          <li>Órganos competentes</li>
-          <li>Diferencias entre instituciones similares</li>
+          <li>Excepcions i límits</li>
+          <li>Requisits i incompatibilitats</li>
+          <li>Terminis i majories necessàries</li>
+          <li>Òrgans competents</li>
+          <li>Diferències entre institucions semblants</li>
         </ul>
       </div>
 
       <div class="help-section">
-        <h3>Explicaciones</h3>
-        <p>Cada pregunta debe incluir una explicación que:</p>
+        <h3>Explicacions</h3>
+        <p>Cada pregunta ha d'incloure una explicació que:</p>
         <ul>
-          <li>Justifique por qué la respuesta correcta es válida</li>
-          <li>Explique por qué las opciones incorrectas son erróneas</li>
-          <li>Mencione artículos o normas relevantes cuando proceda</li>
-          <li>Destaque confusiones habituales</li>
-          <li>Ayude a comprender el concepto, no solo a memorizarlo</li>
+          <li>Justifiqui per què la resposta correcta és vàlida</li>
+          <li>Expliqui per què les opcions incorrectes són errònies</li>
+          <li>Esmenti articles o normes rellevants quan escaigui</li>
+          <li>En destaqui les confusions habituals</li>
+          <li>Ajudi a comprendre el concepte, no només a memoritzar-lo</li>
         </ul>
       </div>
 
-      <button class="btn btn-primary" id="closeRulesBtn" style="width: 100%;">Entendido</button>
+      <button class="btn btn-primary" id="closeRulesBtn" style="width: 100%;">Entesos</button>
     </div>
   </div>
 
@@ -439,9 +439,9 @@
       
       try {
         simpleQuestions = JSON.parse(input);
-        if (!Array.isArray(simpleQuestions)) throw new Error('El JSON debe ser un array');
+        if (!Array.isArray(simpleQuestions)) throw new Error('El JSON ha de ser un array');
       } catch (e) {
-        showMessage('❌ Error al parsear JSON: ' + e.message, 'error');
+        showMessage('❌ Error en analitzar el JSON: ' + e.message, 'error');
         document.getElementById('outputJson').value = '';
         document.getElementById('copyBtn').disabled = true;
         document.getElementById('copyPromptBtn').disabled = true;
@@ -496,7 +496,7 @@
       document.getElementById('copyPromptBtn').disabled = false;
       document.getElementById('estudiarBtn').disabled = false;
       document.getElementById('downloadBtn').disabled = false;
-      showMessage('✅ Conversión realizada correctamente: ' + questions.length + ' preguntas', 'success');
+      showMessage('✅ Conversió realitzada correctament: ' + questions.length + (questions.length === 1 ? ' pregunta' : ' preguntes'), 'success');
       return output;
     }
 
@@ -509,66 +509,66 @@
       let input = document.getElementById('promptInputContent').value.trim();
       
       if (!input) {
-        input = "Todo el tema en general, incluyendo conceptos principales, definiciones, competencias, procedimientos, plazos, órganos competentes y excepciones.";
+        input = "Tot el tema en general, incloent-hi conceptes principals, definicions, competències, procediments, terminis, òrgans competents i excepcions.";
       }
 
       const tema = document.getElementById('temaSelect').value;
       const temaText = document.getElementById('temaSelect').options[document.getElementById('temaSelect').selectedIndex].text;
 
-      const prompt = `Genera preguntas tipo test a partir del contenido proporcionado.
+      const prompt = `Genera preguntes de tipus test a partir del contingut proporcionat.
 
 TEMA: ${temaText}
 
-CONTENIDO A PROCESAR:
+CONTINGUT A PROCESSAR:
 ---
 ${input}
 ---
 
-Formato de salida:
-Devuelve EXCLUSIVAMENTE un JSON válido. No añadas explicaciones fuera del JSON, comentarios ni bloques markdown.
+Format de sortida:
+Retorna EXCLUSIVAMENT un JSON vàlid. No afegeixis explicacions fora del JSON, comentaris ni blocs markdown.
 
 Estructura:
 
 [
   {
-    "question": "Texto de la pregunta",
+    "question": "Text de la pregunta",
     "options_good": [
-      "Respuesta correcta"
+      "Resposta correcta"
     ],
     "options_bad": [
-      "Respuesta incorrecta 1",
-      "Respuesta incorrecta 2",
-      "Respuesta incorrecta 3"
+      "Resposta incorrecta 1",
+      "Resposta incorrecta 2",
+      "Resposta incorrecta 3"
     ],
-    "explanation": "Explicación completa del concepto, indicando por qué la respuesta correcta es válida y por qué las demás son incorrectas."
+    "explanation": "Explicació completa del concepte, indicant per què la resposta correcta és vàlida i per què les altres són incorrectes."
   }
 ]
 
-Reglas:
+Regles:
 
-1. Las preguntas deben centrarse en conceptos importantes y frecuentemente evaluables.
-2. Evita preguntas triviales o de memorización irrelevante.
-3. Las respuestas incorrectas deben ser plausibles y similares a la correcta.
-4. No utilices opciones absurdas o evidentemente falsas.
-5. Cada pregunta debe tener una única respuesta correcta.
-6. El texto de la pregunta debe ser claro, preciso y sin ambigüedades.
-7. Evita preguntas duplicadas.
-8. Alterna niveles de dificultad:
-   - 40% fáciles
-   - 40% medias
-   - 20% difíciles
-9. Prioriza preguntas sobre competencias, procedimientos, plazos, mayorías, incompatibilidades, excepciones y órganos competentes.
-10. Las preguntas deben incluir tanto definiciones como comparaciones y casos prácticos breves cuando sea posible.
-11. La explicación debe:
-    - Justificar por qué la respuesta correcta es correcta.
-    - Explicar por qué las opciones incorrectas son erróneas.
-    - Mencionar artículos o normas relevantes cuando proceda.
-    - Destacar confusiones habituales de los opositores.
-    - Ayudar a comprender el concepto, no únicamente a memorizarlo.
-12. Redacta todo en catalán preferiblemente.
-13. No incluyas numeración en las preguntas.
-14. Mantén un estilo similar al de los exámenes oficiales de oposición.
-15. Al menos el 50% de las preguntas deben abordar aspectos que suelen generar errores en los exámenes oficiales: excepciones, límites, requisitos, incompatibilidades, plazos, órganos competentes, mayorías necesarias o diferencias entre instituciones similares.`;
+1. Les preguntes s'han de centrar en conceptes importants i sovint avaluables.
+2. Evita preguntes trivials o de memorització irrellevant.
+3. Les respostes incorrectes han de ser plausibles i semblants a la correcta.
+4. No utilitzis opcions absurdes o evidentment falses.
+5. Cada pregunta ha de tenir una única resposta correcta.
+6. El text de la pregunta ha de ser clar, precís i sense ambigüitats.
+7. Evita preguntes duplicades.
+8. Alterna nivells de dificultat:
+   - 40% fàcils
+   - 40% mitjanes
+   - 20% difícils
+9. Prioritza preguntes sobre competències, procediments, terminis, majories, incompatibilitats, excepcions i òrgans competents.
+10. Les preguntes han d'incloure tant definicions com comparacions i casos pràctics breus quan sigui possible.
+11. L'explicació ha de:
+    - Justificar per què la resposta correcta és correcta.
+    - Explicar per què les opcions incorrectes són errònies.
+    - Esmentar articles o normes rellevants quan escaigui.
+    - Destacar confusions habituals dels opositors.
+    - Ajudar a comprendre el concepte, no únicament a memoritzar-lo.
+12. Redacta-ho tot preferiblement en català.
+13. No incloguis numeració a les preguntes.
+14. Mantén un estil semblant al dels exàmens oficials d'oposició.
+15. Almenys el 50% de les preguntes han de tractar aspectes que solen generar errors en els exàmens oficials: excepcions, límits, requisits, incompatibilitats, terminis, òrgans competents, majories necessàries o diferències entre institucions semblants.`;
 
       document.getElementById('promptResultText').value = prompt;
       document.getElementById('promptResultCopyBtn').disabled = false;
@@ -577,7 +577,7 @@ Reglas:
       
       closePromptModal();
       document.getElementById('promptResultModal').classList.add('visible');
-      showPromptResultMessage('✅ Prompt generado correctamente. Listo para copiar.', 'success');
+      showPromptResultMessage('✅ Prompt generat correctament. A punt per copiar.', 'success');
       
       return prompt;
     }
@@ -609,9 +609,9 @@ Reglas:
       try {
         const text = await navigator.clipboard.readText();
         document.getElementById('inputJson').value = text;
-        showMessage('✅ JSON pegado desde el portapapeles', 'success');
+        showMessage('✅ JSON enganxat del porta-retalls', 'success');
       } catch (err) {
-        showMessage('❌ No se pudo leer del portapapeles. Asegúrate de permitir acceso.', 'error');
+        showMessage('❌ No s’ha pogut llegir el porta-retalls. Assegura’t de permetre-hi l’accés.', 'error');
       }
     };
 
@@ -624,22 +624,22 @@ Reglas:
         localStorage.setItem(LS_KEYS.ESTUDIO_WIP_CONTINUE, 'false');
         window.location.href = 'estudiar.html';
       } catch (e) {
-        showMessage('❌ Error al guardar: ' + e.message, 'error');
+        showMessage('❌ Error en desar: ' + e.message, 'error');
       }
     };
 
     document.getElementById('copyBtn').onclick = () => {
       const output = document.getElementById('outputJson').value;
       navigator.clipboard.writeText(output).then(() => {
-        showMessage('✅ JSON copiado al portapapeles', 'success');
+        showMessage('✅ JSON copiat al porta-retalls', 'success');
       });
     };
 
     document.getElementById('copyPromptBtn').onclick = () => {
       const output = document.getElementById('outputJson').value;
-      const prompt = `Revisa y mejora el siguiente JSON con preguntas de test si es necesario:\n\n${output}`;
+      const prompt = `Revisa i millora el JSON següent amb preguntes de test si cal:\n\n${output}`;
       navigator.clipboard.writeText(prompt).then(() => {
-        showMessage('✅ Prompt copiado al portapapeles', 'success');
+        showMessage('✅ Prompt copiat al porta-retalls', 'success');
       });
     };
 
@@ -662,7 +662,7 @@ Reglas:
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `preguntas_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `preguntes_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
     };
@@ -684,9 +684,9 @@ Reglas:
       try {
         const text = await navigator.clipboard.readText();
         document.getElementById('promptInputContent').value = text;
-        showPromptMessage('✅ Contenido pegado desde el portapapeles', 'success');
+        showPromptMessage('✅ Contingut enganxat del porta-retalls', 'success');
       } catch (err) {
-        showPromptMessage('❌ No se pudo leer del portapapeles. Asegúrate de permitir acceso.', 'error');
+        showPromptMessage('❌ No s’ha pogut llegir el porta-retalls. Assegura’t de permetre-hi l’accés.', 'error');
       }
     };
 
@@ -699,7 +699,7 @@ Reglas:
     document.getElementById('promptResultCopyBtn').onclick = () => {
       const output = document.getElementById('promptResultText').value;
       navigator.clipboard.writeText(output).then(() => {
-        showPromptResultMessage('✅ Prompt copiado al portapapeles', 'success');
+        showPromptResultMessage('✅ Prompt copiat al porta-retalls', 'success');
       });
     };
 
@@ -743,18 +743,18 @@ Reglas:
     document.getElementById('copyJsonStructureBtn').onclick = () => {
       const jsonStructure = `[
   {
-    "question": "Texto de la pregunta",
-    "options_good": ["Respuesta correcta"],
+    "question": "Text de la pregunta",
+    "options_good": ["Resposta correcta"],
     "options_bad": [
-      "Respuesta incorrecta 1",
-      "Respuesta incorrecta 2",
-      "Respuesta incorrecta 3"
+      "Resposta incorrecta 1",
+      "Resposta incorrecta 2",
+      "Resposta incorrecta 3"
     ],
-    "explanation": "Texto de la explicación (opcional)"
+    "explanation": "Text de l'explicació (opcional)"
   }
 ]`;
       navigator.clipboard.writeText(jsonStructure).then(() => {
-        showMessage('✅ Estructura JSON copiada al portapapeles', 'success');
+        showMessage('✅ Estructura JSON copiada al porta-retalls', 'success');
       });
     };
 
