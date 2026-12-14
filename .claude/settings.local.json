@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm ls *)",
+      "Bash(find / -maxdepth 6 -iname \"*puppeteer*\" -o -iname \"*playwright*\")",
+      "Bash(node preview.js)"
+    ]
+  }
+}

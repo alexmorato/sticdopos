@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 11 · Flashcards · La Carta Municipal</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --card-bg: #121a33;
+    --card-back-bg: #0f1525;
+    --text: #e7ecff;
+    --muted: #9fb0ff;
+    --border: #27304a;
+    --accent1: #6ae0a7;
+    --accent2: #2aebad;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+    min-height: 100%;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px 40px;
+  }
+  h1 {
+    font-size: 1.3rem;
+    text-align: center;
+    margin: 0 0 4px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-align: center;
+    margin: 0 0 20px;
+  }
+  .progress {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+  }
+  .progress-bar {
+    width: 100%;
+    max-width: 640px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--border);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    transition: width 0.25s;
+  }
+  .scene {
+    width: 100%;
+    max-width: 640px;
+    height: 340px;
+    perspective: 1400px;
+  }
+  .card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    transition: transform 0.5s;
+    transform-style: preserve-3d;
+  }
+  .card.flipped {
+    transform: rotateY(180deg);
+  }
+  .card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 18px;
+    border: 1.5px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 28px;
+    font-size: 1.15rem;
+    line-height: 1.5;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+  }
+  .card-front {
+    background: var(--card-bg);
+  }
+  .card-back {
+    background: var(--card-back-bg);
+    color: var(--accent1);
+    transform: rotateY(180deg);
+    font-weight: 600;
+  }
+  .card-tag {
+    position: absolute;
+    top: 14px;
+    left: 18px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-weight: normal;
+  }
+  .card-hint {
+    position: absolute;
+    bottom: 14px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: normal;
+  }
+  .controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  button {
+    font: inherit;
+    cursor: pointer;
+    border: 1.5px solid var(--border);
+    background: #171f38;
+    color: var(--text);
+    border-radius: 10px;
+    padding: 10px 18px;
+    transition: background 0.2s, color 0.2s;
+  }
+  button:hover {
+    background: var(--border);
+  }
+  button.primary {
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    color: #0b1020;
+    border: none;
+    font-weight: bold;
+  }
+  button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .shuffle-note {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+  <h1>Tema 11 · La Carta Municipal</h1>
+  <div class="subtitle">Flashcards de repàs ràpid</div>
+
+  <div class="progress" id="progress">Targeta 1 de 1</div>
+  <div class="progress-bar"><div class="progress-bar-fill" id="progressFill"></div></div>
+
+  <div class="scene">
+    <div class="card" id="card">
+      <div class="card-face card-front">
+        <span class="card-tag" id="cardTag"></span>
+        <div id="frontText"></div>
+        <span class="card-hint">Toca per veure la resposta</span>
+      </div>
+      <div class="card-face card-back">
+        <div id="backText"></div>
+        <span class="card-hint" style="color:var(--muted)">Toca per tornar a la pregunta</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="prevBtn">← Anterior</button>
+    <button id="flipBtn" class="primary">Gira la targeta</button>
+    <button id="nextBtn">Següent →</button>
+  </div>
+  <div class="controls">
+    <button id="shuffleBtn">🔀 Barreja</button>
+    <button id="restartBtn">↺ Reinicia l'ordre</button>
+  </div>
+  <div class="shuffle-note">Tecles: ← → per moure't, espai o clic per girar</div>
+
+<script>
+  const cards = [
+    { tag: "Règim especial", front: "Quin règim especial té Barcelona i on està garantit?", back: "Un règim especial, garantit per l'art. 89 de l'Estatut (EAC)." },
+    { tag: "Règim especial", front: "Quines dues lleis regulen el règim especial de Barcelona?", back: "La Carta Municipal (Llei 22/1998, del Parlament de Catalunya) i la Llei estatal 1/2006, de 13 de març (Corts Generals)." },
+    { tag: "Terme municipal", front: "Qui pot alterar el terme municipal de Barcelona, i com?", back: "Només el Parlament de Catalunya, per llei, a iniciativa de l'Ajuntament." },
+    { tag: "Reforma de la Carta", front: "Com es reforma la Carta Municipal?", back: "Pel mateix sistema que la DT 1a de la Llei 8/1987: Comissió Mixta Generalitat–Ajuntament i, al final, llei del Parlament." },
+    { tag: "Estructura", front: "Quants articles té la Llei 22/1998 i com s'estructura?", back: "143 articles: un títol preliminar i nou títols, amb 3 disposicions addicionals, 3 transitòries i 1 final." },
+    { tag: "Estructura", front: "Quin títol regula els districtes i quins articles comprèn?", back: "Títol II, articles 20 a 25." },
+    { tag: "Estructura", front: "Quin títol regula la potestat normativa municipal?", back: "Títol III, articles 26 a 29." },
+    { tag: "Estructura", front: "Quin títol regula la participació ciutadana i els drets dels veïns?", back: "Títol IV, articles 30 a 44." },
+    { tag: "Estructura", front: "Quin títol regula l'organització executiva i el personal?", back: "Títol V, articles 45 a 57." },
+    { tag: "Estructura", front: "Quin títol regula les competències municipals, i en quants capítols?", back: "Títol VI, articles 58 a 140, repartits en 17 capítols." },
+    { tag: "Estructura", front: "Què regulen els títols VII, VIII i IX?", back: "VII: Junta Arbitral de Consum (art. 141). VIII: Consell Econòmic i Social (art. 142, Llei 7/2010). IX: Sindicatura de Greuges (art. 143, Llei 18/2014)." },
+    { tag: "Districtes · parany", front: "Quina és la definició literal dels districtes (art. 20.1)?", back: "Òrgans territorials per a la desconcentració de la gestió i la descentralització de la participació ciutadana. (Mai a l'inrevés!)" },
+    { tag: "Districtes", front: "Quin percentatge mínim dels recursos ordinaris han de gestionar els districtes?", back: "Com a mínim el 15% (art. 21)." },
+    { tag: "Districtes", front: "Qui decideix l'establiment, el nombre i els límits dels districtes, i amb quina majoria?", back: "El Consell Municipal, per majoria absoluta (art. 21 i 11.3.b)." },
+    { tag: "Districtes", front: "Qui nomena i separa el president del consell de districte?", back: "L'alcalde, d'entre els regidors, a proposta del consell de districte (art. 22)." },
+    { tag: "Potestat normativa", front: "Quines són les 5 formes de norma municipal i qui les dicta?", back: "Reglaments (Consell Municipal), Ordenances (Consell Municipal), Decrets de la Comissió de Govern, Decrets d'Alcaldia, Bans (alcalde, indelegable)." },
+    { tag: "Potestat normativa · parany", front: "Qui té la iniciativa reservada per al Reglament orgànic i per a les ordenances fiscals i de preus públics?", back: "Exclusivament l'alcalde, la Comissió de Govern i els regidors (art. 27.2)." },
+    { tag: "Iniciativa ciutadana normativa", front: "Quins percentatges calen per a la iniciativa ciutadana normativa?", back: "L'1% dels empadronats majors de 16 anys, o més del 3% en almenys tres districtes (art. 28)." },
+    { tag: "Iniciativa ciutadana · parany", front: "Què és la «iniciativa ciutadana» de l'art. 32?", back: "Demanar a l'Ajuntament una activitat d'interès públic, aportant-hi mitjans econòmics, béns, drets o treball personal." },
+    { tag: "Participació", front: "Quins són els 7 instituts de participació ciutadana del Títol IV?", back: "Audiència pública, iniciativa ciutadana, iniciativa normativa, gestió per entitats, consulta ciutadana, Consell de Ciutat i fitxer d'entitats." },
+    { tag: "Consell Municipal · parany", front: "Quines competències del Consell Municipal són delegables en l'alcalde o la Comissió de Govern?", back: "Cap: totes són indelegables. El Consell només pot encarregar-ne la concreció o l'execució (art. 11.4)." },
+    { tag: "Alcalde · parany", front: "Quines dues atribucions de l'alcalde són indelegables?", back: "Organitzar l'administració executiva i nomenar tinents d'alcalde i regidors de districte (13.2.d); i dictar decrets i bans (13.2.e)." },
+    { tag: "Pla general · parany", front: "Qui aprova provisionalment el Pla general, i qui en declara la lesivitat?", back: "Aprovació provisional: el Consell Municipal (art. 11.1.j). Lesivitat: la Comissió de Govern (art. 16)." },
+    { tag: "Alcalde", front: "Qui té la competència per aprovar l'oferta pública d'ocupació?", back: "L'alcalde o alcaldessa (art. 13.1.i)." },
+    { tag: "Consorcis legals", front: "Quins tres consorcis legals crea la Carta, i en quin article?", back: "Habitatge (art. 85), Serveis Socials (capítol X) i Educació (capítol XV) — tots a l'art. 61." },
+    { tag: "Consell Tributari · parany", front: "On es regula el Consell Tributari?", back: "A l'art. 47 de la Llei 1/2006, no a la Carta Municipal." },
+    { tag: "Llei 1/2006", front: "Quants articles té la Llei estatal 1/2006 i en quants títols s'estructura?", back: "77 articles en quatre títols." },
+    { tag: "Reformes", front: "Quines quatre reformes ha tingut la Carta i què va afegir cadascuna?", back: "2006 (Llei 11/2006, ajustos puntuals); 2010 (Llei 7/2010, títol VIII CES); 2014 (Llei 18/2014, títol IX Sindicatura de Greuges); 2025 (Llei 3/2025, gestió per entitats instrumentals i carrera horitzontal)." },
+    { tag: "Sindicatura de Greuges", front: "Qui elegeix el síndic o síndica de greuges, i amb quina majoria?", back: "L'elegeix el Plenari, a proposta de l'alcalde, per 2/3 dels presents que siguin majoria absoluta (art. 143)." },
+    { tag: "Llengua", front: "Quina és la llengua pròpia de l'Ajuntament segons l'art. 4?", back: "El català; es garanteix l'ús del castellà i l'atenció a les minories lingüístiques." },
+    { tag: "Majories", front: "Quina majoria cal per aprovar o modificar el Reglament orgànic?", back: "Majoria absoluta del nombre legal de membres (art. 11.3)." },
+    { tag: "Comissió de Govern", front: "Qui forma la Comissió de Govern?", back: "L'alcalde (que la presideix), els tinents d'alcalde i els regidors que nomeni l'alcalde, dels quals n'informa el Consell; també hi poden formar part regidors de districte (art. 15)." }
+  ];
+
+  let order = cards.map((_, i) => i);
+  let pos = 0;
+  let flipped = false;
+
+  const cardEl = document.getElementById('card');
+  const frontText = document.getElementById('frontText');
+  const backText = document.getElementById('backText');
+  const cardTag = document.getElementById('cardTag');
+  const progress = document.getElementById('progress');
+  const progressFill = document.getElementById('progressFill');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function render() {
+    const c = cards[order[pos]];
+    frontText.textContent = c.front;
+    backText.textContent = c.back;
+    cardTag.textContent = c.tag;
+    progress.textContent = `Targeta ${pos + 1} de ${order.length}`;
+    progressFill.style.width = `${((pos + 1) / order.length) * 100}%`;
+    prevBtn.disabled = pos === 0;
+    nextBtn.disabled = pos === order.length - 1;
+    if (flipped) {
+      flipped = false;
+      cardEl.classList.remove('flipped');
+    }
+  }
+
+  function flip() {
+    flipped = !flipped;
+    cardEl.classList.toggle('flipped', flipped);
+  }
+
+  function go(delta) {
+    const next = pos + delta;
+    if (next < 0 || next >= order.length) return;
+    pos = next;
+    render();
+  }
+
+  function shuffleArray(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  cardEl.addEventListener('click', flip);
+  document.getElementById('flipBtn').addEventListener('click', flip);
+  prevBtn.addEventListener('click', () => go(-1));
+  nextBtn.addEventListener('click', () => go(1));
+  document.getElementById('shuffleBtn').addEventListener('click', () => {
+    order = shuffleArray(cards.map((_, i) => i));
+    pos = 0;
+    render();
+  });
+  document.getElementById('restartBtn').addEventListener('click', () => {
+    order = cards.map((_, i) => i);
+    pos = 0;
+    render();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') go(1);
+    else if (e.key === 'ArrowLeft') go(-1);
+    else if (e.key === ' ') { e.preventDefault(); flip(); }
+  });
+
+  render();
+</script>
+</body>
+</html>
