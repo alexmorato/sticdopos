@@ -92,6 +92,55 @@
     .clear-btn:hover {
       background: #aa3a3a;
     }
+    .flag-filter-container {
+      max-width: 900px;
+      margin: 0 auto 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .flag-filter-label {
+      color: #9fb0ff;
+      font-size: 0.85rem;
+      margin-right: 2px;
+    }
+    .flag-filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1.5px solid #27304a;
+      background: #141a2a;
+      color: #e7ecff;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+      user-select: none;
+    }
+    .flag-filter-chip:hover {
+      border-color: #6ae0a7;
+    }
+    .flag-filter-chip.inactive {
+      opacity: 0.35;
+    }
+    .flag-filter-chip.active[data-flag=""] {
+      border-color: #9fb0ff;
+    }
+    .flag-filter-chip.active[data-flag="green"] {
+      border-color: #3ecf6b;
+    }
+    .flag-filter-chip.active[data-flag="orange"] {
+      border-color: #f5a623;
+    }
+    .flag-filter-chip.active[data-flag="red"] {
+      border-color: #e5484d;
+    }
+    .recurso-item.flag-oculto {
+      display: none !important;
+    }
     .btn-tornar {
       padding: 12px 24px;
       border-radius: 10px;
@@ -363,6 +412,14 @@
       .search-container {
         flex-direction: column;
       }
+      .flag-filter-container {
+        justify-content: center;
+      }
+      .flag-filter-label {
+        flex: 1 1 100%;
+        text-align: center;
+        margin-right: 0;
+      }
       .btn-tornar {
         width: 100%;
       }
@@ -577,6 +634,14 @@
     </div>
   </div>
 
+  <div class="flag-filter-container" id="flagFilterContainer">
+    <span class="flag-filter-label">Filtra per marcador:</span>
+    <button type="button" class="flag-filter-chip" data-flag="">⚪ Sense marcar</button>
+    <button type="button" class="flag-filter-chip" data-flag="green">🟢 Útil</button>
+    <button type="button" class="flag-filter-chip" data-flag="orange">🟠 Normal</button>
+    <button type="button" class="flag-filter-chip" data-flag="red">🔴 Dolent</button>
+  </div>
+
   <div class="temes-container" id="temesContainer">
     <div class="empty-state">Carregant recursos...</div>
   </div>
@@ -663,6 +728,63 @@
     const LS_RECURSOS_SEARCH = 'sTICdOpos_recursos_search_text';
     const LS_RECURSOS_TEMA = 'sTICdOpos_recursos_tema_expanded';
     const LS_RECURSOS_LAST_CLICKED = 'sTICdOpos_recursos_last_clicked';
+    const LS_RECURSOS_FLAG_FILTER = 'sTICdOpos_recursos_flag_filter';
+
+    // Filtre per marcador (bandereta) de recursos
+    const FLAG_FILTER_VALUES = ['', 'green', 'orange', 'red'];
+
+    function cargarFiltreFlags() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(LS_RECURSOS_FLAG_FILTER) || 'null');
+        if (Array.isArray(arr) && arr.length > 0) {
+          return new Set(arr.filter(valor => FLAG_FILTER_VALUES.includes(valor)));
+        }
+      } catch (e) {}
+      return new Set(FLAG_FILTER_VALUES);
+    }
+
+    let flagFilterActivo = cargarFiltreFlags();
+
+    function actualizarChipsFiltreFlags() {
+      document.querySelectorAll('.flag-filter-chip').forEach(chip => {
+        const activo = flagFilterActivo.has(chip.dataset.flag);
+        chip.classList.toggle('active', activo);
+        chip.classList.toggle('inactive', !activo);
+      });
+    }
+
+    function colorFlagDe(recursoItem) {
+      if (recursoItem.classList.contains('flag-green')) return 'green';
+      if (recursoItem.classList.contains('flag-orange')) return 'orange';
+      if (recursoItem.classList.contains('flag-red')) return 'red';
+      return '';
+    }
+
+    function aplicarFiltreFlags() {
+      document.querySelectorAll('.recurso-item[id^="recurso-"]').forEach(item => {
+        item.classList.toggle('flag-oculto', !flagFilterActivo.has(colorFlagDe(item)));
+      });
+    }
+
+    function toggleFiltreFlag(valor) {
+      if (flagFilterActivo.has(valor)) {
+        flagFilterActivo.delete(valor);
+      } else {
+        flagFilterActivo.add(valor);
+      }
+      // No deixar mai el filtre buit: si es desmarquen tots, es torna a mostrar-ho tot
+      if (flagFilterActivo.size === 0) {
+        flagFilterActivo = new Set(FLAG_FILTER_VALUES);
+      }
+      localStorage.setItem(LS_RECURSOS_FLAG_FILTER, JSON.stringify([...flagFilterActivo]));
+      actualizarChipsFiltreFlags();
+      aplicarFiltreFlags();
+    }
+
+    document.querySelectorAll('.flag-filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => toggleFiltreFlag(chip.dataset.flag));
+    });
+    actualizarChipsFiltreFlags();
 
     // Verificar autenticación
     document.addEventListener('DOMContentLoaded', function() {
@@ -938,6 +1060,8 @@
         const card = crearTemaCard(tema, temaToExpand);
         container.appendChild(card);
       });
+
+      aplicarFiltreFlags();
 
       // Scroll al tema expandido si existe
       if (temaToExpand) {
@@ -1309,6 +1433,7 @@
         item.classList.remove('flag-green', 'flag-orange', 'flag-red');
         const flagClass = flagClassFor(nuevoEstado);
         if (flagClass) item.classList.add(flagClass);
+        item.classList.toggle('flag-oculto', !flagFilterActivo.has(nuevoEstado));
       }
     };
 
