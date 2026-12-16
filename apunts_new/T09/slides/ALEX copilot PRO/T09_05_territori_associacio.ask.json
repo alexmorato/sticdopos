@@ -1,0 +1,116 @@
+{
+	"name": "T09-05. Municipi, territori i associació",
+	"description": "Repàs del municipi i la província, l'alteració territorial, els règims singulars, l'associació intermunicipal, el padró i la identitat local.",
+	"language": "ca",
+	"answer_language": "ca",
+	"settings": {
+		"default_answer_time_seconds": 8,
+		"secs_with_tick": 4,
+		"time_between_questions_seconds": 1,
+		"aleatorio": true,
+		"intro_phrase": "Comencem les preguntes.",
+		"question_prefix": "Pregunta."
+	},
+	"questions": [
+		{
+			"que": "Per a què gaudeixen d'autonomia els municipis, les províncies i les comunitats autònomes segons la Constitució?",
+			"ans": "Per gestionar els seus interessos respectius.",
+			"secs": 6
+		},
+		{
+			"que": "Quines tres dimensions té constitucionalment la província?",
+			"ans": "És entitat local, divisió territorial per al compliment de les activitats de l'Estat i circumscripció electoral.",
+			"secs": 10
+		},
+		{
+			"que": "És l'autonomia local equivalent a sobirania?",
+			"ans": "No. És autonomia per gestionar interessos propis dins dels límits de l'ordenament, sense poder legislatiu.",
+			"secs": 8
+		},
+		{
+			"que": "Què és el terme municipal?",
+			"ans": "L'àmbit territorial en què l'ajuntament exerceix les seves competències.",
+			"secs": 6
+		},
+		{
+			"que": "Quines quatre modalitats permeten alterar un terme municipal?",
+			"ans": "Agregació, fusió, segregació per constituir un municipi nou i segregació per agregar-se a un altre municipi.",
+			"secs": 10
+		},
+		{
+			"que": "Han de ser limítrofs els municipis que es fusionen o s'agreguen?",
+			"ans": "Sí. També es prohibeix que l'alteració doni lloc a un terme municipal discontinu.",
+			"secs": 8
+		},
+		{
+			"que": "Quin percentatge del darrer cens electoral pot permetre iniciar una alteració municipal a petició dels veïns?",
+			"ans": "Com a mínim, el cinquanta per cent.",
+			"secs": 5
+		},
+		{
+			"que": "Quina funció principal té la Comissió de Delimitació Territorial en l'alteració dels límits municipals?",
+			"ans": "Informar tots els expedients i elaborar estudis i propostes sobre revisió o modificació de límits territorials.",
+			"secs": 10
+		},
+		{
+			"que": "Quina població mínima exigeix la norma per crear un nou municipi?",
+			"ans": "Un nucli territorialment diferenciat d'almenys cinc mil habitants; el municipi resultant també ha de ser financerament sostenible.",
+			"secs": 10
+		},
+		{
+			"que": "Pot funcionar en consell obert un municipi de menys de cent habitants?",
+			"ans": "Sí. També poden funcionar-hi els municipis que tradicionalment compten amb aquest règim.",
+			"secs": 8
+		},
+		{
+			"que": "Qui governa i administra un municipi en règim de consell obert?",
+			"ans": "L'alcalde o alcaldessa i el consell general format per tots els electors.",
+			"secs": 8
+		},
+		{
+			"que": "Quina condició territorial permet qualificar un municipi com a municipi de muntanya?",
+			"ans": "Que almenys el seixanta-cinc per cent de la superfície del terme estigui per sobre dels vuit-cents metres.",
+			"secs": 10
+		},
+		{
+			"que": "Quina condició pot donar a un municipi la consideració de municipi turístic?",
+			"ans": "Que la mitjana ponderada anual de població turística i les places d'allotjament i segona residència superin el nombre de veïns, o que inclogui un recurs turístic essencial.",
+			"secs": 12
+		},
+		{
+			"que": "Quina proporció mínima d'immobles declarats conjunt històric permet qualificar un municipi d'historicoartístic?",
+			"ans": "Almenys el cinquanta per cent dels immobles del municipi.",
+			"secs": 8
+		},
+		{
+			"que": "Què és una comarca?",
+			"ans": "Una agrupació territorial i administrativa de municipis, creada per la comunitat autònoma, per a la cooperació i la prestació supramunicipal.",
+			"secs": 10
+		},
+		{
+			"que": "Poden mancomunar-se municipis de comunitats autònomes diferents?",
+			"ans": "Sí, sempre que ho permetin les normatives de totes les comunitats autònomes afectades.",
+			"secs": 8
+		},
+		{
+			"que": "Quines són les característiques bàsiques d'un consorci?",
+			"ans": "És una entitat de dret públic, associativa, voluntària i amb personalitat jurídica pròpia.",
+			"secs": 8
+		},
+		{
+			"que": "A qui correspon la formació, el manteniment, la revisió i la custòdia del padró municipal?",
+			"ans": "A l'ajuntament.",
+			"secs": 5
+		},
+		{
+			"que": "Quins drets locals no tenen els estrangers domiciliats majors d'edat, tret d'un tractament electoral específic?",
+			"ans": "Els drets i deures de caràcter polític, tot i que poden tenir sufragi actiu quan ho permeti la legislació electoral.",
+			"secs": 10
+		},
+		{
+			"que": "A partir de quines poblacions pot l'ajuntament anteposar els títols de vila i de ciutat?",
+			"ans": "Vila a partir de cinc mil habitants i ciutat a partir de vint mil habitants.",
+			"secs": 10
+		}
+	]
+}

@@ -1,0 +1,116 @@
+{
+	"name": "T09-02. Òrgans de govern municipal",
+	"description": "Repàs de la composició, funcions, delegacions i funcionament del Ple, l'Alcaldia i les comissions municipals.",
+	"language": "ca",
+	"answer_language": "ca",
+	"settings": {
+		"default_answer_time_seconds": 8,
+		"secs_with_tick": 4,
+		"time_between_questions_seconds": 1,
+		"aleatorio": true,
+		"intro_phrase": "Comencem les preguntes.",
+		"question_prefix": "Pregunta."
+	},
+	"questions": [
+		{
+			"que": "Quins òrgans existeixen necessàriament en tots els ajuntaments?",
+			"ans": "L'Alcalde o Alcaldessa, els Tinents d'Alcaldia i el Ple.",
+			"secs": 8
+		},
+		{
+			"que": "Quan és obligatòria la Comissió de Govern?",
+			"ans": "En els municipis de més de cinc mil habitants, en les capitals de comarca i en els municipis inferiors quan ho estableixi el reglament orgànic o ho acordi el Ple.",
+			"secs": 12
+		},
+		{
+			"que": "Com es compon el Ple municipal?",
+			"ans": "Per tots els regidors i regidores, presidits per l'Alcalde o Alcaldessa.",
+			"secs": 6
+		},
+		{
+			"que": "Quina funció principal exerceix el Ple respecte dels òrgans de govern?",
+			"ans": "El control i la fiscalització.",
+			"secs": 6
+		},
+		{
+			"que": "Pot delegar el Ple l'aprovació del reglament orgànic i de les ordenances?",
+			"ans": "No. Són atribucions indelegables del Ple.",
+			"secs": 6
+		},
+		{
+			"que": "Qui vota la moció de censura i la qüestió de confiança?",
+			"ans": "El Ple.",
+			"secs": 5
+		},
+		{
+			"que": "Quines funcions generals corresponen a l'Alcaldia?",
+			"ans": "Representar l'Ajuntament i dirigir el govern i l'administració municipals.",
+			"secs": 8
+		},
+		{
+			"que": "Qui nomena els tinents d'alcalde?",
+			"ans": "L'Alcalde o Alcaldessa.",
+			"secs": 5
+		},
+		{
+			"que": "Quina és la funció principal dels tinents d'alcalde?",
+			"ans": "Substituir l'Alcaldia en vacant, absència o malaltia, i exercir les funcions delegades.",
+			"secs": 8
+		},
+		{
+			"que": "Com es compon la Comissió de Govern?",
+			"ans": "Per l'Alcalde o Alcaldessa i un nombre de regidors no superior a un terç del nombre legal de membres del Ple.",
+			"secs": 10
+		},
+		{
+			"que": "Quina funció general té la Comissió de Govern?",
+			"ans": "Assistir l'Alcaldia en la direcció política i exercir funcions executives i administratives.",
+			"secs": 8
+		},
+		{
+			"que": "Pot l'Alcaldia delegar un encàrrec a un regidor que no sigui membre de la Comissió de Govern?",
+			"ans": "Sí. Pot conferir delegacions especials a qualsevol regidor per a encàrrecs concrets.",
+			"secs": 8
+		},
+		{
+			"que": "Quina funció correspon a la Comissió Especial de Comptes?",
+			"ans": "Examinar, estudiar i informar els comptes anuals de la corporació.",
+			"secs": 8
+		},
+		{
+			"que": "Qui aprova definitivament el compte general municipal?",
+			"ans": "El Ple, després de l'informe de la Comissió Especial de Comptes.",
+			"secs": 8
+		},
+		{
+			"que": "Quin quòrum permet constituir vàlidament una sessió ordinària del Ple?",
+			"ans": "L'assistència d'almenys un terç del nombre legal de membres, mai inferior a tres, a més de la presidència i la secretaria o qui legalment les substitueixi.",
+			"secs": 12
+		},
+		{
+			"que": "Com es computa el vot d'un regidor que s'absenta després d'iniciada la deliberació?",
+			"ans": "Com una abstenció.",
+			"secs": 5
+		},
+		{
+			"que": "Quina diferència hi ha entre majoria simple i majoria absoluta?",
+			"ans": "La majoria simple exigeix més vots a favor que en contra; la majoria absoluta exigeix més de la meitat del nombre legal de membres.",
+			"secs": 12
+		},
+		{
+			"que": "És necessari majoria absoluta per aprovar una operació de crèdit que no supera el deu per cent dels recursos ordinaris?",
+			"ans": "No. Aquest supòsit no requereix la majoria absoluta prevista per a les operacions que superen el llindar legal.",
+			"secs": 10
+		},
+		{
+			"que": "Quina funció tenen les comissions d'estudi, informe o consulta?",
+			"ans": "Estudiar i informar els assumptes que s'han de sotmetre al Ple o a l'òrgan que actua per delegació.",
+			"secs": 10
+		},
+		{
+			"que": "Amb quins límits es poden crear òrgans complementaris municipals?",
+			"ans": "Respectant l'organització bàsica legal i els principis d'eficàcia, economia organitzativa i participació ciutadana.",
+			"secs": 10
+		}
+	]
+}

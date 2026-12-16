@@ -1,0 +1,116 @@
+{
+	"name": "T09-03. Competències, serveis municipals i llindars",
+	"description": "Repàs de competències pròpies, serveis obligatoris, coordinació, delegació i llindars de població.",
+	"language": "ca",
+	"answer_language": "ca",
+	"settings": {
+		"default_answer_time_seconds": 8,
+		"secs_with_tick": 4,
+		"time_between_questions_seconds": 1,
+		"aleatorio": true,
+		"intro_phrase": "Comencem les preguntes.",
+		"question_prefix": "Pregunta."
+	},
+	"questions": [
+		{
+			"que": "Quin caràcter té la protecció de la salubritat pública per als municipis?",
+			"ans": "És una competència pròpia exercida en els termes de la legislació estatal i autonòmica.",
+			"secs": 8
+		},
+		{
+			"que": "Quins serveis mínims s'han de prestar en tots els municipis?",
+			"ans": "Enllumenat, cementiri, residus, neteja, aigua, clavegueram, accés als nuclis, vies públiques i control d'aliments i begudes.",
+			"secs": 12
+		},
+		{
+			"que": "Quins serveis addicionals correspon als municipis de més de cinc mil habitants?",
+			"ans": "Parc públic, biblioteca pública, tractament de residus i mercat.",
+			"secs": 8
+		},
+		{
+			"que": "A partir de quina població és obligatori el servei de prevenció i extinció d'incendis?",
+			"ans": "A partir de més de vint mil habitants.",
+			"secs": 5
+		},
+		{
+			"que": "A partir de quina població és obligatori el servei de protecció del medi ambient urbà?",
+			"ans": "A partir de més de cinquanta mil habitants.",
+			"secs": 5
+		},
+		{
+			"que": "Quina població supera generalment el règim dels municipis de gran població?",
+			"ans": "Més de dos-cents cinquanta mil habitants.",
+			"secs": 5
+		},
+		{
+			"que": "Quin servei coordina la diputació provincial en municipis de menys de vint mil habitants?",
+			"ans": "L'accés als nuclis de població.",
+			"secs": 6
+		},
+		{
+			"que": "Pot l'Estat o una comunitat autònoma delegar la gestió d'instal·lacions esportives públiques als municipis?",
+			"ans": "Sí. És una de les competències delegables en els termes i condicions legals.",
+			"secs": 8
+		},
+		{
+			"que": "Què necessita una delegació de competències a un municipi per ser efectiva?",
+			"ans": "L'acceptació municipal i la dotació del finançament corresponent.",
+			"secs": 8
+		},
+		{
+			"que": "Quan pot un municipi demanar dispensa de l'obligació de prestar serveis mínims?",
+			"ans": "Quan l'establiment o la prestació del servei resulta impossible o de molt difícil compliment.",
+			"secs": 10
+		},
+		{
+			"que": "Quin termini té el Govern per resoldre una sol·licitud de dispensa dels serveis mínims?",
+			"ans": "Tres mesos des de la tramesa de l'expedient.",
+			"secs": 6
+		},
+		{
+			"que": "Quan pot suspendre un municipi excepcionalment un servei atribuït per una llei sectorial catalana?",
+			"ans": "Quan existeix insuficiència de recursos en termes de capacitat fiscal.",
+			"secs": 8
+		},
+		{
+			"que": "Pot la suspensió excepcional per insuficiència fiscal afectar els serveis mínims?",
+			"ans": "No. Els serveis mínims queden exclosos de la suspensió.",
+			"secs": 6
+		},
+		{
+			"que": "Quin recurs es pot interposar contra la resolució definitiva d'una reclamació pressupostària per falta de crèdit per a serveis obligatoris?",
+			"ans": "Recurs contenciós administratiu.",
+			"secs": 8
+		},
+		{
+			"que": "A qui correspon la competència sobre els serveis socials bàsics en el sistema català?",
+			"ans": "Als governs locals de Catalunya.",
+			"secs": 6
+		},
+		{
+			"que": "És una competència pròpia municipal necessàriament una competència exclusiva?",
+			"ans": "No. Competència pròpia no significa competència exclusiva.",
+			"secs": 6
+		},
+		{
+			"que": "Converteix la coordinació provincial en servei propi la competència municipal?",
+			"ans": "No. La coordinació provincial assegura l'aplicació conjunta, però no altera automàticament la titularitat.",
+			"secs": 8
+		},
+		{
+			"que": "Quina diferència hi ha entre dispensa i suspensió de serveis?",
+			"ans": "La dispensa afecta serveis mínims impossibles o molt difícils de prestar; la suspensió temporal afecta altres serveis sectorials per insuficiència fiscal.",
+			"secs": 12
+		},
+		{
+			"que": "Quins serveis bàsics relacionats amb l'aigua exigeix la llei en tots els municipis?",
+			"ans": "Abastament domiciliari d'aigua potable i clavegueram.",
+			"secs": 6
+		},
+		{
+			"que": "Quina expressió cal vigilar en les preguntes sobre serveis per població?",
+			"ans": "La diferència entre més de, menys de i com a mínim.",
+			"secs": 6
+		}
+	]
+}

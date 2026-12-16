@@ -1,0 +1,116 @@
+{
+  "name": "T09-06. Normes, participació i control municipal",
+  "description": "Potestat reglamentària, ordenances, relacions de llocs de treball, participació, districtes i control local.",
+  "language": "ca",
+  "answer_language": "ca",
+  "settings": {
+    "default_answer_time_seconds": 8,
+    "secs_with_tick": 4,
+    "time_between_questions_seconds": 1,
+    "aleatorio": true,
+    "intro_phrase": "Comencem les preguntes.",
+    "question_prefix": "Pregunta."
+  },
+  "questions": [
+    {
+      "que": "Els municipis tenen potestat legislativa o només potestat reglamentària?",
+      "ans": "Només tenen potestat reglamentària, dins les competències atribuïdes i subordinada a la llei.",
+      "secs": 8
+    },
+    {
+      "que": "Quina norma municipal regula principalment l'estructura, els òrgans i el funcionament intern del municipi?",
+      "ans": "El reglament orgànic.",
+      "secs": 6
+    },
+    {
+      "que": "Quina diferència principal hi ha entre el reglament orgànic i una ordenança municipal?",
+      "ans": "El reglament orgànic regula l'organització interna; l'ordenança ordena activitats, serveis o situacions d'interès municipal.",
+      "secs": 10
+    },
+    {
+      "que": "A quin òrgan correspon aprovar i modificar el reglament orgànic i les ordenances?",
+      "ans": "Al Ple de l'Ajuntament.",
+      "secs": 6
+    },
+    {
+      "que": "Pot el Ple delegar l'aprovació del reglament orgànic i de les ordenances?",
+      "ans": "No. És una competència indelegable del Ple.",
+      "secs": 6
+    },
+    {
+      "que": "Quin és el primer pas del procediment ordinari d'aprovació d'una ordenança?",
+      "ans": "L'aprovació inicial pel Ple.",
+      "secs": 6
+    },
+    {
+      "que": "Quin termini mínim d'informació pública i audiència exigeix l'aprovació d'una ordenança local?",
+      "ans": "Com a mínim, trenta dies.",
+      "secs": 6
+    },
+    {
+      "que": "Què cal fer després del període d'informació pública i audiència d'una ordenança?",
+      "ans": "Resoldre les al·legacions i sotmetre l'ordenança a aprovació definitiva per l'òrgan competent.",
+      "secs": 10
+    },
+    {
+      "que": "Com s'han de publicar les ordenances locals per produir vigència?",
+      "ans": "S'han de publicar íntegrament en el butlletí oficial corresponent.",
+      "secs": 8
+    },
+    {
+      "que": "Quan entra en vigor una ordenança local no fiscal ni pressupostària?",
+      "ans": "Quan s'ha publicat completament i ha transcorregut el termini legal de control, generalment quinze dies hàbils.",
+      "secs": 10
+    },
+    {
+      "que": "Quina finalitat té la relació de llocs de treball municipal?",
+      "ans": "Ordenar i classificar els llocs de treball i assignar-los les funcions, atribucions i comeses corresponents.",
+      "secs": 10
+    },
+    {
+      "que": "En quin termini s'han d'inscriure les associacions de veïns en el registre municipal?",
+      "ans": "En vint dies des de la sol·licitud.",
+      "secs": 6
+    },
+    {
+      "que": "Què passa si el municipi no resol expressament la inscripció d'una associació dins del termini de vint dies?",
+      "ans": "L'associació s'entén inscrita per silenci positiu.",
+      "secs": 8
+    },
+    {
+      "que": "Quines funcions pot exercir un òrgan de participació sectorial?",
+      "ans": "Formular propostes, emetre informes i fer suggeriments sobre problemes administratius, serveis i organismes municipals.",
+      "secs": 10
+    },
+    {
+      "que": "Un òrgan de participació sectorial representa políticament l'Ajuntament o executa ordinàriament la gestió?",
+      "ans": "No. És principalment un òrgan proposicional, consultiu i participatiu.",
+      "secs": 8
+    },
+    {
+      "que": "A qui correspon crear i regular la divisió municipal en districtes en el règim de gran població?",
+      "ans": "Al Ple, mitjançant una regulació de naturalesa orgànica.",
+      "secs": 8
+    },
+    {
+      "que": "Qui fixa el percentatge mínim dels recursos pressupostaris que han de gestionar en conjunt els districtes?",
+      "ans": "El Ple, en una norma de caràcter orgànic.",
+      "secs": 8
+    },
+    {
+      "que": "Qui pot dissoldre extraordinàriament els òrgans d'una corporació local per una gestió greument perjudicial?",
+      "ans": "El Consell de Ministres, mitjançant reial decret i amb acord favorable previ del Senat.",
+      "secs": 10
+    },
+    {
+      "que": "La dissolució extraordinària d'una corporació local és el mateix que la dissolució i liquidació d'un organisme autònom?",
+      "ans": "No. Són procediments de control diferents i afecten subjectes diferents.",
+      "secs": 8
+    },
+    {
+      "que": "Quin paper fa el síndic municipal de greuges i quant dura el seu mandat?",
+      "ans": "Supervisa l'actuació municipal per defensar amb independència els drets fonamentals i les llibertats dels veïns, durant cinc anys.",
+      "secs": 10
+    }
+  ]
+}
