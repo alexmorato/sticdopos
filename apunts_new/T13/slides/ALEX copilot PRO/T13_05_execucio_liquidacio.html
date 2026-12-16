@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>T13 · Execució i liquidació del pressupost</title>
+  <style>
+    *{box-sizing:border-box}
+    @page{size:A4 portrait;margin:7mm}
+    body{margin:0;background:#eef3f8;color:#172033;font-family:Arial,Helvetica,sans-serif;font-size:10.2pt;line-height:1.25}
+    main{width:210mm;min-height:297mm;margin:0 auto;background:#fff;padding:8mm 9mm;border-top:5px solid #0f3b78}
+    header{text-align:center;margin-bottom:4mm}
+    h1{margin:0;color:#0f3b78;font-size:21pt;line-height:1.05}
+    .sub{margin-top:1.5mm;color:#44566f;font-size:9.5pt}
+    .idea{display:flex;gap:3mm;align-items:center;background:#fde68a;border:1px solid #e4b942;border-radius:3mm;padding:3mm;margin:3mm 0}
+    .idea strong{color:#0f3b78;font-size:12pt;white-space:nowrap}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+    section{break-inside:avoid;border:1px solid #cbd8e8;border-radius:2.5mm;padding:3mm;background:#fff}
+    h2{margin:0 0 2mm;color:#0f3b78;font-size:12.5pt;border-bottom:2px solid #b9d8f4;padding-bottom:1.2mm}
+    h3{margin:2mm 0 1mm;color:#153d68;font-size:10.4pt}
+    p{margin:1.2mm 0}
+    ul{margin:1.5mm 0;padding-left:5mm}
+    li{margin:.8mm 0}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5mm;margin-top:2mm}
+    .step{border-radius:2mm;padding:2mm 1.5mm;text-align:center;background:#e0f2fe;border:1px solid #9cc7e6}
+    .step b{display:block;color:#0f3b78;font-size:14pt}
+    .step small{font-size:8.2pt}
+    .arrow{text-align:center;color:#0f3b78;font-weight:bold;margin:1mm 0}
+    table{width:100%;border-collapse:collapse;font-size:9pt;margin-top:1.5mm}
+    th,td{border:1px solid #bfd0e3;padding:1.4mm;vertical-align:top}
+    th{background:#dbeafe;color:#0f3b78;text-align:left}
+    .compare td:first-child{font-weight:bold;width:32%}
+    .formula{background:#e0f2fe;border-left:4px solid #0f3b78;padding:2.5mm;font-weight:bold;text-align:center}
+    .alert{background:#fee2e2;border-left:4px solid #c62828}
+    .alert h2{color:#9b1c1c;border-color:#e7a6a6}
+    .num{display:inline-block;background:#0f3b78;color:#fff;border-radius:999px;min-width:6mm;padding:.6mm 1.7mm;text-align:center;margin-right:1mm}
+    .pill{display:inline-block;background:#e0f2fe;border:1px solid #9cc7e6;border-radius:99px;padding:.7mm 1.8mm;margin:.5mm;font-size:8.8pt}
+    .full{grid-column:1/-1}
+    .memory{background:#f8fafc;border:2px solid #0f3b78;text-align:center;font-weight:bold}
+    .memory span{color:#0f3b78}
+    footer{text-align:center;color:#607089;font-size:8.3pt;margin-top:3mm}
+    @media(max-width:800px){body{background:#fff}main{width:100%;min-height:auto;padding:5mm;border:0}.grid{grid-template-columns:1fr}.full{grid-column:auto}.steps{grid-template-columns:1fr 1fr}h1{font-size:18pt}.idea{display:block}}
+    @media print{body{background:#fff;font-size:8.7pt}main{margin:0;width:auto;min-height:0;border-top-width:4px;padding:6mm 7mm}header{margin-bottom:2mm}.grid{gap:2.2mm}section{padding:2.2mm}h1{font-size:18pt}.idea{margin:2mm 0;padding:2mm}.step{padding:1.5mm}h2{font-size:11.5pt}.alert{break-inside:avoid}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Execució i liquidació del pressupost local</h1>
+    <div class="sub">Tema 13 · articles 172 a 193 del Text Refós de la Llei Reguladora de les Hisendes Locals · A4 d'estudi</div>
+  </header>
+
+  <div class="idea">
+    <strong>LA IDEA CLAU</strong>
+    <div>Executar la despesa, modificar el crèdit i tancar l'exercici són moments diferents. La seqüència és <b>A–D–O–P</b>; la liquidació és posterior i serveix per tancar i mesurar el pressupost.</div>
+  </div>
+
+  <div class="grid">
+    <section>
+      <h2><span class="num">1</span>Fases de la gestió de despeses</h2>
+      <div class="steps">
+        <div class="step"><b>A</b><strong>Autorització</strong><small>reserva de crèdit</small></div>
+        <div class="step"><b>D</b><strong>Disposició</strong><small>compromís amb tercer</small></div>
+        <div class="step"><b>O</b><strong>Obligació</strong><small>crèdit exigible</small></div>
+        <div class="step"><b>P</b><strong>Pagament</strong><small>ordre i execució</small></div>
+      </div>
+      <div class="arrow">A → D → O → P</div>
+      <ul>
+        <li><b>A:</b> acorda fer una despesa certa o aproximada i en reserva el crèdit.</li>
+        <li><b>D:</b> concreta el compromís i vincula la Hisenda davant de tercers.</li>
+        <li><b>O:</b> declara un crèdit exigible, amb acreditació de la prestació.</li>
+        <li><b>P:</b> ordena el pagament i n'autoritza la realització material.</li>
+      </ul>
+      <p><span class="pill">La liquidació no és una fase A–D–O–P.</span></p>
+    </section>
+
+    <section>
+      <h2><span class="num">2</span>Modificacions de crèdit</h2>
+      <table class="compare">
+        <tr><th>Figura</th><th>Clau d'examen</th></tr>
+        <tr><td>Extraordinari</td><td>No hi ha crèdit per a una despesa específica i inajornable.</td></tr>
+        <tr><td>Suplement</td><td>Sí hi ha crèdit, però és insuficient i no ampliable.</td></tr>
+        <tr><td>Transferència</td><td>Mou una dotació entre aplicacions sense alterar el total.</td></tr>
+        <tr><td>Generació</td><td>Augmenta el crèdit per ingressos no previstos o superiors.</td></tr>
+        <tr><td>Incorporació</td><td>Porta al nou exercici romanents de crèdit quan la llei ho permet.</td></tr>
+      </table>
+      <h3>Crèdit extraordinari i suplement</h3>
+      <p>Els aprova el <b>Ple</b>, amb els mateixos tràmits que el pressupost. Poden finançar-se, entre altres vies, amb romanent líquid de tresoreria, majors ingressos o baixa d'altres crèdits.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">3</span>Qui fa què?</h2>
+      <table>
+        <tr><th>Òrgan</th><th>Funció</th></tr>
+        <tr><td><b>President</b></td><td>Ordena els pagaments; aprova la liquidació amb informe previ de la Intervenció.</td></tr>
+        <tr><td><b>Ple</b></td><td>Aprova crèdits extraordinaris i suplements i modifica el pressupost segons els procediments legals.</td></tr>
+        <tr><td><b>Intervenció</b></td><td>Fiscalitza, controla i informa. No aprova la liquidació ni ordena pagaments.</td></tr>
+        <tr><td><b>Tresoreria</b></td><td>Custodia i executa ingressos i pagaments; manté els pendents.</td></tr>
+      </table>
+      <p><b>Organisme autònom:</b> els pagaments els ordena l'òrgan que els estatuts determinin.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">4</span>Liquidació del pressupost</h2>
+      <ul>
+        <li>Es tanca a <b>31 de desembre</b>.</li>
+        <li>S'ha de confeccionar <b>abans de l'1 de març</b> de l'exercici següent.</li>
+        <li>L'aprova el <b>president</b>, amb informe previ de la <b>Intervenció</b>.</li>
+        <li>Els pendents de cobrament i pagament queden a càrrec de la Tresoreria.</li>
+        <li>Els crèdits de despesa no afectats a obligacions reconegudes queden anul·lats, llevat dels supòsits legals d'incorporació.</li>
+      </ul>
+      <p class="formula">Tancar ≠ ordenar el pagament ≠ formar el compte general</p>
+    </section>
+
+    <section>
+      <h2><span class="num">5</span>Romanent de tresoreria</h2>
+      <p class="formula">Fons líquids + drets pendents de cobrament − obligacions pendents de pagament = romanent de tresoreria</p>
+      <p>El càlcul incorpora els ajustos normatius: possibles ingressos afectats i minoració dels drets de difícil o impossible recaptació.</p>
+      <h3>Si és negatiu</h3>
+      <p>El Ple o òrgan competent ha d'adoptar mesures de correcció: reducció de despeses, operació de crèdit quan procedeixi, o superàvit inicial suficient si no s'adopten les anteriors.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">6</span>Tresoreria i finançament</h2>
+      <p><b>Unitat de caixa:</b> diners, valors i crèdits de l'entitat, tant per operacions pressupostàries com extrapressupostàries, integren la mateixa tresoreria.</p>
+      <p><b>Passius financers:</b> s'inclouen al <b>capítol 9</b>. Recullen, entre altres, l'emissió de deute i els préstecs rebuts.</p>
+      <p>Les operacions de crèdit poden finançar inversions, endeutament a curt o llarg termini i substitució d'operacions preexistents, sotmeses als límits d'estabilitat i sostenibilitat.</p>
+      <p><span class="pill">Capítol 8: actius financers</span><span class="pill">Capítol 9: passius financers</span></p>
+    </section>
+
+    <section class="alert full">
+      <h2>⚠ ALERTES DE TEST</h2>
+      <div class="grid">
+        <ul>
+          <li><b>No existeix crèdit</b> → extraordinari. <b>Crèdit insuficient</b> → suplement.</li>
+          <li><b>Ordena pagaments:</b> president, no el Ple ni la Tresoreria.</li>
+          <li><b>Informa:</b> Intervenció. <b>Aprova la liquidació:</b> president.</li>
+        </ul>
+        <ul>
+          <li><b>Liquidació:</b> abans de l'1 de març; tancament material a 31 de desembre.</li>
+          <li><b>Romanent:</b> no són només els fons líquids; també drets i obligacions pendents.</li>
+          <li><b>Passius financers:</b> capítol 9; els actius financers són el capítol 8.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="full memory">
+      <span>RESUM FINAL</span> · A–D–O–P · Ple per a modificacions excepcionals · President: pagament i liquidació · Intervenció: control · Romanent: fons + drets − obligacions · Unitat de caixa · Passius = capítol 9
+    </section>
+  </div>
+  <footer>Prioritat d'estudi: exàmens anteriors, reforçats amb MADAMES i els apunts del tema 13.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,116 @@
+{
+	"name": "T13-05. Execució i liquidació del pressupost",
+	"description": "Repàs oral de les fases de la despesa, les modificacions de crèdit, l'ordenació de pagaments, la intervenció, la liquidació i la tresoreria local.",
+	"language": "ca",
+	"answer_language": "ca",
+	"settings": {
+		"default_answer_time_seconds": 8,
+		"secs_with_tick": 4,
+		"time_between_questions_seconds": 1,
+		"aleatorio": true,
+		"intro_phrase": "Comencem les preguntes.",
+		"question_prefix": "Pregunta."
+	},
+	"questions": [
+		{
+			"que": "Quines són les quatre fases de la gestió de despeses?",
+			"ans": "Autorització, disposició o compromís, reconeixement de l'obligació i ordenació i pagament.",
+			"secs": 10
+		},
+		{
+			"que": "Què és l'autorització de la despesa?",
+			"ans": "L'acte pel qual s'acorda fer una despesa per una quantia certa o aproximada i se'n reserva el crèdit corresponent.",
+			"secs": 10
+		},
+		{
+			"que": "En quina fase la Hisenda queda vinculada davant de tercers a realitzar una despesa?",
+			"ans": "En la fase de disposició o compromís de la despesa.",
+			"secs": 8
+		},
+		{
+			"que": "Què declara la fase de reconeixement de l'obligació?",
+			"ans": "L'existència d'un crèdit exigible contra l'entitat derivat d'una despesa aprovada i compromesa.",
+			"secs": 10
+		},
+		{
+			"que": "La liquidació del pressupost és una fase material de l'execució de la despesa?",
+			"ans": "No. És el tancament pressupostari de l'exercici.",
+			"secs": 6
+		},
+		{
+			"que": "Què és un crèdit extraordinari?",
+			"ans": "La modificació que dota de crèdit una despesa específica i determinada que no es pot ajornar i per a la qual no existeix crèdit adequat.",
+			"secs": 10
+		},
+		{
+			"que": "Quan correspon tramitar un suplement de crèdit i no un crèdit extraordinari?",
+			"ans": "Quan ja existeix crèdit, però és insuficient i no es pot ampliar.",
+			"secs": 8
+		},
+		{
+			"que": "A qui correspon aprovar els expedients de crèdit extraordinari i suplement de crèdit?",
+			"ans": "Al Ple, amb els mateixos tràmits que el pressupost.",
+			"secs": 8
+		},
+		{
+			"que": "Què és una transferència de crèdit?",
+			"ans": "La imputació total o parcial d'un crèdit a una altra aplicació pressupostària amb diferent vinculació jurídica, sense alterar la quantia total.",
+			"secs": 12
+		},
+		{
+			"que": "Què provoca una generació de crèdit?",
+			"ans": "L'increment d'un crèdit com a conseqüència d'ingressos no previstos o superiors als contemplats inicialment.",
+			"secs": 10
+		},
+		{
+			"que": "Quin efecte té una incorporació de romanents de crèdit?",
+			"ans": "Permet incorporar al pressupost nou, en els supòsits legals, crèdits de l'exercici anterior que no queden anul·lats.",
+			"secs": 10
+		},
+		{
+			"que": "A qui correspon l'ordenació de pagaments en una entitat local?",
+			"ans": "Al president de l'entitat local.",
+			"secs": 6
+		},
+		{
+			"que": "Qui ordena els pagaments en un organisme autònom local?",
+			"ans": "L'òrgan de l'organisme que tingui atribuïda aquesta funció pels estatuts.",
+			"secs": 8
+		},
+		{
+			"que": "Quina funció compleix la Intervenció en la gestió econòmica local?",
+			"ans": "Exerceix la fiscalització i el control de la gestió econòmica i emet els informes exigits.",
+			"secs": 8
+		},
+		{
+			"que": "Abans de quina data s'ha de confeccionar la liquidació del pressupost local?",
+			"ans": "Abans del primer de març de l'exercici següent.",
+			"secs": 6
+		},
+		{
+			"que": "Qui aprova la liquidació del pressupost local i amb quin informe previ?",
+			"ans": "El president de l'entitat local, amb l'informe previ de la Intervenció.",
+			"secs": 8
+		},
+		{
+			"que": "Quins tres elements integren el romanent de tresoreria?",
+			"ans": "Els fons líquids, els drets pendents de cobrament i les obligacions pendents de pagament, amb els ajustos normatius.",
+			"secs": 10
+		},
+		{
+			"que": "Quina és la fórmula simplificada del romanent de tresoreria?",
+			"ans": "Fons líquids més drets pendents de cobrament menys obligacions pendents de pagament, amb els ajustos normatius.",
+			"secs": 10
+		},
+		{
+			"que": "Què suposa el principi d'unitat de caixa?",
+			"ans": "Que tots els recursos financers de l'entitat, pressupostaris i extrapressupostaris, constitueixen una única tresoreria.",
+			"secs": 10
+		},
+		{
+			"que": "En quin capítol de la classificació econòmica s'imputen els ingressos per emissió de deute i préstecs rebuts?",
+			"ans": "Al capítol nou, passius financers.",
+			"secs": 8
+		}
+	]
+}

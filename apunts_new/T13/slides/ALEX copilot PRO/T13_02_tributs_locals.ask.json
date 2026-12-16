@@ -1,0 +1,116 @@
+{
+	"name": "T13-02. Tributs locals, taxes, contribucions i preus públics",
+	"description": "Repàs de la classificació dels tributs locals, els fets imposables, el preu públic, el límit de les contribucions i les competències tributàries.",
+	"language": "ca",
+	"answer_language": "ca",
+	"settings": {
+		"default_answer_time_seconds": 8,
+		"secs_with_tick": 4,
+		"time_between_questions_seconds": 1,
+		"aleatorio": true,
+		"intro_phrase": "Comencem les preguntes.",
+		"question_prefix": "Pregunta."
+	},
+	"questions": [
+		{
+			"que": "Quines són les tres classes de tributs locals?",
+			"ans": "Impostos, taxes i contribucions especials.",
+			"secs": 6
+		},
+		{
+			"que": "Com es defineixen els impostos?",
+			"ans": "Són tributs exigits sense contraprestació, basats en fets que manifesten capacitat contributiva.",
+			"secs": 8
+		},
+		{
+			"que": "Quins dos fets imposables principals poden originar una taxa local?",
+			"ans": "La utilització privativa o l'aprofitament especial del domini públic, i la prestació de serveis o activitats públiques que afectin particularment l'obligat.",
+			"secs": 12
+		},
+		{
+			"que": "Quina figura s'exigeix per utilitzar privativament el domini públic local?",
+			"ans": "Una taxa.",
+			"secs": 6
+		},
+		{
+			"que": "Es pot exigir una taxa per la protecció civil o l'enllumenat de vies públiques?",
+			"ans": "No. Són serveis generals pels quals les entitats locals no poden exigir taxes.",
+			"secs": 8
+		},
+		{
+			"que": "Quin altre servei general esmenta la llei entre aquells pels quals no es poden exigir taxes?",
+			"ans": "L'abastament d'aigua en fonts públiques.",
+			"secs": 6
+		},
+		{
+			"que": "Quines dues condicions principals caracteritzen el preu públic d'un servei o activitat de dret públic?",
+			"ans": "La sol·licitud voluntària de la persona interessada i la prestació o possibilitat de prestació també pel sector privat en règim de concurrència.",
+			"secs": 12
+		},
+		{
+			"que": "Quin és el criteri de quantificació mínim d'un preu públic?",
+			"ans": "Ha de cobrir, com a mínim, el cost del servei o de l'activitat.",
+			"secs": 8
+		},
+		{
+			"que": "A qui correspon acordar l'establiment o la modificació d'un preu públic local?",
+			"ans": "Al Ple de l'entitat local.",
+			"secs": 6
+		},
+		{
+			"que": "Quina figura seria, en principi, el càrrec per inscriure's voluntàriament en un taller d'un centre cívic ofert en concurrència?",
+			"ans": "Un preu públic.",
+			"secs": 8
+		},
+		{
+			"que": "Quin fet imposable defineix les contribucions especials?",
+			"ans": "L'obtenció d'un benefici o d'un augment de valor dels béns per obres o per l'establiment o ampliació de serveis locals.",
+			"secs": 10
+		},
+		{
+			"que": "Quin límit té la base imposable de les contribucions especials?",
+			"ans": "Com a màxim, el noranta per cent del cost suportat per l'entitat local.",
+			"secs": 8
+		},
+		{
+			"que": "Quan es meriten les contribucions especials?",
+			"ans": "Quan les obres s'han executat o el servei ha començat a prestar-se.",
+			"secs": 8
+		},
+		{
+			"que": "En què es diferencia la contribució especial d'una taxa?",
+			"ans": "La contribució especial grava el benefici o l'augment de valor per una obra o servei; la taxa s'exigeix per l'ús del domini públic o per un servei o activitat concreta.",
+			"secs": 12
+		},
+		{
+			"que": "Qui té la potestat originària per establir, mitjançant llei, els tributs propis dels municipis?",
+			"ans": "L'Estat.",
+			"secs": 6
+		},
+		{
+			"que": "Pot un ajuntament crear un tribut nou només amb una ordenança fiscal?",
+			"ans": "No. L'Ajuntament pot exercir la potestat reglamentària dins del marc d'una llei estatal habilitant.",
+			"secs": 10
+		},
+		{
+			"que": "Quines facultats tributàries poden delegar les entitats locals?",
+			"ans": "La gestió, la liquidació, la inspecció i la recaptació.",
+			"secs": 8
+		},
+		{
+			"que": "La delegació de gestió i recaptació permet també delegar la potestat tributària originària?",
+			"ans": "No. La delegació comprèn funcions de gestió, però no la potestat originària de crear el tribut ni el poder normatiu que excedeixi la llei.",
+			"secs": 10
+		},
+		{
+			"que": "Què prohibeix el principi de territorialitat de la tributació local?",
+			"ans": "Sotmetre a gravamen béns, activitats, rendiments o despeses situats o realitzats fora del territori de l'entitat local.",
+			"secs": 10
+		},
+		{
+			"que": "Com es distingeix taxació de preu públic en un servei de drets públics?",
+			"ans": "La taxa respon a un servei o activitat que no és voluntari o no es presta en concurrència; el preu públic exigeix sol·licitud voluntària i concurrència.",
+			"secs": 12
+		}
+	]
+}

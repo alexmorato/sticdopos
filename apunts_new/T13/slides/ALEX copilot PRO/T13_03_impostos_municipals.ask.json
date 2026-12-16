@@ -1,0 +1,116 @@
+{
+  "name": "T13_03. Impostos municipals",
+  "description": "Repàs oral prioritzat per a examen dels impostos municipals IBI, IAE, ICIO, IIVTNU i IVTM.",
+  "language": "ca",
+  "answer_language": "ca",
+  "settings": {
+    "default_answer_time_seconds": 8,
+    "secs_with_tick": 4,
+    "time_between_questions_seconds": 1,
+    "aleatorio": true,
+    "intro_phrase": "Comencem les preguntes sobre impostos municipals.",
+    "question_prefix": "Pregunta."
+  },
+  "questions": [
+    {
+      "que": "Quins són els tres impostos municipals d'exacció obligatòria?",
+      "ans": "L'IBI, l'IAE i l'IVTM.",
+      "secs": 8
+    },
+    {
+      "que": "Quins són els dos impostos municipals principals d'exacció potestativa?",
+      "ans": "L'ICIO i l'IIVTNU.",
+      "secs": 8
+    },
+    {
+      "que": "Quin és el fet imposable de l'IBI?",
+      "ans": "La titularitat de determinats drets sobre béns immobles rústics, urbans i de característiques especials.",
+      "secs": 10
+    },
+    {
+      "que": "L'IBI és un impost obligatori o potestatiu?",
+      "ans": "És obligatori per als ajuntaments.",
+      "secs": 6
+    },
+    {
+      "que": "Durant quants anys s'apliquen les reduccions de l'IBI després de l'entrada en vigor de nous valors cadastrals?",
+      "ans": "Durant nou anys.",
+      "secs": 6
+    },
+    {
+      "que": "Quina és la base imposable de l'IBI?",
+      "ans": "El valor cadastral dels béns immobles.",
+      "secs": 6
+    },
+    {
+      "que": "Quin és el fet imposable de l'IAE?",
+      "ans": "El mer exercici en territori nacional d'activitats empresarials, professionals o artístiques.",
+      "secs": 10
+    },
+    {
+      "que": "L'IAE continua sent d'exacció obligatòria encara que moltes activitats estiguin exemptes?",
+      "ans": "Sí. L'obligatorietat de l'impost no impedeix que la llei prevegi exempcions.",
+      "secs": 8
+    },
+    {
+      "que": "Quan es merita l'IAE?",
+      "ans": "L'u de gener de cada any, en iniciar-se el període impositiu.",
+      "secs": 8
+    },
+    {
+      "que": "Quin fet grava l'IVTM?",
+      "ans": "La titularitat dels vehicles de tracció mecànica aptes per circular per vies públiques.",
+      "secs": 10
+    },
+    {
+      "que": "L'IVTM és periòdic o instantani?",
+      "ans": "És un impost periòdic.",
+      "secs": 6
+    },
+    {
+      "que": "Quan es merita ordinàriament l'IVTM?",
+      "ans": "El primer dia del període impositiu, l'u de gener.",
+      "secs": 8
+    },
+    {
+      "que": "Quin és el fet imposable de l'ICIO?",
+      "ans": "La realització dins del municipi d'una construcció, instal·lació o obra subjecta a llicència urbanística, declaració responsable o comunicació prèvia.",
+      "secs": 12
+    },
+    {
+      "que": "L'ICIO és una taxa?",
+      "ans": "No. És un impost municipal indirecte, real, instantani i potestatiu.",
+      "secs": 8
+    },
+    {
+      "que": "Quan es merita l'ICIO?",
+      "ans": "Quan s'inicia la construcció, instal·lació o obra, encara que no s'hagi obtingut la llicència.",
+      "secs": 10
+    },
+    {
+      "que": "Què grava l'IIVTNU?",
+      "ans": "L'increment del valor dels terrenys de naturalesa urbana quan es transmet la propietat o es constitueix o transmet un dret real de gaudi.",
+      "secs": 12
+    },
+    {
+      "que": "L'IIVTNU grava també els terrenys rústics?",
+      "ans": "No. Només grava els terrenys de naturalesa urbana.",
+      "secs": 6
+    },
+    {
+      "que": "Quin és el període màxim de generació que es té en compte a l'IIVTNU?",
+      "ans": "Vint anys.",
+      "secs": 6
+    },
+    {
+      "que": "Quan es merita l'IIVTNU?",
+      "ans": "En la data de la transmissió del terreny o de la constitució o transmissió del dret real.",
+      "secs": 10
+    },
+    {
+      "que": "Quina diferència normativa hi ha entre els impostos obligatoris i els potestatius?",
+      "ans": "Els obligatoris només requereixen acord d'ordenació. Els potestatius requereixen acord d'imposició i acord d'ordenació, exercits dins dels marges de la llei.",
+      "secs": 12
+    }
+  ]
+}

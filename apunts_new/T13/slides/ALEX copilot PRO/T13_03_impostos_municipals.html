@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>T13 · Impostos municipals</title>
+  <style>
+@page{size:A4 portrait;margin:0}
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #17283b;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #dce8ee;
+    }
+    main {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 9mm;
+      background: #f8fbfd;
+      overflow: hidden;
+    }
+    header {
+      position: relative;
+      padding: 5mm 7mm;
+      color: white;
+      background: linear-gradient(135deg, #153f59, #237b8f);
+      border-radius: 5mm;
+    }
+    .kicker {
+      margin: 0 0 1mm;
+      color: #bfeaf0;
+      font-size: 9pt;
+      font-weight: 800;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: 26pt;
+      line-height: 1;
+    }
+    .subtitle { margin: 2mm 0 0; font-size: 11pt; opacity: .94; }
+    .badge {
+      position: absolute;
+      top: 5mm;
+      right: 6mm;
+      padding: 2mm 3mm;
+      border: 1px solid #8fd2dc;
+      border-radius: 3mm;
+      font-size: 9pt;
+      font-weight: 800;
+      background: #0f344a;
+    }
+    .rulebar {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 3mm;
+      margin: 4mm 0;
+    }
+    .rule {
+      padding: 3mm 4mm;
+      border-left: 2.5mm solid #f2a93b;
+      border-radius: 2mm;
+      background: #fff4dc;
+      font-size: 9.2pt;
+      line-height: 1.3;
+    }
+    .rule strong { color: #8a4e00; }
+    .numbers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5mm;
+    }
+    .number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2mm;
+      border-radius: 3mm;
+      color: white;
+      background: #d65d3f;
+      font-size: 8.2pt;
+      text-align: center;
+      font-weight: 700;
+    }
+    .number b { font-size: 24pt; line-height: 1; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3mm;
+    }
+    .card {
+      min-height: 36mm;
+      padding: 3.5mm 4mm;
+      border: 1px solid #c9d9e1;
+      border-top: 2mm solid #237b8f;
+      border-radius: 3mm;
+      background: white;
+      box-shadow: 0 1px 2px rgba(21, 63, 89, .08);
+    }
+    .card.wide { grid-column: 1 / -1; min-height: 31mm; }
+    .card.optional { border-top-color: #d65d3f; }
+    .head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 3mm;
+      margin-bottom: 1.7mm;
+    }
+    h2 { margin: 0; color: #153f59; font-size: 15pt; }
+    .tag {
+      flex: 0 0 auto;
+      padding: .8mm 2mm;
+      border-radius: 5mm;
+      color: #fff;
+      background: #237b8f;
+      font-size: 6.8pt;
+      font-weight: 800;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+    }
+    .optional .tag { background: #d65d3f; }
+    .fact {
+      margin: 1.1mm 0;
+      font-size: 8.7pt;
+      line-height: 1.28;
+    }
+    .fact b { color: #0e6b78; }
+    .optional .fact b { color: #b7442a; }
+    .type {
+      display: inline-block;
+      margin-top: 1.2mm;
+      padding: .8mm 2mm;
+      border-radius: 2mm;
+      color: #526875;
+      background: #edf3f6;
+      font-size: 7pt;
+      font-weight: 700;
+    }
+    .columns {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 3mm;
+      margin-top: 3mm;
+    }
+    .bottom {
+      padding: 3mm 4mm;
+      border-radius: 3mm;
+      background: #153f59;
+      color: white;
+    }
+    .bottom h3 { margin: 0 0 1.5mm; font-size: 10pt; color: #a9e2e9; }
+    .bottom ul { margin: 0; padding-left: 4.5mm; font-size: 8.2pt; line-height: 1.35; }
+    .memory {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3mm;
+      border: 1.5px dashed #e09b2b;
+      border-radius: 3mm;
+      color: #744200;
+      background: #fff7e7;
+      font-size: 10pt;
+      font-weight: 800;
+      text-align: center;
+    }
+    footer {
+      margin-top: 2mm;
+      text-align: right;
+      color: #637987;
+      font-size: 6.5pt;
+    }
+    @media print {
+      body { background: white; }
+      main { margin: 0; width: 210mm; height: 297mm; min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">Tema 13 · Hisenda local</p>
+      <h1>Impostos municipals</h1>
+      <p class="subtitle">IBI · IAE · IVTM · ICIO · IIVTNU</p>
+      <span class="badge">INFOGRAFIA 3</span>
+    </header>
+
+    <section class="rulebar">
+      <div class="rule">
+        <strong>LA IDEA CLAU.</strong> Els impostos municipals es divideixen en obligatoris i potestatius.<br>
+        <strong>Obligatoris:</strong> IBI + IAE + IVTM → només acord d'ordenació.<br>
+        <strong>Potestatius:</strong> ICIO + IIVTNU → acord d'imposició + acord d'ordenació.
+      </div>
+      <div class="numbers">
+        <div class="number"><b>9</b> anys · reducció IBI</div>
+        <div class="number"><b>20</b> anys · màxim IIVTNU</div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <div class="head"><h2>IBI</h2><span class="tag">Obligatori</span></div>
+        <p class="fact"><b>Fet imposable:</b> titularitat de drets sobre béns immobles rústics, urbans o especials.</p>
+        <p class="fact"><b>Base:</b> valor cadastral. La reducció per nous valors dura <strong>9 anys</strong>.</p>
+        <span class="type">DIRECTE · REAL · PERIÒDIC</span>
+      </article>
+
+      <article class="card">
+        <div class="head"><h2>IAE</h2><span class="tag">Obligatori</span></div>
+        <p class="fact"><b>Fet imposable:</b> mer exercici d'activitats empresarials, professionals o artístiques.</p>
+        <p class="fact"><b>Meritació:</b> 1 de gener. Pot haver-hi exempcions.</p>
+        <span class="type">DIRECTE · REAL · PERIÒDIC</span>
+      </article>
+
+      <article class="card">
+        <div class="head"><h2>IVTM</h2><span class="tag">Obligatori</span></div>
+        <p class="fact"><b>Fet imposable:</b> titularitat d'un vehicle apte per circular per vies públiques.</p>
+        <p class="fact"><b>Clau:</b> grava la titularitat, no els quilòmetres ni l'ús. Meritació: 1 de gener.</p>
+        <span class="type">DIRECTE · REAL · PERIÒDIC</span>
+      </article>
+
+      <article class="card optional">
+        <div class="head"><h2>ICIO</h2><span class="tag">Potestatiu</span></div>
+        <p class="fact"><b>Fet imposable:</b> construcció, instal·lació o obra subjecta a control municipal, s'hagi obtingut o no la llicència.</p>
+        <p class="fact"><b>Meritació:</b> inici de l'obra. És un impost, <strong>no una taxa</strong>.</p>
+        <span class="type">INDIRECTE · REAL · INSTANTANI</span>
+      </article>
+
+      <article class="card optional wide">
+        <div class="head"><h2>IIVTNU</h2><span class="tag">Potestatiu</span></div>
+        <p class="fact"><b>Fet imposable:</b> increment de valor dels terrenys urbans per transmissió de la propietat o constitució o transmissió d'un dret real de gaudi.</p>
+        <p class="fact"><b>Clau:</b> no grava terrenys rústics. Període màxim de generació: <strong>20 anys</strong>. Meritació en la data de transmissió o constitució del dret.</p>
+        <span class="type">DIRECTE · REAL · INSTANTANI</span>
+      </article>
+    </section>
+
+    <section class="columns">
+      <div class="bottom">
+        <h3>ORDENANCES FISCALS</h3>
+        <ul>
+          <li>Regulen els elements tributaris dins dels marges de la llei.</li>
+          <li>No poden crear amb una ordenança un tribut nou.</li>
+          <li>Obligatoris: ordenació. Potestatius: imposició + ordenació.</li>
+        </ul>
+      </div>
+      <div class="bottom">
+        <h3>ALERTES DE TEST</h3>
+        <ul>
+          <li>IBI ≠ IIVTNU: periòdic / instantani.</li>
+          <li>ICIO ≠ taxa: grava l'obra material.</li>
+          <li>Obligatori ≠ sense exempcions.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="columns">
+      <div class="memory">3 obligatoris · 2 potestatius</div>
+      <div class="memory">9 IBI · 20 IIVTNU</div>
+    </div>
+    <div class="memory">RESUM FINAL · IBI, IAE i IVTM obligatoris; ICIO i IIVTNU potestatius.</div>
+    <footer>T13_03 · Font d'estudi: T13-Apunts-Xavi.md</footer>
+  </main>
+</body>
+</html>
