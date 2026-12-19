@@ -1026,9 +1026,13 @@
 
     function formatTime(ms) {
       const totalSec = Math.floor(ms / 1000);
-      const min = Math.floor(totalSec / 60);
+      const hours = Math.floor(totalSec / 3600);
+      const min = Math.floor((totalSec % 3600) / 60);
       const sec = totalSec % 60;
-      return (min < 10 ? '0' : '') + min + ':' + (sec < 10 ? '0' : '') + sec;
+      if (hours > 0) {
+        return `${hours}h ${String(min).padStart(2, '0')}m`;
+      }
+      return `${min}m ${String(sec).padStart(2, '0')}s`;
     }
     function updateCronometroDisplay() {
       let ms = cronometroElapsed;
