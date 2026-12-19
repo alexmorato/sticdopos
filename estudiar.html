@@ -497,7 +497,8 @@
 
     .btn-font {
       flex: 1;
-      padding: 12px;
+      height: 34px;
+      padding: 0 8px;
       background: #27304a;
       border: none;
       border-radius: 8px;
@@ -521,15 +522,27 @@
 
     .padding-controls button {
       flex: 1;
-      height: 44px;
+      height: 34px;
       padding: 0;
-      font-size: 1.5rem;
+      font-size: 1.25rem;
     }
 
     .padding-controls button:disabled {
       opacity: 0.4;
       cursor: default;
       transform: none;
+    }
+
+    .menu-question-controls {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .menu-question-controls .nav-btn {
+      flex: 1;
+      height: 34px;
+      padding: 0;
     }
 
     /* Modal de previsualització del resultat */
@@ -713,6 +726,12 @@
         title="Augmentar marges laterals" aria-label="Augmentar marges laterals">⛶-</button>
       <button class="btn-menu-tornar" id="decreasePaddingBtn" type="button"
         title="Reduir marges laterals" aria-label="Reduir marges laterals">⛶+</button>
+    </div>
+    <div class="menu-question-controls" id="menuQuestionControls" role="group" aria-label="Navegació de preguntes">
+      <button class="nav-btn secondary" id="menuPrevBtn" type="button"
+        onclick="previousQuestion()" aria-label="Pregunta anterior">←</button>
+      <button class="nav-btn" id="menuNextBtn" type="button"
+        onclick="nextQuestion()" aria-label="Pregunta següent">→</button>
     </div>
     <button class="btn-fullscreen" id="shareTestMenuBtn" type="button" hidden>
       🔗 Compartir test
@@ -1641,8 +1660,10 @@
 
       // Actualizar botones de navegación
       document.getElementById('prevBtn').disabled = index === 0;
+      document.getElementById('menuPrevBtn').disabled = index === 0;
       document.getElementById('nextBtn').textContent = 
         index === preguntes.length - 1 ? 'Finalitzar' : 'Següent →';
+      document.getElementById('menuQuestionControls').style.display = 'flex';
 
       resetInactivityTimer();
     }
@@ -2114,6 +2135,7 @@
       
       // Ocultar navegación
       document.querySelector('.navigation').style.display = 'none';
+      document.getElementById('menuQuestionControls').style.display = 'none';
     }
 
     /**
@@ -2124,6 +2146,7 @@
       currentQuestion = 0;
       showQuestion(0);
       document.querySelector('.navigation').style.display = 'flex';
+      document.getElementById('menuQuestionControls').style.display = 'flex';
       document.getElementById('nextBtn').textContent = 'Següent →';
     }
 
@@ -2145,6 +2168,7 @@
       multiCorrectChecked = {};
       showQuestion(0);
       document.querySelector('.navigation').style.display = 'flex';
+      document.getElementById('menuQuestionControls').style.display = 'flex';
     }
 
     /**
