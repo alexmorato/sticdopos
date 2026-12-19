@@ -833,6 +833,11 @@
       return urlParams.get(name);
     }
 
+    function getMarkdownRoot() {
+      const configuredRoot = (getUrlParameter('root') || 'apunts_new').replace(/^\/+|\/+$/g, '');
+      return configuredRoot.replace(/^sticdopos\//, '');
+    }
+
     function getAlertTitle(type) {
       const titles = {
         note: 'Nota',
@@ -1351,7 +1356,7 @@
 
     // Cargar archivo desde URL
     async function loadMarkdownFromUrl() {
-      const root = getUrlParameter('root') || 'apunts_new';
+      const root = getMarkdownRoot();
       const fitxer = getUrlParameter('fitxer');
       const tema = getUrlParameter('tema');
       
@@ -1590,7 +1595,7 @@
       const targetTag = targetElement ? targetElement.tagName.toLowerCase() : null;
       
       // Guardar datos en localStorage
-      const root = getUrlParameter('root') || 'apunts_new';
+      const root = getMarkdownRoot();
       const fitxer = getUrlParameter('fitxer');
       const tema = getUrlParameter('tema');
       
