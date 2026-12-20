@@ -1,0 +1,1862 @@
+[
+  {
+    "guid": "a8ec1717-e37f-47de-b2b3-13355279aff3",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quina és la definició de municipi segons la legislació de règim local?",
+    "answerOptions": [
+      {
+        "text": "És l'entitat bàsica de l'organització territorial de l'Estat i el canal immediat de participació ciutadana en els assumptes públics, amb personalitat jurídica pròpia i plena capacitat per complir les seves finalitats.",
+        "isCorrect": true,
+        "rationale": "Correcta. És la definició clàssica de municipi (art. 11 LBRL): entitat bàsica, participació ciutadana i personalitat jurídica pròpia."
+      },
+      {
+        "text": "És una divisió administrativa de la província sense personalitat jurídica pròpia.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El municipi té personalitat jurídica pròpia; no és una simple divisió sense autonomia."
+      },
+      {
+        "text": "És un ens dependent de la Generalitat sense capacitat d'autoorganització.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El municipi gaudeix d'autonomia per a la gestió dels seus interessos."
+      },
+      {
+        "text": "És una agrupació voluntària de veïns sense base territorial.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El municipi es defineix precisament per tenir una base territorial (el terme municipal)."
+      }
+    ],
+    "hint": "El municipi és l'entitat bàsica de l'organització territorial, amb autonomia i personalitat jurídica pròpia."
+  },
+  {
+    "guid": "b32e66cb-67a3-4bc5-bc0e-c0432f447462",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quins són els elements essencials que configuren el municipi?",
+    "answerOptions": [
+      {
+        "text": "El territori, la població i l'organització.",
+        "isCorrect": true,
+        "rationale": "Correcta. Els tres elements clàssics del municipi són el territori (terme municipal), la població (veïns) i l'organització (òrgans de govern)."
+      },
+      {
+        "text": "El territori i el pressupost, únicament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El pressupost no és un element constitutiu del municipi, sinó un instrument de gestió."
+      },
+      {
+        "text": "La població i la bandera, únicament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La bandera és un símbol, no un element essencial del municipi."
+      },
+      {
+        "text": "L'organització i el nom històric, únicament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Falten el territori i la població, que són elements imprescindibles."
+      }
+    ],
+    "hint": "Pensa en els tres pilars clàssics: on, qui i com es governa."
+  },
+  {
+    "guid": "fe472024-4218-4088-aa8a-37253c3fdd47",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "A qui correspon, a Catalunya, la creació o la supressió de municipis?",
+    "answerOptions": [
+      {
+        "text": "A l'alcalde del municipi afectat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'alcalde no té potestat per crear o suprimir el seu propi municipi."
+      },
+      {
+        "text": "Al Parlament de Catalunya, mitjançant llei.",
+        "isCorrect": true,
+        "rationale": "Correcta. La creació i la supressió de municipis s'ha de fer per llei del Parlament de Catalunya, amb l'informe previ dels ens locals afectats."
+      },
+      {
+        "text": "Al Govern de l'Estat, mitjançant reial decret.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. En l'àmbit de Catalunya, aquesta competència correspon al Parlament català, no a l'Estat."
+      },
+      {
+        "text": "A la Diputació corresponent, mitjançant acord plenari.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Diputació pot informar, però no té la potestat de crear o suprimir municipis."
+      }
+    ],
+    "hint": "Recorda: alterar l'existència d'un municipi sempre requereix llei del Parlament."
+  },
+  {
+    "guid": "4764e673-d7d1-4379-ad67-2441bf3d7083",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quan es pot procedir a la fusió de municipis limítrofs?",
+    "answerOptions": [
+      {
+        "text": "Únicament quan ho sol·liciti la majoria absoluta dels veïns de cada municipi.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La fusió no depèn d'una votació veïnal majoritària com a requisit únic."
+      },
+      {
+        "text": "Quan millori la capacitat de gestió dels assumptes públics locals o la prestació de serveis.",
+        "isCorrect": true,
+        "rationale": "Correcta. La fusió procedeix quan es considera que millorarà la capacitat de gestió i la prestació de serveis dels municipis afectats."
+      },
+      {
+        "text": "Només quan cap dels municipis arribi als 100 habitants.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El llindar de 100 habitants es relaciona amb el règim de consell obert, no amb la fusió."
+      },
+      {
+        "text": "Mai, els municipis catalans no es poden fusionar.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La legislació de règim local preveu expressament la fusió de municipis limítrofs."
+      }
+    ],
+    "hint": "La fusió busca millorar la gestió i els serveis, no respon a un llindar fix de població."
+  },
+  {
+    "guid": "7fd26e3c-ae4e-4328-9be2-2d3d520eefd5",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quin és el requisit perquè procedeixi l'agregació parcial de municipis?",
+    "answerOptions": [
+      {
+        "text": "Que els dos municipis tinguin el mateix nombre d'habitants.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No existeix aquest requisit d'igualtat poblacional."
+      },
+      {
+        "text": "Que els nuclis de població formin un sol conjunt amb continuïtat urbana, o que raons geogràfiques, demogràfiques, econòmiques o administratives ho facin aconsellable.",
+        "isCorrect": true,
+        "rationale": "Correcta. Aquests són els supòsits que habiliten l'agregació parcial de municipis."
+      },
+      {
+        "text": "Que ho decideixi únicament l'alcalde del municipi més gran.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La decisió no correspon unilateralment a un alcalde."
+      },
+      {
+        "text": "Que el municipi de menor població hagi perdut tots els seus serveis mínims.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No és aquest el requisit legal per a l'agregació parcial."
+      }
+    ],
+    "hint": "Pensa en continuïtat urbana o raons geogràfiques/demogràfiques/econòmiques/administratives."
+  },
+  {
+    "guid": "623f5974-7014-4cf9-849f-f9bad3766214",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "A partir de quants habitants un municipi pot anteposar al seu nom el títol de «vila»?",
+    "answerOptions": [
+      {
+        "text": "Més de 5.000 habitants.",
+        "isCorrect": true,
+        "rationale": "Correcta. El llindar per al títol de vila és de més de 5.000 habitants."
+      },
+      {
+        "text": "Més de 10.000 habitants.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest llindar correspon a un altre tram, no al títol de vila."
+      },
+      {
+        "text": "Més de 15.000 habitants.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest no és el llindar fixat per al títol de vila."
+      },
+      {
+        "text": "Més de 20.000 habitants.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest llindar correspon al títol de ciutat, no al de vila."
+      }
+    ],
+    "hint": "Vila: 5.000. Ciutat: 20.000. No les confonguis."
+  },
+  {
+    "guid": "ae897745-d420-4ed5-ac8e-7469b75d2eef",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "A partir de quants habitants un municipi pot anteposar al seu nom el títol de «ciutat»?",
+    "answerOptions": [
+      {
+        "text": "Més de 10.000 habitants.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest llindar és inferior al requerit per al títol de ciutat."
+      },
+      {
+        "text": "Més de 15.000 habitants.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest tampoc és el llindar correcte."
+      },
+      {
+        "text": "Més de 20.000 habitants.",
+        "isCorrect": true,
+        "rationale": "Correcta. El llindar per al títol de ciutat és de més de 20.000 habitants."
+      },
+      {
+        "text": "Més de 30.000 habitants.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest llindar és superior al realment exigit."
+      }
+    ],
+    "hint": "Vila: 5.000. Ciutat: 20.000."
+  },
+  {
+    "guid": "974f90e2-53c1-4d54-b4ca-3eaec541f4ff",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Què és el padró municipal d'habitants?",
+    "answerOptions": [
+      {
+        "text": "Un registre administratiu on consten els veïns del municipi, amb les dades que exigeix la legislació.",
+        "isCorrect": true,
+        "rationale": "Correcta. El padró municipal és el registre administratiu dels veïns del municipi."
+      },
+      {
+        "text": "Un cens exclusivament electoral, sense més efectes administratius.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El padró té efectes més amplis que la mera elaboració del cens electoral."
+      },
+      {
+        "text": "Un llistat voluntari que els ciutadans poden decidir no omplir.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La inscripció en el padró és obligatòria per a qui resideix al municipi."
+      },
+      {
+        "text": "Un document notarial que acredita la propietat d'un habitatge.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El padró no té relació amb la propietat d'immobles."
+      }
+    ],
+    "hint": "El padró acredita la residència al municipi, no la propietat ni el dret de vot únicament."
+  },
+  {
+    "guid": "782634fc-940e-408a-9e76-76462e1e4509",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quines dades ha de contenir, amb caràcter obligatori, la inscripció en el padró municipal?",
+    "answerOptions": [
+      {
+        "text": "Únicament el nom i els cognoms.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El contingut obligatori és més ampli que només el nom i cognoms."
+      },
+      {
+        "text": "El número de document d'identitat, el sexe, el domicili habitual i altres dades que determini la normativa, incloses les necessàries per al cens electoral.",
+        "isCorrect": true,
+        "rationale": "Correcta. El padró ha de recollir, entre altres, el DNI/document equivalent, el sexe, el domicili i les dades per al cens electoral."
+      },
+      {
+        "text": "Únicament dades sanitàries del veí.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El padró no té per objecte recollir dades sanitàries."
+      },
+      {
+        "text": "Únicament el certificat de penals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El padró no inclou antecedents penals."
+      }
+    ],
+    "hint": "Pensa en identitat, sexe, domicili i dades per al cens electoral."
+  },
+  {
+    "guid": "0e6fa44e-d8f9-43e0-bd6c-e9982ec55eac",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quin és, amb caràcter general, el termini perquè una sol·licitud d'alta al padró s'entengui resolta per silenci, si no hi ha resolució expressa?",
+    "answerOptions": [
+      {
+        "text": "20 dies.",
+        "isCorrect": true,
+        "rationale": "Correcta. Transcorregut aquest termini sense resolució expressa, la inscripció s'entén realitzada."
+      },
+      {
+        "text": "1 mes.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El termini general és inferior a un mes."
+      },
+      {
+        "text": "2 mesos.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest termini és massa llarg per a aquest tràmit."
+      },
+      {
+        "text": "3 mesos.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest termini no és el que correspon a la inscripció padronal."
+      }
+    ],
+    "hint": "El termini és breu: 20 dies."
+  },
+  {
+    "guid": "43aa8bc9-9c62-4df8-8e48-05caa26dbbf2",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quins drets i deures tenen els estrangers domiciliats en un municipi, respecte dels veïns?",
+    "answerOptions": [
+      {
+        "text": "Els mateixos que els veïns, sense cap excepció.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Hi ha una excepció important: els de caràcter polític."
+      },
+      {
+        "text": "Els mateixos drets i deures que els veïns, llevat dels de caràcter polític.",
+        "isCorrect": true,
+        "rationale": "Correcta. Els estrangers domiciliats tenen els drets i deures dels veïns, excepte els de caràcter polític (per exemple, el dret de sufragi en determinades eleccions)."
+      },
+      {
+        "text": "Cap dret ni deure fins que obtinguin la nacionalitat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els estrangers empadronats sí que tenen drets i deures, amb l'excepció indicada."
+      },
+      {
+        "text": "Només deures, sense drets.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els estrangers domiciliats també tenen drets, no només deures."
+      }
+    ],
+    "hint": "La clau és l'excepció: els drets i deures polítics."
+  },
+  {
+    "guid": "93d93c6b-8b2e-4b24-a944-91e12c176a59",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quins òrgans es consideren necessaris en l'organització de tots els municipis?",
+    "answerOptions": [
+      {
+        "text": "Únicament l'alcalde i el ple.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La llista d'òrgans necessaris és més àmplia."
+      },
+      {
+        "text": "L'alcalde, els tinents d'alcalde, el ple, la comissió de govern (on existeixi) i la comissió especial de comptes.",
+        "isCorrect": true,
+        "rationale": "Correcta. Aquests són els òrgans necessaris de l'organització municipal."
+      },
+      {
+        "text": "Únicament el síndic de greuges i el consell assessor urbanístic.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquests no són òrgans necessaris en tots els municipis."
+      },
+      {
+        "text": "Únicament els consells de districte.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els districtes no existeixen en tots els municipis i no formen part dels òrgans necessaris."
+      }
+    ],
+    "hint": "Alcalde, tinents, ple, comissió de govern (si n'hi ha) i comissió especial de comptes."
+  },
+  {
+    "guid": "5faf2165-2fc6-4f8e-ba2c-5feb05ab3c34",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Per sota de quin nombre d'habitants pot funcionar un municipi en règim de consell obert?",
+    "answerOptions": [
+      {
+        "text": "Menys de 50 habitants.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El llindar general és superior a aquesta xifra."
+      },
+      {
+        "text": "Menys de 100 habitants.",
+        "isCorrect": true,
+        "rationale": "Correcta. Els municipis de menys de 100 habitants poden funcionar en règim de consell obert."
+      },
+      {
+        "text": "Menys de 300 habitants.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest llindar és superior al fixat amb caràcter general."
+      },
+      {
+        "text": "Menys de 1.000 habitants.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest llindar és molt superior al realment exigit."
+      }
+    ],
+    "hint": "Consell obert: municipis molt petits, menys de 100 habitants."
+  },
+  {
+    "guid": "db53574f-7190-4a3d-b85e-7427e5519e3e",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Com es pren l'acord, amb caràcter general, en els òrgans col·legiats d'un municipi que funciona en règim de consell obert?",
+    "answerOptions": [
+      {
+        "text": "Sempre per unanimitat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La unanimitat no és la regla general."
+      },
+      {
+        "text": "Per majoria simple dels assistents, amb caràcter general.",
+        "isCorrect": true,
+        "rationale": "Correcta. Amb caràcter general, els acords s'adopten per majoria simple dels membres presents."
+      },
+      {
+        "text": "Per majoria absoluta del nombre legal de membres en tot cas.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La majoria absoluta només s'exigeix per a determinats acords especialment rellevants."
+      },
+      {
+        "text": "Mitjançant sorteig entre els veïns assistents.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El sorteig no és el mecanisme ordinari d'adopció d'acords."
+      }
+    ],
+    "hint": "La regla general és la majoria simple; la majoria absoluta és l'excepció per a acords concrets."
+  },
+  {
+    "guid": "a1567052-e337-4dab-8f7a-bc41078d8520",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Com s'ha d'elegir l'alcalde o alcaldessa d'un municipi, amb caràcter general?",
+    "answerOptions": [
+      {
+        "text": "Per sufragi universal directe de tots els ciutadans del municipi.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'elecció de l'alcalde no és directa pels ciutadans, sinó pel ple."
+      },
+      {
+        "text": "Pel ple de l'ajuntament, d'entre els seus membres regidors, en la sessió constitutiva.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'alcalde és elegit pel ple, d'entre els regidors, en la sessió constitutiva de la corporació."
+      },
+      {
+        "text": "Pel president de la Generalitat, a proposta del partit guanyador.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Generalitat no intervé en l'elecció de l'alcalde."
+      },
+      {
+        "text": "Per sorteig entre els caps de llista de cada partit.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'elecció es fa per votació dels regidors, no per sorteig."
+      }
+    ],
+    "hint": "L'alcalde surt del ple, votat pels mateixos regidors."
+  },
+  {
+    "guid": "c2f7707a-e64f-490c-8b68-a97c74e39744",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quin és l'efecte de l'aprovació d'una moció de censura contra l'alcalde o alcaldessa?",
+    "answerOptions": [
+      {
+        "text": "Obliga a convocar noves eleccions municipals immediatament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'aprovació d'una moció de censura no comporta la convocatòria de noves eleccions."
+      },
+      {
+        "text": "Comporta el cessament de l'alcalde i el nomenament del candidat alternatiu proposat en la pròpia moció.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'aprovació d'una moció de censura determina el cessament de l'alcalde i el nomenament de la persona proposada com a candidata alternativa."
+      },
+      {
+        "text": "Suspèn el funcionament del ple durant sis mesos.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El ple segueix funcionant amb normalitat després de la moció."
+      },
+      {
+        "text": "No té cap efecte fins que ho ratifiqui la Generalitat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'efecte de la moció de censura és immediat, sense necessitat de ratificació autonòmica."
+      }
+    ],
+    "hint": "Moció de censura = cessament de l'alcalde + nomenament del candidat alternatiu."
+  },
+  {
+    "guid": "c2d30f30-51ba-42d9-bb34-739333204b15",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Qui nomena els tinents d'alcalde?",
+    "answerOptions": [
+      {
+        "text": "El ple municipal, per majoria absoluta.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El nomenament dels tinents d'alcalde no correspon al ple, sinó a l'alcalde."
+      },
+      {
+        "text": "L'alcalde o alcaldessa, lliurement, d'entre els membres de la comissió de govern o, on no n'hi hagi, d'entre els regidors.",
+        "isCorrect": true,
+        "rationale": "Correcta. L'alcalde nomena i cessa lliurement els tinents d'alcalde."
+      },
+      {
+        "text": "La Generalitat de Catalunya, a proposta de l'alcalde.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Generalitat no intervé en aquest nomenament."
+      },
+      {
+        "text": "La Junta de Portaveus, per votació ponderada.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta no és la via de nomenament dels tinents d'alcalde."
+      }
+    ],
+    "hint": "El nomenament i el cessament dels tinents d'alcalde són lliures per part de l'alcalde."
+  },
+  {
+    "guid": "98565572-91c8-4db3-aa43-ab612433f14f",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quina funció principal exerceixen els tinents d'alcalde?",
+    "answerOptions": [
+      {
+        "text": "Substituir l'alcalde o alcaldessa, per l'ordre del seu nomenament, en els casos de vacant, absència o malaltia.",
+        "isCorrect": true,
+        "rationale": "Correcta. La funció essencial dels tinents d'alcalde és substituir l'alcalde en vacant, absència o malaltia, per l'ordre de nomenament."
+      },
+      {
+        "text": "Presidir sempre el ple en lloc de l'alcalde.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La presidència del ple correspon a l'alcalde, llevat dels casos de substitució."
+      },
+      {
+        "text": "Representar el municipi davant d'organismes internacionals amb caràcter permanent.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta no és la funció definitòria dels tinents d'alcalde."
+      },
+      {
+        "text": "Elaborar en solitari el projecte de pressupost municipal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'elaboració pressupostària no és funció exclusiva dels tinents d'alcalde."
+      }
+    ],
+    "hint": "Pensa en la substitució de l'alcalde per ordre de nomenament."
+  },
+  {
+    "guid": "f6431999-cd06-45cf-a39a-f9516175f391",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "A partir de quin nombre d'habitants és obligatòria la constitució de comissions d'estudi, informe o consulta?",
+    "answerOptions": [
+      {
+        "text": "Més de 1.000 habitants.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El llindar fixat és superior a aquesta xifra."
+      },
+      {
+        "text": "Més de 2.000 habitants.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest no és el llindar exacte."
+      },
+      {
+        "text": "Més de 5.000 habitants.",
+        "isCorrect": true,
+        "rationale": "Correcta. En els municipis de més de 5.000 habitants és obligatòria la constitució d'aquestes comissions."
+      },
+      {
+        "text": "Més de 10.000 habitants.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest llindar és superior al realment exigit."
+      }
+    ],
+    "hint": "El llindar per a les comissions d'estudi, informe o consulta és de 5.000 habitants."
+  },
+  {
+    "guid": "88b5ce9a-1577-4b79-b9f2-1e082a51a2e1",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "A partir de quin nombre d'habitants és obligatòria la constitució de grups municipals?",
+    "answerOptions": [
+      {
+        "text": "Més de 5.000 habitants.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest llindar correspon a altres figures, com les comissions d'estudi, informe o consulta."
+      },
+      {
+        "text": "Més de 10.000 habitants.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest no és el llindar exacte per als grups municipals."
+      },
+      {
+        "text": "Més de 15.000 habitants.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest llindar tampoc és el correcte."
+      },
+      {
+        "text": "Més de 20.000 habitants.",
+        "isCorrect": true,
+        "rationale": "Correcta. La constitució de grups municipals és obligatòria en els municipis de més de 20.000 habitants."
+      }
+    ],
+    "hint": "Grups municipals obligatoris: a partir de 20.000 habitants."
+  },
+  {
+    "guid": "339ced58-497a-4580-a8bc-16ce9d7593f5",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "A qui correspon la creació, la regulació i l'organització dels districtes dins d'un municipi?",
+    "answerOptions": [
+      {
+        "text": "A la Generalitat de Catalunya, mitjançant decret.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La creació dels districtes és una decisió de l'òrgan municipal competent, no de la Generalitat."
+      },
+      {
+        "text": "Al ple de la corporació.",
+        "isCorrect": true,
+        "rationale": "Correcta. Correspon al ple de la corporació crear i regular els districtes del municipi."
+      },
+      {
+        "text": "A la Diputació provincial corresponent.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Diputació no té aquesta competència."
+      },
+      {
+        "text": "A cada alcalde de districte, de manera autònoma.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No existeix aquesta figura amb aquesta potestat autònoma."
+      }
+    ],
+    "hint": "La creació dels districtes és competència del ple de la corporació municipal."
+  },
+  {
+    "guid": "eae93af4-bc0b-4691-8d82-52eb22269533",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quina és la funció principal dels òrgans de participació sectorial dins de l'organització municipal?",
+    "answerOptions": [
+      {
+        "text": "Representar l'ajuntament en tots els actes institucionals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta és una funció pròpia de l'alcalde, no dels òrgans de participació sectorial."
+      },
+      {
+        "text": "Formular propostes per resoldre els problemes administratius que afecten el sector o territori corresponent, i emetre informes sobre matèries de competència municipal.",
+        "isCorrect": true,
+        "rationale": "Correcta. Els òrgans de participació sectorial formulen propostes i informes en relació amb el sector o territori corresponent."
+      },
+      {
+        "text": "Dirigir i inspeccionar els serveis i les obres municipals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta és una funció executiva, no de participació sectorial."
+      },
+      {
+        "text": "Convocar i presidir les sessions del ple.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta funció correspon a l'alcalde, no als òrgans de participació sectorial."
+      }
+    ],
+    "hint": "Participació sectorial = propostes i informes, no funcions executives."
+  },
+  {
+    "guid": "85ca8293-dafd-4b24-8e8d-f31bb4a11c52",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quines competències té, amb caràcter general, el municipi en l'àmbit local, segons la legislació de règim local?",
+    "answerOptions": [
+      {
+        "text": "Només les competències que li delegui expressament l'Estat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El municipi té també competències pròpies reconegudes directament per la llei, no només delegades."
+      },
+      {
+        "text": "Urbanisme, medi ambient urbà, abastament d'aigua, seguretat en llocs públics, protecció civil, serveis socials, entre altres matèries reconegudes com a pròpies.",
+        "isCorrect": true,
+        "rationale": "Correcta. Aquestes matèries són competències pròpies del municipi reconegudes per la legislació de règim local."
+      },
+      {
+        "text": "Únicament la defensa nacional i les relacions exteriors.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquestes competències corresponen exclusivament a l'Estat, no al municipi."
+      },
+      {
+        "text": "Únicament l'administració de justícia.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'administració de justícia no és competència municipal."
+      }
+    ],
+    "hint": "Pensa en matèries de proximitat: urbanisme, medi ambient, seguretat, serveis socials."
+  },
+  {
+    "guid": "f1e6eb78-abb7-48b2-9747-144d5195b046",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quins requisits s'exigeixen perquè un municipi pugui exercir competències delegades per una altra administració?",
+    "answerOptions": [
+      {
+        "text": "Cap requisit especial; n'hi ha prou amb l'acceptació verbal de l'alcalde.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La delegació de competències requereix un acte formal, no una simple acceptació verbal."
+      },
+      {
+        "text": "Que la delegació es faci mitjançant un acord formal que determini l'abast, el contingut, les condicions i la durada, així com el finançament corresponent.",
+        "isCorrect": true,
+        "rationale": "Correcta. La delegació de competències ha de formalitzar-se expressament, determinant l'abast, el contingut, la durada i el finançament."
+      },
+      {
+        "text": "Que el municipi tingui, com a mínim, 50.000 habitants.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No existeix aquest llindar poblacional per poder rebre competències delegades."
+      },
+      {
+        "text": "Que ho aprovi el Parlament de Catalunya mitjançant llei en cada cas.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No cal una llei específica per a cada delegació; n'hi ha prou amb l'acord formal corresponent."
+      }
+    ],
+    "hint": "La delegació sempre ha d'anar acompanyada de finançament i d'un acord que en fixi l'abast i la durada."
+  },
+  {
+    "guid": "c51894f5-f994-4bd3-903e-9fd8bd836b6e",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quins serveis han de prestar, com a mínim, tots els municipis, independentment del seu nombre d'habitants?",
+    "answerOptions": [
+      {
+        "text": "Parc públic, biblioteca pública, mercat i tractament de residus.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquests serveis corresponen al tram de més de 5.000 habitants, no a tots els municipis."
+      },
+      {
+        "text": "Enllumenat públic, cementiri, recollida de residus, neteja viària, abastament domiciliari d'aigua potable, clavegueram, accés als nuclis de població i pavimentació de les vies públiques.",
+        "isCorrect": true,
+        "rationale": "Correcta. Aquests són els serveis mínims exigibles a tots els municipis, sigui quin sigui el seu nombre d'habitants."
+      },
+      {
+        "text": "Protecció civil, serveis socials, prevenció i extinció d'incendis i instal·lacions esportives.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquests serveis es corresponen amb el tram de més de 20.000 habitants."
+      },
+      {
+        "text": "Transport col·lectiu urbà de viatgers i protecció del medi ambient urbà.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquests serveis es corresponen amb el tram de més de 50.000 habitants."
+      }
+    ],
+    "hint": "El tram bàsic és per a tots els municipis: enllumenat, cementiri, residus, aigua, clavegueram, accés i pavimentació."
+  },
+  {
+    "guid": "23864715-4515-458e-bd03-c5ef3a58f2e2",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "A partir de quin nombre d'habitants cal prestar, a més dels serveis mínims bàsics, parc públic, biblioteca pública, mercat i tractament de residus?",
+    "answerOptions": [
+      {
+        "text": "Més de 1.000 habitants.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El llindar és superior a aquesta xifra."
+      },
+      {
+        "text": "Més de 5.000 habitants.",
+        "isCorrect": true,
+        "rationale": "Correcta. A partir de 5.000 habitants cal afegir, entre altres, parc públic, biblioteca, mercat i tractament de residus."
+      },
+      {
+        "text": "Més de 20.000 habitants.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. En aquest tram s'exigeixen altres serveis, com protecció civil o serveis socials."
+      },
+      {
+        "text": "Més de 50.000 habitants.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest tram correspon al transport col·lectiu i la protecció del medi ambient urbà."
+      }
+    ],
+    "hint": "+5.000 hab: parc, biblioteca, mercat i tractament de residus."
+  },
+  {
+    "guid": "c61a70cb-e734-43ef-a8ca-e53e242a5093",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "A partir de quin nombre d'habitants és obligatori prestar protecció civil, serveis socials, prevenció i extinció d'incendis i instal·lacions esportives d'ús públic?",
+    "answerOptions": [
+      {
+        "text": "Més de 5.000 habitants.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. En aquest tram s'exigeixen altres serveis (parc, biblioteca, mercat, tractament de residus)."
+      },
+      {
+        "text": "Més de 20.000 habitants.",
+        "isCorrect": true,
+        "rationale": "Correcta. A partir de 20.000 habitants s'afegeixen protecció civil, serveis socials, prevenció i extinció d'incendis i instal·lacions esportives."
+      },
+      {
+        "text": "Més de 50.000 habitants.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. En aquest tram s'exigeix, en canvi, el transport col·lectiu urbà i la protecció del medi ambient."
+      },
+      {
+        "text": "Més de 100.000 habitants.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest llindar és superior al realment exigit per a aquests serveis."
+      }
+    ],
+    "hint": "+20.000 hab: protecció civil, serveis socials, incendis, instal·lacions esportives."
+  },
+  {
+    "guid": "311cef30-b0fb-4e32-90ff-47d554436fa4",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "A partir de quin nombre d'habitants és obligatori prestar transport col·lectiu urbà de viatgers i protecció del medi ambient urbà?",
+    "answerOptions": [
+      {
+        "text": "Més de 5.000 habitants.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. En aquest tram no s'exigeixen aquests serveis."
+      },
+      {
+        "text": "Més de 20.000 habitants.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. En aquest tram s'exigeixen altres serveis (protecció civil, serveis socials, incendis, instal·lacions esportives)."
+      },
+      {
+        "text": "Més de 50.000 habitants.",
+        "isCorrect": true,
+        "rationale": "Correcta. A partir de 50.000 habitants cal prestar, a més, transport col·lectiu urbà i protecció del medi ambient urbà."
+      },
+      {
+        "text": "Més de 100.000 habitants.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El llindar fixat és inferior a aquesta xifra."
+      }
+    ],
+    "hint": "+50.000 hab: transport col·lectiu urbà i medi ambient urbà."
+  },
+  {
+    "guid": "9fbb7e2a-fcb1-4e3f-bcb2-3cb1e4a1b203",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "En quins casos pot un municipi sol·licitar al Govern de la Generalitat la dispensa de l'obligació de prestar algun servei mínim?",
+    "answerOptions": [
+      {
+        "text": "Sempre que el municipi ho consideri convenient per raons d'estalvi.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'estalvi econòmic, per si sol, no justifica la dispensa."
+      },
+      {
+        "text": "Quan l'establiment o la prestació del servei resulti impossible o de molt difícil compliment.",
+        "isCorrect": true,
+        "rationale": "Correcta. La dispensa només procedeix quan la prestació resulta impossible o de molt difícil compliment."
+      },
+      {
+        "text": "Quan el municipi tingui menys de 20.000 habitants, automàticament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No es tracta d'una dispensa automàtica per raó de població."
+      },
+      {
+        "text": "Quan ho sol·liciti, com a mínim, el 10% del cens electoral.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest no és el procediment previst per a la dispensa."
+      }
+    ],
+    "hint": "La dispensa exigeix impossibilitat o dificultat molt greu, no simple conveniència."
+  },
+  {
+    "guid": "c5829247-f521-40d7-b565-183d3a87e74e",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quin és el termini de què disposa el Govern de la Generalitat per resoldre la sol·licitud de dispensa d'un servei mínim, des de la tramesa de l'expedient?",
+    "answerOptions": [
+      {
+        "text": "15 dies.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest termini és massa curt per a aquest procediment."
+      },
+      {
+        "text": "1 mes.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest termini és inferior a l'establert legalment."
+      },
+      {
+        "text": "2 mesos.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest termini tampoc és el correcte."
+      },
+      {
+        "text": "3 mesos.",
+        "isCorrect": true,
+        "rationale": "Correcta. El Govern disposa de 3 mesos, des de la tramesa de l'expedient, per resoldre la sol·licitud de dispensa."
+      }
+    ],
+    "hint": "El termini per resoldre la dispensa és de 3 mesos."
+  },
+  {
+    "guid": "408b5188-9a8c-4707-b89a-89e1e1614258",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Què és una mancomunitat de municipis?",
+    "answerOptions": [
+      {
+        "text": "Un ens local format voluntàriament per diversos municipis per a l'execució en comú d'obres o serveis determinats de la seva competència.",
+        "isCorrect": true,
+        "rationale": "Correcta. La mancomunitat és una associació voluntària de municipis per gestionar conjuntament obres o serveis."
+      },
+      {
+        "text": "Un òrgan intern d'un sol municipi per gestionar el seu pressupost.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La mancomunitat implica més d'un municipi, no és un òrgan intern d'un sol ens."
+      },
+      {
+        "text": "Una denominació alternativa per referir-se a la província.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La mancomunitat i la província són figures diferents."
+      },
+      {
+        "text": "Un tribut municipal destinat a finançar serveis comarcals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La mancomunitat no és un tribut, sinó una entitat associativa de municipis."
+      }
+    ],
+    "hint": "Mancomunitat = unió voluntària de municipis per gestionar obres o serveis comuns."
+  },
+  {
+    "guid": "05a58b7f-eff7-4944-b936-f8a6ac77c766",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Com defineix la normativa de règim jurídic del sector públic els consorcis?",
+    "answerOptions": [
+      {
+        "text": "Entitats de dret privat, de caràcter associatiu i naturalesa obligatòria, amb personalitat jurídica pròpia.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els consorcis són entitats de dret públic i de naturalesa voluntària, no privada ni obligatòria."
+      },
+      {
+        "text": "Entitats de dret públic, de caràcter associatiu i naturalesa voluntària, amb personalitat jurídica pròpia.",
+        "isCorrect": true,
+        "rationale": "Correcta. El consorci és una entitat de dret públic, associativa, voluntària i amb personalitat jurídica pròpia."
+      },
+      {
+        "text": "Entitats de dret públic sense personalitat jurídica pròpia.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El consorci sí que té personalitat jurídica pròpia, diferenciada de la de les entitats consorciades."
+      },
+      {
+        "text": "Entitats de dret privat sense ànim associatiu.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El consorci té un marcat caràcter associatiu i és de dret públic."
+      }
+    ],
+    "hint": "Consorci: dret públic + associatiu + voluntari + personalitat jurídica pròpia."
+  },
+  {
+    "guid": "fe370a5b-f999-47ea-9a3d-cd0efaa6de66",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quin contingut mínim han de tenir els estatuts d'un consorci?",
+    "answerOptions": [
+      {
+        "text": "Únicament la denominació del consorci.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El contingut mínim exigit és molt més ampli que la simple denominació."
+      },
+      {
+        "text": "La composició del consorci, les seves funcions i el règim jurídic aplicable a les relacions amb les entitats consorciades, entre altres elements.",
+        "isCorrect": true,
+        "rationale": "Correcta. Els estatuts han de regular, com a mínim, la composició, les funcions i el règim jurídic de les relacions amb els ens consorciats."
+      },
+      {
+        "text": "Únicament el logotip corporatiu del consorci.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El logotip no és un contingut estatutari exigit per la normativa."
+      },
+      {
+        "text": "Únicament el calendari de reunions del consorci.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El calendari de reunions no esgota el contingut mínim exigible als estatuts."
+      }
+    ],
+    "hint": "Estatuts del consorci: composició, funcions i règim jurídic de les relacions amb els consorciats."
+  },
+  {
+    "guid": "ce39c303-59e2-4481-8de7-0117e166113a",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quina condició han de complir els municipis per tenir la consideració de municipis turístics?",
+    "answerOptions": [
+      {
+        "text": "Que tinguin més de 20.000 habitants empadronats.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La condició no es basa en un llindar fix d'habitants empadronats, sinó en la relació entre població turística i veïns."
+      },
+      {
+        "text": "Que la mitjana ponderada anual de població turística sigui superior al nombre de veïns i que les places d'allotjament turístic i de segona residència superin també el nombre de veïns.",
+        "isCorrect": true,
+        "rationale": "Correcta. Aquesta és la condició que determina la consideració de municipi turístic."
+      },
+      {
+        "text": "Que disposin, com a mínim, d'un port esportiu.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'existència d'un port esportiu no és el criteri legal per a aquesta consideració."
+      },
+      {
+        "text": "Que hagin estat declarats Patrimoni de la Humanitat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta declaració no és el criteri que determina la condició de municipi turístic."
+      }
+    ],
+    "hint": "Clau: població turística i places d'allotjament/segona residència superiors al nombre de veïns."
+  },
+  {
+    "guid": "ea17a67b-8e28-461f-8ab1-48f416ca9c80",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quina condició han de complir els municipis per tenir la consideració de municipis de muntanya?",
+    "answerOptions": [
+      {
+        "text": "Tenir situat, com a mínim, el 50% de la superfície del terme en cotes superiors als 800 metres.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El percentatge exigit és superior al 50%."
+      },
+      {
+        "text": "Tenir situat, com a mínim, el 65% de la superfície del terme en cotes superiors als 800 metres.",
+        "isCorrect": true,
+        "rationale": "Correcta. El llindar exigit és del 65% de la superfície del terme municipal en cotes superiors als 800 metres."
+      },
+      {
+        "text": "Tenir situat, com a mínim, el 75% de la superfície del terme en cotes superiors als 800 metres.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest percentatge és superior al realment exigit."
+      },
+      {
+        "text": "Tenir situat, com a mínim, el 85% de la superfície del terme en cotes superiors als 800 metres.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest percentatge és molt superior al fixat legalment."
+      }
+    ],
+    "hint": "Municipi de muntanya: 65% de la superfície per sobre dels 800 metres."
+  },
+  {
+    "guid": "5fa7dd14-376c-4dea-8740-70ede02cb917",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quina condició han de complir els municipis per tenir la consideració de municipis historicoartístics?",
+    "answerOptions": [
+      {
+        "text": "Tenir declarat conjunt històric, com a mínim, el 50% dels immobles del municipi.",
+        "isCorrect": true,
+        "rationale": "Correcta. El llindar exigit és que, com a mínim, el 50% dels immobles del municipi tinguin declarat conjunt històric."
+      },
+      {
+        "text": "Tenir declarat conjunt històric, com a mínim, el 60% dels immobles del municipi.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest percentatge és superior al realment exigit."
+      },
+      {
+        "text": "Tenir declarat conjunt històric, com a mínim, el 65% dels immobles del municipi.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest percentatge no és el correcte."
+      },
+      {
+        "text": "Tenir declarat conjunt històric, com a mínim, el 70% dels immobles del municipi.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest percentatge és molt superior al fixat legalment."
+      }
+    ],
+    "hint": "Municipi historicoartístic: 50% dels immobles amb conjunt històric declarat."
+  },
+  {
+    "guid": "ab3b9ec7-4f83-4f1a-90d8-c66d0b27d1d7",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Com es defineixen les entitats públiques empresarials?",
+    "answerOptions": [
+      {
+        "text": "Organismes públics als quals s'encomana la realització d'activitats prestacionals, la gestió de serveis o la producció de béns d'interès públic susceptibles de contraprestació.",
+        "isCorrect": true,
+        "rationale": "Correcta. Aquesta és la definició legal de les entitats públiques empresarials."
+      },
+      {
+        "text": "Organismes públics dedicats exclusivament a activitats culturals sense ànim de lucre.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les entitats públiques empresarials no es limiten a activitats culturals."
+      },
+      {
+        "text": "Societats mercantils privades sense cap vinculació amb l'Administració.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les entitats públiques empresarials formen part del sector públic institucional."
+      },
+      {
+        "text": "Fundacions privades constituïdes per particulars.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No es tracta de fundacions privades, sinó d'organismes públics."
+      }
+    ],
+    "hint": "Entitats públiques empresarials = activitats prestacionals/gestió de serveis/producció de béns amb contraprestació."
+  },
+  {
+    "guid": "f61c4214-d3d7-4912-8bbd-1e2a66220ee5",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quina llei regula el règim pressupostari, economicofinancer, de comptabilitat i de control financer de les entitats públiques empresarials estatals?",
+    "answerOptions": [
+      {
+        "text": "La Llei 7/1985, de 2 d'abril.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta llei regula les bases del règim local, no el règim pressupostari estatal."
+      },
+      {
+        "text": "La Llei 22/1998, de 30 de desembre.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta és la Carta Municipal de Barcelona, no la norma pressupostària general."
+      },
+      {
+        "text": "La Llei 47/2003, de 26 de novembre, General Pressupostària.",
+        "isCorrect": true,
+        "rationale": "Correcta. És la Llei General Pressupostària la que regula aquest règim per a les entitats públiques empresarials estatals."
+      },
+      {
+        "text": "La Llei 2/2003, de 28 d'abril.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta llei és el text refós de règim local de Catalunya, no la norma pressupostària estatal."
+      }
+    ],
+    "hint": "Llei 47/2003 General Pressupostària: règim pressupostari de les entitats públiques empresarials."
+  },
+  {
+    "guid": "921c3a5d-65b2-4424-82bd-15e42817c12d",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Què és una societat mercantil estatal, segons el règim jurídic del sector públic institucional?",
+    "answerOptions": [
+      {
+        "text": "Un ens de dret públic creat per llei, amb personalitat jurídica pròpia i patrimoni propi.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta definició correspon més aviat a un organisme públic, no a una societat mercantil."
+      },
+      {
+        "text": "Una societat mercantil sobre la qual s'exerceix control estatal.",
+        "isCorrect": true,
+        "rationale": "Correcta. Les societats mercantils estatals són societats mercantils sobre les quals l'Estat exerceix control."
+      },
+      {
+        "text": "Una entitat sense personalitat jurídica dependent directament d'un ministeri.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La societat mercantil estatal sí que té personalitat jurídica pròpia, de naturalesa mercantil."
+      },
+      {
+        "text": "Una entitat exclusivament dedicada a la gestió tributària de l'Estat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta descripció no correspon al concepte general de societat mercantil estatal."
+      }
+    ],
+    "hint": "Societat mercantil estatal = societat mercantil amb control estatal."
+  },
+  {
+    "guid": "0cf3bb45-86ff-4a7c-8822-d5764b98e569",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quines són algunes de les causes de dissolució dels organismes autònoms?",
+    "answerOptions": [
+      {
+        "text": "El transcurs del temps d'existència fixat en la llei de creació, o que les seves finalitats hagin estat totalment complertes.",
+        "isCorrect": true,
+        "rationale": "Correcta. Ambdues són causes de dissolució previstes per als organismes autònoms."
+      },
+      {
+        "text": "Únicament la petició voluntària dels seus treballadors.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La voluntat del personal no és, per si sola, una causa de dissolució."
+      },
+      {
+        "text": "Únicament l'arribada d'un nou govern municipal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Un simple canvi de govern no determina automàticament la dissolució de l'organisme."
+      },
+      {
+        "text": "Únicament la manca d'un local físic propi.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La manca de local no és, per si mateixa, causa de dissolució."
+      }
+    ],
+    "hint": "Dissolució: transcurs del temps fixat o compliment total de les finalitats."
+  },
+  {
+    "guid": "e8379371-9c03-49e4-89fa-7b16b9e950a9",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quin efecte produeix la publicació de l'acord de dissolució d'un organisme autònom, o el transcurs del termini previst sense que s'hagi publicat?",
+    "answerOptions": [
+      {
+        "text": "S'entendrà caducada la dissolució, sense més efectes.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'efecte no és la caducitat, sinó l'inici de la liquidació."
+      },
+      {
+        "text": "S'entendrà automàticament iniciada la liquidació de l'organisme.",
+        "isCorrect": true,
+        "rationale": "Correcta. La publicació de l'acord, o el transcurs del termini, determina l'inici automàtic de la liquidació."
+      },
+      {
+        "text": "S'entendrà prescrita qualsevol responsabilitat de l'organisme.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. No es produeix automàticament la prescripció de responsabilitats."
+      },
+      {
+        "text": "S'entendrà nul·la la creació original de l'organisme.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La dissolució no implica la nul·litat retroactiva de la creació."
+      }
+    ],
+    "hint": "Publicat l'acord (o transcorregut el termini): s'inicia automàticament la liquidació."
+  },
+  {
+    "guid": "7ca77e90-a1dc-48f8-a453-2454f8147873",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quin requisit patrimonial han de complir les fundacions del sector públic estatal?",
+    "answerOptions": [
+      {
+        "text": "Que el patrimoni estigui integrat en més d'un 50% per béns o drets aportats o cedits per subjectes del sector públic institucional estatal amb caràcter permanent.",
+        "isCorrect": true,
+        "rationale": "Correcta. Aquest és el llindar que determina la condició de fundació del sector públic estatal."
+      },
+      {
+        "text": "Que el patrimoni estigui integrat en més d'un 60% per béns privats.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El percentatge i la naturalesa dels béns no es corresponen amb la definició legal."
+      },
+      {
+        "text": "Que el patrimoni estigui integrat íntegrament per aportacions de particulars.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Precisament el requisit es refereix a aportacions del sector públic, no de particulars."
+      },
+      {
+        "text": "Que no disposin de cap patrimoni propi.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les fundacions del sector públic sí que compten amb patrimoni propi."
+      }
+    ],
+    "hint": "Fundació del sector públic estatal: més del 50% del patrimoni, d'origen públic estatal i amb caràcter permanent."
+  },
+  {
+    "guid": "2d32d1bc-02f0-44b3-897c-550ed87a9abe",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quina naturalesa jurídica tenen les cambres oficials de comerç, indústria, serveis i navegació?",
+    "answerOptions": [
+      {
+        "text": "Són entitats de dret privat sense cap vinculació amb les administracions públiques.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les cambres no són entitats purament privades; tenen naturalesa de corporacions de dret públic."
+      },
+      {
+        "text": "Són corporacions de dret públic, amb personalitat jurídica i plena capacitat d'obrar, que es configuren com a òrgans consultius o de col·laboració amb les administracions públiques.",
+        "isCorrect": true,
+        "rationale": "Correcta. Aquesta és la naturalesa jurídica reconeguda a les cambres oficials de comerç."
+      },
+      {
+        "text": "Són organismes autònoms de caràcter administratiu dependents de l'Estat.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les cambres no es configuren com a organismes autònoms, sinó com a corporacions de dret públic."
+      },
+      {
+        "text": "Són societats mercantils estatals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Les cambres no tenen naturalesa mercantil, sinó corporativa de dret públic."
+      }
+    ],
+    "hint": "Cambres de comerç: corporacions de dret públic, consultives i de col·laboració amb l'Administració."
+  },
+  {
+    "guid": "0ee18214-2738-453e-ab86-4727b8585d8d",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quins són els òrgans de govern de les cambres oficials de comerç, indústria i navegació?",
+    "answerOptions": [
+      {
+        "text": "El ple, el comitè executiu i el president.",
+        "isCorrect": true,
+        "rationale": "Correcta. Aquests tres òrgans constitueixen el govern de les cambres oficials de comerç."
+      },
+      {
+        "text": "El ple, el comitè executiu i el tinent d'alcalde.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El tinent d'alcalde no forma part dels òrgans de govern de les cambres."
+      },
+      {
+        "text": "El ple, el comitè executiu i el síndic de greuges.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El síndic de greuges no té cap funció en el govern de les cambres de comerç."
+      },
+      {
+        "text": "Únicament el president, sense més òrgans col·legiats.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. A banda del president, existeixen el ple i el comitè executiu com a òrgans de govern."
+      }
+    ],
+    "hint": "Òrgans de govern de les cambres: ple, comitè executiu i president."
+  },
+  {
+    "guid": "b5c6356b-eb41-49bd-9888-7f9e40618cfc",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "A quina tutela administrativa estan subjectes les cambres oficials de comerç, indústria i navegació en l'exercici de la seva activitat?",
+    "answerOptions": [
+      {
+        "text": "A la tutela del Síndic de Greuges.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Síndic de Greuges no exerceix tutela sobre les cambres de comerç."
+      },
+      {
+        "text": "A la tutela de l'Administració de l'Estat o de les comunitats autònomes respectives.",
+        "isCorrect": true,
+        "rationale": "Correcta. Les cambres estan subjectes a la tutela de l'Estat o de la comunitat autònoma corresponent."
+      },
+      {
+        "text": "A la tutela exclusiva del Consell Comarcal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Consell Comarcal no exerceix aquesta tutela."
+      },
+      {
+        "text": "A la tutela exclusiva de la Comissió de Delimitació Territorial.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest òrgan no té funcions de tutela sobre les cambres de comerç."
+      }
+    ],
+    "hint": "Tutela: Administració de l'Estat o de la comunitat autònoma corresponent."
+  },
+  {
+    "guid": "5ec6d90c-1d2d-4918-8f32-172631b5d6c1",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "A quin règim jurídic queda subjecte, amb caràcter general, el personal al servei de les cambres oficials de comerç?",
+    "answerOptions": [
+      {
+        "text": "Al dret administratiu.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El personal de les cambres no se sotmet, amb caràcter general, al dret administratiu."
+      },
+      {
+        "text": "Al dret constitucional.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El dret constitucional no regula les relacions laborals del personal de les cambres."
+      },
+      {
+        "text": "Al dret laboral.",
+        "isCorrect": true,
+        "rationale": "Correcta. El personal al servei de les cambres queda subjecte, amb caràcter general, al dret laboral."
+      },
+      {
+        "text": "Al dret penal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El dret penal no és el règim jurídic aplicable a aquesta relació de servei."
+      }
+    ],
+    "hint": "Personal de les cambres: règim de dret laboral."
+  },
+  {
+    "guid": "38144b8a-6647-4d12-bda4-c79cef06fd1f",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quants anys dura el mandat dels vocals que componen el ple de les cambres oficials de comerç?",
+    "answerOptions": [
+      {
+        "text": "1 any.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest termini és massa curt per al mandat dels vocals."
+      },
+      {
+        "text": "2 anys.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest no és el termini establert legalment."
+      },
+      {
+        "text": "4 anys.",
+        "isCorrect": true,
+        "rationale": "Correcta. El mandat dels vocals del ple de les cambres de comerç és de 4 anys."
+      },
+      {
+        "text": "5 anys.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest termini és superior al realment establert."
+      }
+    ],
+    "hint": "Mandat dels vocals de les cambres: 4 anys."
+  },
+  {
+    "guid": "72bb3ae4-2ea2-43d5-bdeb-0dc7e828120a",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Per quants vocals pot estar composat, com a màxim i com a mínim, el ple d'una cambra oficial de comerç?",
+    "answerOptions": [
+      {
+        "text": "Un nombre d'entre 10 i 20 vocals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El marge fixat és més ampli que aquest interval."
+      },
+      {
+        "text": "Un nombre d'entre 10 i 30 vocals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El marge superior permès és més gran que 30."
+      },
+      {
+        "text": "Un nombre d'entre 10 i 40 vocals.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El marge superior permès és encara més gran."
+      },
+      {
+        "text": "Un nombre d'entre 10 i 60 vocals.",
+        "isCorrect": true,
+        "rationale": "Correcta. El ple de la cambra pot estar compost entre 10 i 60 vocals."
+      }
+    ],
+    "hint": "El ple de la cambra: entre 10 i 60 vocals."
+  },
+  {
+    "guid": "99358fba-6799-4461-b74f-e597d15af9e6",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quantes cambres oficials de comerç, indústria, serveis i navegació han d'existir, com a mínim, a cada província?",
+    "answerOptions": [
+      {
+        "text": "Dues cambres oficials.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El mínim exigit per província és inferior a dues cambres."
+      },
+      {
+        "text": "Una cambra oficial.",
+        "isCorrect": true,
+        "rationale": "Correcta. Com a mínim, ha d'existir una cambra oficial de comerç per província."
+      },
+      {
+        "text": "Tres cambres oficials.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest nombre és superior al mínim exigit."
+      },
+      {
+        "text": "Quatre cambres oficials.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest nombre és molt superior al mínim legalment exigit."
+      }
+    ],
+    "hint": "Mínim per província: una cambra oficial de comerç."
+  },
+  {
+    "guid": "91d6abda-5ce7-46a6-8267-ba1e8c881752",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quina és la durada del càrrec de síndic o síndica municipal de greuges?",
+    "answerOptions": [
+      {
+        "text": "2 anys.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest termini és inferior al realment establert."
+      },
+      {
+        "text": "5 anys.",
+        "isCorrect": true,
+        "rationale": "Correcta. El càrrec de síndic o síndica municipal de greuges té una durada de 5 anys."
+      },
+      {
+        "text": "10 anys.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest termini és superior al realment establert."
+      },
+      {
+        "text": "12 anys.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest termini és molt superior al fixat legalment."
+      }
+    ],
+    "hint": "Càrrec de síndic/a municipal de greuges: 5 anys de durada."
+  },
+  {
+    "guid": "2befbdcc-266a-4dc3-944a-fe8e0133db77",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Amb quina majoria s'elegeix, en primera votació, el síndic o síndica municipal de greuges de l'Ajuntament de Barcelona?",
+    "answerOptions": [
+      {
+        "text": "Majoria simple dels membres presents.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. En primera votació s'exigeix una majoria qualificada, no una simple majoria."
+      },
+      {
+        "text": "Les dues terceres parts dels membres presents.",
+        "isCorrect": true,
+        "rationale": "Correcta. En primera votació, l'elecció requereix les dues terceres parts dels membres presents."
+      },
+      {
+        "text": "Una cinquena part dels membres de la corporació.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest percentatge és massa reduït per a l'elecció del síndic de greuges."
+      },
+      {
+        "text": "Les quatre cinquenes parts dels membres de la corporació.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest percentatge és superior a l'exigit en primera votació."
+      }
+    ],
+    "hint": "Primera votació: 2/3 dels membres presents."
+  },
+  {
+    "guid": "d70a4885-57fe-4721-98a0-fa8f90983d64",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "En quin termini s'han d'inscriure les associacions de veïns, des de la petició, de manera que transcorregut aquest termini sense resolució expressa s'entenen inscrites?",
+    "answerOptions": [
+      {
+        "text": "Vint dies.",
+        "isCorrect": true,
+        "rationale": "Correcta. Transcorreguts vint dies des de la petició sense resolució expressa, l'associació s'entén inscrita."
+      },
+      {
+        "text": "Trenta dies.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest termini és superior al realment establert."
+      },
+      {
+        "text": "Dos mesos.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest termini és molt superior al fixat legalment."
+      },
+      {
+        "text": "Tres mesos.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest termini és encara més allunyat del correcte."
+      }
+    ],
+    "hint": "Inscripció de les associacions de veïns: 20 dies, amb silenci positiu."
+  },
+  {
+    "guid": "0ed35bbf-2802-49de-90b2-b1f1ab5a3440",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quina és la norma catalana bàsica que regula el municipi, en desenvolupament de la normativa estatal de règim local?",
+    "answerOptions": [
+      {
+        "text": "El Decret legislatiu 2/2003, de 28 d'abril, pel qual s'aprova el text refós de la Llei municipal i de règim local de Catalunya.",
+        "isCorrect": true,
+        "rationale": "Correcta. Aquesta és la norma catalana bàsica en matèria de règim local municipal."
+      },
+      {
+        "text": "La Llei 7/1985, de 2 d'abril.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta és la norma estatal bàsica (LBRL), no la catalana."
+      },
+      {
+        "text": "La Llei 40/2015, d'1 d'octubre.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta llei regula el règim jurídic del sector públic en general, no específicament el municipi a Catalunya."
+      },
+      {
+        "text": "La Llei 26/2010, de 3 d'agost.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta llei regula el règim jurídic i de procediment de les administracions públiques de Catalunya, no específicament el municipi."
+      }
+    ],
+    "hint": "Norma catalana bàsica del municipi: Decret legislatiu 2/2003 (text refós de la Llei municipal)."
+  },
+  {
+    "guid": "0abd20aa-ad31-475e-9316-19296573ff52",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quina és la norma estatal bàsica que regula el règim local a Espanya?",
+    "answerOptions": [
+      {
+        "text": "La Llei 7/1985, de 2 d'abril, reguladora de les bases del règim local.",
+        "isCorrect": true,
+        "rationale": "Correcta. La LBRL (Llei 7/1985) és la norma estatal bàsica en matèria de règim local."
+      },
+      {
+        "text": "La Llei 22/1998, de 30 de desembre.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta és la Carta Municipal de Barcelona, una norma singular, no la bàsica estatal."
+      },
+      {
+        "text": "La Llei 47/2003, de 26 de novembre.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta és la Llei General Pressupostària, no la norma bàsica de règim local."
+      },
+      {
+        "text": "La Llei 33/2003, de 3 de novembre.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta llei regula el patrimoni de les administracions públiques, no les bases del règim local."
+      }
+    ],
+    "hint": "Norma estatal bàsica de règim local: Llei 7/1985 (LBRL)."
+  },
+  {
+    "guid": "15dc823b-9997-4322-af4f-28602ca0a721",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quina llei regula, amb caràcter general, el règim jurídic del sector públic institucional estatal (organismes autònoms, entitats públiques empresarials, societats mercantils estatals, etc.)?",
+    "answerOptions": [
+      {
+        "text": "La Llei 40/2015, d'1 d'octubre, de règim jurídic del sector públic.",
+        "isCorrect": true,
+        "rationale": "Correcta. Aquesta llei regula de manera general l'organització i el règim del sector públic institucional estatal."
+      },
+      {
+        "text": "La Llei 7/1985, de 2 d'abril.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta llei és la reguladora de les bases del règim local, no del sector públic institucional."
+      },
+      {
+        "text": "La Llei 2/2003, de 28 d'abril.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta llei és el text refós de règim local de Catalunya, no la norma estatal del sector públic institucional."
+      },
+      {
+        "text": "La Llei 14/2002, de 27 de juny.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta llei regula les cambres oficials de comerç, no el conjunt del sector públic institucional."
+      }
+    ],
+    "hint": "Sector públic institucional estatal (organismes autònoms, entitats públiques empresarials...): Llei 40/2015."
+  },
+  {
+    "guid": "457d206d-de63-4701-b27a-0025576e1c57",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Per quina normativa es regeixen, generalment, els organismes autònoms de règim especial o atípics?",
+    "answerOptions": [
+      {
+        "text": "Per la seva legislació específica i, supletòriament, per la Llei de règim jurídic del sector públic (LRJSP).",
+        "isCorrect": true,
+        "rationale": "Correcta. Els organismes de règim especial o atípics es regeixen principalment per la seva pròpia normativa específica, i de manera supletòria per la LRJSP."
+      },
+      {
+        "text": "Exclusivament pel dret civil comú.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El dret civil comú no és la norma de referència per a aquests organismes públics."
+      },
+      {
+        "text": "Exclusivament per la Constitució espanyola, sense cap altra norma de desplegament.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Es necessiten normes de desplegament específiques; la Constitució no basta per si sola."
+      },
+      {
+        "text": "Exclusivament per les ordenances municipals del seu municipi.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Els organismes de règim especial estatal no es regeixen per ordenances municipals."
+      }
+    ],
+    "hint": "Legislació específica + supletòriament, la LRJSP."
+  },
+  {
+    "guid": "7c2150b6-607c-404c-9afa-ce9527d83484",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quins organismes es consideren, típicament, organismes públics de règim especial dins del sector públic estatal?",
+    "answerOptions": [
+      {
+        "text": "L'Agència Estatal d'Administració Tributària, el Centre Nacional d'Intel·ligència i el Banc d'Espanya.",
+        "isCorrect": true,
+        "rationale": "Correcta. Aquests tres organismes es consideren, entre altres, organismes de règim especial dins del sector públic estatal."
+      },
+      {
+        "text": "L'Agència Estatal d'Administració Tributària, el Centre Nacional d'Intel·ligència i la Comissió de Govern municipal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La Comissió de Govern és un òrgan municipal, no un organisme de règim especial estatal."
+      },
+      {
+        "text": "L'Agència Estatal d'Administració Tributària, el Centre Nacional d'Intel·ligència i el Consell Municipal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. El Consell Municipal és un òrgan local, no un organisme estatal de règim especial."
+      },
+      {
+        "text": "L'Agència Estatal d'Administració Tributària, el Centre Nacional d'Intel·ligència i la Comissió de Delimitació Territorial.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquest òrgan no s'inclou entre els organismes de règim especial estatal."
+      }
+    ],
+    "hint": "Exemples d'organismes de règim especial: AEAT, CNI i Banc d'Espanya."
+  },
+  {
+    "guid": "7816d346-9230-43c8-a979-41536ee51b80",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quines característiques ha de tenir, amb caràcter general, la bandera d'un municipi?",
+    "answerOptions": [
+      {
+        "text": "Ha de derivar del mateix escut, del qual ha de contenir els elements essencials o el color predominant.",
+        "isCorrect": true,
+        "rationale": "Correcta. La bandera municipal deriva de l'escut, del qual recull els elements essencials o el color predominant."
+      },
+      {
+        "text": "Ha de derivar únicament del mapa geogràfic del terme municipal.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. La bandera no es basa en el mapa geogràfic, sinó en l'escut municipal."
+      },
+      {
+        "text": "Pot ser dissenyada lliurement per cada ajuntament, sense cap vinculació amb l'escut.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Existeix un vincle normatiu entre la bandera i l'escut del municipi."
+      },
+      {
+        "text": "Ha de ser idèntica, en tots els municipis, a la bandera de la comunitat autònoma.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Cada municipi té la seva pròpia bandera, vinculada al seu propi escut."
+      }
+    ],
+    "hint": "La bandera municipal deriva de l'escut: elements essencials o color predominant."
+  },
+  {
+    "guid": "0f2c2102-bdbe-4e13-ab8d-91c209be0a14",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quina és, a grans trets, la diferència entre l'alteració de termes municipals per segregació i per agregació?",
+    "answerOptions": [
+      {
+        "text": "No hi ha cap diferència; ambdós termes designen exactament el mateix procediment.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Es tracta de dos procediments diferents, en sentits oposats."
+      },
+      {
+        "text": "La segregació implica separar una part del territori d'un municipi per incorporar-la a un altre o constituir-ne un de nou, mentre que l'agregació implica incorporar el territori d'un municipi a un altre ja existent.",
+        "isCorrect": true,
+        "rationale": "Correcta. La segregació «separa» territori, mentre que l'agregació «incorpora» territori a un municipi ja existent."
+      },
+      {
+        "text": "La segregació només es pot fer per decisió unilateral de l'alcalde.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Cap d'aquests procediments depèn d'una decisió unilateral de l'alcalde."
+      },
+      {
+        "text": "L'agregació només és aplicable a illes o territoris insulars.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. L'agregació no es limita a territoris insulars."
+      }
+    ],
+    "hint": "Segregació: separar territori. Agregació: incorporar-lo a un municipi existent."
+  },
+  {
+    "guid": "db9be378-f205-4f38-9322-8840300dfb04",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude IA",
+    "type": "test",
+    "question": "Quin és l'objecte essencial de la comissió especial de comptes com a òrgan necessari del municipi?",
+    "answerOptions": [
+      {
+        "text": "Representar el municipi en actes protocol·laris.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta no és la funció pròpia de la comissió especial de comptes."
+      },
+      {
+        "text": "L'examen, l'estudi i l'informe de tots els comptes, pressupostaris i extrapressupostaris, que hagi d'aprovar el ple de la corporació.",
+        "isCorrect": true,
+        "rationale": "Correcta. La comissió especial de comptes té per objecte l'examen, l'estudi i l'informe dels comptes que ha d'aprovar el ple."
+      },
+      {
+        "text": "Nomenar i cessar lliurement els tinents d'alcalde.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta funció correspon a l'alcalde, no a la comissió especial de comptes."
+      },
+      {
+        "text": "Convocar i presidir les sessions plenàries.",
+        "isCorrect": false,
+        "rationale": "Incorrecta. Aquesta funció correspon a l'alcalde, com a president del Ple."
+      }
+    ],
+    "hint": "Comissió especial de comptes: examen, estudi i informe dels comptes que ha d'aprovar el ple."
+  }
+]
