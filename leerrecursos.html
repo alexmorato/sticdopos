@@ -723,6 +723,7 @@
     let todosLosDatos = [];
     let root = "";
     let rootSinOpos = "";
+    let examensOficialsPerTema = {};
 
     // LocalStorage keys
     const LS_RECURSOS_SEARCH = 'sTICdOpos_recursos_search_text';
@@ -799,6 +800,33 @@
       return params.get(name);
     }
 
+    // Carrega tots els fitxers d'exàmens oficials (testfiles/Exams_*.json) i n'agrupa
+    // les preguntes per subjectId, perquè cada tema pugui oferir un accés directe
+    // a les preguntes oficials d'anys anteriors que l'afecten.
+    async function carregarExamensOficials(cacheBuster) {
+      const perTema = {};
+      const examFiles = (testsManifest.files || []).filter(f => /^Exams_/i.test(f));
+
+      await Promise.all(examFiles.map(async (file) => {
+        try {
+          const res = await fetch(`testfiles/${encodeURIComponent(file)}${cacheBuster}`);
+          if (!res.ok) return;
+          const preguntes = await res.json();
+          if (!Array.isArray(preguntes)) return;
+          preguntes.forEach(pregunta => {
+            const temaId = pregunta && pregunta.subjectId;
+            if (!temaId) return;
+            if (!perTema[temaId]) perTema[temaId] = [];
+            perTema[temaId].push(pregunta);
+          });
+        } catch (e) {
+          console.warn(`No s'ha pogut carregar l'examen oficial ${file}:`, e);
+        }
+      }));
+
+      return perTema;
+    }
+
     // Cargar todos los datos
     async function cargarDatos() {
       try {
@@ -819,6 +847,9 @@
         temes = await temesRes.json();
         apuntsManifest = await apuntsRes.json();
         testsManifest = await testsRes.json();
+
+        // Carregar les preguntes dels exàmens oficials d'anys anteriors, agrupades per tema
+        examensOficialsPerTema = await carregarExamensOficials(cacheBuster);
 
         // Procesar datos
         procesarDatos();
@@ -917,7 +948,8 @@
           infografiesSvg: [],
           ask: [],
           tests: [],
-          urls: []
+          urls: [],
+          examensOficials: examensOficialsPerTema[temaId] || []
         };
 
         root = apuntsManifest.base;
@@ -1110,8 +1142,9 @@
         tema.recursos.pdfs.length +
         tema.recursos.infografiesSvg.length +
         tema.recursos.ask.length +
-        tema.recursos.tests.length + 
-        tema.recursos.urls.length;
+        tema.recursos.tests.length +
+        tema.recursos.urls.length +
+        tema.recursos.examensOficials.length;
 
       const summary = [];
       if (tema.recursos.slides.length > 0) summary.push(`📊 ${tema.recursos.slides.length} presentació${tema.recursos.slides.length > 1 ? 'ns' : ''}`);
@@ -1123,6 +1156,7 @@
       if (tema.recursos.infografiesSvg.length > 0) summary.push(`🖼️ ${tema.recursos.infografiesSvg.length} infografia SVG${tema.recursos.infografiesSvg.length > 1 ? 's' : ''}`);
       if (tema.recursos.ask.length > 0) summary.push(`❓ ${tema.recursos.ask.length} Ask${tema.recursos.ask.length > 1 ? 's' : ''}`);
       if (tema.recursos.tests.length > 0) summary.push(`✅ ${tema.recursos.tests.length} test${tema.recursos.tests.length > 1 ? 's' : ''}`);
+      if (tema.recursos.examensOficials.length > 0) summary.push(`📜 ${tema.recursos.examensOficials.length} pregunta${tema.recursos.examensOficials.length > 1 ? 's' : ''} d'exàmens oficials`);
       if (tema.recursos.urls.length > 0) summary.push(`🔗 ${tema.recursos.urls.length} enllaç${tema.recursos.urls.length > 1 ? 'os' : ''}`);
 
       card.innerHTML = `
@@ -1363,6 +1397,27 @@
         `;
       }
 
+      // Exàmens oficials d'anys anteriors, filtrats per aquest tema
+      if (tema.recursos.examensOficials.length > 0) {
+        const hitsExams = typeof obtenerHitsTestIniciado === 'function' ? obtenerHitsTestIniciado(`ExamensOficials-${tema.tema}`) : 0;
+        const hitsExamsHtml = hitsExams > 0 ? `<span class="test-hit-badge">#${hitsExams}</span>` : '';
+        const flagKeyExams = `examsoficials-${tema.tema}-totes`;
+        html += `
+          <div class="recursos-section">
+            <div class="recursos-title">📜 Exàmens oficials d'anys anteriors</div>
+            <div class="recursos-list">
+              <div class="recurso-item ${flagClassFor(obtenerRecursoFlag(flagKeyExams))}" id="recurso-${flagKeyExams}" onclick="abrirExamensOficials('${tema.tema}')">
+                <div class="recurso-name">${tema.recursos.examensOficials.length} pregunta${tema.recursos.examensOficials.length > 1 ? 's' : ''} d'exàmens oficials sobre aquest tema${hitsExamsHtml}</div>
+                ${renderFlag(flagKeyExams)}
+                <button class="recurso-btn btn-test" onclick="event.stopPropagation(); abrirExamensOficials('${tema.tema}')">
+                  ▶️ Fer test
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
       // URLs
       if (tema.recursos.urls.length > 0) {
         html += `
@@ -1493,6 +1548,22 @@
           console.error('Error carregant el test:', err);
           alert('Error carregant el test');
         });
+    };
+
+    window.abrirExamensOficials = function(temaId) {
+      const preguntes = examensOficialsPerTema[temaId] || [];
+      if (preguntes.length === 0) {
+        alert("No hi ha preguntes d'exàmens oficials per a aquest tema.");
+        return;
+      }
+      const sourceLabel = `ExamensOficials-${temaId}`;
+      // Guardar recurso clicado
+      guardarUltimoRecursoClicado('examsoficials', temaId, 'totes');
+      if (typeof borrarEstudioEnProgreso === 'function') borrarEstudioEnProgreso();
+      if (typeof registrarInicioTests === 'function') registrarInicioTests([sourceLabel]);
+      localStorage.setItem(LS_KEYS.FITXERS_ESTUDIANT, JSON.stringify([sourceLabel]));
+      localStorage.setItem(LS_KEYS.PREGUNTES, JSON.stringify(preguntes));
+      window.location.href = 'estudiar.html';
     };
 
     window.abrirURL = function(temaId, encodedUrl, encodedName, idx) {
