@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 9 · versió mòbil</title>
+<meta name="claude:search" content="Versió per llegir al mòbil d’una presentació d’estudi sobre el municipi: concepte, autonomia local, competències, organització municipal de règim comú i ens instrumentals. Una sola columna amb apartats, taules adaptades, notes desplegables i preguntes tipus test que es corregeixen en tocar una opció i una taula per endevinar la forma jurídica de cada ens. Temari d’oposicions, apunts i qüestionari d’autoavaluació.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&family=Public+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7F4EE,#121826);--alt:light-dark(#EDE6D8,#182033);--card:light-dark(#FFFDF8,#1F2940);--ink:light-dark(#1B2233,#F2EEE6);--body:light-dark(#4A4F5C,#C2C8D6);--rule:light-dark(#D6CCBA,#2E3A55);--red:light-dark(#A8241C,#EE8076);--gold:light-dark(#8C6410,#E3B54A);--goldf:#D9A62E;--panel:light-dark(#1B2233,#0B0F1A);--ok:light-dark(#2F6B4F,#62C291);--serif:'EB Garamond',Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.55 'Public Sans',system-ui,sans-serif;overflow-x:clip}
+p,h1,h2,h3,ul{margin:0}
+[hidden]{display:none!important}
+.dark,.callout,.okbox{--ink:#F2EEE6;--body:#C9CEDA;--gold:#E3B54A;--red:#EE8076;--rule:#333D55;--card:#26324D;background:var(--panel);color:var(--body)}
+.wrap{max-width:860px;margin-inline:auto;padding-inline:max(16px,4vw)}
+:focus-visible{outline:3px solid var(--goldf);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.chips{display:flex;gap:6px;padding:8px max(16px,4vw);overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;display:flex;align-items:center;min-height:38px;padding:0 14px;border-radius:19px;background:var(--alt);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}
+.chips a.on{background:#A8241C;color:#fff}
+.prog{height:3px}.prog i{display:block;height:100%;width:0;background:var(--goldf)}
+</style>
+<div class="top"><nav class="chips" id="chips" aria-label="Apartats"><a href="#s1" data-s="s1">Inici</a><a href="#s2" data-s="s2">Concepte</a><a href="#s3" data-s="s3">Competències</a><a href="#s4" data-s="s4">Organització</a><a href="#s6" data-s="s6">Gestió i ens</a><a href="#s7" data-s="s7">Examen</a><a href="#s8" data-s="s8">Glossari</a></nav><div class="prog"><i id="prog"></i></div></div>
+
+<style>
+.hero{padding:34px 0 30px}
+.hero .wrap{position:relative}
+.nest{position:absolute;right:max(16px,4vw);top:2px;width:66px;height:66px;border:3px solid var(--goldf);padding:9px}
+.n2{width:100%;height:100%;border:2px solid #C9CEDA;padding:9px}.n3{width:100%;height:100%;background:#A8241C}
+.hero .eyebrow{padding-right:84px}
+.cover-title{font:600 clamp(42px,11vw,60px)/1.05 var(--serif);color:#F7F4EE;margin:14px 0 10px}
+.cover-sub{font:400 clamp(19px,4.6vw,24px)/1.3 var(--serif);color:#E3B54A}
+.cover-meta{margin-top:14px;font-size:14px;color:#C9CEDA}
+.how{margin-top:20px;padding-left:12px;border-left:3px solid var(--goldf);font-size:15px;color:#F2EEE6}
+.sec{background:#A8241C;color:#fff;padding:26px max(16px,4vw) 22px}
+.sec>*{max-width:calc(860px - 2*max(16px,4vw));margin-inline:auto}
+.sec p{font-size:14px;font-weight:700;opacity:.85}
+.sec h2{font:600 clamp(23px,5.4vw,30px)/1.15 var(--serif);color:#fff;margin-top:4px}
+</style>
+
+<style>
+.sl{padding:30px 0 24px;border-top:1px solid var(--rule)}
+.sl.alt{background:var(--alt)}
+.sec+.sl{border-top:0}
+.sl .wrap>*+*{margin-top:16px}
+.eyebrow{font-size:13px;font-weight:700;color:var(--red);line-height:1.35}
+.dark .eyebrow{color:var(--gold)}
+.sl h2{font:600 clamp(25px,6vw,34px)/1.12 var(--serif);color:var(--ink);margin-top:6px!important}
+h3{font:600 21px/1.2 var(--serif);color:var(--ink);margin:2px 0 6px}
+.art{font-size:13px;font-weight:700;color:var(--red);margin-bottom:4px}
+.dark .art,.callout .art{color:var(--gold)}
+.k{font-size:16px;font-weight:700;color:var(--ink);line-height:1.35;margin-bottom:2px}
+.txt{font-size:15.5px;line-height:1.5}
+.lead{font-size:17px;line-height:1.5}
+.txt b,.lead b,.list b{color:var(--ink)}
+.hl{color:var(--red);font-weight:700}
+.dark .hl,.callout .hl{color:var(--gold)}
+ul.list{padding-left:20px;font-size:15.5px}ul.list li+li{margin-top:6px}
+.grid2,.grid3,.grid22,.stack{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.grid2,.grid22{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--card);border-top:4px solid var(--red);padding:16px}
+.card.gold{border-top-color:var(--goldf)}
+.note{background:var(--card);border-left:4px solid var(--goldf);padding:12px 14px}
+.callout{padding:18px;border-radius:2px}
+.row{border-bottom:1px solid var(--rule);padding-bottom:12px}
+.num{font:600 34px/1.15 var(--serif);color:var(--gold)}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.tile{background:var(--card);border-left:4px solid var(--goldf);padding:10px 12px}
+.tile.red{border-left-color:var(--red)}
+.tile .txt{font-size:14.5px;line-height:1.4}
+.ml{font:600 20px/1 var(--serif);color:var(--red);margin-bottom:4px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pill{font-size:14px;font-weight:700;background:var(--goldf);color:#1B2233;padding:4px 12px;border-radius:16px}
+.pill.red{background:#A8241C;color:#fff}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:12px;background:var(--alt);color:var(--ink)}
+.tag.red{background:#A8241C;color:#fff}.tag.gold{background:var(--goldf);color:#1B2233}
+.flow{display:grid;gap:16px}
+.step{border-left:4px solid var(--red);padding-left:12px}
+.step.last{border-left-color:var(--goldf)}
+.date{font:600 26px/1.1 var(--serif);color:var(--red)}
+@media(min-width:760px){.flow{grid-template-columns:repeat(5,minmax(0,1fr))}.step{border-left:0;border-top:4px solid var(--red);padding:10px 8px 0 0}.step.last{border-top-color:var(--goldf)}}
+.traps{display:grid}
+.trap{display:flex;gap:14px;border-bottom:1px solid var(--rule);padding:11px 0}
+.tn{font:600 26px/1 var(--serif);color:var(--gold);width:30px;flex:none}
+@media(min-width:760px){.traps{display:block;column-count:2;column-gap:40px}.trap{break-inside:avoid}}
+.idea{display:flex;gap:16px;align-items:baseline;border-bottom:1px solid var(--rule);padding:12px 0}
+.n{font:600 34px/1 var(--serif);color:var(--gold);width:26px;flex:none}
+.idea .lead{color:var(--ink)}
+.exrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;border-bottom:1px solid var(--rule);padding:12px 0}
+.exrow .txt{font-size:14px}
+.exn{grid-column:2;grid-row:1/3;align-self:center;font:600 42px/1 var(--serif);color:var(--red)}
+.gl{display:flex;gap:12px;align-items:baseline;border-bottom:1px solid var(--rule);padding:9px 0}
+.gk{width:104px;flex:none;font-size:14.5px;font-weight:700;color:var(--red)}
+.gn{font-size:15px;font-weight:600;color:var(--ink);line-height:1.35}
+.gd{font-size:14px;line-height:1.4}
+</style>
+
+<style>
+.scroll{overflow-x:auto}
+table.tbl{width:100%;border-collapse:separate;border-spacing:0 4px;font-size:14.5px;line-height:1.4}
+.tbl th,.tbl td{padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{color:var(--ink);font-size:13.5px}
+.tbl tr.head{background:var(--card)}
+.tbl tr.r{background:var(--card)}
+.tbl td.lab{color:var(--ink);font-weight:700}
+@media(max-width:600px){
+ .tstack tr.head{display:none}
+ .tstack tr{display:grid;padding:10px 12px}
+ .tstack tr.r+tr.r{border-top:1px solid var(--rule)}
+ .tstack td{display:flow-root;padding:3px 0 3px 8.2em}
+ .tstack td::before{content:attr(data-l);float:left;width:7.8em;margin-left:-8.2em;font-size:12.5px;font-weight:700;color:var(--red);line-height:1.5}
+ .tstack td[data-l=""]{padding-left:0;font-size:15.5px}
+ .tstack td[data-l=""]::before{display:none}
+}
+</style>
+
+<style>
+.qstem{font:600 22px/1.25 var(--serif);color:var(--ink)}
+.qstem.long{font-size:19px;line-height:1.3}
+.opts{display:grid;gap:9px}
+button.opt{display:flex;gap:12px;align-items:flex-start;width:100%;min-height:48px;text-align:left;background:var(--card);border:2px solid var(--rule);border-radius:12px;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer}
+.olet{font:600 20px/1.15 var(--serif);color:var(--red);width:24px;flex:none}
+.otxt{flex:1;font-size:15.5px;line-height:1.42}
+.opts.dense .otxt{font-size:14.5px}
+.answered button.opt{cursor:default}
+button.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+button.opt.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.res{flex:none;align-self:center;font-size:12.5px;font-weight:700;color:var(--ok)}
+.bad .res{color:var(--red)}
+.okbox{border-radius:12px;padding:14px 16px}
+.okt{font-weight:700;color:var(--gold)}
+.okx{margin-top:4px;font-size:14.5px;line-height:1.5}
+.score{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border-radius:12px;padding:14px 16px}
+.score b{color:var(--ink);font-size:18px}
+#sc-reset{min-height:44px;padding:0 14px;font:inherit;font-size:14px;font-weight:700;color:var(--red);background:transparent;border:2px solid var(--red);border-radius:10px;cursor:pointer}
+.rv-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+#rv-all{min-height:44px;padding:0 14px;font:inherit;font-size:14px;font-weight:700;color:var(--red);background:transparent;border:2px solid var(--red);border-radius:10px;cursor:pointer}
+.reveal tr.r{cursor:pointer}
+.reveal .ph{display:none;font-size:13px;font-weight:700;color:var(--red);border:1.5px dashed var(--red);border-radius:12px;padding:2px 10px;white-space:nowrap}
+.reveal tr.r:not(.shown) .ans{visibility:hidden}
+.reveal tr.r:not(.shown) td.fj .ans{display:none}
+.reveal tr.r:not(.shown) .ph{display:inline-block}
+.reveal tr.r:focus-visible{outline:3px solid var(--goldf);outline-offset:-3px}
+@media(max-width:600px){.reveal tr.r:not(.shown) td.rec{display:none}}
+details.nt{margin-top:20px!important;border-top:1px dashed var(--rule);padding-top:4px}
+.nt summary{display:flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:var(--red);cursor:pointer}
+.dark .nt summary{color:var(--gold)}
+.nt p{font-size:14px;line-height:1.6;padding-bottom:8px}
+.end{padding:26px 0 40px;font-size:13.5px;border-top:1px solid var(--rule)}
+</style>
+
+<header class="hero dark" id="s1"><div class="wrap"><div class="nest"><div class="n2"><div class="n3"></div></div></div>
+<p class="eyebrow">Temari comú · Subgrup A1 · Ajuntament de Barcelona</p>
+<h1 class="cover-title">El municipi</h1>
+<p class="cover-sub">Tema 9 · Concepte, autonomia local, competències a la LBRL, organització municipal i ens instrumentals</p>
+<p class="cover-meta">CE · Carta Europea d’Autonomia Local · LBRL · TRLMRLC · Llei 40/2015 · Sessió del grup d’estudi</p><p class="how">Toca una opció de les preguntes per comprovar si l’encertes. Cada apartat té les notes i les fonts desplegables al final.</p></div></header>
+<section class="sl" id="d-examen"><div class="wrap"><p class="eyebrow">Abans de començar · exàmens anteriors</p>
+<h2>On es concentren les preguntes del tema 9</h2>
+<div>
+<div class="exrow"><p class="k">Gestió de serveis i ens instrumentals</p><p class="txt">Gestió directa i indirecta, organismes autònoms, EPE, consorcis, ens de Barcelona · A1-2017 (39, 76), A2-2017 (4, 5, 23, 24, 25), A2-2023 (26), A2-2024 (25)</p><p class="exn">9</p></div>
+<div class="exrow"><p class="k">Règim local general</p><p class="txt">Termes municipals, òrgans complementaris, majories, quòrum del Ple, consell obert, competències · A1-2017 (32), A1-2020 (41, 42, 43), A2-2017 (43), A2-2021 (43), A2-2024 (22)</p><p class="exn">7</p></div>
+<div class="exrow"><p class="k">Govern de l’Ajuntament de Barcelona i districtes</p><p class="txt">Consell Municipal, Comissió de Govern, PAM, districtes · Carta Municipal i ROM: <b>es treballen al tema 11</b>. A1-2017 (31, 33, 34), A1-2020 (46), A1-2025 (15, 16), A2-2023 (24, 27, 28), A2-2024 (43)</p><p class="exn">10</p></div>
+</div>
+<div class="note"><p class="txt"><b>27 preguntes</b> etiquetades com a tema 9 en vuit exàmens (A1 i A2). Una de cada tres va als ens instrumentals: és la part on cal invertir més. Les del govern de Barcelona i els districtes, al tema 11.</p></div><details class="nt"><summary>Notes i fonts</summary><p>Mapa de prioritats fet amb els fitxers d’exàmens del projecte (A1 de 2017, 2020, 2021 i 2025; A2 de 2017, 2021, 2023 i 2024). He comptat les preguntes amb l’etiqueta T09: en surten 27. A les tres files n’hi ha 26; la que falta és l’A1-2017 preg. 9, sobre la relació de llocs de treball del Decret 214/1990, que en realitat és del tema 15. Hi ha preguntes del mateix contingut amb una altra etiqueta: l’A1-2025 preg. 18 (característiques dels organismes autònoms de l’Ajuntament, marcada T07), les preguntes de la Llei 40/2015 sobre organismes públics (A1-2020 preg. 27, 28 i 30; A1-2021 preg. 18 i 19; A2-2021 preg. 26 i 28) i moltes del tema 11 sobre districtes i Consell Municipal. Les 10 preguntes sobre el govern de l’Ajuntament de Barcelona i els districtes es basen en la Carta Municipal i el ROM, i per això es treballen a la presentació del tema 11. La del quòrum del Consell Municipal (A1-2017 preg. 32) es queda aquí com a pregunta 5, perquè es resol amb l’art. 46.2.c de la LBRL. Conclusió: els ens instrumentals (la seva definició i, sobretot, com es classifiquen els de Barcelona) i el govern de l’Ajuntament són el gruix. Dues claus dels fitxers del projecte no quadren amb la norma; les comento a les preguntes corresponents (quòrum del Consell Municipal, A1-2017 preg. 32) i a la diapositiva sobre els noms dels ens (A2-2023 preg. 26).</p></details></div></section>
+<section class="sl alt" id="d-marc"><div class="wrap"><p class="eyebrow">Marc normatiu</p>
+<h2>D’on surt el tema: set normes</h2>
+<div class="scroll"><table class="tbl tight">
+<tr class="head"><th>Norma</th><th>Què hi busquem</th></tr>
+<tr class="r"><td class="lab">Constitució · arts. 137 i 140 a 142</td><td>Autonomia local, ajuntament (alcalde i regidors), suficiència financera</td></tr>
+<tr class="r"><td class="lab">Carta Europea d’Autonomia Local (1985)</td><td>Què vol dir autonomia local (art. 3). Espanya la va ratificar el 1988</td></tr>
+<tr class="r"><td class="lab">LBRL · Llei 7/1985</td><td>Concepte, potestats, competències (arts. 7 i 25 a 27), organització i formes de gestió (arts. 85 a 85 ter)</td></tr>
+<tr class="r"><td class="lab">Estatut d’autonomia · arts. 84 a 89</td><td>Competències locals, el municipi i el règim especial de Barcelona (art. 89)</td></tr>
+<tr class="r"><td class="lab">TRLMRLC · Decret legislatiu 2/2003</td><td>Termes municipals, organització i serveis mínims a Catalunya</td></tr>
+<tr class="r"><td class="lab">Llei 1/2006 · Carta Municipal</td><td>Només per entendre per què Barcelona no aplica el títol X. El règim especial es treballa al tema 11</td></tr>
+<tr class="r"><td class="lab">Llei 40/2015 · arts. 84 i següents</td><td>Organismes autònoms, entitats públiques empresarials, societats, consorcis i fundacions</td></tr>
+</table></div>
+<p class="txt"><b>Reformes clau de la LBRL:</b> Llei 57/2003 (gran població, OA i EPE locals) i Llei 27/2013, la LRSAL (competències i formes de gestió).</p><details class="nt"><summary>Notes i fonts</summary><p>Les set peces del tema. Constitució: art. 137 (l’Estat s’organitza en municipis, províncies i comunitats autònomes, totes amb autonomia per gestionar els seus interessos); art. 140 (garantia de l’autonomia municipal, personalitat jurídica plena, ajuntament format per alcalde i regidors, consell obert); art. 141 (província) i art. 142 (hisendes locals). Carta Europea d’Autonomia Local: Estrasburg, 15 d’octubre de 1985, ratificada per Espanya el 1988 (BOE de 1989). LBRL: Llei 7/1985, de 2 d’abril, reguladora de les bases del règim local, amb dues reformes que cal tenir presents: la Llei 57/2003, de mesures per a la modernització del govern local (títol X de gran població i arts. 85 bis i 85 ter), i la Llei 27/2013, de racionalització i sostenibilitat de l’Administració local (art. 7.4, nou art. 25, serveis mínims de l’art. 26 i memòria justificativa de l’art. 85.2). Estatut: arts. 84 (competències locals), 86 (el municipi), 87 (autoorganització), 88 (diferenciació) i 89 (Barcelona). TRLMRLC: el text refós català, que reprodueix i completa la llei bàsica. Barcelona: la Llei estatal 1/2006 i la Carta Municipal (Llei 22/1998) formen el règim especial; aquí només en fem servir el que explica per què Barcelona queda fora del títol X de la LBRL. El contingut de la Carta i del ROM és el tema 11. Llei 40/2015: el capítol del sector públic institucional, que regula els organismes públics i s’aplica de manera supletòria als ens locals.</p></details></div></section>
+<div class="sec" id="s2"><p>Concepte</p><h2>Concepte i elements del municipi, autonomia local i potestats.</h2></div>
+<section class="sl" id="d-concepte"><div class="wrap"><p class="eyebrow">Concepte · arts. 1 i 11 LBRL · art. 86 EAC</p>
+<h2>Què és el municipi</h2>
+<div class="grid2">
+<div class="stack">
+<div class="row"><p class="art">art. 1.1 LBRL</p><p class="txt">Entitat bàsica de l’organització territorial de l’Estat i canal immediat de participació ciutadana en els afers públics. Gestiona amb autonomia els interessos propis de la seva col·lectivitat.</p></div>
+<div class="row"><p class="art">art. 11 LBRL</p><p class="txt">Entitat local bàsica, amb personalitat jurídica i plena capacitat per complir les seves finalitats.</p></div>
+<div class="row"><p class="art">art. 86.1 EAC</p><p class="txt">L’ens local bàsic de l’organització territorial de Catalunya i el mitjà essencial de participació de la comunitat local en els afers públics.</p></div>
+</div>
+<div class="callout">
+<p class="art">art. 11.2 LBRL · Elements</p>
+<h3>Tres, i només tres</h3>
+<p class="num">Territori</p>
+<p class="num">Població</p>
+<p class="num">Organització</p>
+<p class="txt">La Constitució (art. 140) li reconeix personalitat jurídica plena.</p>
+</div>
+</div><details class="nt"><summary>Notes i fonts</summary><p>Tres definicions que convé tenir al cap perquè les preguntes en barregen les paraules. Art. 1.1 LBRL: els municipis són entitats bàsiques de l’organització territorial de l’Estat i canals immediats de participació ciutadana en els afers públics, que institucionalitzen i gestionen amb autonomia els interessos propis de les seves col·lectivitats. Art. 11.1 LBRL: el municipi és l’entitat local bàsica de l’organització territorial de l’Estat, té personalitat jurídica i plena capacitat per complir les seves finalitats; art. 11.2: els seus elements són el territori, la població i l’organització. A Catalunya, l’art. 86.1 de l’Estatut el defineix com l’ens local bàsic de l’organització territorial de Catalunya i el mitjà essencial de participació de la comunitat local en els afers públics. Parany habitual: posar com a element del municipi «les competències» o «l’autonomia»; són atributs, no elements. Un altre: el municipi no té «sobirania», sinó autonomia.</p></details></div></section>
+<section class="sl alt" id="d-territori"><div class="wrap"><p class="eyebrow">Elements · arts. 12 a 16 LBRL · art. 12 TRLMRLC</p>
+<h2>Territori i població: el terme municipal i el padró</h2>
+<div class="grid2">
+<div class="stack">
+<div class="row"><p class="art">Territori · art. 12 LBRL</p><p class="txt">El terme municipal és el territori on l’ajuntament exerceix les seves competències. Cada municipi pertany a una sola província.</p></div>
+<p class="k">Com es poden alterar els termes (art. 12.1 TRLMRLC)</p>
+<div class="tiles">
+<div class="tile red"><p class="ml">a</p><p class="txt">Agregació total d’un o més municipis a un altre de <b>limítrof</b></p></div>
+<div class="tile red"><p class="ml">b</p><p class="txt">Fusió de dos o més municipis <b>limítrofs</b> en un de nou</p></div>
+<div class="tile"><p class="ml">c</p><p class="txt">Segregació d’una part per constituir un municipi independent</p></div>
+<div class="tile"><p class="ml">d</p><p class="txt">Segregació d’una part per agregar-la a un altre municipi</p></div>
+</div>
+<p class="txt">Ho regula la llei autonòmica i mai no pot modificar els límits provincials (art. 13.1 LBRL).</p>
+</div>
+<div class="callout">
+<p class="art">Població · arts. 15 i 16 LBRL</p>
+<h3>El padró municipal</h3>
+<ul class="list">
+<li>Inscripció obligatòria al municipi de residència habitual; si n’hi ha més d’un, on es viu més temps l’any.</li>
+<li>Els inscrits són els <span class="hl">veïns</span> del municipi.</li>
+<li>El padró és un registre administratiu i les seves dades proven la residència i el domicili habitual.</li>
+</ul>
+</div>
+</div><details class="nt"><summary>Notes i fonts</summary><p>Territori. Art. 12.1 LBRL: el terme municipal és el territori on l’ajuntament exerceix les seves competències; art. 12.2: cada municipi pertany a una sola província. Art. 13.1 LBRL: la creació o supressió de municipis i l’alteració de termes es regulen per la legislació autonòmica de règim local, i en cap cas no poden suposar una modificació dels límits provincials. A Catalunya, l’art. 11 del TRLMRLC repeteix la definició i l’art. 12.1 enumera les quatre formes d’alteració: agregació total a un municipi limítrof, fusió de municipis limítrofs per crear-ne un de nou, segregació per constituir un municipi independent i segregació per agregar la part segregada a un altre municipi. El reglament estatal de població i demarcació (RD 1690/1986, art. 3) exigeix expressament que aquest darrer municipi sigui limítrof. Pregunta real A1-2020 preg. 41: la resposta correcta era la segregació per agregar-la a un municipi limítrof; els distractors eren la fusió de no limítrofs i la segregació cap a un no limítrof. Població. Art. 15 LBRL: tota persona que visqui a Espanya s’ha d’inscriure al padró del municipi on resideix habitualment; qui visqui en diversos municipis, en el que habiti més temps l’any. El conjunt d’inscrits és la població del municipi, i els inscrits són els veïns. Art. 16: el padró municipal és el registre administratiu on consten els veïns d’un municipi, i les seves dades són prova de la residència i del domicili habitual.</p></details></div></section>
+<section class="sl" id="d-autonomia"><div class="wrap"><p class="eyebrow">Autonomia local · CE, Carta Europea i Estatut</p>
+<h2>L’autonomia local: què és i qui la garanteix</h2>
+<div class="grid2">
+<div class="stack">
+<div class="callout">
+<p class="art">Carta Europea d’Autonomia Local · art. 3.1</p>
+<p class="lead">El dret i la capacitat efectiva de les col·lectivitats locals d’ordenar i gestionar una <span class="hl">part important dels afers públics</span>, dins el marc de la llei, sota la seva pròpia responsabilitat i en benefici dels seus habitants.</p>
+</div>
+<div class="note"><p class="k">Garantia institucional</p><p class="txt">El Tribunal Constitucional (STC 32/1981) la protegeix com a institució: el legislador la pot modular, però no buidar-la. Es defensa amb el conflicte en defensa de l’autonomia local (LOTC, art. 75 bis i següents).</p></div>
+</div>
+<div class="stack">
+<div class="row"><p class="art">art. 137 CE</p><p class="txt">Municipis, províncies i comunitats autònomes gaudeixen d’autonomia per gestionar els interessos respectius.</p></div>
+<div class="row"><p class="art">art. 140 CE</p><p class="txt">Garanteix l’autonomia dels municipis. Govern i administració: l’ajuntament, format per l’alcalde i els regidors. Regidors elegits per sufragi universal; alcalde elegit pels regidors o pels veïns. La llei regula el consell obert.</p></div>
+<div class="row"><p class="art">art. 142 CE</p><p class="txt">Suficiència financera: tributs propis i participació en els de l’Estat i de les comunitats autònomes.</p></div>
+<div class="row"><p class="art">art. 84 EAC</p><p class="txt">Nucli de competències pròpies, amb els principis de subsidiarietat, diferenciació i suficiència financera.</p></div>
+</div>
+</div><details class="nt"><summary>Notes i fonts</summary><p>La definició de la Carta Europea d’Autonomia Local (art. 3.1) és la referència doctrinal: l’autonomia local és el dret i la capacitat efectiva d’ordenar i gestionar una part important dels afers públics, en el marc de la llei, sota la pròpia responsabilitat i en benefici dels habitants. La Constitució la recull en tres articles. Art. 137: l’Estat s’organitza territorialment en municipis, províncies i comunitats autònomes, i totes aquestes entitats gaudeixen d’autonomia per a la gestió dels seus interessos respectius. Art. 140: garantia de l’autonomia dels municipis, que tenen personalitat jurídica plena; el govern i l’administració corresponen als ajuntaments, integrats pels alcaldes i els regidors; els regidors s’elegeixen pels veïns per sufragi universal, igual, lliure, directe i secret, i els alcaldes pels regidors o pels veïns; la llei regula el règim de consell obert. Art. 142: les hisendes locals han de disposar de mitjans suficients i es nodreixen de tributs propis i de la participació en els de l’Estat i les comunitats autònomes. El Tribunal Constitucional va configurar l’autonomia local com una garantia institucional a la STC 32/1981: el legislador en pot concretar el contingut, però no fer-la irreconeixible. Des de la LO 7/1999, els ens locals la poden defensar amb el conflicte en defensa de l’autonomia local (LOTC, arts. 75 bis a 75 quinquies). Estatut, art. 84: garanteix als municipis un nucli de competències pròpies i ordena el repartiment de responsabilitats pels principis de subsidiarietat, diferenciació i suficiència financera.</p></details></div></section>
+<section class="sl alt" id="d-potestats"><div class="wrap"><p class="eyebrow">art. 4.1 LBRL · art. 8 TRLMRLC</p>
+<h2>Les potestats del municipi</h2>
+<div class="tiles t3">
+<div class="tile red"><p class="ml">a</p><p class="txt">Reglamentària i d’autoorganització</p></div>
+<div class="tile"><p class="ml">b</p><p class="txt">Tributària i financera</p></div>
+<div class="tile"><p class="ml">c</p><p class="txt">De programació o planificació</p></div>
+<div class="tile"><p class="ml">d</p><p class="txt">Expropiatòria, i d’investigació, delimitació i recuperació d’ofici dels béns</p></div>
+<div class="tile"><p class="ml">e</p><p class="txt">Presumpció de legitimitat i executivitat dels actes</p></div>
+<div class="tile"><p class="ml">f</p><p class="txt">Execució forçosa i sancionadora</p></div>
+<div class="tile"><p class="ml">g</p><p class="txt">Revisió d’ofici dels actes i acords</p></div>
+<div class="tile"><p class="ml">h</p><p class="txt">Prelacions i preferències de la Hisenda Pública per als seus crèdits</p></div>
+<div class="tile"><p class="ml">i</p><p class="txt">Inembargabilitat dels béns i drets, en els termes de la llei</p></div>
+</div>
+<div class="callout"><p class="lead"><span class="hl">Cap potestat legislativa.</span> El municipi fa normes de rang reglamentari: ordenances i reglaments, a més dels bans de l’alcalde.</p></div><details class="nt"><summary>Notes i fonts</summary><p>Art. 4.1 LBRL: en la seva qualitat d’administracions públiques de caràcter territorial, i dins l’esfera de les seves competències, corresponen als municipis, les províncies i les illes nou potestats i prerrogatives: a) reglamentària i d’autoorganització; b) tributària i financera; c) de programació o planificació; d) expropiatòria i d’investigació, delimitació i recuperació d’ofici dels seus béns; e) presumpció de legitimitat i executivitat dels seus actes; f) execució forçosa i sancionadora; g) revisió d’ofici dels seus actes i acords; h) prelacions i preferències i altres prerrogatives reconegudes a la Hisenda Pública per als seus crèdits, sens perjudici de les de l’Estat i de les comunitats autònomes; i) inembargabilitat dels seus béns i drets en els termes de les lleis. L’art. 8 del TRLMRLC fa la mateixa llista per als ens locals territorials de Catalunya. Parany típic: una opció amb «potestat legislativa» o «jurisdiccional». La potestat normativa municipal és reglamentària; a Barcelona, la Carta (títol III) distingeix reglaments, ordenances, bans i decrets (tema 11). La potestat tributària és derivada: la potestat originària d’establir tributs és de l’Estat per llei (art. 133 CE; vegeu la preg. 64 de l’A1-2020, tema 13).</p></details></div></section>
+<div class="sec" id="s3"><p>Competències</p><h2>Competències municipals a la LBRL: pròpies, delegades, distintes i serveis mínims.</h2></div>
+<section class="sl" id="d-competencies"><div class="wrap"><p class="eyebrow">art. 7 LBRL · redacció de la Llei 27/2013</p>
+<h2>Tres classes de competències municipals</h2>
+<div class="grid3">
+<div class="card">
+<p class="art">arts. 7.2 i 25</p>
+<h3>Pròpies</h3>
+<ul class="list">
+<li>Només les determina una <b>llei</b>.</li>
+<li>S’exerceixen en règim d’autonomia i sota la pròpia responsabilitat.</li>
+<li>La llei que les atribueix porta memòria econòmica i no pot donar la mateixa competència alhora a una altra administració.</li>
+</ul>
+</div>
+<div class="card">
+<p class="art">arts. 7.3 i 27</p>
+<h3>Delegades</h3>
+<ul class="list">
+<li>Les deleguen l’Estat o la comunitat autònoma.</li>
+<li>Durada mínima de <b>cinc anys</b>, amb el finançament corresponent.</li>
+<li>Cal que el municipi l’accepti; qui delega en conserva el control i la pot revocar.</li>
+</ul>
+</div>
+<div class="card gold">
+<p class="art">art. 7.4</p>
+<h3>Distintes de les pròpies i delegades</h3>
+<ul class="list">
+<li>Només si no posen en risc la sostenibilitat financera i no dupliquen un servei d’una altra administració.</li>
+<li>Dos informes previs <b>vinculants</b>: inexistència de duplicitats i sostenibilitat financera.</li>
+</ul>
+</div>
+</div>
+<p class="txt">La idea de fons de la LRSAL (Llei 27/2013): <b>una administració, una competència</b>.</p><details class="nt"><summary>Notes i fonts</summary><p>Art. 7 LBRL, en la redacció de la Llei 27/2013 (LRSAL). Apartat 1: les competències de les entitats locals són pròpies o atribuïdes per delegació. Apartat 2: les pròpies només les pot determinar la llei i s’exerceixen en règim d’autonomia i sota la pròpia responsabilitat, coordinades amb les altres administracions. Apartat 3: l’Estat i les comunitats autònomes poden delegar l’exercici de competències seves; la delegació concreta l’abast, el contingut, les condicions i la durada, i el control que es reserva qui delega. Apartat 4: les entitats locals només poden exercir competències distintes de les pròpies i de les delegades quan no es posa en risc la sostenibilitat financera del conjunt de la hisenda municipal i no hi ha execució simultània del mateix servei públic amb una altra administració; calen dos informes previs, necessaris i vinculants: el de l’administració competent per raó de la matèria, sobre la inexistència de duplicitats, i el de l’administració que té la tutela financera, sobre la sostenibilitat. A Catalunya el procediment el regula el Decret 208/2015. Art. 25.3 a 5: la llei que atribueix competències ha d’avaluar-ne la conveniència segons els principis de descentralització, eficiència, estabilitat i sostenibilitat financera, s’ha d’acompanyar d’una memòria econòmica i ha de garantir que no hi ha una atribució simultània a una altra administració. Art. 27: delegació per un termini no inferior a cinc anys, amb el finançament corresponent i l’acceptació del municipi; la llei en dona una llista d’exemples (serveis socials, escoles bressol, instal·lacions culturals i esportives, turisme, inspecció d’activitats comercials, recaptació de tributs, entre d’altres).</p></details></div></section>
+<section class="sl alt" id="d-propies"><div class="wrap"><p class="eyebrow">art. 25.2 LBRL · «en tot cas», en els termes de la legislació estatal i autonòmica</p>
+<h2>Matèries de competència pròpia</h2>
+<div class="tiles t4">
+<div class="tile red sm"><p class="txt"><span class="hl">a</span> Urbanisme, patrimoni històric, habitatge protegit i rehabilitació de l’edificació</p></div>
+<div class="tile sm"><p class="txt"><span class="hl">b</span> Medi ambient urbà: parcs i jardins, residus i contaminació acústica, lumínica i atmosfèrica</p></div>
+<div class="tile sm"><p class="txt"><span class="hl">c</span> Aigua potable a domicili i aigües residuals</p></div>
+<div class="tile sm"><p class="txt"><span class="hl">d</span> Infraestructura viària i altres equipaments municipals</p></div>
+<div class="tile sm"><p class="txt"><span class="hl">e</span> Avaluació de necessitats socials i atenció immediata a persones en risc d’exclusió</p></div>
+<div class="tile red sm"><p class="txt"><span class="hl">f</span> Policia local, protecció civil, prevenció i extinció d’incendis</p></div>
+<div class="tile sm"><p class="txt"><span class="hl">g</span> Trànsit, estacionament, mobilitat i transport col·lectiu urbà</p></div>
+<div class="tile sm"><p class="txt"><span class="hl">h</span> Informació i promoció de l’activitat turística d’interès local</p></div>
+<div class="tile sm"><p class="txt"><span class="hl">i</span> Fires, proveïments, mercats, llotges i comerç ambulant</p></div>
+<div class="tile sm"><p class="txt"><span class="hl">j</span> Protecció de la salubritat pública</p></div>
+<div class="tile sm"><p class="txt"><span class="hl">k</span> Cementiris i activitats funeràries</p></div>
+<div class="tile sm"><p class="txt"><span class="hl">l</span> Promoció de l’esport i instal·lacions esportives i de lleure</p></div>
+<div class="tile sm"><p class="txt"><span class="hl">m</span> Promoció de la cultura i equipaments culturals</p></div>
+<div class="tile sm"><p class="txt"><span class="hl">n</span> Vigilància de l’escolaritat, solars per a escoles i manteniment dels centres públics</p></div>
+<div class="tile sm"><p class="txt"><span class="hl">ñ</span> Ús eficient i sostenible de les TIC per part de la ciutadania</p></div>
+<div class="tile red sm"><p class="txt"><span class="hl">o</span> Igualtat entre dones i homes i violència de gènere (afegida el 2018)</p></div>
+</div>
+<p class="txt">L’art. 25.2 fixa <b>matèries</b>; l’abast concret de cada competència el decideix la llei sectorial, estatal o autonòmica.</p><details class="nt"><summary>Notes i fonts</summary><p>Art. 25.1 LBRL: el municipi, per a la gestió dels seus interessos i en l’àmbit de les seves competències, pot promoure activitats i prestar els serveis públics que contribueixin a satisfer les necessitats i aspiracions de la comunitat veïnal en els termes d’aquest article. Art. 25.2: el municipi exerceix en tot cas com a competències pròpies, en els termes de la legislació de l’Estat i de les comunitats autònomes, les matèries de les lletres a) a o). La lletra a) inclou urbanisme (planejament, gestió, execució i disciplina), protecció i gestió del patrimoni històric, promoció i gestió de l’habitatge de protecció pública amb criteris de sostenibilitat financera, i conservació i rehabilitació de l’edificació. La lletra e) es va reduir amb la LRSAL a l’avaluació i informació de situacions de necessitat social i l’atenció immediata a persones en situació o risc d’exclusió social. La lletra n) inclou participar en la vigilància del compliment de l’escolaritat obligatòria, cooperar a obtenir solars per a nous centres i la conservació, el manteniment i la vigilància dels edificis locals destinats a educació infantil, primària o especial. La lletra o) la va afegir el Reial decret llei 9/2018, del Pacte d’Estat contra la violència de gènere. Ull: a Catalunya, l’art. 66.3 del TRLMRLC té la seva pròpia llista de competències municipals, i l’art. 84.2 de l’Estatut garanteix als governs locals un nucli de competències pròpies; si la pregunta diu «segons la LBRL», cal anar a l’art. 25.2.</p></details></div></section>
+<section class="sl" id="d-minims"><div class="wrap"><p class="eyebrow">art. 26 LBRL · serveis mínims obligatoris</p>
+<h2>Serveis que tot municipi ha de prestar, per trams</h2>
+<div class="scroll"><table class="tbl">
+<tr class="head"><th>Població</th><th>Serveis (cada tram afegeix als anteriors)</th></tr>
+<tr class="r"><td class="lab">Tots</td><td>Enllumenat públic, cementiri, recollida de residus, neteja viària, aigua potable a domicili, clavegueram, accés als nuclis de població i pavimentació de les vies</td></tr>
+<tr class="r"><td class="lab">Més de 5.000</td><td>+ parc públic, biblioteca pública i tractament de residus</td></tr>
+<tr class="r"><td class="lab">Més de 20.000</td><td>+ protecció civil, atenció immediata a situacions de necessitat social, prevenció i extinció d’incendis i instal·lacions esportives d’ús públic</td></tr>
+<tr class="r"><td class="lab">Més de 50.000</td><td>+ transport col·lectiu urbà de viatgers i medi ambient urbà</td></tr>
+</table></div>
+<div class="grid2">
+<div class="note"><p class="k">Menys de 20.000 habitants</p><p class="txt">La diputació coordina la prestació d’alguns serveis mínims, com els residus, l’aigua, la neteja viària o l’enllumenat (art. 26.2).</p></div>
+<div class="note"><p class="k">Compte amb el TRLMRLC</p><p class="txt">L’art. 67 català encara hi afegeix el control d’aliments i begudes (tots) i el mercat (més de 5.000). La LBRL els va treure el 2013.</p></div>
+</div><details class="nt"><summary>Notes i fonts</summary><p>Art. 26.1 LBRL, en la redacció de la Llei 27/2013. a) En tots els municipis: enllumenat públic, cementiri, recollida de residus, neteja viària, abastament domiciliari d’aigua potable, clavegueram, accés als nuclis de població i pavimentació de les vies públiques. b) En els de més de 5.000 habitants, a més: parc públic, biblioteca pública i tractament de residus. c) En els de més de 20.000, a més: protecció civil, avaluació i informació de situacions de necessitat social i atenció immediata a persones en situació o risc d’exclusió social, prevenció i extinció d’incendis i instal·lacions esportives d’ús públic. d) En els de més de 50.000, a més: transport col·lectiu urbà de viatgers i medi ambient urbà. Art. 26.2: en els municipis de menys de 20.000 habitants, la diputació o l’entitat equivalent coordina la prestació de serveis com la recollida i el tractament de residus, l’aigua i les aigües residuals, la neteja viària, l’accés als nuclis, la pavimentació i l’enllumenat; el Tribunal Constitucional (STC 111/2016) en va anul·lar alguns incisos. Diferència amb la llei catalana: l’art. 67 del TRLMRLC manté el control d’aliments i begudes entre els serveis de tots els municipis i el mercat entre els de més de 5.000, i per a més de 50.000 hi afegeix el transport adaptat. Per tant, una pregunta que digui «segons la Llei 7/1985» no inclou el mercat. Truc per als trams: 5 (parc, biblioteca), 20 (protecció civil, incendis, esports, social), 50 (transport urbà, medi ambient).</p></details></div></section>
+<div class="sec" id="s4"><p>Organització</p><h2>Organització municipal de règim comú i municipis de gran població.</h2></div>
+<section class="sl alt" id="d-organitzacio"><div class="wrap"><p class="eyebrow">Règim comú · art. 20 LBRL · arts. 47 a 49 i 73 TRLMRLC</p>
+<h2>L’organització municipal de règim comú</h2>
+<div class="grid2">
+<div class="scroll"><table class="tbl tight">
+<tr class="head"><th>Òrgan</th><th>On n’hi ha</th></tr>
+<tr class="r"><td class="lab">Alcalde, tinents d’alcalde i Ple</td><td>Tots els municipis</td></tr>
+<tr class="r"><td class="lab">Junta de govern local (al TRLMRLC, comissió de govern)</td><td>Més de 5.000 habitants; per sota, si ho acorda el Ple o ho preveu el reglament orgànic</td></tr>
+<tr class="r"><td class="lab">Òrgans d’estudi, informe i consulta dels afers del Ple</td><td>Més de 5.000 habitants; per sota, si ho preveu el reglament orgànic o ho acorda el Ple</td></tr>
+<tr class="r"><td class="lab">Comissió especial de comptes</td><td>Tots els municipis</td></tr>
+<tr class="r"><td class="lab">Comissió de suggeriments i reclamacions</td><td>Municipis de gran població (títol X)</td></tr>
+</table></div>
+<div class="stack">
+<div class="tile red"><p class="art">art. 47 TRLMRLC</p><p class="txt">El govern i l’administració corresponen a l’ajuntament, llevat dels municipis en <b>consell obert</b>.</p></div>
+<div class="tile"><p class="art">art. 73 TRLMRLC</p><p class="txt">Consell obert: alcalde i assemblea de veïns. Municipis de menys de 100 habitants o amb aquesta tradició; i, amb requisits, de menys de 250.</p></div>
+<div class="tile red"><p class="art">art. 49 TRLMRLC</p><p class="txt">Òrgans complementaris: es poden crear si respecten l’organització bàsica de la llei i responen a l’eficàcia, l’economia organitzativa i la participació ciutadana.</p></div>
+</div>
+</div><details class="nt"><summary>Notes i fonts</summary><p>Art. 20.1 LBRL: a) alcalde, tinents d’alcalde i Ple existeixen a tots els ajuntaments; b) la junta de govern local, als municipis de més de 5.000 habitants i als de menys quan ho disposi el reglament orgànic o ho acordi el Ple; c) als de més de 5.000, i als de menys si ho preveu el reglament orgànic o ho acorda el Ple, hi ha òrgans que estudien, informen o consulten els afers que s’han de sotmetre al Ple i en fan el seguiment de la gestió, si la legislació autonòmica no preveu una altra forma; d) la comissió especial de suggeriments i reclamacions, als municipis del títol X; e) la comissió especial de comptes, a tots. L’art. 20.2 i 20.3 obren la porta a òrgans complementaris per llei autonòmica o pel reglament orgànic. A Catalunya: art. 47 TRLMRLC, el govern i l’administració municipals corresponen a l’ajuntament, integrat per l’alcalde i els regidors, llevat dels municipis que funcionen en consell obert (pregunta repetida a l’A2-2017 i l’A2-2021, preg. 43). Art. 48: òrgans necessaris (alcalde, tinents, Ple, comissió de govern als de més de 5.000 habitants, comissió especial de comptes) i òrgans que es poden crear (comissions d’estudi, informe o consulta, òrgans de participació, síndic municipal de greuges, consell assessor urbanístic, junta local de seguretat). Art. 49: l’ajuntament, en exercici de la seva autonomia organitzativa, pot crear òrgans complementaris respectant l’organització bàsica que estableixen les lleis i d’acord amb els principis d’eficàcia, economia organitzativa i participació ciutadana (A1-2020 preg. 42). Art. 73: funcionen en consell obert els municipis de menys de 100 habitants i els que tradicionalment ho fan; també ho poden fer, amb petició de la majoria de veïns, acord de dos terços de l’ajuntament i aprovació del Govern, els de menys de 250 habitants amb béns comunals importants o característiques especials.</p></details></div></section>
+<section class="sl" id="d-ple"><div class="wrap"><p class="eyebrow">arts. 23, 46 i 47 LBRL</p>
+<h2>Ple, alcalde i junta de govern: les regles que surten</h2>
+<div class="grid22">
+<div class="card"><p class="art">Ple · art. 47.1</p><h3>Tots els regidors</h3><p class="txt">Presidit per l’alcalde. Regidors elegits per sufragi universal, en nombre segons la població (Barcelona, 41). Els acords es prenen per <b>majoria simple</b> dels presents.</p></div>
+<div class="card gold"><p class="art">Quòrum · art. 46.2.c</p><h3>Un terç del nombre legal</h3><p class="txt">Mai menys de tres, i s’ha de mantenir durant tota la sessió. Sempre hi han de ser el president i el secretari, o qui els substitueixi.</p></div>
+<div class="card"><p class="art">Majoria absoluta del nombre legal · art. 47.2</p><ul class="list"><li>Creació i supressió de municipis i alteració de termes</li><li>Reglament orgànic, nom, capitalitat i símbols</li><li>Crèdit de més del <b>10%</b> dels recursos ordinaris</li><li>Acords de tramitació del planejament general</li></ul></div>
+<div class="card gold"><p class="art">Alcalde i junta de govern · art. 23.1</p><h3>Un terç com a màxim</h3><p class="txt">L’alcalde l’elegeixen els regidors i el substitueixen els tinents d’alcalde. La junta de govern: l’alcalde i regidors en nombre no superior a un terç del nombre legal, nomenats i separats lliurement per ell.</p></div>
+</div><details class="nt"><summary>Notes i fonts</summary><p>Ple: l’integren tots els regidors i el presideix l’alcalde. El nombre de regidors el fixa la legislació electoral (LOREG, art. 179) segons la població; Barcelona en té 41 (pregunta real A1-2025 preg. 16). Art. 47.1 LBRL: els acords es prenen, com a regla, per majoria simple dels membres presents (més vots a favor que en contra). Art. 46.2.c: el Ple es constitueix vàlidament amb l’assistència d’un terç del nombre legal de membres, mai inferior a tres, quòrum que s’ha de mantenir durant tota la sessió; cal sempre la presència del president i del secretari o de qui legalment els substitueixi. Art. 47.2: cal la majoria absoluta del nombre legal de membres, entre d’altres, per a la creació i supressió de municipis i l’alteració de termes; la creació, modificació o supressió d’entitats d’àmbit inferior; la delimitació del terme; l’alteració del nom i de la capitalitat; la bandera, l’ensenya o l’escut; el reglament orgànic; les transferències de funcions a altres administracions; les concessions de béns o serveis per més de cinc anys que superin el 20% dels recursos ordinaris; la municipalització en règim de monopoli; les operacions financeres o de crèdit que superin el 10% dels recursos ordinaris; l’alienació de béns per més del 20% dels recursos ordinaris; l’alteració de la qualificació jurídica dels béns demanials o comunals; i els acords en la tramitació del planejament general. A1-2020 preg. 43: el que NO requereix majoria absoluta és una operació de crèdit que no superi el 10%. Alcalde: l’elegeixen els regidors en la sessió constitutiva (LOREG, art. 196). Art. 23.1: la junta de govern local la integren l’alcalde, que la presideix, i regidors en nombre no superior al terç del nombre legal de membres, nomenats i separats lliurement per l’alcalde, que n’ha de donar compte al Ple.</p></details></div></section>
+<section class="sl alt" id="d-granpoblacio"><div class="wrap"><p class="eyebrow">Títol X LBRL · Llei 57/2003</p>
+<h2>Municipis de gran població, i per què Barcelona no ho és</h2>
+<div class="grid2">
+<div class="stack">
+<p class="art">art. 121.1 · A qui s’aplica el títol X</p>
+<div class="row"><p class="k">a) Més de 250.000 habitants</p></div>
+<div class="row"><p class="k">b) Capitals de província de més de 175.000</p></div>
+<div class="row"><p class="k">c) Capitals de província, capitals autonòmiques o seus d’institucions autonòmiques</p><p class="txt">Si ho decideix el parlament autonòmic, a iniciativa de l’ajuntament.</p></div>
+<div class="row"><p class="k">d) Més de 75.000 amb circumstàncies especials</p><p class="txt">Econòmiques, socials, històriques o culturals; també per decisió parlamentària.</p></div>
+<p class="txt">En aquests municipis, els districtes són obligatoris (art. 128).</p>
+</div>
+<div class="callout">
+<p class="art">Barcelona · règim especial</p>
+<h3>Supera els 250.000, però té llei pròpia</h3>
+<ul class="list">
+<li>La disposició addicional sisena de la LBRL manté el seu règim especial.</li>
+<li>La Llei 57/2003 (DT 4a) va excloure Barcelona del títol X mentre no s’aprovés aquest règim.</li>
+<li>La Llei 1/2006 (art. 1.3) només hi aplica previsions concretes del títol X, com nomenar membres no regidors a l’òrgan executiu, fins a un terç.</li>
+</ul>
+</div>
+</div><details class="nt"><summary>Notes i fonts</summary><p>El títol X de la LBRL, introduït per la Llei 57/2003, de mesures per a la modernització del govern local, crea un model organitzatiu propi per a les grans ciutats: Ple amb comissions, junta de govern local reforçada (que pot incloure membres no regidors fins a un terç, art. 126.2), districtes obligatoris (art. 128: els crea el Ple, que fixa el percentatge mínim del pressupost que gestionen, i els presideix sempre un regidor), comissió de suggeriments i reclamacions, assessoria jurídica i òrgans directius. Art. 121.1: s’aplica a) als municipis de més de 250.000 habitants; b) a les capitals de província de més de 175.000; c) a les capitals de província, capitals autonòmiques o seus de les institucions autonòmiques; i d) als municipis de més de 75.000 amb circumstàncies econòmiques, socials, històriques o culturals especials. En els casos c) i d), ho han de decidir les assemblees legislatives autonòmiques a iniciativa dels ajuntaments. Barcelona en quedaria dins per població, però té un règim especial: la disposició addicional sisena de la LBRL va mantenir vigent el règim especial de 1960; la disposició transitòria quarta de la Llei 57/2003 va dir que el títol X no s’aplicaria a Barcelona fins que s’aprovés el seu règim especial; i la Llei 1/2006, de 13 de març, diu a l’art. 1.1 que el règim especial l’integren aquesta llei i la Carta Municipal, i a l’art. 1.3 que en matèria d’organització només s’hi apliquen unes previsions concretes del títol X (entre d’altres, la de l’art. 126.2 sobre la Junta de Govern). Madrid té la seva pròpia llei de capitalitat (Llei 22/2006).</p></details></div></section>
+<div class="sec" id="s6"><p>Gestió i ens</p><h2>Gestió dels serveis i ens instrumentals: organismes autònoms, EPE, societats, fundacions i consorcis.</h2></div>
+<section class="sl alt" id="d-gestio"><div class="wrap"><p class="eyebrow">art. 85 LBRL · formes de gestió dels serveis públics locals</p>
+<h2>Gestió directa o indirecta: el mapa de l’article 85</h2>
+<div class="grid2">
+<div>
+<p class="art">art. 85.2.A · Gestió directa</p>
+<div class="stack">
+<div class="tile"><p class="ml">a</p><p class="txt">Per la mateixa entitat local</p></div>
+<div class="tile"><p class="ml">b</p><p class="txt">Organisme autònom local</p></div>
+<div class="tile red"><p class="ml">c</p><p class="txt">Entitat pública empresarial local</p></div>
+<div class="tile red"><p class="ml">d</p><p class="txt">Societat mercantil local, amb capital social de titularitat pública</p></div>
+</div>
+<p class="txt"><span class="hl">c) i d)</span> només si una memòria justificativa acredita que són més sostenibles i eficients que a) i b). La memòria s’eleva al Ple, amb informe de l’interventor sobre la sostenibilitat financera.</p>
+</div>
+<div class="stack">
+<div class="card"><p class="art">art. 85.2.B · Gestió indirecta</p><p class="txt">Mitjançant les modalitats de contractes de concessió previstes a la legislació de contractes del sector públic.</p></div>
+<div class="note"><p class="k">Límit</p><p class="txt">Cal respectar l’art. 9 del TREBEP: les funcions que impliquen exercici d’autoritat queden reservades a funcionaris.</p></div>
+<div class="note"><p class="k">Fundació</p><p class="txt">No és cap de les formes de l’art. 85.2.</p></div>
+</div>
+</div><details class="nt"><summary>Notes i fonts</summary><p>Art. 85.1 LBRL: són serveis públics locals els que presten les entitats locals en l’àmbit de les seves competències, i s’han de gestionar de la forma més sostenible i eficient d’entre les que enumera l’apartat 2. Art. 85.2.A, gestió directa: a) gestió per la mateixa entitat local; b) organisme autònom local; c) entitat pública empresarial local; d) societat mercantil local el capital social de la qual sigui de titularitat pública. Des de la LRSAL (2013), les formes c) i d) només es poden utilitzar quan s’acrediti, mitjançant una memòria justificativa, que són més sostenibles i eficients que les formes a) i b), tenint en compte criteris de rendibilitat econòmica i recuperació de la inversió; aquesta memòria s’eleva al Ple per a la seva aprovació, amb els informes sobre el cost del servei i el suport tècnic rebut, i cal un informe de l’interventor local que valori la sostenibilitat financera de les propostes. La forma escollida ha de tenir en compte l’art. 9 del TREBEP pel que fa a les funcions reservades en exclusiva a funcionaris (exercici d’autoritat i salvaguarda dels interessos generals). Art. 85.2.B, gestió indirecta: mitjançant les diferents formes previstes per al contracte de concessió de serveis a la LCSP (Llei 9/2017). Les fundacions públiques i els consorcis no són formes de gestió de l’art. 85.2, tot i que són ens del sector públic local. A Barcelona, aprovar les formes de gestió dels serveis és atribució de la Comissió de Govern (Carta, art. 16), mentre que la creació d’organismes i entitats correspon al Plenari (art. 85 bis LBRL). Preguntes reals: A2-2017 preg. 4 i A2-2017 preg. 5.</p></details></div></section>
+<section class="sl" id="d-oa"><div class="wrap"><p class="eyebrow">art. 98 Llei 40/2015 · art. 85 bis LBRL</p>
+<h2>Organismes autònoms locals</h2>
+<div class="grid2">
+<div class="stack">
+<div class="row"><p class="art">Què són</p><p class="txt">Entitats de dret públic, amb personalitat jurídica pública, tresoreria i patrimoni propis i autonomia de gestió.</p></div>
+<div class="row"><p class="art">Què fan</p><p class="txt">Activitats pròpies de l’Administració: foment, prestació, gestió de serveis públics.</p></div>
+<div class="row"><p class="art">Dret aplicable</p><p class="txt"><b>Dret administratiu</b>, en tota la seva activitat.</p></div>
+<div class="row"><p class="art">art. 85 bis</p><p class="txt">Els crea el Ple, que n’aprova els estatuts. Adscrits a una regidoria o àrea. Han de tenir un <b>consell rector</b>.</p></div>
+</div>
+<div class="callout">
+<p class="art">Barcelona · pressupost 2024</p>
+<h3>Organismes autònoms municipals</h3>
+<ul class="list">
+<li>Institut Municipal d’Informàtica</li>
+<li>Institut Municipal d’Educació</li>
+<li>Institut Municipal d’Hisenda</li>
+<li>Institut Municipal de Mercats</li>
+<li>Institut Municipal de Persones amb Discapacitat</li>
+<li>Institut Municipal del Paisatge Urbà i la Qualitat de Vida</li>
+<li>Institut Municipal de Serveis Socials</li>
+<li>Institut Barcelona Esports</li>
+</ul>
+</div>
+</div><details class="nt"><summary>Notes i fonts</summary><p>Llei 40/2015, art. 98.1: els organismes autònoms són entitats de dret públic, amb personalitat jurídica pública, tresoreria i patrimoni propis i autonomia en la gestió, que desenvolupen activitats pròpies de l’Administració pública, tant activitats de foment, prestacionals, de gestió de serveis públics o de producció de béns d’interès públic, susceptibles de contraprestació, en qualitat d’organitzacions instrumentals diferenciades i dependents. Es regeixen pel dret administratiu. Art. 85 bis LBRL (aplicable als organismes autònoms i a les entitats públiques empresarials locals): la creació, modificació, refosa i supressió corresponen al Ple, que n’aprova els estatuts; han d’estar adscrits a una regidoria, àrea o òrgan equivalent (les entitats públiques empresarials també es poden adscriure a un organisme autònom); el titular del màxim òrgan de direcció ha de ser un funcionari de carrera o personal laboral de les administracions públiques, o un professional del sector privat, titulats superiors en tots dos casos, i amb més de cinc anys d’exercici professional en el segon; als municipis del títol X té la consideració d’òrgan directiu; els organismes autònoms han de tenir un consell rector, amb la composició que fixin els estatuts. Llista de Barcelona: document oficial de massa salarial del pressupost inicial 2024 de l’Ajuntament. L’Institut Barcelona Esports va néixer el 2005 com a entitat pública empresarial i és organisme autònom des de l’1 de gener de 2009. Parany: que un ens es digui «Institut» no diu res de la seva forma jurídica; Parcs i Jardins, Cultura, Habitatge i Urbanisme són instituts però són entitats públiques empresarials.</p></details></div></section>
+<section class="sl alt" id="d-epe"><div class="wrap"><p class="eyebrow">arts. 103 a 106 Llei 40/2015 · art. 85 bis LBRL</p>
+<h2>Entitats públiques empresarials locals</h2>
+<div class="grid2">
+<div class="stack">
+<div class="row"><p class="art">Què són</p><p class="txt">Entitats de dret públic, amb personalitat jurídica pública, patrimoni propi i autonomia de gestió, que es <b>financen majoritàriament amb ingressos de mercat</b>.</p></div>
+<div class="row"><p class="art">Què fan</p><p class="txt">Activitats prestacionals, de gestió de serveis o de producció de béns d’interès públic, susceptibles de contraprestació.</p></div>
+<div class="row"><p class="art">Dret aplicable</p><p class="txt"><b>Dret privat</b>, excepte en la formació de voluntat dels òrgans i en l’exercici de les potestats administratives que tinguin atribuïdes.</p></div>
+<div class="row"><p class="art">Organització</p><p class="txt">Les crea el Ple. Consell d’administració. Personal laboral, com a regla.</p></div>
+</div>
+<div class="callout">
+<p class="art">Barcelona</p>
+<h3>Entitats públiques empresarials municipals</h3>
+<ul class="list">
+<li>Institut Municipal de Parcs i Jardins</li>
+<li>Institut de Cultura de Barcelona</li>
+<li>Institut Municipal de l’Habitatge i Rehabilitació</li>
+<li>Institut Municipal d’Urbanisme</li>
+<li>Fundació Mies van der Rohe</li>
+</ul>
+<p class="txt">Quatre «instituts» i una «fundació»: el nom no diu la forma jurídica.</p>
+</div>
+</div><details class="nt"><summary>Notes i fonts</summary><p>Llei 40/2015, art. 103.1: les entitats públiques empresarials són entitats de dret públic, amb personalitat jurídica pública, patrimoni propi i autonomia en la gestió, que es financen majoritàriament amb ingressos de mercat i que desenvolupen activitats prestacionals, de gestió de serveis o de producció de béns d’interès públic, susceptibles de contraprestació. «Financen majoritàriament amb ingressos de mercat» vol dir que són productores de mercat segons el Sistema Europeu de Comptes; és la diferència clau amb l’organisme autònom. Art. 104: es regeixen pel dret privat, excepte en la formació de la voluntat dels seus òrgans, en l’exercici de les potestats administratives que tinguin atribuïdes i en els aspectes que regulin específicament la mateixa llei, els estatuts, la Llei 39/2015 i la normativa pressupostària; les potestats administratives només les poden exercir els òrgans als quals els estatuts les atribueixin expressament. Art. 106: el personal es regeix pel dret laboral, amb les excepcions que preveu. Art. 85 bis LBRL: les crea el Ple, que n’aprova els estatuts; s’adscriuen a una regidoria, àrea o òrgan equivalent, o a un organisme autònom; han de tenir un consell d’administració. Pregunta real A2-2017 preg. 5: definició d’EPE. Barcelona (massa salarial, pressupost inicial 2024): Institut Municipal de Parcs i Jardins, Institut de Cultura de Barcelona, Institut Municipal de l’Habitatge i Rehabilitació (A2-2017 preg. 25), Institut Municipal d’Urbanisme (entitat pública empresarial des del 6 d’octubre de 2017) i EPE Fundació Mies van der Rohe.</p></details></div></section>
+<section class="sl" id="d-societats"><div class="wrap"><p class="eyebrow">art. 85 ter LBRL</p>
+<h2>Societats mercantils locals</h2>
+<div class="grid2">
+<div class="stack">
+<div class="callout"><p class="art">Dret aplicable</p><p class="lead">Dret privat <span class="hl">íntegrament</span>, sigui quina sigui la forma jurídica, excepte en:</p>
+<div class="pills"><span class="pill">pressupostari</span><span class="pill">comptable</span><span class="pill">control financer</span><span class="pill">control d’eficàcia</span><span class="pill red">contractació</span></div></div>
+<div class="row"><p class="art">Forma</p><p class="txt">Una forma de societat mercantil de <b>responsabilitat limitada</b>. L’escriptura fixa el capital que aporta l’entitat local.</p></div>
+<div class="row"><p class="art">Òrgans</p><p class="txt">Els estatuts regulen la junta general i el consell d’administració. Només és gestió directa si el capital és de titularitat pública.</p></div>
+</div>
+<div class="card">
+<p class="art">Barcelona · societats municipals</p>
+<ul class="list">
+<li>Barcelona Activa SA</li>
+<li>Barcelona d’Infraestructures Municipals SA (BIMSA)</li>
+<li>Barcelona de Serveis Municipals SA (BSM)</li>
+<li>Barcelona Cicle de l’Aigua SA</li>
+<li>Foment de Ciutat SA</li>
+<li>Informació i Comunicació de Barcelona SA</li>
+</ul>
+<p class="txt">BSM té, a més, societats filials, com Parc d’Atraccions Tibidabo SA.</p>
+</div>
+</div><details class="nt"><summary>Notes i fonts</summary><p>Art. 85 ter LBRL. Apartat 1: les societats mercantils locals es regeixen íntegrament, sigui quina sigui la seva forma jurídica, per l’ordenament jurídic privat, llevat de les matèries en què els sigui d’aplicació la normativa pressupostària, comptable, de control financer, de control d’eficàcia i de contractació, i sens perjudici del que preveu l’apartat següent. Apartat 2: la societat ha d’adoptar una de les formes de societat mercantil de responsabilitat limitada, i a l’escriptura de constitució hi ha de constar el capital, que l’han d’aportar les administracions públiques o les entitats del sector públic que en tinguin la titularitat. Apartat 3: els estatuts determinen la forma de designació i el funcionament de la junta general i del consell d’administració, així com els màxims òrgans de direcció. Per a la gestió directa, l’art. 85.2.A.d exigeix que el capital social sigui de titularitat pública; una societat amb capital privat ja seria una modalitat de gestió indirecta per contracte. A Barcelona, la creació de societats mercantils és atribució del Plenari (Carta, art. 11.1.l). Llista: document oficial de massa salarial del pressupost inicial 2024 de l’Ajuntament de Barcelona. Parany: en una pregunta sobre el «règim jurídic» d’una societat municipal, la resposta és dret privat amb excepcions, no dret administratiu ni dret privat «sense excepcions».</p></details></div></section>
+<section class="sl alt" id="d-fundacions"><div class="wrap"><p class="eyebrow">art. 128 Llei 40/2015 · art. 3.1.e LCSP</p>
+<h2>Fundacions públiques: quan una fundació és del sector públic</h2>
+<p class="txt">N’hi ha prou que es compleixi <b>un</b> d’aquests tres criteris:</p>
+<div class="tiles t3">
+<div class="tile red"><p class="ml">1</p><p class="txt">Constituïda amb aportació <b>majoritària</b>, directa o indirecta, del sector públic</p></div>
+<div class="tile red"><p class="ml">2</p><p class="txt">Patrimoni format en <b>més del 50%</b> per béns o drets aportats o cedits pel sector públic amb caràcter permanent</p></div>
+<div class="tile red"><p class="ml">3</p><p class="txt">La <b>majoria dels drets de vot</b> del patronat correspon a representants del sector públic</p></div>
+</div>
+<div class="grid2">
+<div class="note"><p class="k">Límits</p><p class="txt">No poden exercir potestats públiques. Actuen en l’àmbit de les competències de qui les funda. No són cap forma de gestió de l’art. 85.2 LBRL.</p></div>
+<div class="card"><p class="art">Barcelona · exemples</p><p class="txt">Fundació Barcelona Cultura · Fundació Julio Muñoz Ramonet · Fundació BIT Habitat · Fundació Museu Picasso de Barcelona</p></div>
+</div><details class="nt"><summary>Notes i fonts</summary><p>Llei 40/2015, art. 128.1: són fundacions del sector públic les que reuneixen algun d’aquests requisits: a) que es constitueixin inicialment amb una aportació majoritària, directa o indirecta, d’una o diverses entitats del sector públic, o que hi rebin aquesta aportació posteriorment; b) que el patrimoni de la fundació estigui integrat en més d’un 50% per béns o drets aportats o cedits per subjectes del sector públic amb caràcter permanent; c) que la majoria de drets de vot al patronat correspongui a representants del sector públic. Art. 128.2: només poden fer activitats relacionades amb l’àmbit competencial de les entitats fundadores, sense que això impliqui assumir-ne les competències pròpies, i en cap cas no poden exercir potestats públiques. La seva denominació inclou la indicació «fundació del sector públic» o l’abreviatura «F.S.P.». L’art. 3.1.e de la LCSP utilitza els mateixos criteris per incloure-les al sector públic als efectes de la contractació. La fundació no és una forma de gestió directa de l’art. 85.2 LBRL: és una persona jurídica de dret privat, sense ànim de lucre, regida a Catalunya pel llibre tercer del Codi civil català. Per això un distractor clàssic és posar «fundació pública local» a la llista de formes de gestió directa. Ull amb el nom: la «EPE Fundació Mies van der Rohe» és una entitat pública empresarial, no una fundació. Exemples de Barcelona: document oficial de massa salarial, pressupost inicial 2024.</p></details></div></section>
+<section class="sl" id="d-comparativa"><div class="wrap"><p class="eyebrow">Resum · els quatre ens instrumentals</p>
+<h2>OA, EPE, societat i fundació en una sola taula</h2>
+<div class="scroll"><table class="tbl tight tstack">
+<tr class="head"><th></th><th>Organisme autònom</th><th>Entitat pública empresarial</th><th>Societat mercantil</th><th>Fundació pública</th></tr>
+<tr class="r"><td class="lab">Naturalesa</td><td>Dret públic</td><td>Dret públic</td><td>Privada (responsabilitat limitada)</td><td>Privada, sense ànim de lucre</td></tr>
+<tr class="r"><td class="lab">Dret aplicable</td><td><b>Administratiu</b></td><td>Privat, amb excepcions</td><td>Privat íntegrament, amb excepcions</td><td>Privat, amb normes del sector públic</td></tr>
+<tr class="r"><td class="lab">Finançament</td><td>Pressupost i transferències</td><td><b>Majoritàriament de mercat</b></td><td>Capital i activitat</td><td>Aportacions i dotació</td></tr>
+<tr class="r"><td class="lab">Potestats</td><td>Sí</td><td>Només les que li atribueixin els estatuts</td><td>No</td><td>Mai</td></tr>
+<tr class="r"><td class="lab">Òrgan col·legiat</td><td>Consell rector</td><td>Consell d’administració</td><td>Junta general i consell d’administració</td><td>Patronat</td></tr>
+<tr class="r"><td class="lab">Art. 85.2 LBRL</td><td>Lletra b</td><td>Lletra c, amb memòria</td><td>Lletra d, amb memòria</td><td>No hi és</td></tr>
+<tr class="r"><td class="lab">Exemple BCN</td><td>Institut Barcelona Esports</td><td>Parcs i Jardins</td><td>Barcelona Activa SA</td><td>Fundació BIT Habitat</td></tr>
+</table></div><details class="nt"><summary>Notes i fonts</summary><p>Taula de repàs per a l’examen. Organisme autònom: entitat de dret públic que fa activitats pròpies de l’Administració i es regeix pel dret administratiu (Llei 40/2015, art. 98 i 99); consell rector (art. 85 bis LBRL). Entitat pública empresarial: entitat de dret públic que es finança majoritàriament amb ingressos de mercat i es regeix pel dret privat, llevat de la formació de voluntat dels òrgans i de l’exercici de les potestats que els estatuts li atribueixin expressament (arts. 103 i 104); consell d’administració. Societat mercantil local: dret privat íntegrament, llevat de la normativa pressupostària, comptable, de control financer, de control d’eficàcia i de contractació (art. 85 ter LBRL); forma de responsabilitat limitada; no exerceix autoritat. Fundació del sector públic: persona jurídica privada; no pot exercir potestats públiques (Llei 40/2015, art. 128.2); òrgan de govern, el patronat. Formes de gestió directa de l’art. 85.2.A: a) la mateixa entitat; b) organisme autònom; c) entitat pública empresarial; d) societat mercantil de capital públic; c) i d) requereixen memòria justificativa i informe de l’interventor. La fundació no és una forma de gestió de l’art. 85.2. Exemples de Barcelona segons el document de massa salarial del pressupost inicial 2024.</p></details></div></section>
+<section class="sl alt" id="d-consorcis"><div class="wrap"><p class="eyebrow">arts. 118 a 122 Llei 40/2015</p>
+<h2>Els consorcis: quan hi ha més d’una administració</h2>
+<div class="grid2">
+<div class="stack">
+<div class="row"><p class="art">art. 118 · Què són</p><p class="txt">Entitats de dret públic amb personalitat jurídica pròpia, creades per diverses administracions o entitats del sector públic, amb participació possible d’entitats privades, per a activitats d’interès comú dins les seves competències.</p></div>
+<div class="row"><p class="art">art. 120 · Adscripció</p><p class="txt">Cada any, a una sola administració, segons criteris de prioritat; en segueixen el règim pressupostari, comptable i de control.</p></div>
+<div class="callout"><p class="art">art. 121 · Personal</p><p class="lead">Funcionari o laboral <span class="hl">procedent de les administracions participants</span>. Contractació pròpia, només excepcionalment.</p></div>
+</div>
+<div class="card">
+<p class="art">Barcelona</p>
+<p class="k">Amb la Generalitat</p>
+<ul class="list"><li>Consorci Sanitari de Barcelona</li><li>Consorci d’Educació de Barcelona</li><li>Consorci de l’Habitatge de Barcelona</li><li>Consorci de Serveis Socials de Barcelona</li></ul>
+<p class="k">Altres</p>
+<ul class="list"><li>Consorci de Biblioteques de Barcelona</li><li>Consorci de Turisme de Barcelona</li><li>Consorci del Besòs</li><li>Fira de Barcelona</li></ul>
+</div>
+</div><details class="nt"><summary>Notes i fonts</summary><p>Llei 40/2015, art. 118.1: els consorcis són entitats de dret públic, amb personalitat jurídica pròpia i diferenciada, creades per diverses administracions públiques o entitats integrants del sector públic institucional, entre si o amb la participació d’entitats privades, per al desenvolupament d’activitats d’interès comú a totes elles dins l’àmbit de les seves competències. Poden fer activitats de foment, prestacionals o de gestió comuna de serveis públics. Art. 120: els estatuts determinen l’administració a la qual queden adscrits cada exercici pressupostari, d’acord amb criteris de prioritat (majoria de vots als òrgans de govern, facultat de nomenar la majoria dels òrgans executius o del personal directiu, i altres). Art. 121: el personal al servei dels consorcis pot ser funcionari o laboral i ha de procedir exclusivament d’una reassignació de llocs de treball de les administracions participants; el seu règim jurídic és el de l’administració d’adscripció. Excepcionalment, quan no hi hagi prou personal qualificat a les administracions participants, el consorci pot contractar directament personal, amb l’autorització de l’òrgan competent de l’administració d’adscripció. Art. 122: sotmesos al règim de pressupostos, comptabilitat i control de l’administració d’adscripció. Pregunta real A2-2017 preg. 24, sobre el personal dels consorcis. A Barcelona, el Consorci Sanitari, el d’Educació, el de l’Habitatge i el de Serveis Socials els integren la Generalitat i l’Ajuntament; l’Agència de Salut Pública de Barcelona és un organisme autònom adscrit al Consorci Sanitari, no a l’Ajuntament sol.</p></details></div></section>
+<section class="sl" id="d-noms"><div class="wrap"><p class="eyebrow">Parany de Barcelona · el nom no diu la forma jurídica</p>
+<h2>Classifica’ls bé: vuit ens que surten a examen</h2>
+<div class="rv-bar"><p class="txt">Toca cada fila per descobrir-ne la forma jurídica.</p><button id="rv-all" type="button">Mostra-les totes</button></div><div class="scroll"><table class="tbl tight tstack reveal">
+<tr class="head"><th>Ens</th><th>Forma jurídica</th><th>Per recordar</th></tr>
+<tr aria-expanded="false" class="r" role="button" tabindex="0"><td class="lab">Institut Barcelona Esports</td><td class="fj"><span class="ans"><span class="tag gold">OA</span></span><span class="ph">Toca per veure-la</span></td><td class="rec"><span class="ans"><span>Va néixer EPE el 2005; OA des del 2009</span></span></td></tr>
+<tr aria-expanded="false" class="r" role="button" tabindex="0"><td class="lab">Institut Municipal de Parcs i Jardins</td><td class="fj"><span class="ans"><span class="tag red">EPE</span></span><span class="ph">Toca per veure-la</span></td><td class="rec"><span class="ans"><span>«Institut», però entitat empresarial</span></span></td></tr>
+<tr aria-expanded="false" class="r" role="button" tabindex="0"><td class="lab">Institut Municipal d’Urbanisme</td><td class="fj"><span class="ans"><span class="tag red">EPE</span></span><span class="ph">Toca per veure-la</span></td><td class="rec"><span class="ans"><span>Des del 2017</span></span></td></tr>
+<tr aria-expanded="false" class="r" role="button" tabindex="0"><td class="lab">Institut Municipal de l’Habitatge i Rehabilitació</td><td class="fj"><span class="ans"><span class="tag red">EPE</span></span><span class="ph">Toca per veure-la</span></td><td class="rec"><span class="ans"><span>Pregunta A2-2017</span></span></td></tr>
+<tr aria-expanded="false" class="r" role="button" tabindex="0"><td class="lab">Fundació Mies van der Rohe</td><td class="fj"><span class="ans"><span class="tag red">EPE</span></span><span class="ph">Toca per veure-la</span></td><td class="rec"><span class="ans"><span>Es diu fundació i no ho és</span></span></td></tr>
+<tr aria-expanded="false" class="r" role="button" tabindex="0"><td class="lab">Barcelona Activa</td><td class="fj"><span class="ans"><span class="tag">SA</span></span><span class="ph">Toca per veure-la</span></td><td class="rec"><span class="ans"><span>Societat mercantil municipal</span></span></td></tr>
+<tr aria-expanded="false" class="r" role="button" tabindex="0"><td class="lab">Agència de Salut Pública de Barcelona</td><td class="fj"><span class="ans"><span class="tag gold">OA</span></span><span class="ph">Toca per veure-la</span></td><td class="rec"><span class="ans"><span>Del Consorci Sanitari, no de l’Ajuntament sol</span></span></td></tr>
+<tr aria-expanded="false" class="r" role="button" tabindex="0"><td class="lab">Consorci de l’Habitatge de Barcelona</td><td class="fj"><span class="ans"><span class="tag">Consorci</span></span><span class="ph">Toca per veure-la</span></td><td class="rec"><span class="ans"><span>Generalitat i Ajuntament</span></span></td></tr>
+</table></div><details class="nt"><summary>Notes i fonts</summary><p>Diapositiva interactiva: en mode presentació, la forma jurídica i la nota de cada fila apareixen una a una amb cada clic. Deixeu que el grup digui la resposta abans de descobrir-la. Font principal: document oficial de massa salarial del pressupost inicial 2024 de l’Ajuntament de Barcelona (llista d’organismes autònoms, entitats públiques empresarials i societats). L’Institut Barcelona Esports es va crear el 2005 com a entitat pública empresarial i és organisme autònom des de l’1 de gener de 2009. L’Institut Municipal d’Urbanisme és entitat pública empresarial des del 6 d’octubre de 2017. L’Agència de Salut Pública de Barcelona és un organisme autònom creat pel Consorci Sanitari de Barcelona, que integren la Generalitat i l’Ajuntament. Avís sobre l’arxiu del projecte: a l’A2-2023 preg. 26 la clau marca l’Institut Municipal de Parcs i Jardins com a organisme autònom, però és una entitat pública empresarial. Les altres opcions, l’Institut Barcelona Esports (organisme autònom des del 2009) i l’Agència de Salut Pública (organisme autònom del Consorci Sanitari), també són organismes autònoms, de manera que la pregunta, tal com està a l’arxiu, és defectuosa; per això no la fem servir com a pregunta d’examen. Si surt a l’examen, cal comprovar la plantilla oficial de respostes del tribunal. Nota: a finals del 2025 l’IMI va canviar de nom, però el canvi és posterior a la data de referència del temari (juliol de 2025) i no el fem servir.</p></details></div></section>
+<div class="sec" id="s7"><p>Examen</p><h2>Trampes i preguntes reals d’examen.</h2></div>
+<section class="sl dark" id="d-trampes"><div class="wrap"><p class="eyebrow">Abans de les preguntes</p>
+<h2>Deu trampes que surten a examen</h2>
+<div class="traps">
+
+
+
+
+
+
+
+
+
+
+<div class="trap"><p class="tn">1</p><p class="txt"><b>Elements:</b> territori, població i organització. Ni patrimoni ni hisenda.</p></div><div class="trap"><p class="tn">2</p><p class="txt"><b>Potestats:</b> cap de legislativa; la tributària és derivada de la llei.</p></div><div class="trap"><p class="tn">3</p><p class="txt"><b>Serveis mínims:</b> trams de 5.000, 20.000 i 50.000. El mercat ja no és a la LBRL.</p></div><div class="trap"><p class="tn">4</p><p class="txt"><b>Competències distintes:</b> dos informes vinculants. Delegació: cinc anys com a mínim.</p></div><div class="trap"><p class="tn">5</p><p class="txt"><b>«Institut» no vol dir OA:</b> Parcs i Jardins, Cultura, Habitatge i Urbanisme són EPE.</p></div><div class="trap"><p class="tn">6</p><p class="txt"><b>Quòrum del Ple:</b> un terç del nombre legal, mínim tres, durant tota la sessió.</p></div><div class="trap"><p class="tn">7</p><p class="txt"><b>Majoria absoluta:</b> crèdit de més del 10% dels recursos ordinaris. Fins al 10%, no.</p></div><div class="trap"><p class="tn">8</p><p class="txt"><b>EPE i societat:</b> memòria justificativa al Ple i informe de l’interventor. La fundació no és a l’art. 85.2.</p></div><div class="trap"><p class="tn">9</p><p class="txt"><b>Consell obert:</b> menys de 100 habitants o per tradició. Governen l’alcalde i l’assemblea de veïns.</p></div><div class="trap"><p class="tn">10</p><p class="txt"><b>Barcelona no és «gran població»:</b> règim especial, Carta i Llei 1/2006.</p></div></div><details class="nt"><summary>Notes i fonts</summary><p>Repàs ràpid abans de les preguntes. Llegiu-les en ordre numèric (1 a 5 a l’esquerra, 6 a 10 a la dreta). 1: art. 11 LBRL. 2: art. 4.1 LBRL i art. 133 CE. 3: art. 26 LBRL; el control d’aliments i el mercat només són a l’art. 67 TRLMRLC. 4: arts. 7.4 i 27 LBRL. 5: document de massa salarial 2024 de l’Ajuntament; és la trampa de l’A2-2023 preg. 26, que a l’arxiu del projecte té la clau equivocada. 6: art. 46.2.c LBRL i art. 78 ROM; l’arxiu A1-2017 preg. 32 també té la clau equivocada. 7: art. 47.2 LBRL (A1-2020 preg. 43). 8: art. 85.2 LBRL, redacció de la LRSAL. 9: arts. 47 i 73 TRLMRLC (A2-2017 i A2-2021, preg. 43). 10: DA 6a LBRL, DT 4a Llei 57/2003 i art. 1 Llei 1/2006.</p></details></div></section>
+<section class="sl alt quiz" id="d-ex1"><div class="wrap"><p class="eyebrow">Pregunta d’examen · 1 de 10 · A1-2020, preg. 41</p>
+<h2 class="qstem">De conformitat amb el Text refós de la Llei municipal i de règim local de Catalunya, és possible l’alteració dels termes municipals en el supòsit següent:</h2>
+<div class="opts">
+<button class="opt" data-i="0" data-ok="1" type="button"><span class="olet">a)</span><span class="otxt">Per segregació de part del territori d’un municipi per agregar-lo a un altre municipi limítrof.</span></button>
+<button class="opt" data-i="1" type="button"><span class="olet">b)</span><span class="otxt">No es poden alterar els termes municipals en cap cas.</span></button>
+<button class="opt" data-i="2" type="button"><span class="olet">c)</span><span class="otxt">Per fusió de dos o més municipis no limítrofs.</span></button>
+<button class="opt" data-i="3" type="button"><span class="olet">d)</span><span class="otxt">Per segregació de part del territori d’un municipi per agregar-lo a un altre no limítrof.</span></button>
+</div>
+<div class="okbox" hidden=""><p class="okt">Resposta correcta: a)</p><p class="okx">Art. 12.1 TRLMRLC: la segregació per agregar la part segregada a un altre municipi. El reglament de població (RD 1690/1986, art. 3) exigeix que sigui limítrof, i la fusió també ho exigeix.</p></div><details class="nt"><summary>Notes i fonts</summary><p>Resposta correcta: a). L’art. 12.1 del TRLMRLC preveu quatre formes d’alteració dels termes: agregació total a un municipi limítrof, fusió de municipis limítrofs, segregació per constituir un municipi independent i segregació per agregar la part segregada a un altre municipi. El reglament estatal de població i demarcació territorial (RD 1690/1986, art. 3.1.d) diu expressament que aquest altre municipi ha de ser limítrof. Distractors: b) és falsa perquè la llei sí que preveu l’alteració; c) i d) fallen pel requisit de ser limítrofs.</p></details></div></section>
+<section class="sl alt quiz" id="d-ex2"><div class="wrap"><p class="eyebrow">Pregunta d’examen · 2 de 10 · A2-2017 i A2-2021, preg. 43</p>
+<h2 class="qstem">Segons l’article 47 del Decret legislatiu 2/2003, que aprova el Text refós de la Llei municipal i de règim local de Catalunya, el govern i l’administració municipals:</h2>
+<div class="opts">
+<button class="opt" data-i="0" type="button"><span class="olet">a)</span><span class="otxt">Corresponen sempre a l’ajuntament.</span></button>
+<button class="opt" data-i="1" data-ok="1" type="button"><span class="olet">b)</span><span class="otxt">Corresponen a l’ajuntament, a excepció dels municipis que funcionen en règim de consell obert.</span></button>
+<button class="opt" data-i="2" type="button"><span class="olet">c)</span><span class="otxt">Corresponen a l’alcalde o alcaldessa i al Consell de Districte.</span></button>
+<button class="opt" data-i="3" type="button"><span class="olet">d)</span><span class="otxt">Corresponen a l’alcalde o alcaldessa i a la Comissió de Govern.</span></button>
+</div>
+<div class="okbox" hidden=""><p class="okt">Resposta correcta: b)</p><p class="okx">Art. 47 TRLMRLC. En consell obert, el govern i l’administració corresponen a l’alcalde i a l’assemblea de veïns (art. 73).</p></div><details class="nt"><summary>Notes i fonts</summary><p>Resposta correcta: b). Art. 47 TRLMRLC: el govern i l’administració municipals, llevat dels municipis que funcionen en règim de consell obert, corresponen a l’ajuntament, integrat per l’alcalde i els regidors. Art. 73: en consell obert, el govern i l’administració corresponen a l’alcalde i a l’assemblea veïnal. És la mateixa idea de l’art. 140 CE, que remet a la llei la regulació del consell obert. Distractor a): el «sempre» és el parany. c) i d) barregen òrgans de Barcelona (Consell de Districte, Comissió de Govern) en una pregunta de règim comú. La pregunta va sortir igual a dues convocatòries.</p></details></div></section>
+<section class="sl alt quiz" id="d-ex3"><div class="wrap"><p class="eyebrow">Pregunta d’examen · 3 de 10 · A1-2020, preg. 42</p>
+<h2 class="qstem">De conformitat amb el Text refós de la Llei municipal i de règim local de Catalunya, l’ajuntament, en l’exercici de la seva autonomia organitzativa, pot crear òrgans complementaris?</h2>
+<div class="opts">
+<button class="opt" data-i="0" type="button"><span class="olet">a)</span><span class="otxt">Sí, només en municipis amb població superior als 5.000 habitants.</span></button>
+<button class="opt" data-i="1" type="button"><span class="olet">b)</span><span class="otxt">No pot crear òrgans complementaris.</span></button>
+<button class="opt" data-i="2" type="button"><span class="olet">c)</span><span class="otxt">Sí, sempre que no es respecti l’organització bàsica de l’ajuntament.</span></button>
+<button class="opt" data-i="3" data-ok="1" type="button"><span class="olet">d)</span><span class="otxt">Sí, sempre que es respecti l’organització bàsica determinada per les lleis i respongui a principis d’eficàcia, economia organitzativa i participació ciutadana.</span></button>
+</div>
+<div class="okbox" hidden=""><p class="okt">Resposta correcta: d)</p><p class="okx">Art. 49 TRLMRLC. El límit de 5.000 habitants és per a la comissió de govern (art. 48), no per als òrgans complementaris.</p></div><details class="nt"><summary>Notes i fonts</summary><p>Resposta correcta: d). Art. 49 TRLMRLC: els ajuntaments, en exercici de la seva autonomia organitzativa, poden crear òrgans complementaris dels que preveu la llei, respectant l’organització bàsica que estableixen les lleis i d’acord amb els principis d’eficàcia, economia organitzativa i participació ciutadana. Distractor a): els 5.000 habitants són el llindar de la comissió de govern (art. 48 TRLMRLC i art. 20.1.b LBRL). Distractor c): és la frase correcta amb un «no» afegit, un parany clàssic. A l’enunciat oficial hi deia «participativa ciutadana»; aquí ho hem posat com diu la llei, «participació ciutadana».</p></details></div></section>
+<section class="sl alt quiz" id="d-ex4"><div class="wrap"><p class="eyebrow">Pregunta d’examen · 4 de 10 · A1-2020, preg. 43</p>
+<h2 class="qstem">De conformitat amb la Llei 7/1985, NO es requereix el vot favorable de la majoria absoluta del nombre legal de membres d’un ajuntament per adoptar acords sobre:</h2>
+<div class="opts">
+<button class="opt" data-i="0" type="button"><span class="olet">a)</span><span class="otxt">Creació i supressió de municipis i alteració de termes municipals.</span></button>
+<button class="opt" data-i="1" type="button"><span class="olet">b)</span><span class="otxt">Aprovació i modificació del reglament orgànic propi de la corporació.</span></button>
+<button class="opt" data-i="2" data-ok="1" type="button"><span class="olet">c)</span><span class="otxt">L’aprovació d’operacions de crèdit quan el seu import no superi el 10% dels recursos ordinaris del pressupost.</span></button>
+<button class="opt" data-i="3" type="button"><span class="olet">d)</span><span class="otxt">La tramitació dels instruments de planejament general previstos en la legislació urbanística.</span></button>
+</div>
+<div class="okbox" hidden=""><p class="okt">Resposta correcta: c)</p><p class="okx">Art. 47.2 LBRL: la majoria absoluta només és exigible per a les operacions que superin el 10% dels recursos ordinaris. Les altres tres opcions sí que la requereixen.</p></div><details class="nt"><summary>Notes i fonts</summary><p>Resposta correcta: c). L’art. 47.2 LBRL enumera els acords que requereixen el vot favorable de la majoria absoluta del nombre legal de membres. Hi són la creació i supressió de municipis i l’alteració de termes (a), el reglament orgànic (b) i els acords en la tramitació dels instruments de planejament general (d). Les operacions de crèdit hi són només quan el seu import supera el 10% dels recursos ordinaris del pressupost. Per tant, una operació que no superi aquest percentatge s’aprova per majoria simple (art. 47.1). Truc: quan la pregunta té una xifra, mireu si el distractor diu «superi» o «no superi».</p></details></div></section>
+<section class="sl alt quiz" id="d-ex5"><div class="wrap"><p class="eyebrow">Pregunta d’examen · 5 de 10 · A1-2017, preg. 32</p>
+<h2 class="qstem">Quin és el quòrum per a la vàlida celebració de les sessions del Consell Municipal?</h2>
+<div class="opts dense">
+<button class="opt" data-i="0" type="button"><span class="olet">a)</span><span class="otxt">La meitat més un del nombre legal dels membres de la corporació. Aquest quòrum s’ha de mantenir durant tota la sessió.</span></button>
+<button class="opt" data-i="1" type="button"><span class="olet">b)</span><span class="otxt">La meitat més un del nombre legal dels membres de la corporació. Si no es manté durant tota la sessió, al final no pot ser inferior al terç dels membres presents a l’inici.</span></button>
+<button class="opt" data-i="2" data-ok="1" type="button"><span class="olet">c)</span><span class="otxt">Un terç del nombre legal dels membres de la corporació. Aquest quòrum s’ha de mantenir durant tota la sessió.</span></button>
+<button class="opt" data-i="3" type="button"><span class="olet">d)</span><span class="otxt">Un terç del nombre legal dels membres de la corporació. Si no es manté durant tota la sessió, al final no pot ser inferior a la meitat més un dels membres presents a l’inici.</span></button>
+</div>
+<div class="okbox" hidden=""><p class="okt">Resposta correcta: c)</p><p class="okx">Art. 46.2.c LBRL i art. 78 del ROM de Barcelona. Ull: l’arxiu del projecte marca la b), però no coincideix amb cap de les dues normes.</p></div><details class="nt"><summary>Notes i fonts</summary><p>Resposta segons la normativa vigent: c). Art. 46.2.c LBRL: el Ple es constitueix vàlidament amb l’assistència d’un terç del nombre legal de membres, que mai no pot ser inferior a tres, i aquest quòrum s’ha de mantenir durant tota la sessió; cal també la presència del president i del secretari o de qui els substitueixi. El ROM de Barcelona (art. 78) repeteix la mateixa regla per al Plenari del Consell Municipal i hi afegeix la segona convocatòria automàtica dos dies després. L’arxiu Exams-A1-2017 del projecte marca com a correcta la b), «la meitat més un… un terç al final», que no apareix enlloc d’aquests textos. Si teniu accés a la plantilla oficial definitiva del tribunal, val la pena comprovar-ho; mentrestant, estudieu la regla de la llei.</p></details></div></section>
+<section class="sl alt quiz" id="d-ex6"><div class="wrap"><p class="eyebrow">Pregunta d’examen · 6 de 10 · A1-2017, preg. 39</p>
+<h2 class="qstem">Amb l’entrada en vigor de la Llei 9/2017, de contractes del sector públic, la gestió indirecta dels serveis públics adopta la forma de:</h2>
+<div class="opts">
+<button class="opt" data-i="0" data-ok="1" type="button"><span class="olet">a)</span><span class="otxt">Contracte de concessió de serveis.</span></button>
+<button class="opt" data-i="1" type="button"><span class="olet">b)</span><span class="otxt">Contracte de concessió de gestió de servei públic o concert.</span></button>
+<button class="opt" data-i="2" type="button"><span class="olet">c)</span><span class="otxt">Contracte de concessió, contracte de gestió interessada o concert.</span></button>
+<button class="opt" data-i="3" type="button"><span class="olet">d)</span><span class="otxt">Contracte de concessió, contracte de gestió interessada, concert o societat d’economia mixta.</span></button>
+</div>
+<div class="okbox" hidden=""><p class="okt">Resposta correcta: a)</p><p class="okx">Art. 85.2.B LBRL: la gestió indirecta es fa amb les modalitats del contracte de concessió de serveis de la LCSP. Gestió interessada, concert i societat mixta eren modalitats de l’antic contracte de gestió de serveis públics, que la Llei 9/2017 va suprimir.</p></div><details class="nt"><summary>Notes i fonts</summary><p>Resposta correcta: a). L’art. 85.2.B de la LBRL diu que la gestió indirecta es fa mitjançant les diferents formes previstes per al contracte de concessió de serveis a la Llei de contractes del sector públic. Abans de la Llei 9/2017, el text refós de contractes del 2011 tenia un contracte de gestió de serveis públics amb quatre modalitats: concessió, gestió interessada, concert i societat d’economia mixta. La LCSP va suprimir aquest contracte i el va substituir per la concessió de serveis (i, quan l’empresa no assumeix el risc operacional, pel contracte de serveis). Els distractors b), c) i d) reprodueixen les modalitats antigues, de manera cada cop més completa: el parany és triar la llista més llarga. Pregunta germana: la 76 del mateix examen, sobre la gestió directa per mitjà d’un organisme autònom (vegeu la pregunta següent).</p></details></div></section>
+<section class="sl alt quiz" id="d-ex7"><div class="wrap"><p class="eyebrow">Pregunta d’examen · 7 de 10 · A2-2017, preg. 4</p>
+<h2 class="qstem">Els serveis públics de competència local que es gestionen de forma directa poden gestionar-se:</h2>
+<div class="opts">
+<button class="opt" data-i="0" type="button"><span class="olet">a)</span><span class="otxt">Només per la gestió de la pròpia entitat local.</span></button>
+<button class="opt" data-i="1" type="button"><span class="olet">b)</span><span class="otxt">Només per gestió de la pròpia entitat local i l’organisme autònom local.</span></button>
+<button class="opt" data-i="2" data-ok="1" type="button"><span class="olet">c)</span><span class="otxt">Per la gestió de la pròpia entitat local, l’organisme autònom local, l’entitat pública empresarial local i la societat mercantil local amb capital social de titularitat pública.</span></button>
+<button class="opt" data-i="3" type="button"><span class="olet">d)</span><span class="otxt">Per la gestió de la pròpia entitat local i per concessió.</span></button>
+</div>
+<div class="okbox" hidden=""><p class="okt">Resposta correcta: c)</p><p class="okx">Art. 85.2.A LBRL: quatre formes de gestió directa. La concessió és gestió indirecta (art. 85.2.B).</p></div><details class="nt"><summary>Notes i fonts</summary><p>Resposta correcta: c). Art. 85.2.A LBRL: la gestió directa es pot fer a) per la mateixa entitat local, b) per organisme autònom local, c) per entitat pública empresarial local o d) per societat mercantil local el capital social de la qual sigui de titularitat pública. Recordeu el matís de la LRSAL: les formes c) i d) només es poden fer servir si una memòria justificativa acredita que són més sostenibles i eficients que les dues primeres. El distractor d) barreja gestió directa amb la concessió, que és gestió indirecta per contracte. A l’A1-2017 hi va haver dues preguntes germanes: la 39, que és la pregunta anterior, i la 76 (la gestió directa es pot fer amb un organisme autònom).</p></details></div></section>
+<section class="sl alt quiz" id="d-ex8"><div class="wrap"><p class="eyebrow">Pregunta d’examen · 8 de 10 · A2-2017, preg. 5</p>
+<h2 class="qstem long">Quin d’aquests ens és un tipus d’ens estatal de dret públic, amb personalitat jurídica pròpia, patrimoni propi i autonomia de gestió, que es finança majoritàriament amb ingressos de mercat i que, juntament amb l’exercici de potestats administratives, desenvolupa activitats prestacionals, de gestió de serveis públics o de producció de béns d’interès públic, susceptibles de contraprestació?</h2>
+<div class="opts">
+<button class="opt" data-i="0" type="button"><span class="olet">a)</span><span class="otxt">L’organisme autònom.</span></button>
+<button class="opt" data-i="1" data-ok="1" type="button"><span class="olet">b)</span><span class="otxt">L’entitat pública empresarial.</span></button>
+<button class="opt" data-i="2" type="button"><span class="olet">c)</span><span class="otxt">La societat mercantil.</span></button>
+<button class="opt" data-i="3" type="button"><span class="olet">d)</span><span class="otxt">El consorci.</span></button>
+</div>
+<div class="okbox" hidden=""><p class="okt">Resposta correcta: b)</p><p class="okx">Art. 103 Llei 40/2015. La pista és «es finança majoritàriament amb ingressos de mercat»: això separa l’EPE de l’organisme autònom.</p></div><details class="nt"><summary>Notes i fonts</summary><p>Resposta correcta: b). És la definició literal d’entitat pública empresarial de l’art. 103.1 de la Llei 40/2015. Com distingir-la: l’organisme autònom també és de dret públic i té personalitat i autonomia, però no es finança majoritàriament amb ingressos de mercat i es regeix pel dret administratiu (art. 98); la societat mercantil no és de dret públic; el consorci el creen diverses administracions (art. 118). La mateixa definició va sortir a l’A1-2020, preg. 30, amb la variant de la denominació: a l’EPE hi ha de constar «entitat pública empresarial» o l’abreviatura «E.P.E.».</p></details></div></section>
+<section class="sl alt quiz" id="d-ex9"><div class="wrap"><p class="eyebrow">Pregunta d’examen · 9 de 10 · A2-2017, preg. 25</p>
+<h2 class="qstem">L’Institut de l’Habitatge i Rehabilitació de Barcelona és:</h2>
+<div class="opts">
+<button class="opt" data-i="0" type="button"><span class="olet">a)</span><span class="otxt">Un consorci.</span></button>
+<button class="opt" data-i="1" type="button"><span class="olet">b)</span><span class="otxt">Una societat mercantil municipal.</span></button>
+<button class="opt" data-i="2" type="button"><span class="olet">c)</span><span class="otxt">Un organisme autònom local.</span></button>
+<button class="opt" data-i="3" data-ok="1" type="button"><span class="olet">d)</span><span class="otxt">Una entitat pública empresarial.</span></button>
+</div>
+<div class="okbox" hidden=""><p class="okt">Resposta correcta: d)</p><p class="okx">L’Institut Municipal de l’Habitatge i Rehabilitació de Barcelona és una entitat pública empresarial. El Consorci de l’Habitatge de Barcelona, amb la Generalitat, és un ens diferent.</p></div><details class="nt"><summary>Notes i fonts</summary><p>Resposta correcta: d). L’Institut Municipal de l’Habitatge i Rehabilitació de Barcelona (IMHAB) figura entre les entitats públiques empresarials de l’Ajuntament al document oficial de massa salarial del pressupost inicial 2024, amb Parcs i Jardins, l’Institut de Cultura, l’Institut Municipal d’Urbanisme i la Fundació Mies van der Rohe. Distractors: el «consorci» juga amb el Consorci de l’Habitatge de Barcelona, que és un consorci legal de la Generalitat i l’Ajuntament; l’«organisme autònom» juga amb la paraula «Institut», que porten també els organismes autònoms. És el mateix tipus de pregunta que l’A2-2023 preg. 26, sobre Parcs i Jardins.</p></details></div></section>
+<section class="sl alt quiz" id="d-ex10"><div class="wrap"><p class="eyebrow">Pregunta d’examen · 10 de 10 · A2-2017, preg. 24</p>
+<h2 class="qstem">El personal al servei dels consorcis:</h2>
+<div class="opts">
+<button class="opt" data-i="0" data-ok="1" type="button"><span class="olet">a)</span><span class="otxt">Pot ser funcionari o laboral de les administracions participants i, excepcionalment, personal laboral propi.</span></button>
+<button class="opt" data-i="1" type="button"><span class="olet">b)</span><span class="otxt">Pot ser personal funcionari de les administracions participants i personal laboral, però únicament propi, contractat pel consorci.</span></button>
+<button class="opt" data-i="2" type="button"><span class="olet">c)</span><span class="otxt">Pot ser només personal laboral, tant si procedeix de les administracions participants com si l’ha contractat el mateix consorci.</span></button>
+<button class="opt" data-i="3" type="button"><span class="olet">d)</span><span class="otxt">Pot ser únicament personal funcionari de les administracions participants.</span></button>
+</div>
+<div class="okbox" hidden=""><p class="okt">Resposta correcta: a)</p><p class="okx">Art. 121 Llei 40/2015: personal funcionari o laboral procedent de les administracions participants. Contractació pròpia, només si no n’hi ha prou i amb autorització.</p></div><details class="nt"><summary>Notes i fonts</summary><p>Resposta correcta: a). Art. 121 de la Llei 40/2015: el personal al servei dels consorcis pot ser funcionari o laboral i ha de procedir exclusivament d’una reassignació de llocs de treball de les administracions participants; el seu règim jurídic és el de l’administració d’adscripció. Excepcionalment, quan no sigui possible comptar amb personal procedent de les administracions participants per la singularitat de les funcions, l’òrgan competent de l’administració d’adscripció pot autoritzar la contractació directa de personal per part del consorci. Els distractors b), c) i d) treuen una de les dues peces (funcionari o laboral) o converteixen l’excepció en la regla.</p></details><div class="score" id="score"><p>Encertades: <b id="sc-ok">0</b> de <b id="sc-n">0</b> contestades</p><button type="button" id="sc-reset">Torna a començar les preguntes</button></div></div></section>
+<section class="sl dark" id="d-tancament"><div class="wrap"><p class="eyebrow">Per emportar-se</p>
+<h2>Cinc idees per a l’examen</h2>
+<div class="stack">
+<div class="idea"><p class="n">1</p><p class="lead">El municipi és <span class="hl">territori, població i organització</span>, amb una autonomia que garanteixen la Constitució i la Carta Europea.</p></div>
+<div class="idea"><p class="n">2</p><p class="lead">Competències <span class="hl">pròpies</span> només per llei, <span class="hl">delegades</span> cinc anys com a mínim, i <span class="hl">distintes</span> amb dos informes vinculants.</p></div>
+<div class="idea"><p class="n">3</p><p class="lead">Ple: quòrum d’<span class="hl">un terç</span> durant tota la sessió; majoria absoluta per a la llista de l’art. 47.2.</p></div>
+<div class="idea"><p class="n">4</p><p class="lead">Gran població: títol X a partir de <span class="hl">250.000 habitants</span>. Barcelona en queda fora pel seu règim especial (tema 11).</p></div>
+<div class="idea"><p class="n">5</p><p class="lead">Gestió directa: entitat, <span class="hl">OA, EPE i societat</span>. Les dues darreres, amb memòria. I el nom no diu la forma jurídica.</p></div>
+</div><details class="nt"><summary>Notes i fonts</summary><p>Resum per tancar la sessió. 1: art. 11 LBRL; arts. 137 i 140 CE; art. 3 de la Carta Europea d’Autonomia Local. 2: arts. 7, 25 i 27 LBRL. 3: arts. 46.2.c i 47.2 LBRL; art. 78 ROM. 4: art. 121 i DA 6a LBRL, DT 4a Llei 57/2003 i art. 1 Llei 1/2006. El règim especial de Barcelona es treballa al tema 11. 5: art. 85.2 LBRL i la taula de classificació dels ens de Barcelona. Normativa considerada: la vigent abans de juliol de 2025, data de referència de la convocatòria.</p></details></div></section>
+<div class="sec" id="s8"><p>Glossari</p><h2>Glossari de sigles i normes del tema.</h2></div>
+<section class="sl" id="d-sigles"><div class="wrap"><p class="eyebrow">Glossari</p>
+<h2>Sigles i normes del tema 9</h2>
+<div class="grid2">
+<div>
+<p class="art">Base estatal i catalana</p>
+<div class="gl"><p class="gk">CE</p><div><p class="gn">Constitució espanyola (1978)</p><p class="gd">Autonomia local: arts. 137, 140 i 142</p></div></div>
+<div class="gl"><p class="gk">CEAL</p><div><p class="gn">Carta Europea d’Autonomia Local (1985)</p><p class="gd">Definició d’autonomia local (art. 3)</p></div></div>
+<div class="gl"><p class="gk">LBRL</p><div><p class="gn">Llei 7/1985, de bases del règim local</p><p class="gd">Concepte, competències, organització i gestió</p></div></div>
+<div class="gl"><p class="gk">Llei 57/2003</p><div><p class="gn">Modernització del govern local</p><p class="gd">Títol X (gran població) i arts. 85 bis i 85 ter</p></div></div>
+<div class="gl"><p class="gk">LRSAL</p><div><p class="gn">Llei 27/2013, de racionalització i sostenibilitat</p><p class="gd">Competències i memòria justificativa de l’art. 85</p></div></div>
+<div class="gl"><p class="gk">EAC</p><div><p class="gn">Estatut d’autonomia de Catalunya (LO 6/2006)</p><p class="gd">Competències locals i règim de Barcelona (art. 89)</p></div></div>
+<div class="gl"><p class="gk">TRLMRLC</p><div><p class="gn">DL 2/2003, Text refós municipal de Catalunya</p><p class="gd">Termes, òrgans, consell obert, serveis mínims</p></div></div>
+<div class="gl"><p class="gk">LRJSP</p><div><p class="gn">Llei 40/2015, de règim jurídic del sector públic</p><p class="gd">Organismes autònoms, EPE, consorcis i fundacions</p></div></div>
+</div>
+<div>
+<p class="art">Barcelona i normes de suport</p>
+<div class="gl"><p class="gk">Carta</p><div><p class="gn">Carta Municipal de Barcelona (Llei 22/1998)</p><p class="gd">Règim especial de Barcelona: es treballa al tema 11</p></div></div>
+<div class="gl"><p class="gk">Llei 1/2006</p><div><p class="gn">Règim especial de Barcelona (llei estatal)</p><p class="gd">Completa la Carta en les matèries estatals</p></div></div>
+<div class="gl"><p class="gk">ROM</p><div><p class="gn">Reglament Orgànic Municipal de Barcelona</p><p class="gd">Quòrum del Plenari (pregunta 5); la resta, al tema 11</p></div></div>
+<div class="gl"><p class="gk">TREBEP</p><div><p class="gn">RDL 5/2015, Estatut bàsic de l’empleat públic</p><p class="gd">Art. 9: funcions reservades a funcionaris</p></div></div>
+<div class="gl"><p class="gk">LCSP</p><div><p class="gn">Llei 9/2017, de contractes del sector públic</p><p class="gd">Gestió indirecta: concessió de serveis</p></div></div>
+<div class="gl"><p class="gk">LOREG</p><div><p class="gn">LO 5/1985, del règim electoral general</p><p class="gd">Nombre de regidors i elecció de l’alcalde</p></div></div>
+<div class="gl"><p class="gk">LOTC</p><div><p class="gn">LO 2/1979, del Tribunal Constitucional</p><p class="gd">Conflicte en defensa de l’autonomia local</p></div></div>
+<div class="gl"><p class="gk">RD 1690/1986</p><div><p class="gn">Reglament de població i demarcació territorial</p><p class="gd">Padró i alteració de termes (municipis limítrofs)</p></div></div>
+</div>
+</div><details class="nt"><summary>Notes i fonts</summary><p>Noms i dates completes. CE: Constitució espanyola, 27 de desembre de 1978. CEAL: Carta Europea d’Autonomia Local, Consell d’Europa, Estrasburg, 15 d’octubre de 1985; Espanya la va ratificar el 1988. LBRL: Llei 7/1985, de 2 d’abril, reguladora de les bases del règim local (llei bàsica estatal). Llei 57/2003, de 16 de desembre, de mesures per a la modernització del govern local. LRSAL: Llei 27/2013, de 27 de desembre, de racionalització i sostenibilitat de l’Administració local. EAC: Llei orgànica 6/2006, de 19 de juliol, de reforma de l’Estatut d’autonomia de Catalunya. TRLMRLC: Decret legislatiu 2/2003, de 28 d’abril, pel qual s’aprova el Text refós de la Llei municipal i de règim local de Catalunya. LRJSP: Llei 40/2015, d’1 d’octubre, de règim jurídic del sector públic. Carta: Llei 22/1998, de 30 de desembre, de la Carta Municipal de Barcelona. Llei 1/2006, de 13 de març, per la qual es regula el règim especial del municipi de Barcelona. ROM: Reglament Orgànic Municipal de l’Ajuntament de Barcelona, del 2001 (text consolidat). TREBEP: Reial decret legislatiu 5/2015, de 30 d’octubre, Text refós de l’Estatut bàsic de l’empleat públic. LCSP: Llei 9/2017, de 8 de novembre, de contractes del sector públic. LOREG: Llei orgànica 5/1985, de 19 de juny, del règim electoral general. LOTC: Llei orgànica 2/1979, de 3 d’octubre, del Tribunal Constitucional; el conflicte en defensa de l’autonomia local s’hi va afegir per la LO 7/1999. RD 1690/1986, d’11 de juliol, Reglament de població i demarcació territorial de les entitats locals. Truc per a l’examen: «Llei 7/1985» vol dir LBRL; «Text refós» o «Decret legislatiu 2/2003» vol dir la llei catalana; si la pregunta parla del Consell Municipal o dels districtes, és la Carta o el ROM, i això és el tema 11.</p></details></div></section>
+
+<footer class="end"><div class="wrap"><p>Versió per al mòbil de la presentació «Tema 9 · El municipi». Normativa vigent abans de juliol de 2025. Les respostes que marques només es guarden en aquest navegador.</p></div></footer>
+
+<script>
+{
+  const KEY = 't09m-respostes';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
+  if (!saved._v2) { delete saved['d-ex6']; saved._v2 = 1; save(); }
+  const quizzes = [...document.querySelectorAll('section.quiz')];
+  const okEl = document.getElementById('sc-ok'), nEl = document.getElementById('sc-n');
+
+  const score = () => {
+    let n = 0, ok = 0;
+    for (const s of quizzes) {
+      if (!(s.id in saved)) continue;
+      n++;
+      const o = s.querySelectorAll('.opt')[saved[s.id]];
+      if (o && o.dataset.ok) ok++;
+    }
+    if (okEl) okEl.textContent = ok;
+    if (nEl) nEl.textContent = n;
+  };
+
+  const answer = (s, i, store) => {
+    if (s.classList.contains('answered')) return;
+    const opts = [...s.querySelectorAll('.opt')];
+    if (!opts[i]) return;
+    s.classList.add('answered');
+    opts.forEach((o, j) => {
+      o.setAttribute('aria-disabled', 'true');
+      const tag = document.createElement('span');
+      tag.className = 'res';
+      if (o.dataset.ok) { o.classList.add('ok'); tag.textContent = j === i ? 'Correcta ✓' : 'Correcta'; o.append(tag); }
+      else if (j === i) { o.classList.add('bad'); tag.textContent = 'Incorrecta'; o.append(tag); }
+    });
+    const box = s.querySelector('.okbox');
+    if (box) box.hidden = false;
+    if (store) { saved[s.id] = i; save(); }
+    score();
+  };
+
+  for (const s of quizzes) {
+    s.querySelectorAll('.opt').forEach((o, i) => o.addEventListener('click', () => answer(s, i, true)));
+    if (s.id in saved) answer(s, saved[s.id], false);
+  }
+  score();
+
+  const reset = document.getElementById('sc-reset');
+  if (reset) reset.addEventListener('click', () => {
+    saved = {}; save();
+    for (const s of quizzes) {
+      s.classList.remove('answered');
+      s.querySelectorAll('.opt').forEach(o => { o.classList.remove('ok', 'bad'); o.removeAttribute('aria-disabled'); o.querySelector('.res')?.remove(); });
+      const box = s.querySelector('.okbox');
+      if (box) box.hidden = true;
+    }
+    score();
+    document.getElementById('d-ex1')?.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  for (const t of document.querySelectorAll('table.tstack')) {
+    const head = t.rows[0] ? [...t.rows[0].cells].map(c => c.textContent.trim()) : [];
+    for (const r of [...t.rows].slice(1)) [...r.cells].forEach((c, i) => { c.dataset.l = head[i] || ''; });
+  }
+
+  const rv = document.querySelector('table.reveal');
+  if (rv) {
+    const rows = [...rv.querySelectorAll('tr.r')];
+    const all = document.getElementById('rv-all');
+    const sync = () => {
+      const n = rows.filter(r => r.classList.contains('shown')).length;
+      if (all) all.textContent = n === rows.length ? 'Amaga-les totes' : 'Mostra-les totes';
+    };
+    const toggle = (r, on) => {
+      if (on === undefined) r.classList.toggle('shown'); else r.classList.toggle('shown', on);
+      r.setAttribute('aria-expanded', String(r.classList.contains('shown')));
+    };
+    for (const r of rows) {
+      r.addEventListener('click', () => { toggle(r); sync(); });
+      r.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(r); sync(); } });
+    }
+    if (all) all.addEventListener('click', () => {
+      const allShown = rows.every(r => r.classList.contains('shown'));
+      rows.forEach(r => toggle(r, !allShown));
+      sync();
+    });
+    sync();
+  }
+
+  const prog = document.getElementById('prog');
+  const chips = document.getElementById('chips');
+  const links = [...chips.querySelectorAll('a')];
+  const bands = links.map(a => document.getElementById(a.dataset.s)).filter(Boolean);
+  let current = '', ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    prog.style.width = (max > 0 ? Math.min(100, scrollY / max * 100) : 0) + '%';
+    let id = bands[0] ? bands[0].id : '';
+    for (const b of bands) if (b.getBoundingClientRect().top < 90) id = b.id;
+    if (id !== current) {
+      current = id;
+      for (const a of links) {
+        const on = a.dataset.s === id;
+        a.classList.toggle('on', on);
+        if (on) chips.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+      }
+    }
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+}
+</script>
+</body>
+</html>
