@@ -1,0 +1,1802 @@
+[
+  {
+    "guid": "dfbc185e-3853-47a8-9fbd-5129e382feeb",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'article 11.2 de la LBRL, quins són els elements del municipi?",
+    "answerOptions": [
+      {
+        "text": "El territori, la població i la hisenda pròpia",
+        "isCorrect": false,
+        "rationale": "La hisenda és una condició de l'autonomia (art. 142 CE), no un element del municipi."
+      },
+      {
+        "text": "La població, l'organització i el patrimoni",
+        "isCorrect": false,
+        "rationale": "Falta el territori, i el patrimoni no és un dels elements."
+      },
+      {
+        "text": "El territori, la població i l'organització",
+        "isCorrect": true,
+        "rationale": "Art. 11.2 LBRL: són els tres elements, i la llista és tancada."
+      },
+      {
+        "text": "El territori, la població i les competències",
+        "isCorrect": false,
+        "rationale": "Les competències deriven de la llei; el tercer element és l'organització."
+      }
+    ]
+  },
+  {
+    "guid": "55b7de77-e465-4081-806a-60571aabb876",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Segons l'article 140 de la Constitució, per qui són elegits els alcaldes?",
+    "answerOptions": [
+      {
+        "text": "Pels regidors, amb ratificació dels veïns",
+        "isCorrect": false,
+        "rationale": "La Constitució no preveu cap ratificació posterior."
+      },
+      {
+        "text": "Pels regidors o pel Parlament autonòmic",
+        "isCorrect": false,
+        "rationale": "El Parlament autonòmic no intervé en l'elecció dels alcaldes."
+      },
+      {
+        "text": "Pels veïns, mitjançant sufragi indirecte",
+        "isCorrect": false,
+        "rationale": "L'art. 140 CE no parla de sufragi indirecte per a l'alcalde."
+      },
+      {
+        "text": "Pels regidors o pels veïns",
+        "isCorrect": true,
+        "rationale": "Art. 140 CE: admet totes dues vies i en deixa la concreció a la llei."
+      }
+    ]
+  },
+  {
+    "guid": "a72f774d-9419-4d65-8bdd-9d1ec8ea5ee2",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "De què es nodreixen fonamentalment les hisendes locals, segons l'article 142 de la Constitució?",
+    "answerOptions": [
+      {
+        "text": "De tributs propis i de les transferències que acordin les diputacions provincials",
+        "isCorrect": false,
+        "rationale": "Les transferències de les diputacions no figuren a l'art. 142 CE."
+      },
+      {
+        "text": "De la participació en els tributs de l'Estat i del producte de les operacions de crèdit",
+        "isCorrect": false,
+        "rationale": "Hi falten els tributs propis, i el crèdit no hi apareix com a font fonamental."
+      },
+      {
+        "text": "De tributs propis i de la participació en els de l'Estat i de les comunitats autònomes",
+        "isCorrect": true,
+        "rationale": "Art. 142 CE: és la concreció del principi de suficiència financera."
+      },
+      {
+        "text": "De tributs cedits per l'Estat i de recàrrecs sobre els impostos de les comunitats autònomes",
+        "isCorrect": false,
+        "rationale": "És una formulació pròpia del finançament autonòmic (art. 157 CE), no del local."
+      }
+    ]
+  },
+  {
+    "guid": "7f52d22f-00a1-4117-b9c5-3bb8042b0548",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Com defineix l'autonomia local l'article 3.1 de la Carta Europea d'Autonomia Local?",
+    "answerOptions": [
+      {
+        "text": "Com el dret d'exercir la potestat legislativa en les matèries que afecten la comunitat local",
+        "isCorrect": false,
+        "rationale": "Les entitats locals no tenen potestat legislativa."
+      },
+      {
+        "text": "Com la facultat delegada per l'Estat de gestionar els serveis públics que interessen als seus veïns",
+        "isCorrect": false,
+        "rationale": "L'autonomia és un dret propi de l'entitat, no una delegació de l'Estat."
+      },
+      {
+        "text": "Com el dret i la capacitat efectiva d'ordenar i gestionar una part important dels afers públics",
+        "isCorrect": true,
+        "rationale": "Art. 3.1 CEAL: dins el marc de la llei, sota la pròpia responsabilitat i en benefici dels habitants."
+      },
+      {
+        "text": "Com la capacitat de gestionar tots els afers públics que tenen lloc dins del terme municipal",
+        "isCorrect": false,
+        "rationale": "La Carta parla d'una part important dels afers públics, no de la totalitat."
+      }
+    ]
+  },
+  {
+    "guid": "d24e44f0-0bab-4629-8f4a-9fa51cf16d80",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quins municipis poden plantejar el conflicte en defensa de l'autonomia local quan la norma n'afecta diversos (art. 75 ter LOTC)?",
+    "answerOptions": [
+      {
+        "text": "Un sisè dels de l'àmbit d'aplicació de la norma, que representin almenys un setè de la població",
+        "isCorrect": false,
+        "rationale": "Té les fraccions invertides: és 1/7 de municipis i 1/6 de població."
+      },
+      {
+        "text": "Un terç dels de l'àmbit d'aplicació de la norma, que representin almenys la meitat de la població",
+        "isCorrect": false,
+        "rationale": "Són proporcions molt més altes que les de l'art. 75 ter.1.b LOTC."
+      },
+      {
+        "text": "Una desena part dels de l'àmbit d'aplicació, que representin almenys un cinquè de la població",
+        "isCorrect": false,
+        "rationale": "Cap de les dues fraccions és la de la llei: són 1/7 i 1/6."
+      },
+      {
+        "text": "Un setè dels de l'àmbit d'aplicació de la norma, que representin almenys un sisè de la població",
+        "isCorrect": true,
+        "rationale": "Art. 75 ter.1.b LOTC: 1/7 dels municipis i 1/6 de la població oficial."
+      }
+    ]
+  },
+  {
+    "guid": "3b6820c7-982e-415a-98c4-04f4a336b905",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina relació d'entitats locals territorials recull l'article 3.1 de la LBRL?",
+    "answerOptions": [
+      {
+        "text": "El municipi, la província i l'àrea metropolitana",
+        "isCorrect": false,
+        "rationale": "L'àrea metropolitana és a l'art. 3.2 LBRL."
+      },
+      {
+        "text": "El municipi, la comarca i la província",
+        "isCorrect": false,
+        "rationale": "La comarca és a l'art. 3.2 LBRL, com a agrupació de municipis."
+      },
+      {
+        "text": "El municipi, la província i la mancomunitat de municipis",
+        "isCorrect": false,
+        "rationale": "La mancomunitat és a l'art. 3.2 LBRL i no és territorial."
+      },
+      {
+        "text": "El municipi, la província i l'illa",
+        "isCorrect": true,
+        "rationale": "Art. 3.1 LBRL. Les altres entitats locals són a l'apartat 2."
+      }
+    ]
+  },
+  {
+    "guid": "9186970b-7bbe-475b-98c8-11e100511167",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Com defineix el municipi l'article 86.1 de l'Estatut d'autonomia de Catalunya?",
+    "answerOptions": [
+      {
+        "text": "Com la divisió territorial de la Generalitat per a la prestació dels seus serveis",
+        "isCorrect": false,
+        "rationale": "S'acosta a l'altra funció de la vegueria (art. 90.1 EAC), no al municipi."
+      },
+      {
+        "text": "Com l'ens local bàsic de l'organització territorial de Catalunya",
+        "isCorrect": true,
+        "rationale": "Art. 86.1 EAC, que hi afegeix el paper de mitjà essencial de participació en els afers públics."
+      },
+      {
+        "text": "Com l'àmbit territorial específic per a l'exercici del govern intermunicipal",
+        "isCorrect": false,
+        "rationale": "És la vegueria (art. 90 EAC)."
+      },
+      {
+        "text": "Com l'ens local supramunicipal per a la gestió de competències i serveis",
+        "isCorrect": false,
+        "rationale": "Correspon a la comarca (art. 92 EAC)."
+      }
+    ]
+  },
+  {
+    "guid": "e4c9f99c-70db-4bd1-a87d-b7d380e8cb1e",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina població mínima han de tenir els nuclis sobre els quals es crea un municipi nou, segons l'article 13.2 de la LBRL?",
+    "answerOptions": [
+      {
+        "text": "5.000 habitants",
+        "isCorrect": false,
+        "rationale": "Era el mínim que va introduir la LRSAL el 2013; el RDL 6/2023 el va rebaixar."
+      },
+      {
+        "text": "2.000 habitants",
+        "isCorrect": false,
+        "rationale": "No correspon a cap redacció de l'art. 13.2 LBRL."
+      },
+      {
+        "text": "10.000 habitants",
+        "isCorrect": false,
+        "rationale": "No correspon a cap redacció de l'art. 13.2 LBRL."
+      },
+      {
+        "text": "4.000 habitants",
+        "isCorrect": true,
+        "rationale": "Art. 13.2 LBRL, en la redacció del RDL 6/2023. Els manuals anteriors encara diuen 5.000."
+      }
+    ]
+  },
+  {
+    "guid": "709e49b4-7967-4938-9f66-b87ba77772e1",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin d'aquests supòsits d'alteració de termes preveu l'article 12.1 del Text refós de la Llei municipal de Catalunya?",
+    "answerOptions": [
+      {
+        "text": "La fusió de dos municipis de comarques no limítrofes",
+        "isCorrect": false,
+        "rationale": "La fusió exigeix que els municipis siguin limítrofs."
+      },
+      {
+        "text": "La segregació d'un barri per crear un districte",
+        "isCorrect": false,
+        "rationale": "Un districte és una divisió interna i no altera el terme."
+      },
+      {
+        "text": "L'agregació parcial d'una comarca a un municipi",
+        "isCorrect": false,
+        "rationale": "Les formes d'alteració afecten municipis, no comarques."
+      },
+      {
+        "text": "La fusió de dos o més municipis limítrofs",
+        "isCorrect": true,
+        "rationale": "Art. 12.1.b TRLMRLC."
+      }
+    ]
+  },
+  {
+    "guid": "51684c53-ec43-4fd5-8756-84ae85b60500",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Què proven les dades del padró municipal, segons l'article 16.1 de la LBRL?",
+    "answerOptions": [
+      {
+        "text": "La residència legal a l'Estat i el domicili fiscal",
+        "isCorrect": false,
+        "rationale": "El padró no acredita la residència legal ni el domicili fiscal."
+      },
+      {
+        "text": "La propietat de l'habitatge i el domicili habitual",
+        "isCorrect": false,
+        "rationale": "El padró no prova cap dret sobre l'habitatge."
+      },
+      {
+        "text": "La residència al municipi i el domicili habitual",
+        "isCorrect": true,
+        "rationale": "Art. 16.1 LBRL."
+      },
+      {
+        "text": "La nacionalitat i l'estat civil del veí",
+        "isCorrect": false,
+        "rationale": "El padró no és prova de cap d'aquestes circumstàncies."
+      }
+    ]
+  },
+  {
+    "guid": "c2e642b3-763e-4e99-b596-6daabd96f01f",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "On s'ha d'empadronar qui viu en diversos municipis, segons l'article 15 de la LBRL?",
+    "answerOptions": [
+      {
+        "text": "En el municipi on habiti durant més temps a l'any",
+        "isCorrect": true,
+        "rationale": "Art. 15 LBRL: la inscripció és en un sol padró."
+      },
+      {
+        "text": "En el municipi on tingui el seu domicili fiscal",
+        "isCorrect": false,
+        "rationale": "El criteri és el temps d'habitació, no el domicili fiscal."
+      },
+      {
+        "text": "En el municipi on treballi durant més temps a l'any",
+        "isCorrect": false,
+        "rationale": "Compta on s'habita, no on es treballa."
+      },
+      {
+        "text": "En cadascun dels municipis on tingui un habitatge",
+        "isCorrect": false,
+        "rationale": "Només es pot constar inscrit en un padró."
+      }
+    ]
+  },
+  {
+    "guid": "3700944e-5b9c-4056-afa1-9af7235287f8",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Cada quant han de renovar la inscripció padronal els estrangers no comunitaris sense residència de llarga durada?",
+    "answerOptions": [
+      {
+        "text": "Cada any",
+        "isCorrect": false,
+        "rationale": "El termini de l'art. 16.1 LBRL és més llarg: dos anys."
+      },
+      {
+        "text": "Cada dos anys",
+        "isCorrect": true,
+        "rationale": "Art. 16.1 LBRL: si no es renova, s'ha de declarar la caducitat de la inscripció."
+      },
+      {
+        "text": "Cada tres anys",
+        "isCorrect": false,
+        "rationale": "El termini de l'art. 16.1 LBRL és de dos anys."
+      },
+      {
+        "text": "Cada cinc anys",
+        "isCorrect": false,
+        "rationale": "Cinc anys no és el termini de renovació padronal."
+      }
+    ]
+  },
+  {
+    "guid": "58177f6e-83e3-4263-98fc-e53c6d5eeeae",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "En quin moment s'adquireix la condició de veí, segons l'article 15 de la LBRL?",
+    "answerOptions": [
+      {
+        "text": "Quan s'obté el certificat d'empadronament",
+        "isCorrect": false,
+        "rationale": "El certificat acredita la inscripció, però no atorga la condició."
+      },
+      {
+        "text": "En el moment de la inscripció al padró",
+        "isCorrect": true,
+        "rationale": "Art. 15 LBRL."
+      },
+      {
+        "text": "Quan el Ple aprova la revisió del padró",
+        "isCorrect": false,
+        "rationale": "La condició no depèn d'aquest acord."
+      },
+      {
+        "text": "Al cap de sis mesos de residència efectiva",
+        "isCorrect": false,
+        "rationale": "La LBRL no exigeix cap període previ de residència."
+      }
+    ]
+  },
+  {
+    "guid": "e80c5608-0916-4bca-917c-e63fc4fd7fba",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin servei poden exigir els veïns que es presti o, si escau, que s'estableixi, segons l'article 18.1.g de la LBRL?",
+    "answerOptions": [
+      {
+        "text": "El que sigui competència municipal pròpia de caràcter obligatori",
+        "isCorrect": true,
+        "rationale": "Art. 18.1.g LBRL. Es connecta amb els serveis mínims de l'art. 26."
+      },
+      {
+        "text": "El que tingui delegat el municipi per l'Estat o la comunitat autònoma",
+        "isCorrect": false,
+        "rationale": "L'art. 18.1.g es refereix a les competències pròpies, no a les delegades."
+      },
+      {
+        "text": "El que sol·liciti per escrit una quarta part dels veïns empadronats",
+        "isCorrect": false,
+        "rationale": "La llei no lliga aquest dret a un nombre de sol·licitants."
+      },
+      {
+        "text": "El que presti qualsevol altre municipi de població equivalent",
+        "isCorrect": false,
+        "rationale": "La comparació amb altres municipis no genera aquest dret."
+      }
+    ]
+  },
+  {
+    "guid": "8261de42-bd59-404b-8ed2-473bc86d1c08",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quines potestats atribueix als municipis l'article 4.1.a de la LBRL?",
+    "answerOptions": [
+      {
+        "text": "La legislativa i la d'autoorganització",
+        "isCorrect": false,
+        "rationale": "Els municipis no tenen potestat legislativa."
+      },
+      {
+        "text": "La reglamentària i la jurisdiccional",
+        "isCorrect": false,
+        "rationale": "La potestat jurisdiccional és dels jutjats i tribunals (art. 117.3 CE)."
+      },
+      {
+        "text": "La reglamentària i la de dictar decrets llei",
+        "isCorrect": false,
+        "rationale": "Els decrets llei són del Govern (art. 86 CE)."
+      },
+      {
+        "text": "La reglamentària i la d'autoorganització",
+        "isCorrect": true,
+        "rationale": "Art. 4.1.a LBRL."
+      }
+    ]
+  },
+  {
+    "guid": "3e2a264c-1804-476b-a620-f96bc800ef87",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Com es determinen les competències pròpies dels municipis, segons l'article 7.2 de la LBRL?",
+    "answerOptions": [
+      {
+        "text": "Per llei",
+        "isCorrect": true,
+        "rationale": "Art. 7.2 LBRL: només poden ser determinades per llei."
+      },
+      {
+        "text": "Per acord del Ple",
+        "isCorrect": false,
+        "rationale": "El Ple no pot atribuir-se competències."
+      },
+      {
+        "text": "Per reglament",
+        "isCorrect": false,
+        "rationale": "L'art. 7.2 LBRL exigeix una norma amb rang de llei."
+      },
+      {
+        "text": "Per conveni",
+        "isCorrect": false,
+        "rationale": "El conveni no atribueix competències pròpies."
+      }
+    ]
+  },
+  {
+    "guid": "c7037d9d-1b33-4c5b-bb15-655093fda968",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quins informes calen per exercir competències distintes de les pròpies i de les delegades (art. 7.4 LBRL)?",
+    "answerOptions": [
+      {
+        "text": "Un informe posterior de la intervenció municipal sobre el cost efectiu del servei prestat",
+        "isCorrect": false,
+        "rationale": "Els informes són previs i els emeten altres administracions."
+      },
+      {
+        "text": "Dos informes previs, necessaris i vinculants, sobre duplicitats i sostenibilitat financera",
+        "isCorrect": true,
+        "rationale": "Art. 7.4 LBRL: un de l'administració competent per matèria i un altre de la tutela financera."
+      },
+      {
+        "text": "Dos informes previs, preceptius i no vinculants, sobre duplicitats i sostenibilitat financera",
+        "isCorrect": false,
+        "rationale": "El contingut és correcte, però els informes són vinculants."
+      },
+      {
+        "text": "Un informe previ i vinculant del Consell d'Estat sobre l'absència de duplicitats de serveis",
+        "isCorrect": false,
+        "rationale": "El Consell d'Estat no hi intervé, i els informes són dos."
+      }
+    ]
+  },
+  {
+    "guid": "02cec552-8dfd-42b6-aebe-a778c6cb8597",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina durada mínima ha de tenir la delegació de competències als municipis, segons l'article 27.1 de la LBRL?",
+    "answerOptions": [
+      {
+        "text": "Deu anys",
+        "isCorrect": false,
+        "rationale": "El mínim de l'art. 27.1 LBRL és de cinc anys."
+      },
+      {
+        "text": "Cinc anys",
+        "isCorrect": true,
+        "rationale": "Art. 27.1 LBRL."
+      },
+      {
+        "text": "Dos anys",
+        "isCorrect": false,
+        "rationale": "El mínim de l'art. 27.1 LBRL és de cinc anys."
+      },
+      {
+        "text": "Quatre anys",
+        "isCorrect": false,
+        "rationale": "Coincideix amb un mandat, però la llei en fixa cinc."
+      }
+    ]
+  },
+  {
+    "guid": "3cecc5ef-c7c0-4d62-acf1-e9f4406005fc",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Què cal perquè sigui efectiva la delegació de competències en un municipi, segons l'article 27 de la LBRL?",
+    "answerOptions": [
+      {
+        "text": "L'acceptació del municipi interessat",
+        "isCorrect": true,
+        "rationale": "Art. 27.5 LBRL."
+      },
+      {
+        "text": "L'informe favorable de la diputació provincial",
+        "isCorrect": false,
+        "rationale": "L'art. 27 LBRL no exigeix aquest informe."
+      },
+      {
+        "text": "La ratificació del Ministeri d'Hisenda",
+        "isCorrect": false,
+        "rationale": "La llei no preveu aquesta ratificació."
+      },
+      {
+        "text": "L'autorització prèvia del Parlament autonòmic",
+        "isCorrect": false,
+        "rationale": "La delegació no requereix autorització parlamentària."
+      }
+    ]
+  },
+  {
+    "guid": "d282e72b-f1e2-43d5-b055-388bb7340574",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina conseqüència té que una delegació de competències no tingui la dotació pressupostària adequada (art. 27.6 LBRL)?",
+    "answerOptions": [
+      {
+        "text": "La delegació és nul·la",
+        "isCorrect": true,
+        "rationale": "Art. 27.6 LBRL: el finançament corresponent és un requisit de validesa."
+      },
+      {
+        "text": "La delegació se suspèn fins a l'exercici següent",
+        "isCorrect": false,
+        "rationale": "L'art. 27.6 LBRL parla de nul·litat, no de suspensió."
+      },
+      {
+        "text": "El municipi l'ha de finançar amb recursos propis",
+        "isCorrect": false,
+        "rationale": "El finançament correspon a l'administració que delega."
+      },
+      {
+        "text": "La diputació n'assumeix el finançament",
+        "isCorrect": false,
+        "rationale": "La llei no preveu aquesta subrogació."
+      }
+    ]
+  },
+  {
+    "guid": "b0b47177-a1ca-4cf1-addd-8c6b87bab706",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina d'aquestes matèries és competència pròpia dels municipis, segons l'article 25.2 de la LBRL?",
+    "answerOptions": [
+      {
+        "text": "Ordenació general del sistema educatiu",
+        "isCorrect": false,
+        "rationale": "No és municipal: la competència pròpia es limita a cooperar en els termes de l'art. 25.2.n."
+      },
+      {
+        "text": "Inspecció dels establiments comercials",
+        "isCorrect": false,
+        "rationale": "Figura entre les competències delegables (art. 27.3 LBRL)."
+      },
+      {
+        "text": "Protecció de la salubritat pública",
+        "isCorrect": true,
+        "rationale": "Art. 25.2.j LBRL."
+      },
+      {
+        "text": "Gestió dels centres sanitaris autonòmics",
+        "isCorrect": false,
+        "rationale": "És una matèria delegable (art. 27.3 LBRL), no pròpia."
+      }
+    ]
+  },
+  {
+    "guid": "8b419680-94a8-4b28-9e19-c4bf53de696d",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quins serveis s'afegeixen als mínims obligatoris en els municipis de més de 5.000 habitants (art. 26.1.b LBRL)?",
+    "answerOptions": [
+      {
+        "text": "Parc públic, biblioteca pública i tractament de residus",
+        "isCorrect": true,
+        "rationale": "Art. 26.1.b LBRL."
+      },
+      {
+        "text": "Tractament de residus, clavegueram i cementiri",
+        "isCorrect": false,
+        "rationale": "El clavegueram i el cementiri són obligatoris a tots els municipis."
+      },
+      {
+        "text": "Biblioteca pública, mercat i recollida de residus",
+        "isCorrect": false,
+        "rationale": "El mercat ja no és a la LBRL, i la recollida és obligatòria a tots els municipis."
+      },
+      {
+        "text": "Parc públic, biblioteca pública i servei de protecció civil",
+        "isCorrect": false,
+        "rationale": "La protecció civil s'exigeix a partir de més de 20.000 habitants."
+      }
+    ]
+  },
+  {
+    "guid": "d5554d82-786b-4ddb-85ff-4ffe08938bd2",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "A partir de quina població és obligatori el servei de prevenció i extinció d'incendis (art. 26.1 LBRL)?",
+    "answerOptions": [
+      {
+        "text": "Més de 5.000 habitants",
+        "isCorrect": false,
+        "rationale": "És el llindar de parc públic, biblioteca i tractament de residus."
+      },
+      {
+        "text": "Més de 10.000 habitants",
+        "isCorrect": false,
+        "rationale": "L'art. 26 LBRL no té cap tram de 10.000 habitants."
+      },
+      {
+        "text": "Més de 50.000 habitants",
+        "isCorrect": false,
+        "rationale": "És el llindar del transport urbà i el medi ambient urbà."
+      },
+      {
+        "text": "Més de 20.000 habitants",
+        "isCorrect": true,
+        "rationale": "Art. 26.1.c LBRL."
+      }
+    ]
+  },
+  {
+    "guid": "db2a47a2-06d2-47e0-bf63-97e55c61244c",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quins serveis s'afegeixen als mínims obligatoris en els municipis de més de 50.000 habitants (art. 26.1.d LBRL)?",
+    "answerOptions": [
+      {
+        "text": "Transport col·lectiu urbà de viatgers i protecció civil",
+        "isCorrect": false,
+        "rationale": "La protecció civil ja és obligatòria amb més de 20.000 habitants."
+      },
+      {
+        "text": "Transport col·lectiu urbà de viatgers i medi ambient urbà",
+        "isCorrect": true,
+        "rationale": "Art. 26.1.d LBRL."
+      },
+      {
+        "text": "Tractament de residus i prevenció i extinció d'incendis",
+        "isCorrect": false,
+        "rationale": "Corresponen als trams de més de 5.000 i de més de 20.000."
+      },
+      {
+        "text": "Medi ambient urbà i instal·lacions esportives d'ús públic",
+        "isCorrect": false,
+        "rationale": "Les instal·lacions esportives són del tram de més de 20.000."
+      }
+    ]
+  },
+  {
+    "guid": "0fe397aa-204a-4e34-9bde-7b97c6348319",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin d'aquests serveis han de prestar tots els municipis, tinguin la població que tinguin (art. 26.1.a LBRL)?",
+    "answerOptions": [
+      {
+        "text": "El cementiri",
+        "isCorrect": true,
+        "rationale": "Art. 26.1.a LBRL."
+      },
+      {
+        "text": "El parc públic",
+        "isCorrect": false,
+        "rationale": "S'exigeix a partir de més de 5.000 habitants."
+      },
+      {
+        "text": "La protecció civil",
+        "isCorrect": false,
+        "rationale": "S'exigeix a partir de més de 20.000 habitants."
+      },
+      {
+        "text": "La biblioteca pública",
+        "isCorrect": false,
+        "rationale": "S'exigeix a partir de més de 5.000 habitants."
+      }
+    ]
+  },
+  {
+    "guid": "d23d632c-bf25-472b-a6ac-fc6a45484b6e",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin servei mínim manté el Text refós català (art. 67) per als municipis de més de 5.000 habitants, tot i que ja no surt a l'article 26 de la LBRL?",
+    "answerOptions": [
+      {
+        "text": "El tractament de residus",
+        "isCorrect": false,
+        "rationale": "Figura a totes dues normes."
+      },
+      {
+        "text": "El parc públic",
+        "isCorrect": false,
+        "rationale": "Figura a totes dues normes."
+      },
+      {
+        "text": "La biblioteca pública",
+        "isCorrect": false,
+        "rationale": "Figura a totes dues normes."
+      },
+      {
+        "text": "El mercat",
+        "isCorrect": true,
+        "rationale": "La LRSAL el va treure de l'art. 26 LBRL, però continua a l'art. 67 TRLMRLC."
+      }
+    ]
+  },
+  {
+    "guid": "26c61af4-69f6-4065-8e1c-471a7ba1f0bb",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Qui coordina la prestació de determinats serveis mínims en els municipis de menys de 20.000 habitants (art. 26.2 LBRL)?",
+    "answerOptions": [
+      {
+        "text": "El consell comarcal o l'àrea metropolitana",
+        "isCorrect": false,
+        "rationale": "L'art. 26.2 LBRL atribueix la coordinació a la diputació."
+      },
+      {
+        "text": "La diputació provincial o entitat equivalent",
+        "isCorrect": true,
+        "rationale": "Art. 26.2 LBRL."
+      },
+      {
+        "text": "La delegació del Govern a la comunitat autònoma",
+        "isCorrect": false,
+        "rationale": "No té aquesta funció en els serveis municipals."
+      },
+      {
+        "text": "El municipi limítrof amb més població",
+        "isCorrect": false,
+        "rationale": "La llei no preveu aquesta solució."
+      }
+    ]
+  },
+  {
+    "guid": "26862d3d-ea5d-4ecb-80cb-52e116d7edbb",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quins òrgans existeixen en tots els ajuntaments, segons l'article 20.1.a de la LBRL?",
+    "answerOptions": [
+      {
+        "text": "L'alcalde, els tinents d'alcalde i el Ple",
+        "isCorrect": true,
+        "rationale": "Art. 20.1.a LBRL."
+      },
+      {
+        "text": "L'alcalde, el Ple i la comissió de suggeriments",
+        "isCorrect": false,
+        "rationale": "Aquesta comissió és pròpia dels municipis del títol X."
+      },
+      {
+        "text": "L'alcalde, els tinents d'alcalde i el síndic de greuges",
+        "isCorrect": false,
+        "rationale": "El síndic municipal de greuges no és un òrgan necessari."
+      },
+      {
+        "text": "L'alcalde, la junta de govern local i el Ple",
+        "isCorrect": false,
+        "rationale": "La junta només és obligatòria amb més de 5.000 habitants."
+      }
+    ]
+  },
+  {
+    "guid": "84df9acf-788b-49d8-ac8c-60730c0cc43b",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "En quins municipis és obligatòria la junta de govern local per raó de la població (art. 20.1.b LBRL)?",
+    "answerOptions": [
+      {
+        "text": "En els de més de 5.000 habitants",
+        "isCorrect": true,
+        "rationale": "Art. 20.1.b LBRL. En els altres, si ho disposa el reglament orgànic o ho acorda el Ple."
+      },
+      {
+        "text": "En els de més de 20.000 habitants",
+        "isCorrect": false,
+        "rationale": "El llindar és més baix: 5.000 habitants."
+      },
+      {
+        "text": "En els de més de 50.000 habitants",
+        "isCorrect": false,
+        "rationale": "El llindar és més baix: 5.000 habitants."
+      },
+      {
+        "text": "En els de més de 1.000 habitants",
+        "isCorrect": false,
+        "rationale": "Amb aquesta població és voluntària."
+      }
+    ]
+  },
+  {
+    "guid": "78f56ddd-027b-4b7c-8ffd-a1213bcee55e",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina comissió existeix en tots els municipis, segons l'article 20.1 de la LBRL?",
+    "answerOptions": [
+      {
+        "text": "La comissió de suggeriments i reclamacions",
+        "isCorrect": false,
+        "rationale": "Només és obligatòria als municipis del títol X (art. 20.1.d)."
+      },
+      {
+        "text": "La comissió de govern",
+        "isCorrect": false,
+        "rationale": "És obligatòria amb més de 5.000 habitants, amb el nom de junta de govern local."
+      },
+      {
+        "text": "La comissió especial de comptes",
+        "isCorrect": true,
+        "rationale": "Art. 20.1.e LBRL."
+      },
+      {
+        "text": "La comissió informativa d'urbanisme",
+        "isCorrect": false,
+        "rationale": "La LBRL no l'exigeix a tots els municipis."
+      }
+    ]
+  },
+  {
+    "guid": "d36aea08-5aae-40e0-af3e-243923920fbd",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin és el límit de regidors que integren la junta de govern local en règim comú (art. 23.1 LBRL)?",
+    "answerOptions": [
+      {
+        "text": "Un terç del nombre legal de membres de la corporació",
+        "isCorrect": true,
+        "rationale": "Art. 23.1 LBRL: els nomena i els separa lliurement l'alcalde."
+      },
+      {
+        "text": "Un terç dels membres presents a la sessió constitutiva",
+        "isCorrect": false,
+        "rationale": "Es calcula sobre el nombre legal, no sobre els presents."
+      },
+      {
+        "text": "La meitat del nombre legal de membres de la corporació",
+        "isCorrect": false,
+        "rationale": "El límit és més baix: un terç."
+      },
+      {
+        "text": "Una quarta part del nombre legal de membres del Ple",
+        "isCorrect": false,
+        "rationale": "La fracció de l'art. 23.1 LBRL és un terç."
+      }
+    ]
+  },
+  {
+    "guid": "eecc39ee-23ba-4a70-8436-75df49894dc6",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin quòrum cal perquè el Ple es constitueixi vàlidament (art. 46.2.c LBRL)?",
+    "answerOptions": [
+      {
+        "text": "La majoria absoluta del nombre legal de membres de la corporació",
+        "isCorrect": false,
+        "rationale": "És una majoria per adoptar certs acords, no el quòrum."
+      },
+      {
+        "text": "La meitat del nombre legal de membres, i mai menys de cinc",
+        "isCorrect": false,
+        "rationale": "És la proporció general dels òrgans col·legiats (Llei 40/2015), no la del Ple."
+      },
+      {
+        "text": "Un terç del nombre legal de membres, i mai menys de tres",
+        "isCorrect": true,
+        "rationale": "Art. 46.2.c LBRL: s'ha de mantenir durant tota la sessió."
+      },
+      {
+        "text": "Un terç dels membres que hagin pres possessió, i mai menys de dos",
+        "isCorrect": false,
+        "rationale": "Es calcula sobre el nombre legal i el mínim és de tres."
+      }
+    ]
+  },
+  {
+    "guid": "04d64fa7-a39d-4a80-b708-ff7d0ae6c578",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "A partir de quin import les concessions de béns o serveis per més de cinc anys exigeixen majoria absoluta (art. 47.2 LBRL)?",
+    "answerOptions": [
+      {
+        "text": "Quan superen el 10% dels recursos ordinaris del pressupost",
+        "isCorrect": false,
+        "rationale": "El 10% és el llindar de les operacions financeres o de crèdit."
+      },
+      {
+        "text": "Quan superen el 25% dels recursos ordinaris del pressupost",
+        "isCorrect": false,
+        "rationale": "El percentatge de la llei és el 20%."
+      },
+      {
+        "text": "Quan superen el 20% dels recursos ordinaris del pressupost",
+        "isCorrect": true,
+        "rationale": "Art. 47.2.j LBRL: han de concórrer la durada i l'import."
+      },
+      {
+        "text": "Quan superen el 5% dels recursos ordinaris del pressupost",
+        "isCorrect": false,
+        "rationale": "El percentatge de la llei és el 20%."
+      }
+    ]
+  },
+  {
+    "guid": "63f0c9de-9206-44f3-a98b-8ae05ff02296",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Per a quin d'aquests acords exigeix majoria absoluta l'article 47.2 de la LBRL?",
+    "answerOptions": [
+      {
+        "text": "L'aprovació de la plantilla de personal",
+        "isCorrect": false,
+        "rationale": "S'aprova per majoria simple, amb el pressupost."
+      },
+      {
+        "text": "L'aprovació de les ordenances fiscals",
+        "isCorrect": false,
+        "rationale": "A la LBRL s'aproven per majoria simple."
+      },
+      {
+        "text": "L'aprovació inicial del pressupost general anual",
+        "isCorrect": false,
+        "rationale": "S'aprova per majoria simple."
+      },
+      {
+        "text": "L'aprovació del reglament orgànic propi",
+        "isCorrect": true,
+        "rationale": "Art. 47.2.f LBRL."
+      }
+    ]
+  },
+  {
+    "guid": "f1f62e25-b835-4385-934f-8eeeeb7ca52e",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quan hi ha majoria simple en una votació del Ple, segons l'article 47.1 de la LBRL?",
+    "answerOptions": [
+      {
+        "text": "Quan voten a favor més de la meitat dels membres",
+        "isCorrect": false,
+        "rationale": "És la majoria absoluta."
+      },
+      {
+        "text": "Quan els vots afirmatius superen negatius i abstencions",
+        "isCorrect": false,
+        "rationale": "Les abstencions no se sumen als vots negatius."
+      },
+      {
+        "text": "Quan els vots afirmatius són més que els negatius",
+        "isCorrect": true,
+        "rationale": "Art. 47.1 LBRL: les abstencions no compten."
+      },
+      {
+        "text": "Quan voten a favor més de la meitat dels presents",
+        "isCorrect": false,
+        "rationale": "Amb abstencions, es pot assolir amb menys vots."
+      }
+    ]
+  },
+  {
+    "guid": "f44e5155-6e6e-4fc3-891e-eacf0ab112da",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Cada quant fa sessió ordinària, com a mínim, el Ple d'un municipi de 30.000 habitants (art. 46.2.a LBRL)?",
+    "answerOptions": [
+      {
+        "text": "Cada dos mesos",
+        "isCorrect": false,
+        "rationale": "És per als municipis de 5.001 a 20.000 habitants."
+      },
+      {
+        "text": "Cada mes",
+        "isCorrect": true,
+        "rationale": "Art. 46.2.a LBRL: municipis de més de 20.000 habitants i capitals de província."
+      },
+      {
+        "text": "Cada tres mesos",
+        "isCorrect": false,
+        "rationale": "És per als municipis de fins a 5.000 habitants."
+      },
+      {
+        "text": "Cada quinze dies",
+        "isCorrect": false,
+        "rationale": "La LBRL no fixa aquesta periodicitat."
+      }
+    ]
+  },
+  {
+    "guid": "896b0ada-0c7d-47f2-a8b3-497029600453",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Amb quina antelació mínima s'han de convocar les sessions del Ple que no siguin extraordinàries urgents (art. 46.2.b LBRL)?",
+    "answerOptions": [
+      {
+        "text": "Tres dies naturals",
+        "isCorrect": false,
+        "rationale": "El termini és de dos dies, i són hàbils."
+      },
+      {
+        "text": "Quaranta-vuit hores",
+        "isCorrect": false,
+        "rationale": "La llei compta en dies hàbils, no en hores."
+      },
+      {
+        "text": "Cinc dies hàbils",
+        "isCorrect": false,
+        "rationale": "El mínim és de dos dies hàbils."
+      },
+      {
+        "text": "Dos dies hàbils",
+        "isCorrect": true,
+        "rationale": "Art. 46.2.b LBRL."
+      }
+    ]
+  },
+  {
+    "guid": "50354b62-be9e-4349-8878-f8deb0037655",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "A qui correspon aprovar el reglament orgànic i les ordenances en règim comú (art. 22.2.d LBRL)?",
+    "answerOptions": [
+      {
+        "text": "Al Ple",
+        "isCorrect": true,
+        "rationale": "Art. 22.2.d LBRL."
+      },
+      {
+        "text": "A la comissió informativa",
+        "isCorrect": false,
+        "rationale": "Estudia i informa els assumptes, però no aprova ordenances."
+      },
+      {
+        "text": "A l'alcalde",
+        "isCorrect": false,
+        "rationale": "L'alcalde dicta bans, però no aprova ordenances."
+      },
+      {
+        "text": "A la junta de govern local",
+        "isCorrect": false,
+        "rationale": "En règim comú assisteix l'alcalde i exerceix les funcions que li deleguen."
+      }
+    ]
+  },
+  {
+    "guid": "f7018c84-8919-4249-96c7-360699c408c9",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina d'aquestes atribucions de l'alcalde és indelegable en règim comú (art. 21.3 LBRL)?",
+    "answerOptions": [
+      {
+        "text": "Atorgar llicències",
+        "isCorrect": false,
+        "rationale": "És delegable: no figura entre les excepcions de l'art. 21.3."
+      },
+      {
+        "text": "Aprovar l'oferta d'ocupació",
+        "isCorrect": false,
+        "rationale": "És delegable: no figura entre les excepcions de l'art. 21.3."
+      },
+      {
+        "text": "Ordenar pagaments",
+        "isCorrect": false,
+        "rationale": "Forma part de la gestió econòmica, que és delegable."
+      },
+      {
+        "text": "Dictar bans",
+        "isCorrect": true,
+        "rationale": "Art. 21.1.e i 21.3 LBRL."
+      }
+    ]
+  },
+  {
+    "guid": "f5168aee-fc1c-479b-abad-7a0f1a13d147",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Entre qui nomena l'alcalde els tinents d'alcalde quan hi ha junta de govern local (art. 23.3 LBRL)?",
+    "answerOptions": [
+      {
+        "text": "Entre els presidents de les comissions informatives",
+        "isCorrect": false,
+        "rationale": "La llei no estableix aquest requisit."
+      },
+      {
+        "text": "Entre els membres de la junta de govern local",
+        "isCorrect": true,
+        "rationale": "Art. 23.3 LBRL. On no n'hi ha, entre els regidors."
+      },
+      {
+        "text": "Entre els portaveus dels grups municipals del Ple",
+        "isCorrect": false,
+        "rationale": "Ser portaveu no és el criteri legal."
+      },
+      {
+        "text": "Entre els regidors que proposi el Ple municipal",
+        "isCorrect": false,
+        "rationale": "El nomenament és de l'alcalde, sense proposta del Ple."
+      }
+    ]
+  },
+  {
+    "guid": "57cf94df-e30f-4895-83b1-c804fb3305ec",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin termini mínim d'informació pública i audiència exigeix l'aprovació d'una ordenança local (art. 49 LBRL)?",
+    "answerOptions": [
+      {
+        "text": "Deu dies",
+        "isCorrect": false,
+        "rationale": "El termini de l'art. 49.b LBRL és de trenta dies."
+      },
+      {
+        "text": "Vint dies",
+        "isCorrect": false,
+        "rationale": "El termini de l'art. 49.b LBRL és de trenta dies."
+      },
+      {
+        "text": "Quinze dies",
+        "isCorrect": false,
+        "rationale": "És el termini d'exposició del pressupost (art. 169 TRLRHL)."
+      },
+      {
+        "text": "Trenta dies",
+        "isCorrect": true,
+        "rationale": "Art. 49.b LBRL. Sense reclamacions, l'acord provisional esdevé definitiu."
+      }
+    ]
+  },
+  {
+    "guid": "9a281802-ed97-407c-a358-7965b43a6970",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Qui exerceix el govern i l'administració en un municipi en règim de consell obert?",
+    "answerOptions": [
+      {
+        "text": "L'alcalde i l'assemblea de tots els electors",
+        "isCorrect": true,
+        "rationale": "Art. 29 LBRL; en termes semblants, art. 73 TRLMRLC (assemblea veïnal)."
+      },
+      {
+        "text": "L'alcalde i una junta de tres veïns electes",
+        "isCorrect": false,
+        "rationale": "En consell obert hi participa el conjunt dels electors."
+      },
+      {
+        "text": "El Ple, amb ratificació de l'assemblea de veïns",
+        "isCorrect": false,
+        "rationale": "En consell obert no hi ha un Ple de regidors."
+      },
+      {
+        "text": "El consell comarcal, per delegació dels veïns",
+        "isCorrect": false,
+        "rationale": "El municipi conserva el seu govern propi."
+      }
+    ]
+  },
+  {
+    "guid": "1a23f24b-8645-4635-bbd7-28103ddece34",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "A partir de quina població s'aplica el títol X de la LBRL sense que calgui cap decisió del parlament autonòmic ni ser capital (art. 121.1.a)?",
+    "answerOptions": [
+      {
+        "text": "Més de 500.000 habitants",
+        "isCorrect": false,
+        "rationale": "Cap supòsit de l'art. 121 fa servir aquesta xifra."
+      },
+      {
+        "text": "Més de 75.000 habitants",
+        "isCorrect": false,
+        "rationale": "Demana circumstàncies especials i decisió de l'assemblea legislativa."
+      },
+      {
+        "text": "Més de 175.000 habitants",
+        "isCorrect": false,
+        "rationale": "És el llindar per a les capitals de província (art. 121.1.b)."
+      },
+      {
+        "text": "Més de 250.000 habitants",
+        "isCorrect": true,
+        "rationale": "Art. 121.1.a LBRL."
+      }
+    ]
+  },
+  {
+    "guid": "830dacde-9ad6-4eaf-a421-0ddce21f718a",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Qui decideix aplicar el títol X a un municipi de més de 75.000 habitants amb circumstàncies especials (art. 121.1.d LBRL)?",
+    "answerOptions": [
+      {
+        "text": "El Ple municipal, per majoria absoluta del nombre legal de membres",
+        "isCorrect": false,
+        "rationale": "L'ajuntament en té la iniciativa, però no la decisió."
+      },
+      {
+        "text": "El govern autonòmic, amb l'informe de la diputació provincial",
+        "isCorrect": false,
+        "rationale": "La decisió és del parlament, no del govern."
+      },
+      {
+        "text": "L'assemblea legislativa autonòmica, a iniciativa de l'ajuntament",
+        "isCorrect": true,
+        "rationale": "Art. 121.1 LBRL."
+      },
+      {
+        "text": "El Consell de Ministres, amb l'informe previ de l'ajuntament",
+        "isCorrect": false,
+        "rationale": "La decisió és autonòmica i parlamentària."
+      }
+    ]
+  },
+  {
+    "guid": "938555ed-2217-4ed8-8389-7fef28490f29",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Qui ha de presidir el districte en un municipi de gran població (art. 128 LBRL)?",
+    "answerOptions": [
+      {
+        "text": "Un veí elegit al districte",
+        "isCorrect": false,
+        "rationale": "La LBRL no preveu aquesta elecció."
+      },
+      {
+        "text": "El gerent municipal",
+        "isCorrect": false,
+        "rationale": "No és un càrrec electe i la llei demana un regidor."
+      },
+      {
+        "text": "Un regidor",
+        "isCorrect": true,
+        "rationale": "Art. 128.3 LBRL: la presidència correspon en tot cas a un regidor."
+      },
+      {
+        "text": "Un funcionari directiu",
+        "isCorrect": false,
+        "rationale": "La llei reserva la presidència a un regidor."
+      }
+    ]
+  },
+  {
+    "guid": "ddc32f26-ec43-4a01-852b-ca29f56bd92d",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina d'aquestes NO és una forma de gestió directa dels serveis públics locals, segons l'article 85.2 de la LBRL?",
+    "answerOptions": [
+      {
+        "text": "La fundació del sector públic local",
+        "isCorrect": true,
+        "rationale": "L'art. 85.2.A LBRL no la inclou."
+      },
+      {
+        "text": "L'entitat pública empresarial local",
+        "isCorrect": false,
+        "rationale": "És gestió directa: art. 85.2.A.c LBRL."
+      },
+      {
+        "text": "L'organisme autònom local",
+        "isCorrect": false,
+        "rationale": "És gestió directa: art. 85.2.A.b LBRL."
+      },
+      {
+        "text": "La societat mercantil local de capital públic",
+        "isCorrect": false,
+        "rationale": "És gestió directa: art. 85.2.A.d LBRL."
+      }
+    ]
+  },
+  {
+    "guid": "926c5fb1-2456-4865-ae30-ed853ee54f88",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Què ha d'acreditar la memòria per gestionar un servei amb una entitat pública empresarial o una societat mercantil local?",
+    "answerOptions": [
+      {
+        "text": "Que és més sostenible i eficient que la gestió indirecta mitjançant un contracte de concessió de serveis",
+        "isCorrect": false,
+        "rationale": "La comparació legal és amb les lletres a) i b) de la gestió directa."
+      },
+      {
+        "text": "Que és més sostenible i eficient que la gestió per la mateixa entitat o per un organisme autònom",
+        "isCorrect": true,
+        "rationale": "Art. 85.2 LBRL, redacció de la LRSAL."
+      },
+      {
+        "text": "Que cap empresa del sector privat està interessada a prestar el servei en el terme municipal",
+        "isCorrect": false,
+        "rationale": "La manca d'interès privat no és el criteri legal."
+      },
+      {
+        "text": "Que el servei genera ingressos suficients per cobrir almenys la meitat del cost de producció",
+        "isCorrect": false,
+        "rationale": "L'art. 85.2 LBRL no fixa aquest percentatge."
+      }
+    ]
+  },
+  {
+    "guid": "80fdbfa9-87ee-4911-a4f9-c97e5ed901ab",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Qui informa sobre la sostenibilitat financera quan es proposa gestionar un servei amb una societat mercantil local (art. 85.2 LBRL)?",
+    "answerOptions": [
+      {
+        "text": "El secretari municipal",
+        "isCorrect": false,
+        "rationale": "L'informe sobre sostenibilitat és de la intervenció."
+      },
+      {
+        "text": "La Sindicatura de Comptes",
+        "isCorrect": false,
+        "rationale": "Fa fiscalització externa i no emet aquest informe."
+      },
+      {
+        "text": "L'interventor local",
+        "isCorrect": true,
+        "rationale": "Art. 85.2 LBRL."
+      },
+      {
+        "text": "El tresorer municipal",
+        "isCorrect": false,
+        "rationale": "L'art. 85.2 LBRL l'encarrega a l'interventor."
+      }
+    ]
+  },
+  {
+    "guid": "e19eae38-862c-4158-b98f-2dd473142499",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "A qui correspon crear, modificar i suprimir els organismes autònoms locals (art. 85 bis LBRL)?",
+    "answerOptions": [
+      {
+        "text": "A l'alcalde, mitjançant decret",
+        "isCorrect": false,
+        "rationale": "No és una atribució de l'alcalde."
+      },
+      {
+        "text": "Al Ple de l'entitat local",
+        "isCorrect": true,
+        "rationale": "Art. 85 bis.1.a LBRL: també n'aprova els estatuts."
+      },
+      {
+        "text": "Al consell rector de l'organisme",
+        "isCorrect": false,
+        "rationale": "És un òrgan del mateix organisme i no en decideix l'existència."
+      },
+      {
+        "text": "Al Parlament autonòmic, per llei",
+        "isCorrect": false,
+        "rationale": "La creació per llei és pròpia dels organismes estatals."
+      }
+    ]
+  },
+  {
+    "guid": "adda4943-8d40-469d-9069-380a52a00bad",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina experiència s'exigeix al professional del sector privat per dirigir un organisme autònom local (art. 85 bis LBRL)?",
+    "answerOptions": [
+      {
+        "text": "Més de deu anys d'exercici professional",
+        "isCorrect": false,
+        "rationale": "El requisit és de més de cinc anys."
+      },
+      {
+        "text": "Més de tres anys d'exercici professional",
+        "isCorrect": false,
+        "rationale": "El requisit és de més de cinc anys."
+      },
+      {
+        "text": "Més de cinc anys d'exercici professional",
+        "isCorrect": true,
+        "rationale": "Art. 85 bis.1.b LBRL: també ha de ser titulat superior."
+      },
+      {
+        "text": "Més de cinc anys en càrrecs directius públics",
+        "isCorrect": false,
+        "rationale": "La llei parla d'exercici professional, no de càrrecs públics."
+      }
+    ]
+  },
+  {
+    "guid": "b79313bf-3286-4bdc-81c4-fff9b8e1fc30",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin òrgan col·legiat han de tenir, respectivament, l'organisme autònom i l'entitat pública empresarial locals (art. 85 bis LBRL)?",
+    "answerOptions": [
+      {
+        "text": "Un consell d'administració i un consell rector",
+        "isCorrect": false,
+        "rationale": "Són els òrgans correctes, però en l'ordre invers."
+      },
+      {
+        "text": "Un consell rector i un consell d'administració",
+        "isCorrect": true,
+        "rationale": "Art. 85 bis.1.c i d LBRL."
+      },
+      {
+        "text": "Un patronat i un consell d'administració",
+        "isCorrect": false,
+        "rationale": "El patronat és propi de les fundacions."
+      },
+      {
+        "text": "Un consell rector i una junta general",
+        "isCorrect": false,
+        "rationale": "La junta general és pròpia de les societats mercantils."
+      }
+    ]
+  },
+  {
+    "guid": "cb184062-9b1e-4844-910f-996aa89d95db",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quina particularitat d'adscripció tenen les entitats públiques empresarials locals respecte dels organismes autònoms (art. 85 bis LBRL)?",
+    "answerOptions": [
+      {
+        "text": "Que han d'estar adscrites a la presidència de la corporació local",
+        "isCorrect": false,
+        "rationale": "S'adscriuen a una regidoria, àrea o òrgan equivalent."
+      },
+      {
+        "text": "Que també poden estar adscrites a un organisme autònom local",
+        "isCorrect": true,
+        "rationale": "Art. 85 bis.1 LBRL."
+      },
+      {
+        "text": "Que han d'estar adscrites a la intervenció general de l'entitat",
+        "isCorrect": false,
+        "rationale": "La intervenció controla, però no és l'òrgan d'adscripció."
+      },
+      {
+        "text": "Que també poden estar adscrites a una societat mercantil local",
+        "isCorrect": false,
+        "rationale": "La llei preveu l'organisme autònom, no la societat."
+      }
+    ]
+  },
+  {
+    "guid": "1741b802-b00c-4e6c-b786-94aeb5448dc0",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "En quines matèries NO es regeix pel dret privat una societat mercantil local, segons l'article 85 ter de la LBRL?",
+    "answerOptions": [
+      {
+        "text": "Pressupost, comptabilitat, control financer, control d'eficàcia i contractació",
+        "isCorrect": true,
+        "rationale": "Art. 85 ter.1 LBRL."
+      },
+      {
+        "text": "Constitució, estatuts, junta general, consell d'administració i dissolució",
+        "isCorrect": false,
+        "rationale": "Són aspectes propis del dret de societats."
+      },
+      {
+        "text": "Pressupost, comptabilitat, règim laboral, control financer i responsabilitat civil",
+        "isCorrect": false,
+        "rationale": "El règim laboral i la responsabilitat civil no són a la llista."
+      },
+      {
+        "text": "Contractació, règim tributari, règim laboral, patrimoni i relacions amb tercers",
+        "isCorrect": false,
+        "rationale": "Només la contractació figura entre les excepcions."
+      }
+    ]
+  },
+  {
+    "guid": "55317a71-2053-4354-aa97-157a70ecc5c3",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Per quin dret es regeixen els organismes autònoms, segons la Llei 40/2015?",
+    "answerOptions": [
+      {
+        "text": "Pel dret mercantil i laboral",
+        "isCorrect": false,
+        "rationale": "No és el règim propi d'un organisme autònom."
+      },
+      {
+        "text": "Pel dret administratiu",
+        "isCorrect": true,
+        "rationale": "Arts. 98 i 99 Llei 40/2015."
+      },
+      {
+        "text": "Pel dret civil de fundacions",
+        "isCorrect": false,
+        "rationale": "Correspon a les fundacions."
+      },
+      {
+        "text": "Pel dret privat, amb excepcions",
+        "isCorrect": false,
+        "rationale": "És el règim de les entitats públiques empresarials (art. 104)."
+      }
+    ]
+  },
+  {
+    "guid": "20c47277-bafc-4e52-9184-9883405abbcc",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "En quins àmbits NO s'aplica el dret privat a una entitat pública empresarial (art. 104 Llei 40/2015)?",
+    "answerOptions": [
+      {
+        "text": "En la prestació directa dels serveis i la producció de béns d'interès públic",
+        "isCorrect": false,
+        "rationale": "És l'activitat que li és pròpia, no una excepció."
+      },
+      {
+        "text": "En la fixació dels preus de mercat i les relacions comercials amb els clients",
+        "isCorrect": false,
+        "rationale": "Són activitats pròpies del tràfic empresarial."
+      },
+      {
+        "text": "En la contractació laboral del seu personal i en la gestió ordinària del patrimoni propi",
+        "isCorrect": false,
+        "rationale": "No són les excepcions que destaca l'art. 104."
+      },
+      {
+        "text": "En la formació de la voluntat dels òrgans i l'exercici de potestats administratives",
+        "isCorrect": true,
+        "rationale": "Art. 104 Llei 40/2015, que hi afegeix els aspectes regulats específicament."
+      }
+    ]
+  },
+  {
+    "guid": "4feba039-62a7-4876-ba72-492c587142dd",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin tret distingeix l'entitat pública empresarial de l'organisme autònom, segons l'article 103 de la Llei 40/2015?",
+    "answerOptions": [
+      {
+        "text": "Que es finança majoritàriament amb ingressos de mercat",
+        "isCorrect": true,
+        "rationale": "Art. 103.1 Llei 40/2015."
+      },
+      {
+        "text": "Que té personalitat jurídica pública i patrimoni propi",
+        "isCorrect": false,
+        "rationale": "Tots dos ens tenen aquestes característiques."
+      },
+      {
+        "text": "Que té autonomia per gestionar la seva activitat",
+        "isCorrect": false,
+        "rationale": "És una característica comuna."
+      },
+      {
+        "text": "Que fa activitats susceptibles de contraprestació",
+        "isCorrect": false,
+        "rationale": "També ho diu de l'organisme autònom l'art. 98.1."
+      }
+    ]
+  },
+  {
+    "guid": "e197fe28-19c7-4b15-819c-0b374a5977e8",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin d'aquests criteris converteix una fundació en fundació del sector públic (art. 128 Llei 40/2015)?",
+    "answerOptions": [
+      {
+        "text": "Que rebi subvencions públiques durant tres exercicis pressupostaris seguits",
+        "isCorrect": false,
+        "rationale": "Rebre subvencions no en determina la naturalesa."
+      },
+      {
+        "text": "Que el protectorat l'exerceixi una administració pública",
+        "isCorrect": false,
+        "rationale": "El protectorat públic també supervisa fundacions privades."
+      },
+      {
+        "text": "Que la majoria de drets de vot del patronat sigui del sector públic",
+        "isCorrect": true,
+        "rationale": "Art. 128.1.c Llei 40/2015. N'hi ha prou amb un dels tres criteris."
+      },
+      {
+        "text": "Que més del 25% del patrimoni l'hagi aportat el sector públic",
+        "isCorrect": false,
+        "rationale": "El llindar és més del 50%, amb caràcter permanent."
+      }
+    ]
+  },
+  {
+    "guid": "f2a41049-742f-4c9f-bdec-01b319cdb6d3",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quines potestats pot exercir un consorci, segons l'article 114 de la Llei 26/2010?",
+    "answerOptions": [
+      {
+        "text": "La potestat sancionadora, però no les tributàries, que són de l'ens territorial",
+        "isCorrect": false,
+        "rationale": "L'art. 114.h també hi inclou les tributàries."
+      },
+      {
+        "text": "Les potestats que li delegui per decret el Govern de la Generalitat en cada cas",
+        "isCorrect": false,
+        "rationale": "Les potestats consten als estatuts, no en decrets de delegació."
+      },
+      {
+        "text": "Qualsevol potestat administrativa, excepte la sancionadora i les tributàries",
+        "isCorrect": false,
+        "rationale": "L'art. 114.h les inclou expressament."
+      },
+      {
+        "text": "Qualsevol potestat administrativa, incloses la sancionadora i les tributàries",
+        "isCorrect": true,
+        "rationale": "Art. 114.h Llei 26/2010: les han de concretar els estatuts."
+      }
+    ]
+  },
+  {
+    "guid": "1b18fecd-9198-48b8-8dc0-7aad3976e504",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin efecte té, com a regla, que un membre se separi d'un consorci (art. 126 Llei 40/2015)?",
+    "answerOptions": [
+      {
+        "text": "La conversió en organisme autònom de l'administració a la qual estava adscrit",
+        "isCorrect": false,
+        "rationale": "La separació no transforma el consorci en un altre ens."
+      },
+      {
+        "text": "La dissolució, llevat que la resta n'acordi la continuïtat amb els requisits legals",
+        "isCorrect": true,
+        "rationale": "Art. 126.1 Llei 40/2015: hi han de quedar almenys dues administracions o ens de més d'una."
+      },
+      {
+        "text": "La suspensió de l'activitat fins que s'hi incorpori una altra administració pública",
+        "isCorrect": false,
+        "rationale": "La llei no preveu aquesta suspensió."
+      },
+      {
+        "text": "La continuïtat automàtica, amb repartiment de la quota entre la resta de membres",
+        "isCorrect": false,
+        "rationale": "La continuïtat no és automàtica: s'ha d'acordar."
+      }
+    ]
+  },
+  {
+    "guid": "0ee4551a-1290-41b5-8f1e-5e843fda4784",
+    "subjectId": "T09",
+    "difficulty": 2,
+    "origin": "Claude Matteo",
+    "type": "test",
+    "question": "Quin d'aquests ens de l'Ajuntament de Barcelona és un organisme autònom?",
+    "answerOptions": [
+      {
+        "text": "Institut Municipal de Parcs i Jardins",
+        "isCorrect": false,
+        "rationale": "És una entitat pública empresarial."
+      },
+      {
+        "text": "Institut de Cultura de Barcelona",
+        "isCorrect": false,
+        "rationale": "És una entitat pública empresarial."
+      },
+      {
+        "text": "Institut Municipal de Mercats",
+        "isCorrect": true,
+        "rationale": "Consta com a organisme autònom en la documentació pressupostària municipal del 2024."
+      },
+      {
+        "text": "Institut Municipal d'Urbanisme",
+        "isCorrect": false,
+        "rationale": "És una entitat pública empresarial."
+      }
+    ]
+  }
+]
