@@ -733,6 +733,9 @@
       <button class="nav-btn" id="menuNextBtn" type="button"
         onclick="nextQuestion()" aria-label="Pregunta següent">→</button>
     </div>
+    <button class="btn-menu-tornar" id="menuCopyQuestionBtn" type="button">
+      📋 Copiar preg.
+    </button>
     <button class="btn-fullscreen" id="shareTestMenuBtn" type="button" hidden>
       🔗 Compartir test
     </button>
@@ -1270,6 +1273,55 @@
       if (!difficulty) return 'D?';
       return difficultyMap[difficulty] || 'D?';
     }
+
+    // ============================================================
+    // COPIAR PREGUNTA
+    // ============================================================
+    let temesMap = {};
+
+    fetch('assets/opos24_temes.json')
+      .then(r => r.json())
+      .then(arr => {
+        arr.forEach(t => { temesMap[t.tema] = t.titol; });
+      });
+
+    function htmlToPlainText(html) {
+      const source = String(html || '').replace(/<br\s*\/?>/gi, '\n');
+      return new DOMParser().parseFromString(source, 'text/html').body.textContent.trim();
+    }
+
+    /**
+     * Copiar la pregunta actual amb el tema i les opcions, sense indicar la correcta
+     */
+    function copiarPregunta() {
+      const pregunta = preguntes[currentQuestion];
+      if (!pregunta || showingResults) {
+        toast.showToast('No hi ha cap pregunta per copiar.');
+        return;
+      }
+
+      const tema = String(pregunta.subjectId || '??');
+      const titol = temesMap[tema.toUpperCase()];
+      const linies = [
+        titol ? `${tema}: ${titol}` : tema,
+        `Pregunta: ${htmlToPlainText(pregunta.pregunta || pregunta.question)}`,
+        'Opcions:',
+        ...(pregunta.answerOptions || []).map((option, i) =>
+          `${String.fromCharCode(65 + i)}) ${htmlToPlainText(option.text)}`)
+      ];
+
+      navigator.clipboard.writeText(linies.join('\n'))
+        .then(() => toast.showToast('Pregunta copiada al portapapers!'))
+        .catch(error => {
+          console.error('Error copiant la pregunta:', error);
+          toast.showToast('No s\'ha pogut copiar la pregunta.');
+        });
+    }
+
+    document.getElementById('menuCopyQuestionBtn').addEventListener('click', () => {
+      menuPanel.classList.remove('visible');
+      copiarPregunta();
+    });
 
     function escapeHtmlAttribute(value) {
       return String(value || '')
